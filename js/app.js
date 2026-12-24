@@ -164,7 +164,7 @@ function renderSeguimiento() {
 
   $("#tabla-marco tbody").innerHTML = DB.marco.map((r) => "<tr><td>" + esc(r.no) + "</td><td>" + esc(r.marco_normativo) + "</td><td>" + esc(r.tipo_norma) + "</td><td>" + fecha(r.fecha_dof) + "</td><td>" + link(r.url_acceso, "Consultar") + '</td><td class="obs small">' + esc(r.observaciones) + "</td></tr>").join("");
   $("#tabla-informes tbody").innerHTML = DB.informes.map((r) => "<tr><td>" + esc(r.no) + "</td><td>" + esc(r.denominacion) + "</td><td>" + (esc(r.anio) || "—") + '</td><td class="small">' + (esc(r.institucion_emisora) || "—") + "</td><td>" + (r.archivo_github ? '<a href="' + esc(r.archivo_github) + '" target="_blank">Descargar PDF</a>' : (r.url_externa ? link(r.url_externa, "Consultar") : "—")) + '</td><td class="obs small">' + esc(r.observaciones) + "</td></tr>").join("");
-  $("#tabla-pnt tbody").innerHTML = DB.pnt.map((r) => "<tr><td>" + esc(r.no_folio) + "</td><td>" + esc(r.institucion) + "</td><td>" + fecha(r.fecha_recepcion) + "</td><td>" + fecha(r.fecha_limite_entrega) + "</td><td>" + esc(r.estatus) + '</td><td class="obs small" style="white-space:pre-line">' + esc(r.descripcion) + "</td></tr>").join("");
+  renderPnt();
 
   if (window.Chart) {
     new Chart($("#chart-sesiones"), {
@@ -723,4 +723,67 @@ async function main() {
   }
 }
 document.addEventListener("DOMContentLoaded", main);
+
+
+/* ---------------- Solicitudes de transparencia y recursos de revisión ---------------- */
+let pntTipo = "";
+function pntDocs(r) {
+  const partes = [];
+  const add = (campo, etiqueta) => (r[campo] || "").split("|").map((x) => x.trim()).filter(Boolean).forEach((u) => {
+    const n = u.split("/").pop().replace(/\.(pdf|xlsx)$/i, "");
+    let t = etiqueta;
+    if (/resumen_ciudadano/.test(n)) t = "Resumen ciudadano";
+    else if (/acuerdo_cumplimiento/.test(n)) t = "Acuerdo de cumplimiento (INAI)";
+    else if (/acuerdo_incumplimiento/.test(n)) t = "Acuerdo de incumplimiento (INAI)";
+    else if (/ampliacion/.test(n)) t = "Acuerdo de ampliación de plazo (INAI)";
+    else if (/anexo_acta/.test(n)) t = "Anexo: acta del Comité de Transparencia";
+    else if (/anexo_oficio/.test(n)) t = "Anexo: oficio STCA";
+    else if (/CALIFICACIONES_solicitado/.test(n)) t = "Anexo: formato CALIFICACIONES solicitado";
+    else if (/anexo_respuesta/.test(n)) t = "Anexo de la respuesta (Excel)";
+    else if (/escrito_recurso/.test(n)) t = "Escrito del recurso de revisión";
+    else if (/_resolucion/.test(n)) t = "Resolución del INAI";
+    else if (/cumplimiento_SEGOB/.test(n)) t = "Cumplimiento de SEGOB";
+    partes.push('<a class="doc-link" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + "</a>");
+  });
+  add("url_solicitud_github", "Acuse de la solicitud");
+  add("url_respuesta_github", r.tipo_registro === "Recurso de revisión" ? "Cumplimiento de SEGOB" : "Respuesta");
+  add("url_recurso_github", "Recurso de revisión");
+  add("url_anexos_github", "Anexo");
+  return partes.length ? '<div class="doc-links">' + partes.join("") + "</div>" : '<span class="muted small">No localizado en Drive</span>';
+}
+function renderPnt() {
+  const tb = $("#tabla-pnt tbody");
+  if (!tb) return;
+  const q = (($("#pnt-buscar") || {}).value || "").trim().toLowerCase();
+  const todos = DB.pnt || [];
+  const filas = todos.filter((r) => (!pntTipo || r.tipo_registro === pntTipo) && (!q || Object.values(r).some((v) => String(v || "").toLowerCase().includes(q))));
+  tb.innerHTML = filas.map((r) => {
+    const rec = r.tipo_registro === "Recurso de revisión";
+    return '<tr><td><span class="badge ' + (rec ? "rra" : "sol") + '">' + esc(rec ? "Recurso de revisión" : "Solicitud") + "</span></td>" +
+      "<td><strong>" + esc(r.no_folio) + "</strong>" + (r.folio_relacionado ? '<br><span class="small muted">Deriva del folio ' + esc(r.folio_relacionado) + "</span>" : "") + "</td>" +
+      "<td class=\"small\">" + esc(r.institucion) + "</td><td>" + fecha(r.fecha_recepcion) + (!rec && r.fecha_limite_entrega ? '<br><span class="small muted">Límite: ' + fecha(r.fecha_limite_entrega) + "</span>" : "") + "</td>" +
+      "<td>" + fecha(r.fecha_respuesta_resolucion) + (r.sentido_resolucion ? '<br><span class="badge ' + (r.sentido_resolucion === "Sobresee" ? "warn" : "alert") + '">' + esc(r.sentido_resolucion) + "</span>" : "") + "</td>" +
+      '<td class="small">' + esc(r.estatus) + "</td>" +
+      '<td class="obs small"><details class="pnt-det"><summary>' + esc((r.descripcion || "").slice(0, 140)) + ((r.descripcion || "").length > 140 ? "…" : "") + "</summary><p style=\"white-space:pre-line\">" + esc(r.descripcion) + "</p>" +
+      (r.respuesta_resolucion ? "<p><strong>" + (rec ? "Resolución y cumplimiento: " : "Respuesta obtenida: ") + "</strong>" + esc(r.respuesta_resolucion) + "</p>" : "") +
+      (r.fuente_documental ? '<p class="muted">Fuente: ' + esc(r.fuente_documental) + "</p>" : "") + "</details></td>" +
+      "<td>" + pntDocs(r) + "</td></tr>";
+  }).join("") || '<tr><td colspan="8" class="muted">Sin resultados.</td></tr>';
+  const res = $("#pnt-resumen");
+  if (res) {
+    const ns = todos.filter((r) => r.tipo_registro !== "Recurso de revisión").length, nr = todos.length - ns;
+    res.textContent = ns + " solicitudes de acceso a la información y " + nr + " recursos de revisión ante el INAI sistematizados" + (filas.length !== todos.length ? " · mostrando " + filas.length : "") + ".";
+  }
+}
+(() => {
+  $$("[data-pnt-tipo]").forEach((b) => b.addEventListener("click", () => {
+    pntTipo = b.dataset.pntTipo;
+    $$("[data-pnt-tipo]").forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b); });
+    renderPnt();
+  }));
+  const inp = $("#pnt-buscar"); if (inp) inp.addEventListener("input", renderPnt);
+  const ab = $("#pnt-abrir"), ce = $("#pnt-cerrar");
+  if (ab) ab.addEventListener("click", () => $$("#tabla-pnt details").forEach((d) => { d.open = true; }));
+  if (ce) ce.addEventListener("click", () => $$("#tabla-pnt details").forEach((d) => { d.open = false; }));
+})();
 })();

@@ -341,3 +341,18 @@ details.certamen>summary{border-left-color:#c9a227}
 @media (max-width:760px){.acerca-hero{grid-template-columns:1fr}.ped-t{font-size:1.1rem}.ped-body{padding:14px 16px 16px}}
 .ped-ico{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--p-soft);color:var(--p1);flex:none}
 @media (min-width:761px){.tabs-in{flex-wrap:wrap;overflow-x:visible}.tab{padding:12px 13px;font-size:.92rem}}
+
+
+/* Solicitudes de transparencia y recursos de revisión */
+.pnt-controles{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:6px 0 12px}
+.pnt-tipos{display:flex;flex-wrap:wrap;gap:6px}
+.chip-filtro.active{background:var(--p1);color:#fff;border-color:var(--p1)}
+#pnt-buscar{font:inherit;padding:5px 10px;border:1px solid #d6c2e6;border-radius:8px;min-width:220px}
+.badge.sol{background:var(--p-soft);color:var(--p1)}
+.badge.rra{background:#ece4fb;color:#4527a0;border:1px solid #c9b6f0}
+details.pnt-det>summary{cursor:pointer;color:var(--ink)}
+details.pnt-det[open]>summary{font-weight:600;color:var(--p1)}
+details.pnt-det p{margin:6px 0}
+.doc-links{display:flex;flex-direction:column;gap:4px;min-width:150px}
+.doc-link{display:inline-block;font-size:.8rem;font-weight:600;color:var(--p1);background:var(--p-soft);border-radius:6px;padding:3px 8px;text-decoration:none}
+.doc-link:hover{background:#e6d5f2;text-decoration:underline}
