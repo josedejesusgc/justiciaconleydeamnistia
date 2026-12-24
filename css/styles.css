@@ -956,3 +956,5 @@ button.kpi.kpi-filtro.activo{
 @media (prefers-reduced-motion:reduce){
   .chart-hint-ico{animation:none!important}
 }
+
+.mapa-nota{margin:8px 0 0;font-size:.76rem;line-height:1.45;text-align:left}

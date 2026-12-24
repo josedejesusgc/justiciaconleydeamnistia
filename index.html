@@ -6,16 +6,16 @@
 <title>Justicia con Ley de Amnistía · Estados Unidos Mexicanos</title>
 <meta name="description" content="Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en los Estados Unidos Mexicanos: sesiones de la Comisión de Amnistía, Calificaciones judiciales y leyes locales.">
 <meta name="author" content="José de Jesús González Cruz">
-<link rel="icon" href="assets/favicon.svg?v=20261224z13" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png?v=20261224z13" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261224z13">
-<link rel="preload" href="assets/logo-dark.svg?v=20261224z13" as="image" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=20261224z14" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png?v=20261224z14" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261224z14">
+<link rel="preload" href="assets/logo-dark.svg?v=20261224z14" as="image" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261224z13">
+<link rel="stylesheet" href="css/styles.css?v=20261224z14">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261224z13" defer></script>
+<script src="js/app.js?v=20261224z14" defer></script>
 </head>
 <body>
 <div id="barra-lectura" aria-hidden="true"></div>
@@ -185,7 +185,7 @@ fill="#000000" stroke="none">
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio" aria-label="Justicia con Ley de Amnistía, inicio">
-      <img src="assets/logo-dark.svg?v=20261224z13" alt="Justicia con Ley de Amnistía" width="1864" height="657">
+      <img src="assets/logo-dark.svg?v=20261224z14" alt="Justicia con Ley de Amnistía" width="1864" height="657">
     </a>
     <p class="brand-sub">Observatorio de datos abiertos sobre la aplicación de la Ley de Amnistía</p>
   </div>
@@ -540,12 +540,13 @@ fill="#000000" stroke="none">
     <div class="kpis" id="kpis-cal"></div>
 
     <article class="card">
-      <h3>Mapa interactivo por entidad federativa</h3>
+      <h3>Mapa de la República Mexicana · Calificaciones por entidad federativa</h3>
       <p class="muted">Haz clic en un estado para ver su resumen por sexo y Calificación. Al mismo tiempo, la tabla de abajo se filtra para mostrar sólo los registros de ese estado. El mapa se combina con los filtros de categoría, sexo, grupo indígena y narcótico.</p>
       <div class="map-layout">
         <div class="map-wrap">
-          <svg id="mapa-cal" class="mapa" viewBox="0 0 960 600" role="group" aria-label="Mapa de México por entidad federativa"></svg>
+          <svg id="mapa-cal" class="mapa" viewBox="0 0 960 600" role="group" aria-label="Mapa de la República Mexicana por entidad federativa"></svg>
           <div class="legend" id="leyenda-cal"><span class="legend-title">Personas por entidad</span></div>
+          <p class="small muted mapa-nota">Cartografía base: <a href="datos/json/mexico_estados.geojson" target="_blank" rel="noopener">GeoJSON</a> de las 32 entidades federativas de los Estados Unidos Mexicanos (claves geoestadísticas INEGI 01–32), derivado de <em>mexico-leaflet</em> (<code>states.geojson</code>) con polígonos simplificados para visualización web.</p>
         </div>
         <div class="state-dialog" id="dialogo-cal" aria-live="polite">
           <p class="muted">Selecciona un estado en el mapa.</p>
@@ -699,12 +700,13 @@ fill="#000000" stroke="none">
     </div>
 
     <details class="card plegable" open>
-      <summary><h3>Mapa del avance legislativo local (2026)</h3></summary>
+      <summary><h3>Mapa de la República Mexicana · Avance legislativo local (2026)</h3></summary>
       <p class="muted">Haz clic en un estado para filtrar la tabla de las 32 entidades.</p>
       <div class="map-layout">
         <div class="map-wrap">
-          <svg id="mapa-sil" class="mapa" viewBox="0 0 960 600" role="group" aria-label="Mapa de México por estatus legislativo"></svg>
+          <svg id="mapa-sil" class="mapa" viewBox="0 0 960 600" role="group" aria-label="Mapa de la República Mexicana por estatus legislativo local"></svg>
           <div class="legend" id="leyenda-sil"></div>
+          <p class="small muted mapa-nota">Cartografía base: <a href="datos/json/mexico_estados.geojson" target="_blank" rel="noopener">GeoJSON</a> de las 32 entidades federativas de los Estados Unidos Mexicanos (claves geoestadísticas INEGI 01–32), derivado de <em>mexico-leaflet</em> (<code>states.geojson</code>) con polígonos simplificados para visualización web.</p>
         </div>
         <div class="state-dialog" id="dialogo-sil" aria-live="polite"><p class="muted">Selecciona un estado en el mapa.</p></div>
       </div>
@@ -861,7 +863,7 @@ fill="#000000" stroke="none">
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-brand">
-      <img src="assets/logo-dark.svg?v=20261224z13" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
+      <img src="assets/logo-dark.svg?v=20261224z14" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
       <p class="small">Datos abiertos para la investigación jurídica sobre la Ley de Amnistía en los Estados Unidos Mexicanos.</p>
     </div>
     <div class="footer-credit">
