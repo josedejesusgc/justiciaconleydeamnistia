@@ -998,6 +998,9 @@ function initBlog() {
       ["datos/silalerm/silalerm_entidades.csv", "32 entidades: estatus 2022 → 2026", "CSV"],
       ["datos/silalerm/silalerm_solicitudes_pnt.csv", "Solicitudes PNT SILALERM (plantilla)", "CSV"],
       ["datos/diccionario_variables.csv", "Diccionario de variables", "CSV"]]],
+    ["Licencia y cómo citar (dentro del repositorio)", [
+      ["datos/COMO_CITAR.txt", "Guía de cita sugerida para plataforma y bases de datos (APA / datos abiertos)", "TXT"],
+      ["LICENSE", "Licencia de uso: CC BY 4.0 (datos y contenido) y MIT (código fuente)", "TXT"]]],
     ["JSON para la web y el mapa", [
       ["datos/json/sesiones_ca.json", "sesiones_ca.json", "JSON"],
       ["datos/json/estatus_expedientes.json", "estatus_expedientes.json", "JSON"],

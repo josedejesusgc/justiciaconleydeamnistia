@@ -958,3 +958,23 @@ button.kpi.kpi-filtro.activo{
 }
 
 .mapa-nota{margin:8px 0 0;font-size:.76rem;line-height:1.45;text-align:left}
+
+
+/* === Licencia CC BY 4.0 en pie de página y explicación de datos abiertos === */
+.datos-abiertos-explica{margin:10px 0 18px}
+.footer-licencia{
+  margin-top:16px;padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.16);
+}
+.footer-licencia p{
+  margin:0;color:rgba(243,233,250,.86);line-height:1.55;text-align:justify;
+}
+.footer-licencia a{color:#f6ebff;text-decoration:underline;text-underline-offset:2px}
+.footer-licencia a:hover{color:#fff}
+.cc-badge{
+  display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
+  font-weight:700;font-size:.76rem;letter-spacing:.03em;text-decoration:none!important;
+  vertical-align:baseline;
+}
+.cc-badge:hover{background:rgba(255,255,255,.26)}

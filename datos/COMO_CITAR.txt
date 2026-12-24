@@ -1,0 +1,36 @@
+CÓMO CITAR — JUSTICIA CON LEY DE AMNISTÍA (DATOS ABIERTOS)
+==========================================================
+
+Sitio web:    https://josedejesusgc.github.io/justiciaconleydeamnistia/
+Repositorio:  https://github.com/josedejesusgc/justiciaconleydeamnistia
+Autor:        José de Jesús González Cruz
+Licencia:     Creative Commons Atribución 4.0 Internacional (CC BY 4.0)
+              https://creativecommons.org/licenses/by/4.0/deed.es
+
+1. CITA SUGERIDA DE LA PLATAFORMA (FORMATO APA)
+-----------------------------------------------
+González Cruz, J. de J. (2026). Justicia con Ley de Amnistía: observatorio de datos
+abiertos sobre la aplicación de la Ley de Amnistía en los Estados Unidos Mexicanos.
+Recuperado de https://josedejesusgc.github.io/justiciaconleydeamnistia/
+
+2. CITA SUGERIDA PARA UNA BASE DE DATOS DESCARGADA (CSV / JSON / GeoJSON)
+-------------------------------------------------------------------------
+González Cruz, J. de J. (2026). [Nombre de la base de datos o archivo], en Justicia
+con Ley de Amnistía [Conjunto de datos]. Repositorio abierto en GitHub.
+https://github.com/josedejesusgc/justiciaconleydeamnistia (Licencia CC BY 4.0).
+
+3. CITA DE LA MEMORIA DE TRABAJO PROFESIONAL (MARCO TEÓRICO Y MODELO)
+---------------------------------------------------------------------
+González Cruz, J. de J. (2026). La Amnistía como proceso de pacificación. Análisis de
+su implementación en el ámbito federal y propuestas para el fortalecimiento y mejora
+institucional [Memoria de trabajo profesional, Facultad de Estudios Superiores
+Acatlán, Universidad Nacional Autónoma de México].
+
+4. NOTA SOBRE DOCUMENTOS PÚBLICOS OFICIALES
+-------------------------------------------
+La licencia CC BY 4.0 cubre la sistematización, limpieza, estructura de variables,
+textos originales y visualizaciones elaborados por el autor. Los documentos oficiales
+anexos (leyes, actas, minutas, informes anuales, respuestas vía PNT y resoluciones
+del INAI) son información pública oficial emitida por las autoridades responsables en
+los Estados Unidos Mexicanos. Ninguna base contiene datos confidenciales, reservados
+ni datos personales identificables.

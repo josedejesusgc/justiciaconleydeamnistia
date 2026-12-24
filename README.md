@@ -62,3 +62,11 @@ Para agregar un artículo al blog, añade un objeto a `datos/json/blog_posts.jso
 python3 -m http.server 8000
 # abrir http://localhost:8000/
 ```
+
+
+## Licencia y cómo citar
+
+- **Datos abiertos, tablas (`CSV` / `JSON`), textos originales y visualizaciones:** [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es).
+- **Código fuente del sitio web:** [Licencia MIT](LICENSE).
+- **Documentos públicos oficiales:** leyes, actas, minutas, informes anuales, respuestas PNT y resoluciones del INAI alojados como respaldo documental son información pública oficial de las autoridades emisoras en los Estados Unidos Mexicanos.
+- **Cómo citar:** consulta [`datos/COMO_CITAR.txt`](datos/COMO_CITAR.txt) dentro del repositorio de datos descargables.
