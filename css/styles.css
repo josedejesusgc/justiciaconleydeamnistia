@@ -1236,3 +1236,19 @@ table.data tbody tr:hover,table.mini-tabla.filtrable tbody tr:hover{
     transition:none!important;transform:none!important;
   }
 }
+
+/* Subrubros plegables dentro de Auditoría de inconsistencias */
+details.audit-grupo-plegable{margin:0}
+details.audit-grupo-plegable>summary.audit-grupo-t{
+  list-style:none;cursor:pointer;user-select:none;
+  margin:0;padding:8px 10px;border-radius:10px;
+  transition:background .16s ease,border-color .16s ease;
+}
+details.audit-grupo-plegable>summary.audit-grupo-t::-webkit-details-marker{display:none}
+details.audit-grupo-plegable>summary.audit-grupo-t::after{
+  content:"▸";margin-left:auto;font-size:.92rem;color:var(--p2);
+  transition:transform .18s ease;
+}
+details.audit-grupo-plegable[open]>summary.audit-grupo-t{margin-bottom:12px}
+details.audit-grupo-plegable[open]>summary.audit-grupo-t::after{transform:rotate(90deg)}
+details.audit-grupo-plegable>summary.audit-grupo-t:hover{background:rgba(124,95,211,.08)}

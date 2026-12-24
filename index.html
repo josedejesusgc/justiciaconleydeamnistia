@@ -6,16 +6,16 @@
 <title>Justicia con Ley de Amnistía · Estados Unidos Mexicanos</title>
 <meta name="description" content="Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en los Estados Unidos Mexicanos: sesiones de la Comisión de Amnistía, Calificaciones judiciales y leyes locales.">
 <meta name="author" content="José de Jesús González Cruz">
-<link rel="icon" href="assets/favicon.svg?v=20261224z24" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png?v=20261224z24" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261224z24">
-<link rel="preload" href="assets/logo-dark.svg?v=20261224z24" as="image" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=20261224z25" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png?v=20261224z25" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261224z25">
+<link rel="preload" href="assets/logo-dark.svg?v=20261224z25" as="image" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261224z24">
+<link rel="stylesheet" href="css/styles.css?v=20261224z25">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261224z24" defer></script>
+<script src="js/app.js?v=20261224z25" defer></script>
 </head>
 <body>
 <div id="barra-lectura" aria-hidden="true"></div>
@@ -185,7 +185,7 @@ fill="#000000" stroke="none">
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio" aria-label="Justicia con Ley de Amnistía, inicio">
-      <img src="assets/logo-dark.svg?v=20261224z24" alt="Justicia con Ley de Amnistía" width="1864" height="657">
+      <img src="assets/logo-dark.svg?v=20261224z25" alt="Justicia con Ley de Amnistía" width="1864" height="657">
     </a>
     <p class="brand-sub">Observatorio de datos abiertos sobre la aplicación de la Ley de Amnistía</p>
   </div>
@@ -215,7 +215,7 @@ fill="#000000" stroke="none">
     </div>
 
     <div class="ped-grid">
-      <details class="ped" open>
+      <details class="ped">
         <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M4 12c2-1 4-1 6 1 1-4 4-6 9-6-1 5-3 8-7 9l-3 4H6l2-3c-2-1-3-3-4-5Z"/></svg></span><span class="ped-t"><span class="ped-n">1</span> ¿Qué es la Amnistía?</span></summary>
         <div class="ped-body">
           <p class="ped-destacado">La Amnistía es una <strong>ley de olvido</strong>: extingue la acción penal y las sanciones impuestas, <strong>excepto la reparación del daño</strong>, respecto de ciertos delitos y de un grupo determinado de personas.</p>
@@ -284,7 +284,7 @@ fill="#000000" stroke="none">
       </details>
     </div>
 
-    <details class="ped ped-ancho" open>
+    <details class="ped ped-ancho">
       <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span class="ped-t"><span class="ped-n">4</span> Antecedentes de Amnistías en México · línea del tiempo</span></summary>
       <div class="ped-body">
         <p>Desde el siglo XIX, la Amnistía ha servido en México como instrumento de pacificación, reconciliación política y reconstrucción nacional. Abre cada hito para conocer a quién benefició y en qué contexto.</p>
@@ -348,8 +348,12 @@ fill="#000000" stroke="none">
       </div>
     </article>
 
-    <article class="card">
-      <h3>Tabla de sesiones</h3>
+    <div class="plegar-bar" role="group" aria-label="Desplegar o contraer los bloques de este apartado">
+      <button type="button" class="btn btn-plegar" data-plegar="abrir">⊞ Desplegar todo</button>
+      <button type="button" class="btn btn-plegar" data-plegar="cerrar">⊟ Contraer todo</button>
+    </div>
+    <details class="card plegable">
+      <summary><h3>Tabla de sesiones</h3></summary>
       <p class="muted small" style="margin-top:-4px">Haz clic en cualquier sesión para abrir el cuadro con su acta, anexos y comunicado oficial.</p>
       <div class="table-scroll">
         <table class="data" id="tabla-sesiones">
@@ -360,26 +364,22 @@ fill="#000000" stroke="none">
         </table>
       </div>
       <p class="muted small">Las cifras por sesión corresponden a las determinaciones procedentes e improcedentes de la Tabla 1 del Informe Anual 2026; el total es la suma de ambas. Las cifras de la 2.ª a la 7.ª sesión se contrastaron con las minutas y anexos obtenidos mediante la solicitud PNT 330026222000896. Las actas y anexos de la 1ª a la 6ª sesión están alojados en este repositorio (carpeta <a href="https://github.com/josedejesusgc/justiciaconleydeamnistia/tree/main/actas" target="_blank" rel="noopener">/actas/</a>); las sesiones posteriores se irán subiendo conforme se hagan públicas.</p>
-    </article>
+    </details>
 
-    <div class="plegar-bar" role="group" aria-label="Desplegar o contraer los bloques de este apartado">
-      <button type="button" class="btn btn-plegar" data-plegar="abrir">⊞ Desplegar todo</button>
-      <button type="button" class="btn btn-plegar" data-plegar="cerrar">⊟ Contraer todo</button>
-    </div>
-    <details class="card audit plegable" open>
+    <details class="card audit plegable">
       <summary><h3>Auditoría de inconsistencias y hallazgos relevantes</h3></summary>
       <p class="muted">Hallazgos obtenidos al sistematizar y contrastar las solicitudes de acceso a la información pública (PNT) y los recursos de revisión ante el INAI, las minutas y anexos de las sesiones de la Comisión de Amnistía y los informes anuales oficiales (2021–2026). Se documentan tal como aparecen en esos documentos, sin corregirlos.</p>
       <div class="audit-grupos">
-        <section class="audit-grupo" aria-labelledby="audit-gi">
-          <h4 class="audit-grupo-t" id="audit-gi"><span class="audit-grupo-n">I</span> Transparencia y desagregación</h4>
+        <details class="audit-grupo audit-grupo-plegable">
+          <summary class="audit-grupo-t" id="audit-gi"><span class="audit-grupo-n">I</span> Transparencia y desagregación</summary>
           <div class="audit-grid">
           <div class="audit-item"><span class="badge ok">Transparencia · máxima desagregación</span><h4>Folio 330026222000999: 152 Calificaciones desagregadas caso por caso</h4><p>La solicitud <strong>330026222000999</strong>, presentada el 26/05/2022 y respondida el 17/06/2022 mediante oficio <strong>STCA/1327/2022</strong> (<a href="transparencia/SOL_330026222000999_acuse.pdf" target="_blank" rel="noopener">acuse</a>, <a href="transparencia/SOL_330026222000999_respuesta_UT.pdf" target="_blank" rel="noopener">respuesta</a>, <a href="transparencia/SOL_330026222000999_anexo_respuesta.xlsx" target="_blank" rel="noopener">anexo de la respuesta</a>), entregó 152 Calificaciones judiciales (125 de legal, 22 no de legal y 5 sin materia) con corte al 17 de junio de 2022 (posterior a la 6.ª Sesión Ordinaria). Es el mayor nivel de desagregación que se ha hecho público sobre las Calificaciones. <button type="button" class="btn-desag" data-dialogo="dialogo-desagregacion" aria-haspopup="dialog">Ver variables de la máxima desagregación</button></p></div>
           <div class="audit-item"><span class="badge alert">Transparencia · negativas <em>ad hoc</em></span><h4>SEGOB invocó el criterio 3/17 para no desglosar información</h4><p>En la solicitud <strong>330026222000899</strong> (11/05/2022), que pidió las bases de datos de registro de solicitudes de Amnistía con todas sus variables, SEGOB respondió el 08/06/2022: «No se cuenta con la información solicitada», invocando el criterio 3/17 del INAI («No existe obligación de elaborar documentos <em>ad hoc</em>…»). El recurso <strong>RRA 8916/22</strong> <strong>revocó</strong> esa respuesta (13/07/2022) y ordenó una búsqueda amplia; en cumplimiento (30/08/2022) SEGOB remitió al apartado de datos abiertos de su micrositio (<a href="transparencia/SOL_330026222000899_escrito_recurso_revision.pdf" target="_blank" rel="noopener">escrito del recurso</a>, <a href="transparencia/RRA_8916-22_resolucion.pdf" target="_blank" rel="noopener">resolución</a>, <a href="transparencia/RRA_8916-22_cumplimiento_SEGOB.pdf" target="_blank" rel="noopener">cumplimiento</a>). En la solicitud <strong>330026222000645</strong>, SEGOB sostuvo que «no cuenta con la información desglosada como lo solicita el peticionario» con el mismo criterio; el recurso <strong>RRA 6812/22</strong> se sobreseyó porque durante su trámite entregó información adicional (<a href="transparencia/RRA_6812-22_resolucion.pdf" target="_blank" rel="noopener">resolución</a>). Estas negativas contrastan con la desagregación entregada en el folio 330026222000999.</p></div>
           <div class="audit-item"><span class="badge alert">Opacidad documental</span><h4>Minutas y anexos sólo de la 1.ª a la 6.ª sesión</h4><p>Las minutas o actas y sus anexos sólo están disponibles para las sesiones 1.ª a 6.ª (obtenidas con la solicitud 330026222000896). De la 7.ª a la 17.ª no hay minutas ni anexos públicos. La 4.ª sesión no tuvo comunicado de prensa oficial, y la 3.ª extraordinaria y la 14.ª ordinaria sólo se conocen por los informes anuales.</p></div>
           </div>
-        </section>
-        <section class="audit-grupo" aria-labelledby="audit-gii">
-          <h4 class="audit-grupo-t" id="audit-gii"><span class="audit-grupo-n">II</span> Discrepancias numéricas verificadas</h4>
+        </details>
+        <details class="audit-grupo audit-grupo-plegable">
+          <summary class="audit-grupo-t" id="audit-gii"><span class="audit-grupo-n">II</span> Discrepancias numéricas verificadas</summary>
           <div class="audit-grid">
           <div class="audit-item"><span class="badge warn">S02 · casos vs. personas</span><h4>Segunda Sesión Ordinaria: 181 vs. 184</h4><p>La minuta y sus anexos registran <strong>181</strong> improcedentes (proyectos); el Informe 2026 registra <strong>184</strong>. La nota 2 del Informe explica que 181 proyectos corresponden a 184 personas, porque 3 solicitudes se incluyeron en un proyecto y 2 en otro.</p></div>
           <div class="audit-item"><span class="badge warn">S03 · casos vs. personas</span><h4>Tercera Sesión Ordinaria: 38 vs. 39</h4><p>El comunicado, la minuta y sus anexos registran <strong>38</strong> procedentes (proyectos); el Informe 2026 registra <strong>39</strong>. La nota 3 del Informe lo explica: 38 proyectos corresponden a 39 personas, porque 2 solicitudes se incluyeron en un mismo proyecto.</p></div>
@@ -387,16 +387,16 @@ fill="#000000" stroke="none">
           <div class="audit-item"><span class="badge alert">Informe 2026 · interno</span><h4>493 beneficios vs. 491 procedentes (486 personas)</h4><p>El apartado II del Informe señala que se otorgaron <strong>493</strong> beneficios, mientras que la Tabla 1 suma <strong>491</strong> determinaciones procedentes. La nota 9 indica que esas 491 determinaciones corresponden a <strong>486</strong> personas.</p></div>
           <div class="audit-item"><span class="badge alert">Informe 2026 · interno</span><h4>Nota 1: 2,061 vs. 2,062</h4><p>El texto reporta <strong>2,062</strong> solicitudes determinadas, pero la nota 1 comienza “De estas (2,061)”. La misma nota indica que 14 solicitudes se sesionaron en varias sesiones (13 contadas dos veces y una tres veces).</p></div>
           </div>
-        </section>
-        <section class="audit-grupo" aria-labelledby="audit-giii">
-          <h4 class="audit-grupo-t" id="audit-giii"><span class="audit-grupo-n">III</span> Brechas estructurales (ámbito federal y local)</h4>
+        </details>
+        <details class="audit-grupo audit-grupo-plegable">
+          <summary class="audit-grupo-t" id="audit-giii"><span class="audit-grupo-n">III</span> Brechas estructurales (ámbito federal y local)</summary>
           <div class="audit-grid">
           <div class="audit-item"><span class="badge warn">Supuestos sin aplicación</span><h4>Sin casos de aborto ni de sedición</h4><p>En las 152 Calificaciones judiciales desagregadas (corte al 17 de junio de 2022), <strong>ningún registro</strong> corresponde a aborto ni a sedición: 146 son delitos contra la salud (art. 1, fracción III), 4 robo simple (fracción V) y 2 delitos cometidos por personas indígenas (fracción IV). El <a href="documentos/informe_anual_amnistia_2026.pdf" target="_blank" rel="noopener">Informe Anual 2026</a> confirma que «hasta el momento no se tiene registro de solicitudes ingresadas por los delitos de aborto, homicidio en razón de parentesco […] ni sedición». Ambos supuestos, centrales en la exposición de motivos de la Ley de 2020, no han tenido aplicación registrada.</p></div>
           <div class="audit-item"><span class="badge alert">Brecha administrativa-judicial</span><h4>De 491 procedencias, 425 calificadas de legal</h4><p>Al 31/08/2026 la Comisión determinó <strong>491</strong> procedencias; la autoridad judicial calificó de legal el beneficio para <strong>425</strong> personas, <strong>46</strong> fueron calificadas de no legal, <strong>5</strong> siguen pendientes y <strong>15</strong> quedaron sin materia o sin parámetros para calificar. Además, no hay datos públicos desagregados sobre las solicitudes de Amnistía directa del artículo 9 (reforma del 14/06/2024): se reportan <strong>132</strong> recibidas entre el 30/08/2025 y el 31/08/2026, pero sólo se desglosan 87 en análisis, 3 en integración y 8 desechadas (<strong>98</strong>); 34 quedan sin estatus.</p></div>
           <div class="audit-item"><span class="badge warn">Asimetría federal-local</span><h4>15 entidades con ley local, 17 sin ley</h4><p>Según la Tabla 5 del Informe 2026, <strong>15</strong> entidades cuentan con ley de Amnistía local y <strong>17</strong> no: <strong>12</strong> tienen iniciativa pendiente, <strong>4</strong> no tienen iniciativa y en <strong>Guanajuato</strong> la iniciativa fue desechada. En 2022 sólo 7 entidades tenían ley local.</p></div>
           <div class="audit-item"><span class="badge warn">Ritmo de operación</span><h4>Ritmo anual de operación: sesiones, solicitudes y determinaciones</h4><p>Del <strong>23 de junio de 2020</strong> (instalación de la Comisión de Amnistía) al <strong>31 de agosto de 2026</strong> (corte del <a href="documentos/informe_anual_amnistia_2026.pdf" target="_blank" rel="noopener">Informe Anual 2026</a>) transcurrieron <strong>6.19 años</strong> efectivos (2020–2026). En ese periodo se celebraron <strong>17 sesiones</strong> (2 en 2020, 3 en 2021, 4 en 2022, 3 en 2023, 2 en 2024, 2 en 2025 y 1 en 2026): un promedio de <strong>2.7 sesiones por año</strong>. Frente a <strong>2,395 solicitudes recibidas</strong> (<strong>386.9 por año</strong>), la Comisión emitió <strong>1,844 determinaciones</strong> procedentes e improcedentes (<strong>297.9 por año</strong> y <strong>115.3 por sesión</strong> en las 16 sesiones resolutivas), de las cuales sólo <strong>491 fueron procedentes</strong> (<strong>79.3 por año</strong>; <strong>30.7 por sesión</strong>). Menos de tres sesiones al año y alrededor de 79 procedencias anuales reflejan una capacidad institucional limitada y discontinua frente al universo de solicitudes ingresadas.</p></div>
           </div>
-        </section>
+        </details>
       </div>
     </details>
 
@@ -444,11 +444,6 @@ fill="#000000" stroke="none">
 
     </details>
 
-    <details class="note plegable" open>
-      <summary><h3>Nota metodológica</h3></summary>
-      <p>Esta base se construyó a partir de información obtenida mediante la solicitud de transparencia folio <strong>330026222000999</strong> (oficio STCA/1327/2022; <a href="transparencia/SOL_330026222000999_acuse.pdf" target="_blank" rel="noopener">acuse</a>, <a href="transparencia/SOL_330026222000999_respuesta_UT.pdf" target="_blank" rel="noopener">respuesta</a> y <a href="transparencia/SOL_330026222000999_anexo_respuesta.xlsx" target="_blank" rel="noopener">anexo de la respuesta</a>). La solicitud se presentó el 26/05/2022 y se respondió el 17/06/2022, por lo que la base tiene corte al 17 de junio de 2022 (posterior a la 6.ª Sesión Ordinaria). Es el <strong>ejemplo y estándar del máximo nivel de desagregación que se ha hecho público</strong> <button type="button" class="info-btn" data-dialogo="dialogo-desagregacion" aria-haspopup="dialog" aria-label="Ver las variables de la máxima desagregación">i</button>: sexo, población LGBT, adscripción indígena, entidad federativa, centro penitenciario, situación jurídica, sistema penal, supuesto de Amnistía, situación de vulnerabilidad, <strong>narcótico y peso neto</strong>.</p>
-      <p>En las minutas y anexos públicos de las sesiones, SEGOB sólo permite desagregar una parte limitada de los casos procedentes. Por eso esta base sirve como referencia del nivel de desagregación que debería hacerse público en todas las sesiones.</p>
-    </details>
 
     <details class="contraste plegable" id="contraste-desagregacion">
       <summary><h3 id="contraste-titulo">Contraste de desagregación de datos (¿por qué importa desagregar?)</h3></summary>
@@ -878,7 +873,7 @@ fill="#000000" stroke="none">
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-brand">
-      <img src="assets/logo-dark.svg?v=20261224z24" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
+      <img src="assets/logo-dark.svg?v=20261224z25" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
       <p class="small">Datos abiertos para la investigación jurídica sobre la Ley de Amnistía en los Estados Unidos Mexicanos.</p>
     </div>
     <div class="footer-credit">
