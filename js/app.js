@@ -887,7 +887,7 @@ function renderPnt() {
             ctx.lineTo(b.x, b.y);
             ctx.lineTo(c.x, c.y);
             ctx.closePath();
-            ctx.fillStyle = "rgba(123, 44, 191, " + (f * 0.095 * factor).toFixed(3) + ")";
+            ctx.fillStyle = "rgba(123, 44, 191, " + (f * 0.115 * factor).toFixed(3) + ")";
             ctx.fill();
           }
         }
@@ -917,7 +917,7 @@ function renderPnt() {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = "rgba(123, 44, 191, " + (f * 0.20 * factor).toFixed(3) + ")";
+          ctx.strokeStyle = "rgba(123, 44, 191, " + (f * 0.24 * factor).toFixed(3) + ")";
           ctx.lineWidth = 1;
           ctx.stroke();
         }

@@ -361,10 +361,11 @@ details.pnt-det p{margin:6px 0}
 #bg-constelacion{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block}
 .topbar,main,.footer{position:relative;z-index:1}
 body{background:#f7f2fb}
-.topbar{background:linear-gradient(120deg,rgba(61,0,88,.88) 0%,rgba(85,0,122,.86) 48%,rgba(123,44,191,.84) 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.card,.kpi,details.ped,.note,.cal-explica,.contraste,.acerca-hero,.dl,.post{background:rgba(255,255,255,.78);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border-color:rgba(123,44,191,.16)}
-details.ped>summary{background:linear-gradient(90deg,rgba(251,247,254,.76),rgba(255,255,255,.68))}
-details.hito-d,.audit-item,.efecto,.etapa,details.ped-sub,.acotacion{background:rgba(255,255,255,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.table-scroll{background:rgba(255,255,255,.45);border-radius:10px}
-.data th{background:rgba(241,232,248,.86)}
-.footer{background:rgba(255,255,255,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid rgba(123,44,191,.16)}
+.topbar{background:linear-gradient(120deg,rgba(61,0,88,.82) 0%,rgba(85,0,122,.80) 48%,rgba(123,44,191,.76) 100%);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.card,.kpi,details.ped,.note,.cal-explica,.contraste,.acerca-hero,.dl,.post{background:rgba(255,255,255,.60);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border-color:rgba(123,44,191,.18)}
+details.ped>summary{background:linear-gradient(90deg,rgba(251,247,254,.60),rgba(255,255,255,.52))}
+details.hito-d,.audit-item,.efecto,.etapa,details.ped-sub,.acotacion{background:rgba(255,255,255,.56);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.table-scroll{background:rgba(255,255,255,.28);border-radius:10px}
+.data th{background:rgba(241,232,248,.68)}
+.data tr:hover td{background:rgba(241,232,248,.42)}
+.footer{background:rgba(255,255,255,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border-top:1px solid rgba(123,44,191,.18)}
