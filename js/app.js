@@ -77,7 +77,7 @@ function activarTab(nombre, actualizarHash = true) {
   if (!TABS.includes(nombre)) nombre = "seguimiento";
   $$(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === nombre ? "true" : "false"));
   $$(".panel").forEach((p) => { p.hidden = p.id !== nombre; });
-  const pan = $("#" + nombre); if (pan) animarConteo(pan, 900);
+  const pan = $("#" + nombre); if (pan) { animarConteo(pan, 900); if (window._refrescarRevelado) window._refrescarRevelado(pan); } if (window._actualizarBarraLectura) window._actualizarBarraLectura();
   if (actualizarHash) history.replaceState(null, "", "#" + nombre);
   window.dispatchEvent(new Event("resize"));
 }
@@ -1186,4 +1186,70 @@ function renderPnt() {
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
   else iniciar();
+})();
+
+
+/* === PULIDO VISUAL: progreso de lectura y scroll-reveal === */
+(function () {
+  const barra = document.getElementById("barra-lectura");
+  let rafId = 0;
+  function actualizarBarra() {
+    rafId = 0;
+    if (!barra) return;
+    const doc = document.documentElement;
+    const max = Math.max(0, doc.scrollHeight - window.innerHeight);
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    barra.style.width = pct.toFixed(2) + "%";
+  }
+  function solicitarBarra() {
+    if (!rafId) rafId = requestAnimationFrame(actualizarBarra);
+  }
+  window.addEventListener("scroll", solicitarBarra, { passive: true });
+  window.addEventListener("resize", solicitarBarra, { passive: true });
+  window._actualizarBarraLectura = solicitarBarra;
+
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SELECTOR = ".audit-item, .hallazgos-cal details.ped-sub, .autor-card, .acerca-hero, .linea-tiempo .hito, .dl-group, .post";
+  let io = null;
+
+  function prepararRevelado(raiz) {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("js-reveal");
+    if (!io) {
+      io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("visible");
+            io.unobserve(en.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -30px 0px", threshold: 0.04 });
+    }
+    const scope = raiz || document;
+    const items = Array.from(scope.querySelectorAll(SELECTOR));
+    items.forEach((el, idx) => {
+      if (!el.classList.contains("revelar")) {
+        el.classList.add("revelar");
+        el.style.setProperty("--rev-delay", Math.min((idx % 5) * 45, 180) + "ms");
+      }
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+        el.classList.add("visible");
+      } else if (!el.classList.contains("visible")) {
+        io.observe(el);
+      }
+    });
+  }
+
+  window._refrescarRevelado = (pan) => {
+    requestAnimationFrame(() => prepararRevelado(pan));
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => { prepararRevelado(document); actualizarBarra(); });
+  } else {
+    prepararRevelado(document);
+    actualizarBarra();
+  }
+  window.addEventListener("load", () => { prepararRevelado(document); actualizarBarra(); });
 })();

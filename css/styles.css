@@ -743,3 +743,111 @@ dialog.dialogo-cristal,dialog.dialogo-cristal *{overflow-wrap:anywhere}
 @media (max-width:600px){
   .autor-card{flex-direction:column;align-items:center;text-align:center;gap:14px;padding:18px 16px}
 }
+
+
+/* === PULIDO VISUAL 2026-12-24 (5 efectos) === */
+
+/* 1. Barra ultrafina de progreso de lectura */
+#barra-lectura{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,#c77dff 0%,#9d4edd 45%,#5a189a 100%);
+  box-shadow:0 0 8px rgba(157,78,221,.55);
+  z-index:1200;pointer-events:none;
+  transition:width .08s linear;
+}
+
+/* 2. Aparición suave al bajar (scroll-reveal) */
+.js-reveal .revelar{
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity .42s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1);
+  transition-delay:var(--rev-delay,0ms);
+}
+.js-reveal .revelar.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* 3. Efecto de reflejo en cristal (hover sheen) en tarjetas clave */
+.kpi,.autor-card,.audit-item,.acerca-hero{
+  position:relative;
+  overflow:hidden;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .22s ease;
+}
+.kpi::after,.autor-card::after,.audit-item::after,.acerca-hero::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.32) 50%,transparent 70%);
+  transform:translateX(-120%);
+  transition:transform .65s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;
+}
+.acerca-hero::after{
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);
+}
+.kpi:hover,.autor-card:hover,.audit-item:hover,.acerca-hero:hover{
+  transform:translateY(-2px);
+}
+.kpi:hover,.autor-card:hover,.audit-item:hover{
+  border-color:rgba(123,44,191,.42);
+  box-shadow:0 12px 30px rgba(71,0,133,.14),0 2px 8px rgba(71,0,133,.08);
+}
+.acerca-hero:hover{
+  box-shadow:0 16px 38px rgba(42,16,68,.34),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.kpi:hover::after,.autor-card:hover::after,.audit-item:hover::after,.acerca-hero:hover::after{
+  transform:translateX(120%);
+}
+
+/* 4. Línea del tiempo interactiva en ¿Qué es la Amnistía? */
+.linea-tiempo .hito-punto{
+  transition:transform .22s cubic-bezier(.22,1,.36,1),background-color .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.linea-tiempo details.hito-d{
+  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .22s ease,background-color .22s ease;
+}
+.linea-tiempo .hito:hover .hito-punto,
+.linea-tiempo .hito:focus-within .hito-punto{
+  background:var(--p1);
+  border-color:var(--p2);
+  transform:scale(1.22);
+  box-shadow:0 0 0 5px rgba(123,44,191,.22),0 0 14px rgba(123,44,191,.42);
+}
+.linea-tiempo .hito:hover details.hito-d,
+.linea-tiempo .hito:focus-within details.hito-d{
+  transform:translateY(-2px);
+  border-color:rgba(123,44,191,.45);
+  box-shadow:0 10px 26px rgba(71,0,133,.13),0 2px 6px rgba(71,0,133,.07);
+}
+.linea-tiempo .hito:hover .hito-fecha,
+.linea-tiempo .hito:focus-within .hito-fecha{
+  background:var(--p2);
+}
+
+/* 5. Apertura elegante en cuadros emergentes (<dialog>) */
+@keyframes dlg-entrar{
+  from{opacity:0;transform:translateY(10px) scale(.975)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes dlg-fondo{
+  from{opacity:0}
+  to{opacity:1}
+}
+dialog.dialogo-cristal[open]{
+  animation:dlg-entrar .24s cubic-bezier(.22,1,.36,1) both;
+}
+dialog.dialogo-cristal::backdrop{
+  background:rgba(30,16,46,.58);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+}
+dialog.dialogo-cristal[open]::backdrop{
+  animation:dlg-fondo .2s ease both;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .js-reveal .revelar{opacity:1!important;transform:none!important;transition:none!important}
+  .kpi,.autor-card,.audit-item,.acerca-hero,.linea-tiempo details.hito-d,.linea-tiempo .hito-punto{transition:none!important;transform:none!important}
+  .kpi::after,.autor-card::after,.audit-item::after,.acerca-hero::after{display:none!important}
+  dialog.dialogo-cristal[open],dialog.dialogo-cristal[open]::backdrop{animation:none!important}
+}
