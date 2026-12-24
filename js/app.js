@@ -981,10 +981,15 @@ function initSilalerm() {
 
 /* ======================= 4. BLOG Y DESCARGAS ======================= */
 function initBlog() {
-  $("#blog-lista").innerHTML = DB.blog.map((p) => '<article class="post">' +
-    '<div class="meta">' + fecha(p.fecha) + " · " + esc(p.autor) + (p.etiquetas ? " · " + p.etiquetas.map((t) => '<span class="chip">' + esc(t) + "</span>").join(" ") : "") + "</div>" +
-    "<details class=\"post-plegable\" open><summary><h3>" + esc(p.titulo) + '</h3></summary><div class="body">' + p.contenido_html + "</div>" +
-    (p.enlaces ? "<p>" + p.enlaces.map((e) => link(e.url, e.texto)).join(" · ") + "</p>" : "") + "</details></article>").join("");
+  $("#blog-lista").innerHTML = DB.blog.map((p) => {
+    if (p.solo_titulo || !p.contenido_html) {
+      return '<article class="post post-solo-titulo"><h3 style="margin:0">' + esc(p.titulo) + "</h3></article>";
+    }
+    return '<article class="post">' +
+      '<div class="meta">' + fecha(p.fecha) + " · " + esc(p.autor) + (p.etiquetas ? " · " + p.etiquetas.map((t) => '<span class="chip">' + esc(t) + "</span>").join(" ") : "") + "</div>" +
+      "<details class=\"post-plegable\"><summary><h3>" + esc(p.titulo) + '</h3></summary><div class="body">' + p.contenido_html + "</div>" +
+      (p.enlaces ? "<p>" + p.enlaces.map((e) => link(e.url, e.texto)).join(" · ") + "</p>" : "") + "</details></article>";
+  }).join("");
 
   const grupos = [
     ["Seguimiento de casos de Amnistía", [
@@ -1018,7 +1023,7 @@ function initBlog() {
       [REPO + "/blob/main/scripts/validar_y_compilar.py", "Script de validación y compilación", "PY"],
       [REPO, "Repositorio completo", "GitHub"]]],
   ];
-  $("#lista-descargas").innerHTML = grupos.map(([t, items]) => '<details class="dl-group plegable" open><summary><h3>' + t + "</h3></summary><ul>" + items.map(([u, n, f]) => '<li><a href="' + u + '" ' + (f === "GitHub" ? 'target="_blank" rel="noopener"' : "download") + ">" + n + '</a><span class="fmt">' + f + "</span></li>").join("") + "</ul></details>").join("");
+  $("#lista-descargas").innerHTML = grupos.map(([t, items]) => '<details class="dl-group plegable"><summary><h3>' + t + "</h3></summary><ul>" + items.map(([u, n, f]) => '<li><a href="' + u + '" ' + (f === "GitHub" ? 'target="_blank" rel="noopener"' : "download") + ">" + n + '</a><span class="fmt">' + f + "</span></li>").join("") + "</ul></details>").join("");
 }
 
 /* ---------------- Desplegar / contraer todo ---------------- */
