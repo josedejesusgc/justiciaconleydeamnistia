@@ -49,12 +49,35 @@ function descargarCSV(nombre, cols, filas) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+/* ---------------- Conteo progresivo en KPIs ---------------- */
+function animarConteo(raiz, duracion = 950) {
+  if (!raiz) return;
+  const reducir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  raiz.querySelectorAll(".kpi .v[data-meta]").forEach((el) => {
+    const meta = Number(el.dataset.meta);
+    if (!isFinite(meta)) return;
+    if (el._rafConteo) cancelAnimationFrame(el._rafConteo);
+    if (reducir || meta === 0) { el.textContent = fmt(meta); return; }
+    const inicio = performance.now();
+    el.textContent = "0";
+    const paso = (ahora) => {
+      const t = Math.min(1, (ahora - inicio) / duracion);
+      const ease = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmt(Math.round(meta * ease));
+      if (t < 1) el._rafConteo = requestAnimationFrame(paso);
+      else { el.textContent = fmt(meta); el._rafConteo = 0; }
+    };
+    el._rafConteo = requestAnimationFrame(paso);
+  });
+}
+
 /* ---------------- Pestañas ---------------- */
 const TABS = ["amnistia", "seguimiento", "calificaciones", "silalerm", "blog", "acerca"];
 function activarTab(nombre, actualizarHash = true) {
   if (!TABS.includes(nombre)) nombre = "seguimiento";
   $$(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === nombre ? "true" : "false"));
   $$(".panel").forEach((p) => { p.hidden = p.id !== nombre; });
+  const pan = $("#" + nombre); if (pan) animarConteo(pan, 900);
   if (actualizarHash) history.replaceState(null, "", "#" + nombre);
   window.dispatchEvent(new Event("resize"));
 }
@@ -143,7 +166,7 @@ function renderSeguimiento() {
     [suma((s) => s.concluidas_stca), "Concluidas (STCA)"],
     [S.length, "Sesiones (" + S.filter((s) => s.tipo_sesion === "ordinaria").length + " ordinarias y " + S.filter((s) => s.tipo_sesion === "extraordinaria").length + " extraordinarias)"],
   ];
-  $("#kpis-federal").innerHTML = kpis.map(([v, l]) => '<div class="kpi"><div class="v">' + fmt(v) + '</div><div class="l">' + l + "</div></div>").join("") +
+  $("#kpis-federal").innerHTML = kpis.map(([v, l]) => '<div class="kpi"><div class="v" data-meta="' + Number(v) + '">' + fmt(v) + '</div><div class="l">' + l + "</div></div>").join("") +
     '<p class="muted small" style="grid-column:1/-1;margin:0">Cifras al 31/08/2026. Procedentes, improcedentes y concluidas: totales de la Tabla 1 del Informe Anual 2026.</p>';
 
   $("#tabla-sesiones tbody").innerHTML = S.map((s) => {
@@ -260,7 +283,8 @@ function actualizarKpisCal(rs) {
   const cnt = (k, v) => rs.filter((r) => r[k] === v).length;
   const filtrado = rs.length !== DB.cal.length;
   const items = [[rs.length, "Personas"], [cnt("categoria_calificacion", "calificada_de_legal"), "De legal"], [cnt("categoria_calificacion", "no_calificada_de_legal"), "No de legal"], [cnt("categoria_calificacion", "sin_materia"), "Sin materia"], [cnt("sexo", "Hombre"), "Hombres"], [cnt("sexo", "Mujer"), "Mujeres"]];
-  box.innerHTML = items.map(([v, l]) => '<div class="kpi"><div class="v">' + fmt(v) + '</div><div class="l">' + l + "</div>" + (filtrado && l === "Personas" ? '<div class="d">de ' + DB.cal.length + " con los filtros activos</div>" : "") + "</div>").join("");
+  box.innerHTML = items.map(([v, l]) => '<div class="kpi"><div class="v" data-meta="' + Number(v) + '">' + fmt(v) + '</div><div class="l">' + l + "</div>" + (filtrado && l === "Personas" ? '<div class="d">de ' + DB.cal.length + " con los filtros activos</div>" : "") + "</div>").join("");
+  animarConteo(box, 650);
 }
 function colorCal(cve) {
   const n = conteoCalMapa(cve);
@@ -313,7 +337,8 @@ function initCalificaciones() {
   maxCal = Math.max(...DB.calEnt.entidades.map((e) => e.calificaciones.total));
   const cnt = (k, v) => C.filter((r) => r[k] === v).length;
   $("#kpis-cal").innerHTML = [[C.length, "Personas"], [cnt("categoria_calificacion", "calificada_de_legal"), "De legal"], [cnt("categoria_calificacion", "no_calificada_de_legal"), "No de legal"], [cnt("categoria_calificacion", "sin_materia"), "Sin materia"], [cnt("sexo", "Hombre"), "Hombres"], [cnt("sexo", "Mujer"), "Mujeres"]]
-    .map(([v, l]) => '<div class="kpi"><div class="v">' + fmt(v) + '</div><div class="l">' + l + "</div></div>").join("");
+    .map(([v, l]) => '<div class="kpi"><div class="v" data-meta="' + Number(v) + '">' + fmt(v) + '</div><div class="l">' + l + "</div></div>").join("");
+  animarConteo($("#kpis-cal"), 900);
   const fuera = DB.calEnt.sin_entidad_federativa || [];
   $("#nota-guatemala").textContent = fuera.length ? "Nota: " + fuera.length + " registro (" + fuera.map((x) => x.id_caso).join(", ") + ") tiene “" + fuera[0].entidad_original + "” como entidad en la fuente original, por lo que no se ubica en el mapa; puede consultarse con el botón “Fuera de catálogo”." : "";
 
@@ -641,7 +666,8 @@ function initSilalerm() {
     [c("con_iniciativa"), "Iniciativas en proceso de dictamen", ""],
     [c("sin_proyecto"), "Sin iniciativa de ley", ""],
     [c("iniciativa_desechada"), "Iniciativa desechada (Guanajuato)", ""],
-  ].map(([v, l, d]) => '<div class="kpi"><div class="v">' + fmt(v) + '</div><div class="l">' + l + "</div>" + (d ? '<div class="d">' + d + "</div>" : "") + "</div>").join("");
+  ].map(([v, l, d]) => '<div class="kpi"><div class="v" data-meta="' + Number(v) + '">' + fmt(v) + '</div><div class="l">' + l + "</div>" + (d ? '<div class="d">' + d + "</div>" : "") + "</div>").join("");
+  animarConteo($("#kpis-sil"), 900);
   dibujarMapa($("#mapa-sil"), DB.geo, {
     onClick: (cve) => seleccionarEstadoSil(FS.cve === cve ? "" : cve),
     tooltip: (cve) => { const r = S.find((x) => x.cve_ent === cve); return "<strong>" + esc(titulo(r.entidad_federativa)) + "</strong><br>" + EST[r.estatus_legislativo]; },
