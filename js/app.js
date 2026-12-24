@@ -50,7 +50,7 @@ function descargarCSV(nombre, cols, filas) {
 }
 
 /* ---------------- Pestañas ---------------- */
-const TABS = ["seguimiento", "calificaciones", "silalerm", "blog"];
+const TABS = ["amnistia", "seguimiento", "calificaciones", "silalerm", "blog", "acerca"];
 function activarTab(nombre, actualizarHash = true) {
   if (!TABS.includes(nombre)) nombre = "seguimiento";
   $$(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === nombre ? "true" : "false"));
@@ -183,20 +183,23 @@ function renderSeguimiento() {
 }
 
 /* ======================= 2. CALIFICACIONES ======================= */
-const F = { cve: "", cat: "", narc: "", sexo: "", q: "", ids: null };
-function calFiltradas() {
-  const q = norm(F.q);
+const F = { cve: "", cat: "", narc: "", sexo: "", ind: "", q: "", ids: null };
+const grupoInd = (r) => { const k = (r.adscripcion_indigena || "").trim(); return !k ? "Sin dato" : (/^no aplica$/i.test(k) ? "No aplica" : k); };
+/* omitir: dimensión que no se aplica (para que una gráfica muestre todas sus opciones y permita cambiar de filtro) */
+function calFiltradas(omitir) {
+  const q = norm(F.q), om = [].concat(omitir || []);
+  const om_ = (k) => om.includes(k);
   return DB.cal.filter((r) =>
-    (!F.cve || r.cve_ent === F.cve) && (!F.ids || F.ids.includes(r.id_caso)) &&
-    (!F.cat || r.categoria_calificacion === F.cat) && (!F.narc || r.narcotico_categoria === F.narc) &&
-    (!F.sexo || r.sexo === F.sexo) &&
+    (om_("cve") || !F.cve || r.cve_ent === F.cve) && (om_("ids") || !F.ids || F.ids.includes(r.id_caso)) &&
+    (om_("cat") || !F.cat || r.categoria_calificacion === F.cat) && (om_("narc") || !F.narc || r.narcotico_categoria === F.narc) &&
+    (om_("sexo") || !F.sexo || r.sexo === F.sexo) && (om_("ind") || !F.ind || grupoInd(r) === F.ind) &&
     (!q || norm([r.id_caso, r.centro_penitenciario, r.narcotico_original, r.supuesto_amnistia, r.situacion_vulnerabilidad, r.entidad_federativa, r.entidad_original, r.adscripcion_indigena, r.situacion_juridica_previa, r.motivo_sin_materia, r.peso_original].join(" ")).includes(q)));
 }
 
 function renderDialogoCal(cve) {
   const d = $("#dialogo-cal");
   if (!cve) { d.innerHTML = '<p class="muted">Selecciona un estado en el mapa para ver cuántas personas —hombres y mujeres— se registraron en esa entidad, y para filtrar la tabla de abajo.</p>'; return; }
-  const rs = DB.cal.filter((r) => r.cve_ent === cve && (!F.cat || r.categoria_calificacion === F.cat));
+  const rs = calFiltradas("cve").filter((r) => r.cve_ent === cve);
   const h = rs.filter((r) => r.sexo === "Hombre").length, m = rs.filter((r) => r.sexo === "Mujer").length;
   const c = (k) => rs.filter((r) => r.categoria_calificacion === k).length;
   d.innerHTML = '<p class="eyebrow" style="margin-bottom:2px">Entidad ' + cve + "</p><h4>" + esc(titulo(nombreEnt(cve))) + "</h4>" +
@@ -231,21 +234,33 @@ function renderTablaCal() {
     '<td class="obs small">' + esc(r.observaciones_consistencia) + "</td></tr>").join("") || '<tr><td colspan="16" class="muted">No hay registros con estos filtros.</td></tr>';
   $("#cal-conteo").textContent = rs.length + " de " + DB.cal.length + " registros";
   const chips = [];
-  if (F.cve) chips.push("Entidad: " + titulo(nombreEnt(F.cve)));
-  if (F.ids) chips.push("Registro fuera de catálogo: GUATEMALA (CAL-119)");
-  if (F.cat) chips.push("Calificación: " + CAT[F.cat]);
-  if (F.narc) chips.push("Narcótico: " + F.narc);
-  if (F.sexo) chips.push("Sexo: " + F.sexo);
-  if (F.q) chips.push("Búsqueda: “" + F.q + "”");
-  $("#cal-filtros-activos").innerHTML = chips.map((c) => '<span class="chip">' + esc(c) + "</span>").join("");
+  if (F.cve) chips.push(["cve", "Entidad: " + titulo(nombreEnt(F.cve))]);
+  if (F.ids) chips.push(["ids", "Registro fuera de catálogo: GUATEMALA (CAL-119)"]);
+  if (F.cat) chips.push(["cat", "Calificación: " + CAT[F.cat]]);
+  if (F.narc) chips.push(["narc", "Narcótico: " + F.narc]);
+  if (F.sexo) chips.push(["sexo", "Sexo: " + F.sexo]);
+  if (F.ind) chips.push(["ind", "Grupo indígena: " + F.ind]);
+  if (F.q) chips.push(["q", "Búsqueda: “" + F.q + "”"]);
+  $("#cal-filtros-activos").innerHTML = (chips.length ? '<span class="small muted filtros-lbl">Filtros activos:</span>' : "") +
+    chips.map(([k, c]) => '<button type="button" class="chip chip-filtro" data-quitar-filtro="' + k + '" title="Quitar este filtro" aria-label="Quitar filtro ' + esc(c) + '">' + esc(c) + ' <span aria-hidden="true">×</span></button>').join("") +
+    (chips.length > 1 ? '<button type="button" class="chip chip-limpiar" data-quitar-filtro="todo">Limpiar filtros</button>' : "");
+  actualizarKpisCal(rs);
   $("#cal-contexto").textContent = F.cve ? "· " + titulo(nombreEnt(F.cve)) : "";
   colorearMapa($("#mapa-cal"), colorCal, F.cve);
   actualizarGraficasCal();
 }
 let maxCal = 1;
+function baseMapaCal() { return calFiltradas("cve").filter((r) => !F.ids || r.cve_ent); }
 function conteoCalMapa(cve) {
-  if (!F.cat) return DB.porEnt[cve] ? DB.porEnt[cve].calificaciones.total : 0;
-  return DB.cal.filter((r) => r.cve_ent === cve && r.categoria_calificacion === F.cat).length;
+  if (F.ids) return 0;
+  return baseMapaCal().filter((r) => r.cve_ent === cve).length;
+}
+function actualizarKpisCal(rs) {
+  const box = $("#kpis-cal"); if (!box) return;
+  const cnt = (k, v) => rs.filter((r) => r[k] === v).length;
+  const filtrado = rs.length !== DB.cal.length;
+  const items = [[rs.length, "Personas"], [cnt("categoria_calificacion", "calificada_de_legal"), "De legal"], [cnt("categoria_calificacion", "no_calificada_de_legal"), "No de legal"], [cnt("categoria_calificacion", "sin_materia"), "Sin materia"], [cnt("sexo", "Hombre"), "Hombres"], [cnt("sexo", "Mujer"), "Mujeres"]];
+  box.innerHTML = items.map(([v, l]) => '<div class="kpi"><div class="v">' + fmt(v) + '</div><div class="l">' + l + "</div>" + (filtrado && l === "Personas" ? '<div class="d">de ' + DB.cal.length + " con los filtros activos</div>" : "") + "</div>").join("");
 }
 function colorCal(cve) {
   const n = conteoCalMapa(cve);
@@ -314,16 +329,62 @@ function initCalificaciones() {
   DB.sil.forEach((e) => selE.insertAdjacentHTML("beforeend", '<option value="' + e.cve_ent + '">' + esc(titulo(e.entidad_federativa)) + "</option>"));
   const selN = $("#cal-narcotico");
   [...new Set(C.map((r) => r.narcotico_categoria))].sort((a, b) => a.localeCompare(b, "es")).forEach((n) => selN.insertAdjacentHTML("beforeend", "<option>" + esc(n) + "</option>"));
+  const selI = $("#cal-indigena");
+  [...new Set(C.map(grupoInd))].sort((a, b) => ((a === "No aplica") - (b === "No aplica")) || a.localeCompare(b, "es")).forEach((n) => selI.insertAdjacentHTML("beforeend", "<option>" + esc(n) + "</option>"));
+  selI.addEventListener("change", () => { F.ind = selI.value; renderTablaCal(); if (F.cve) renderDialogoCal(F.cve); });
+
+  /* Filtros cruzados: sexo, grupo indígena y narcótico (clic en gráficas, tablas, chips) */
+  const refrescarTodo = () => { renderTablaCal(); if (F.cve) renderDialogoCal(F.cve); };
+  const alternar = (campo, valor) => {
+    F[campo] = F[campo] === valor ? "" : valor;
+    const sel = { narc: "#cal-narcotico", sexo: "#cal-sexo", ind: "#cal-indigena", cat: "#cal-categoria" }[campo];
+    if (sel) $(sel).value = F[campo];
+    if (campo === "cat") sincronizarCategoria();
+    refrescarTodo();
+  };
+  const limpiarTodo = () => {
+    Object.assign(F, { cve: "", cat: "", narc: "", sexo: "", ind: "", q: "", ids: null });
+    ["#cal-categoria", "#cal-narcotico", "#cal-sexo", "#cal-indigena", "#cal-buscar", "#cal-entidad"].forEach((x) => { $(x).value = ""; });
+    $("#cal-guatemala").classList.remove("active");
+    sincronizarCategoria();
+    renderDialogoCal(""); renderTablaCal();
+  };
+  $("#cal-filtros-activos").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-quitar-filtro]"); if (!b) return;
+    const k = b.dataset.quitarFiltro;
+    if (k === "todo") { limpiarTodo(); return; }
+    if (k === "cve") { seleccionarEstadoCal(""); return; }
+    if (k === "ids") { F.ids = null; $("#cal-guatemala").classList.remove("active"); }
+    else { F[k] = ""; const sel = { narc: "#cal-narcotico", sexo: "#cal-sexo", ind: "#cal-indigena", cat: "#cal-categoria", q: "#cal-buscar" }[k]; if (sel) $(sel).value = ""; }
+    if (k === "cat") sincronizarCategoria();
+    refrescarTodo();
+  });
+  const teclado = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.target.click(); } };
+  const tsc = $("#tabla-sexo-cat");
+  tsc.addEventListener("click", (e) => {
+    const td = e.target.closest("[data-f]"); if (!td) return;
+    if (td.dataset.f === "sexo") alternar("sexo", td.dataset.v);
+    else if (td.dataset.f === "cat") alternar("cat", td.dataset.v);
+  });
+  tsc.addEventListener("keydown", teclado);
+  const tsi = $("#tabla-sexo-indigena");
+  tsi.addEventListener("click", (e) => {
+    const td = e.target.closest("[data-f]"); if (!td) return;
+    if (td.dataset.f === "sexo") alternar("sexo", td.dataset.v);
+    else if (td.dataset.f === "ind") alternar("ind", td.dataset.v);
+  });
+  tsi.addEventListener("keydown", teclado);
+  const tn = $("#tabla-narcoticos");
+  tn.addEventListener("click", (e) => { const tr = e.target.closest("tr[data-narc]"); if (tr) alternar("narc", tr.dataset.narc); });
+  tn.addEventListener("keydown", teclado);
+  window.__calAlternar = alternar;
 
   selE.addEventListener("change", () => seleccionarEstadoCal(selE.value));
   $("#cal-categoria").addEventListener("change", (e) => { F.cat = e.target.value; sincronizarCategoria(); renderTablaCal(); if (F.cve) renderDialogoCal(F.cve); });
   document.querySelectorAll(".cal-cat-btn").forEach((b) => b.addEventListener("click", () => {
     const cat = b.dataset.calcat;
     if (!cat) {
-      Object.assign(F, { cve: "", cat: "", narc: "", sexo: "", q: "", ids: null });
-      ["#cal-categoria", "#cal-narcotico", "#cal-sexo", "#cal-buscar", "#cal-entidad"].forEach((x) => { $(x).value = ""; });
-      $("#cal-guatemala").classList.remove("active");
-      renderDialogoCal("");
+      limpiarTodo(); return;
     } else {
       F.cat = F.cat === cat ? "" : cat;
       $("#cal-categoria").value = F.cat;
@@ -331,16 +392,10 @@ function initCalificaciones() {
     sincronizarCategoria(); renderTablaCal(); if (F.cve) renderDialogoCal(F.cve);
   }));
   initModalesInfo();
-  selN.addEventListener("change", (e) => { F.narc = e.target.value; renderTablaCal(); });
-  $("#cal-sexo").addEventListener("change", (e) => { F.sexo = e.target.value; renderTablaCal(); });
+  selN.addEventListener("change", (e) => { F.narc = e.target.value; refrescarTodo(); });
+  $("#cal-sexo").addEventListener("change", (e) => { F.sexo = e.target.value; refrescarTodo(); });
   $("#cal-buscar").addEventListener("input", (e) => { F.q = e.target.value; renderTablaCal(); });
-  $("#cal-todos").addEventListener("click", () => {
-    Object.assign(F, { cve: "", cat: "", narc: "", sexo: "", q: "", ids: null });
-    ["#cal-categoria", "#cal-narcotico", "#cal-sexo", "#cal-buscar", "#cal-entidad"].forEach((s) => { $(s).value = ""; });
-    $("#cal-guatemala").classList.remove("active");
-    sincronizarCategoria();
-    renderDialogoCal(""); renderTablaCal();
-  });
+  $("#cal-todos").addEventListener("click", limpiarTodo);
   $("#cal-guatemala").addEventListener("click", () => {
     const on = !F.ids;
     F.ids = on ? fuera.map((x) => x.id_caso) : null; F.cve = ""; $("#cal-entidad").value = "";
@@ -358,32 +413,84 @@ function initCalificaciones() {
 }
 
 
-/* Gráficas y tablas compactas de Sexo y Narcóticos, reactivas al subconjunto filtrado */
+/* Gráficas y tablas compactas de Sexo y Narcóticos, reactivas al subconjunto filtrado y usables como filtros cruzados */
 let chartSexo = null, chartNarc = null;
 const CATS_G = ["calificada_de_legal", "no_calificada_de_legal", "sin_materia"];
+const NARC_COLOR = { "Marihuana": "#2f9e6b", "Metanfetamina": "#7b2cbf", "Cocaína": "#d98c2b", "Diacetilmorfina": "#b5446e", "Combinado": "#3f6fb5", "Fentanilo": "#d1495b", "Amapola (semillas)": "#c2417f", "Opio": "#8a6a3b", "No aplica": "#a39bb0" };
+const NARC_DEF = "#9d4edd";
+/* Iconos SVG inline por tipo de narcótico (trazo simple, currentColor) */
+const NARC_ICONO = {
+  "Marihuana": '<path d="M12 21v-6"/><path d="M12 15c-4.5 0-7.5-2.6-8.5-6.5 3.6.2 6.6 1.6 8.5 4.3 1.9-2.7 4.9-4.1 8.5-4.3C19.5 12.4 16.5 15 12 15Z"/><path d="M12 13.5C9.6 11.4 8.6 8 9 4c1.6 1.4 2.6 3.2 3 5 .4-1.8 1.4-3.6 3-5 .4 4-.6 7.4-3 9.5Z"/>',
+  "Metanfetamina": '<path d="M9.5 3h5"/><path d="M10.5 3v5.2L5.4 17.6A2.4 2.4 0 0 0 7.5 21h9a2.4 2.4 0 0 0 2.1-3.4L13.5 8.2V3"/><path d="M7.7 14.5h8.6"/>',
+  "Cocaína": '<path d="M4 17.5c1.5-4.5 4.3-7 8-7s6.5 2.5 8 7Z"/><path d="M3 20.5h18"/><circle cx="9" cy="14.8" r=".7"/><circle cx="13" cy="13.6" r=".7"/><circle cx="15.5" cy="15.4" r=".7"/>',
+  "Diacetilmorfina": '<path d="M12 3.2s5.6 6.1 5.6 10.2a5.6 5.6 0 0 1-11.2 0C6.4 9.3 12 3.2 12 3.2Z"/><path d="M9.6 13.8a2.6 2.6 0 0 0 2 3"/>',
+  "Combinado": '<circle cx="9" cy="12" r="5.2"/><circle cx="15" cy="12" r="5.2"/>',
+  "Fentanilo": '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.6 9.1l4.8 5.8"/>',
+  "Amapola (semillas)": '<circle cx="12" cy="10" r="5.2"/><path d="M12 4.8v10.4M6.8 10h10.4"/><path d="M12 15.2V21"/><circle cx="9" cy="19.5" r=".6"/><circle cx="14.5" cy="20" r=".6"/>',
+  "Opio": '<path d="M12 3s5.6 6.1 5.6 10.2a5.6 5.6 0 0 1-11.2 0C6.4 9.1 12 3 12 3Z"/><path d="M5 21h14"/>',
+  "No aplica": '<circle cx="12" cy="12" r="8.5"/><path d="M6 18 18 6"/>',
+};
+function iconoNarc(k) {
+  const c = NARC_COLOR[k] || NARC_DEF;
+  return '<span class="narc-ico" style="color:' + c + '" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (NARC_ICONO[k] || '<circle cx="12" cy="12" r="6"/>') + "</svg></span>";
+}
+const imgIconos = {};
+function imgIcono(k) {
+  if (imgIconos[k]) return imgIconos[k];
+  const c = NARC_COLOR[k] || NARC_DEF;
+  const img = new Image();
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="' + c + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (NARC_ICONO[k] || '<circle cx="12" cy="12" r="6"/>') + "</svg>");
+  img.onload = () => { if (chartNarc) chartNarc.update("none"); };
+  imgIconos[k] = img;
+  return img;
+}
+const pluginIconosNarc = {
+  id: "iconosNarc",
+  afterDraw(chart) {
+    const y = chart.scales.y; if (!y) return;
+    const ctx = chart.ctx;
+    (chart.data.labels || []).forEach((lab, i) => {
+      const img = imgIcono(String(lab));
+      if (!img.complete || !img.naturalWidth) return;
+      const yc = y.getPixelForTick(i);
+      ctx.drawImage(img, 2, yc - 9, 18, 18);
+    });
+  },
+};
+function aclarar(hex, f) {
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const m = (x) => Math.round(x + (255 - x) * f);
+  return "rgb(" + m(r) + "," + m(g) + "," + m(b) + ")";
+}
 function etiquetaVistaCal(n) {
   const p = [];
   if (F.cat) p.push({ calificada_de_legal: "Calificadas de legal", no_calificada_de_legal: "No calificadas de legal", sin_materia: "Sin materia" }[F.cat]);
   if (F.cve) p.push(titulo(nombreEnt(F.cve)));
   if (F.ids) p.push("GUATEMALA (CAL-119)");
   if (F.sexo) p.push(F.sexo === "Hombre" ? "Hombres" : "Mujeres");
+  if (F.ind) p.push("Grupo indígena: " + F.ind);
   if (F.narc) p.push("Narcótico: " + F.narc);
   if (F.q) p.push("Búsqueda: “" + F.q + "”");
   return "Vista actual: " + (p.length ? p.join(" · ") : "Todos los registros") + " (" + n + (n === 1 ? " persona" : " personas") + ")";
 }
+const celdaF = (campo, valor, txt, cls) => '<td class="' + (cls || "") + ' celda-f' + ((campo === "sexo" ? F.sexo : campo === "cat" ? F.cat : F.ind) === valor ? " sel" : "") + '" data-f="' + campo + '" data-v="' + esc(valor) + '" tabindex="0" role="button" title="Filtrar por ' + esc(txt) + '">' + txt + "</td>";
 function actualizarGraficasCal() {
   const rs = calFiltradas();
   const va = $("#cal-vista-actual"); if (va) va.textContent = etiquetaVistaCal(rs.length);
-  const sexo = CATS_G.map((c) => { const x = rs.filter((r) => r.categoria_calificacion === c); const h = x.filter((r) => r.sexo === "Hombre").length, m = x.filter((r) => r.sexo === "Mujer").length; return { c, h, m, t: x.length }; });
+  /* Sexo por categoría: se omite el filtro de sexo para poder alternar entre hombres y mujeres */
+  const rsS = calFiltradas("sexo");
+  const sexo = CATS_G.map((c) => { const x = rsS.filter((r) => r.categoria_calificacion === c); const h = x.filter((r) => r.sexo === "Hombre").length, m = x.filter((r) => r.sexo === "Mujer").length; return { c, h, m, t: x.length }; });
   const tb = $("#tabla-sexo-cat");
   if (tb) {
-    tb.querySelector("tbody").innerHTML = sexo.map((s) => "<tr><td><span class=\"tag " + s.c + "\">" + CAT[s.c] + "</span></td><td class=\"num\">" + s.h + "</td><td class=\"num\">" + s.m + "</td><td class=\"num\">" + s.t + "</td></tr>").join("");
-    tb.querySelector("tfoot").innerHTML = "<tr><td>Total</td><td class=\"num\">" + sexo.reduce((a, s) => a + s.h, 0) + "</td><td class=\"num\">" + sexo.reduce((a, s) => a + s.m, 0) + "</td><td class=\"num\">" + rs.length + "</td></tr>";
+    tb.querySelector("tbody").innerHTML = sexo.map((s) => "<tr>" + celdaF("cat", s.c, '<span class="tag ' + s.c + '">' + CAT[s.c] + "</span>") + celdaF("sexo", "Hombre", String(s.h), "num") + celdaF("sexo", "Mujer", String(s.m), "num") + '<td class="num">' + s.t + "</td></tr>").join("");
+    tb.querySelector("tfoot").innerHTML = "<tr><td>Total</td>" + celdaF("sexo", "Hombre", String(sexo.reduce((a, s) => a + s.h, 0)), "num") + celdaF("sexo", "Mujer", String(sexo.reduce((a, s) => a + s.m, 0)), "num") + '<td class="num">' + rsS.length + "</td></tr>";
   }
+  /* Narcóticos: se omite el filtro de narcótico para mostrar todas las opciones */
+  const rsN = calFiltradas("narc");
   const nc = {};
   const pesoNum = (r) => (typeof r.peso_total_gramos === "number" && isFinite(r.peso_total_gramos)) ? r.peso_total_gramos
     : (r.peso_total_gramos !== null && r.peso_total_gramos !== "" && r.peso_total_gramos !== undefined && isFinite(Number(r.peso_total_gramos)) ? Number(r.peso_total_gramos) : null);
-  rs.forEach((r) => {
+  rsN.forEach((r) => {
     const k = r.narcotico_categoria || "Sin dato";
     if (!nc[k]) nc[k] = { n: 0, g: 0, con: 0 };
     nc[k].n++;
@@ -394,15 +501,15 @@ function actualizarGraficasCal() {
   const fKg = (g, con) => !con ? "—" : (g >= 1000 ? fG(g / 1000) + " kg" : fG(g) + " g");
   const tn = $("#tabla-narcoticos");
   if (tn) {
-    tn.querySelector("tbody").innerHTML = ord.map(([k, v]) => "<tr><td>" + esc(k) + "</td><td class=\"num\">" + v.n + "</td><td class=\"num\">" + (v.con ? fG(v.g) : "—") + "</td><td class=\"num\">" + fKg(v.g, v.con) + "</td><td class=\"num\">" + (rs.length ? (100 * v.n / rs.length).toFixed(1) : "0.0") + "%</td></tr>").join("") || '<tr><td colspan="5" class="muted">Sin registros con estos filtros.</td></tr>';
+    tn.querySelector("tbody").innerHTML = ord.map(([k, v]) => '<tr class="fila-f' + (F.narc === k ? " sel" : "") + '" data-narc="' + esc(k) + '" tabindex="0" role="button" title="Filtrar por ' + esc(k) + '"><td><span class="narc-nombre"><i class="narc-punto" style="background:' + (NARC_COLOR[k] || NARC_DEF) + '"></i>' + iconoNarc(k) + esc(k) + "</span></td><td class=\"num\">" + v.n + "</td><td class=\"num\">" + (v.con ? fG(v.g) : "—") + "</td><td class=\"num\">" + fKg(v.g, v.con) + "</td><td class=\"num\">" + (rsN.length ? (100 * v.n / rsN.length).toFixed(1) : "0.0") + "%</td></tr>").join("") || '<tr><td colspan="5" class="muted">Sin registros con estos filtros.</td></tr>';
     const totG = Object.values(nc).reduce((a, v) => a + v.g, 0), totCon = Object.values(nc).reduce((a, v) => a + v.con, 0);
-    tn.querySelector("tfoot").innerHTML = "<tr><td>Total</td><td class=\"num\">" + rs.length + (rs.length && totCon < rs.length ? " <span class=\"small muted\">(" + totCon + " con peso cuantificado)</span>" : "") + "</td><td class=\"num\">" + (totCon ? fG(totG) : "—") + "</td><td class=\"num\">" + fKg(totG, totCon) + "</td><td class=\"num\">" + (rs.length ? "100.0%" : "—") + "</td></tr>";
+    tn.querySelector("tfoot").innerHTML = "<tr><td>Total" + (F.narc ? ' <span class="small muted">(todos los narcóticos de la vista)</span>' : "") + "</td><td class=\"num\">" + rsN.length + (rsN.length && totCon < rsN.length ? " <span class=\"small muted\">(" + totCon + " con peso cuantificado)</span>" : "") + "</td><td class=\"num\">" + (totCon ? fG(totG) : "—") + "</td><td class=\"num\">" + fKg(totG, totCon) + "</td><td class=\"num\">" + (rsN.length ? "100.0%" : "—") + "</td></tr>";
   }
-  /* Sexo por adscripción o grupo indígena */
+  /* Sexo por adscripción o grupo indígena: se omite el filtro de grupo indígena */
+  const rsG = calFiltradas("ind");
   const gi = {};
-  rs.forEach((r) => {
-    let k = (r.adscripcion_indigena || "").trim();
-    k = !k ? "Sin dato" : (/^no aplica$/i.test(k) ? "No aplica" : k);
+  rsG.forEach((r) => {
+    const k = grupoInd(r);
     if (!gi[k]) gi[k] = { h: 0, m: 0, t: 0 };
     if (r.sexo === "Hombre") gi[k].h++; else if (r.sexo === "Mujer") gi[k].m++;
     gi[k].t++;
@@ -411,25 +518,50 @@ function actualizarGraficasCal() {
   const ordG = Object.entries(gi).sort((a, b) => (fin(a[0]) - fin(b[0])) || (b[1].t - a[1].t) || a[0].localeCompare(b[0], "es"));
   const ti = $("#tabla-sexo-indigena");
   if (ti) {
-    ti.querySelector("tbody").innerHTML = ordG.map(([k, v]) => "<tr><td>" + esc(k) + "</td><td class=\"num\">" + v.h + "</td><td class=\"num\">" + v.m + "</td><td class=\"num\">" + v.t + "</td></tr>").join("") || '<tr><td colspan="4" class="muted">Sin registros con estos filtros.</td></tr>';
-    ti.querySelector("tfoot").innerHTML = "<tr><td>Total</td><td class=\"num\">" + rs.filter((r) => r.sexo === "Hombre").length + "</td><td class=\"num\">" + rs.filter((r) => r.sexo === "Mujer").length + "</td><td class=\"num\">" + rs.length + "</td></tr>";
+    ti.querySelector("tbody").innerHTML = ordG.map(([k, v]) => '<tr class="' + (F.ind === k ? "sel" : "") + '">' + celdaF("ind", k, esc(k)) + celdaF("sexo", "Hombre", String(v.h), "num") + celdaF("sexo", "Mujer", String(v.m), "num") + '<td class="num">' + v.t + "</td></tr>").join("") || '<tr><td colspan="4" class="muted">Sin registros con estos filtros.</td></tr>';
+    ti.querySelector("tfoot").innerHTML = "<tr><td>Total</td>" + celdaF("sexo", "Hombre", String(rsG.filter((r) => r.sexo === "Hombre").length), "num") + celdaF("sexo", "Mujer", String(rsG.filter((r) => r.sexo === "Mujer").length), "num") + '<td class="num">' + rsG.length + "</td></tr>";
   }
   if (!window.Chart) return;
+  const colSexo = (sx, base) => sexo.map((s) => {
+    if (F.sexo && F.sexo !== sx) return aclarar(base, .62);
+    if (F.cat && F.cat !== s.c) return aclarar(base, .45);
+    return base;
+  });
+  const bordeSexo = (sx) => sexo.map((s) => (F.sexo === sx && (!F.cat || F.cat === s.c)) ? "#2a0d3d" : "transparent");
+  const colNarc = ord.map(([k]) => (!F.narc || F.narc === k) ? (NARC_COLOR[k] || NARC_DEF) : aclarar(NARC_COLOR[k] || NARC_DEF, .62));
+  const bordeNarc = ord.map(([k]) => F.narc === k ? "#2a0d3d" : "transparent");
+  const clicSexo = (evt, els, chart) => {
+    if (!els.length) return;
+    const sx = chart.data.datasets[els[0].datasetIndex].label === "Hombres" ? "Hombre" : "Mujer";
+    window.__calAlternar("sexo", sx);
+  };
+  const clicNarc = (evt, els, chart) => {
+    if (!els.length) return;
+    window.__calAlternar("narc", String(chart.data.labels[els[0].index]));
+  };
+  const hover = (evt, els) => { evt.native.target.style.cursor = els.length ? "pointer" : "default"; };
   if (!chartSexo) {
     chartSexo = new Chart($("#chart-sexo"), { type: "bar",
       data: { labels: CATS_G.map((c) => CAT[c]), datasets: [
-        { label: "Hombres", data: sexo.map((s) => s.h), backgroundColor: "#55007a" },
-        { label: "Mujeres", data: sexo.map((s) => s.m), backgroundColor: "#c8a2e0" }] },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+        { label: "Hombres", data: sexo.map((s) => s.h), backgroundColor: colSexo("Hombre", "#55007a"), borderColor: bordeSexo("Hombre"), borderWidth: 2 },
+        { label: "Mujeres", data: sexo.map((s) => s.m), backgroundColor: colSexo("Mujer", "#c8a2e0"), borderColor: bordeSexo("Mujer"), borderWidth: 2 }] },
+      options: { responsive: true, maintainAspectRatio: false, onClick: clicSexo, onHover: hover, plugins: { legend: { position: "bottom", onClick: (e, item) => window.__calAlternar("sexo", item.text === "Hombres" ? "Hombre" : "Mujer") }, tooltip: { callbacks: { footer: () => "Clic para filtrar por este sexo" } } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
     chartNarc = new Chart($("#chart-narcotico"), { type: "bar",
-      data: { labels: ord.map((x) => x[0]), datasets: [{ label: "Personas", data: ord.map((x) => x[1].n), backgroundColor: "#7b2cbf" }] },
-      options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } } });
+      data: { labels: ord.map((x) => x[0]), datasets: [{ label: "Personas", data: ord.map((x) => x[1].n), backgroundColor: colNarc, borderColor: bordeNarc, borderWidth: 2, borderRadius: 4 }] },
+      plugins: [pluginIconosNarc],
+      options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, onClick: clicNarc, onHover: hover, layout: { padding: { left: 22 } }, plugins: { legend: { display: false }, tooltip: { callbacks: { footer: () => "Clic para filtrar por este narcótico" } } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } } });
   } else {
     chartSexo.data.datasets[0].data = sexo.map((s) => s.h);
     chartSexo.data.datasets[1].data = sexo.map((s) => s.m);
+    chartSexo.data.datasets[0].backgroundColor = colSexo("Hombre", "#55007a");
+    chartSexo.data.datasets[1].backgroundColor = colSexo("Mujer", "#c8a2e0");
+    chartSexo.data.datasets[0].borderColor = bordeSexo("Hombre");
+    chartSexo.data.datasets[1].borderColor = bordeSexo("Mujer");
     chartSexo.update();
     chartNarc.data.labels = ord.map((x) => x[0]);
     chartNarc.data.datasets[0].data = ord.map((x) => x[1].n);
+    chartNarc.data.datasets[0].backgroundColor = colNarc;
+    chartNarc.data.datasets[0].borderColor = bordeNarc;
     chartNarc.update();
   }
 }
@@ -495,8 +627,8 @@ function initSilalerm() {
 function initBlog() {
   $("#blog-lista").innerHTML = DB.blog.map((p) => '<article class="post">' +
     '<div class="meta">' + fecha(p.fecha) + " · " + esc(p.autor) + (p.etiquetas ? " · " + p.etiquetas.map((t) => '<span class="chip">' + esc(t) + "</span>").join(" ") : "") + "</div>" +
-    "<h3>" + esc(p.titulo) + '</h3><div class="body">' + p.contenido_html + "</div>" +
-    (p.enlaces ? "<p>" + p.enlaces.map((e) => link(e.url, e.texto)).join(" · ") + "</p>" : "") + "</article>").join("");
+    "<details class=\"post-plegable\" open><summary><h3>" + esc(p.titulo) + '</h3></summary><div class="body">' + p.contenido_html + "</div>" +
+    (p.enlaces ? "<p>" + p.enlaces.map((e) => link(e.url, e.texto)).join(" · ") + "</p>" : "") + "</details></article>").join("");
 
   const grupos = [
     ["Seguimiento de casos de Amnistía (DGSILA)", [
@@ -527,7 +659,18 @@ function initBlog() {
       [REPO + "/blob/main/scripts/validar_y_compilar.py", "Script de validación y compilación", "PY"],
       [REPO, "Repositorio completo", "GitHub"]]],
   ];
-  $("#lista-descargas").innerHTML = grupos.map(([t, items]) => '<div class="dl-group"><h3>' + t + "</h3><ul>" + items.map(([u, n, f]) => '<li><a href="' + u + '" ' + (f === "GitHub" ? 'target="_blank" rel="noopener"' : "download") + ">" + n + '</a><span class="fmt">' + f + "</span></li>").join("") + "</ul></div>").join("");
+  $("#lista-descargas").innerHTML = grupos.map(([t, items]) => '<details class="dl-group plegable" open><summary><h3>' + t + "</h3></summary><ul>" + items.map(([u, n, f]) => '<li><a href="' + u + '" ' + (f === "GitHub" ? 'target="_blank" rel="noopener"' : "download") + ">" + n + '</a><span class="fmt">' + f + "</span></li>").join("") + "</ul></details>").join("");
+}
+
+/* ---------------- Desplegar / contraer todo ---------------- */
+function initPlegado() {
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-plegar]");
+    if (!b) return;
+    const scope = b.closest(".panel") || document;
+    const abrir = b.dataset.plegar === "abrir";
+    scope.querySelectorAll("details").forEach((d) => { d.open = abrir; });
+  });
 }
 
 /* ---------------- Inicio ---------------- */
@@ -540,7 +683,7 @@ async function main() {
       cargarCSV("datos/dgsila/solicitudes_pnt.csv"), cargar("blog_posts.json"),
     ]);
     Object.assign(DB, { sesiones, estatus, cal, calEnt, sil, geo, marco, informes, pnt, blog });
-    renderSeguimiento(); initCalificaciones(); initSilalerm(); initBlog();
+    renderSeguimiento(); initCalificaciones(); initSilalerm(); initBlog(); initPlegado();
     activarTab(location.hash.replace("#", ""), false);
     document.body.dataset.ready = "1";
   } catch (e) {

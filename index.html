@@ -26,10 +26,12 @@
   </div>
   <nav class="tabs" aria-label="Apartados principales">
     <div class="wrap tabs-in" role="tablist">
+      <button class="tab" role="tab" id="tab-amnistia" aria-controls="amnistia" aria-selected="false" data-tab="amnistia"><span class="tab-n">✦</span> ¿Qué es la amnistía?</button>
       <button class="tab" role="tab" id="tab-seguimiento" aria-controls="seguimiento" aria-selected="true" data-tab="seguimiento"><span class="tab-n">1</span> Seguimiento de casos de Amnistía</button>
       <button class="tab" role="tab" id="tab-calificaciones" aria-controls="calificaciones" aria-selected="false" data-tab="calificaciones"><span class="tab-n">2</span> Calificaciones de Amnistía</button>
       <button class="tab" role="tab" id="tab-silalerm" aria-controls="silalerm" aria-selected="false" data-tab="silalerm"><span class="tab-n">3</span> Implementación Local</button>
       <button class="tab" role="tab" id="tab-blog" aria-controls="blog" aria-selected="false" data-tab="blog"><span class="tab-n">4</span> Blog y Datos Abiertos</button>
+      <button class="tab" role="tab" id="tab-acerca" aria-controls="acerca" aria-selected="false" data-tab="acerca"><span class="tab-n">5</span> Acerca del sitio</button>
     </div>
   </nav>
 </header>
@@ -40,6 +42,114 @@
     <h1>Seguimiento de la Ley de Amnistía en México</h1>
     <p class="lead">Sistematización de las sesiones y determinaciones de la Comisión de Amnistía, de las calificaciones judiciales con el mayor nivel de desagregación que se ha hecho público, y del avance de las leyes de amnistía en las 32 entidades federativas. Todos los datos pueden descargarse en CSV y JSON para reutilizarse.</p>
     <p class="byline">Por <strong>José de Jesús González Cruz</strong> · Articulista en <a href="https://forojuridico.mx/author/jose-de-jesus-gonzalez-cruz/" target="_blank" rel="noopener">Foro Jurídico</a> · <a href="https://x.com/josedejesusgc" target="_blank" rel="noopener">X</a> · <a href="https://mx.linkedin.com/in/josedejesusgc" target="_blank" rel="noopener">LinkedIn</a> · ORCID <a href="https://orcid.org/0009-0003-2595-5866" target="_blank" rel="noopener">0009-0003-2595-5866</a></p>
+  </section>
+
+  <!-- ===================== ¿QUÉ ES LA AMNISTÍA? ===================== -->
+  <section id="amnistia" class="panel" role="tabpanel" aria-labelledby="tab-amnistia" hidden>
+    <div class="section-head">
+      <h2>¿Qué es la amnistía?</h2>
+      <p>Guía breve para entender la figura de la amnistía, sus diferencias con otras figuras jurídicas, los motivos de la Ley de Amnistía de 2020, sus antecedentes en México y algunas experiencias internacionales.</p>
+    </div>
+    <p class="fuente-nota small">Fuente: González Cruz, José de Jesús, <em>La amnistía como proceso de pacificación. Análisis de su implementación en el ámbito federal y propuestas para el fortalecimiento y mejora institucional</em>, memoria de trabajo profesional, FES Acatlán, UNAM, 2026 (capítulos I, II y III e introducción).</p>
+    <div class="plegar-bar" role="group" aria-label="Desplegar o contraer este apartado">
+      <button type="button" class="btn btn-plegar" data-plegar="abrir">⊞ Desplegar todo</button>
+      <button type="button" class="btn btn-plegar" data-plegar="cerrar">⊟ Contraer todo</button>
+    </div>
+
+    <div class="ped-grid">
+      <details class="ped" open>
+        <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M4 12c2-1 4-1 6 1 1-4 4-6 9-6-1 5-3 8-7 9l-3 4H6l2-3c-2-1-3-3-4-5Z"/></svg></span><span class="ped-t"><span class="ped-n">1</span> ¿Qué es la amnistía?</span></summary>
+        <div class="ped-body">
+          <p class="ped-destacado">La amnistía es una <strong>ley de olvido</strong>: extingue la acción penal y las sanciones impuestas, <strong>excepto la reparación del daño</strong>, respecto de ciertos delitos y de un grupo determinado de personas.</p>
+          <ul class="ped-lista">
+            <li><strong>Origen de la palabra:</strong> del griego <em>amnēstía</em>, «olvido», con la misma raíz que <em>amnesia</em>.</li>
+            <li><strong>Quién la concede:</strong> es facultad exclusiva del Congreso para conceder amnistías por delitos cuyo conocimiento pertenezca a los tribunales de la Federación (artículo 73, fracción XXII, de la Constitución).</li>
+            <li><strong>Qué establece la ley penal:</strong> el artículo 92 del Código Penal Federal dispone que «la amnistía extingue la acción penal y las sanciones impuestas, excepto la reparación del daño, en los términos de la ley que se dictare concediéndola».</li>
+            <li><strong>Cuándo produce efectos:</strong> antes o después de la condena. Si hay procedimientos en curso, terminan; si ya hay penas impuestas, dejan de aplicarse.</li>
+          </ul>
+          <h4>Efectos principales</h4>
+          <div class="efectos">
+            <div class="efecto"><strong>Libertad</strong><span>Quien está privada de la libertad, procesada o sentenciada, debe recobrarla de inmediato.</span></div>
+            <div class="efecto"><strong>Sin antecedentes penales</strong><span>Se eliminan los antecedentes penales, por lo que la persona no será considerada reincidente.</span></div>
+            <div class="efecto"><strong>Desistimiento</strong><span>Si hay orden de aprehensión, procede el desistimiento de la acción penal.</span></div>
+            <div class="efecto"><strong>Reparación del daño</strong><span>Subsisten las consecuencias civiles: la parte perjudicada puede reclamar la reparación del daño.</span></div>
+          </div>
+          <p class="small muted">El «olvido» es jurídico, no material: el expediente (carpeta de investigación, causa penal o antecedentes administrativos) se conserva, pero deja de producir efectos jurídicos en materia penal.</p>
+        </div>
+      </details>
+
+      <details class="ped">
+        <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7 2.5 13h5L5 7ZM19 7l-2.5 6h5L19 7Z"/></svg></span><span class="ped-t"><span class="ped-n">2</span> Diferencias con otras figuras jurídicas similares</span></summary>
+        <div class="ped-body">
+          <p>La amnistía se relaciona con otras figuras que también extinguen el proceso penal o sus efectos, pero se distinguen por quién las otorga, qué producen y a quién alcanzan.</p>
+          <div class="table-scroll">
+            <table class="data compact comparativa">
+              <thead><tr><th>Criterio</th><th class="cmp-amnistia">Amnistía</th><th>Indulto</th><th>Perdón</th><th>Reconocimiento de inocencia o anulación de la sentencia</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Naturaleza jurídica</strong></td><td class="cmp-amnistia">Facultad exclusiva del Congreso, para otorgar amnistía.</td><td>Facultad exclusiva del Ejecutivo.</td><td>Facultad de las víctimas u ofendidos para otorgarlo.</td><td>Derecho de la persona que ha sido sentenciada para solicitar dicho reconocimiento ante el Poder Judicial.</td></tr>
+                <tr><td><strong>Efectos</strong></td><td class="cmp-amnistia">Extingue el proceso penal en todas sus etapas, así como los antecedentes que puedan derivar a un grupo determinado de personas.</td><td>Extingue la pena privativa de la libertad, específicamente en la fase de ejecución, pero mantiene los antecedentes penales.</td><td>Extingue la acción penal en ciertos delitos perseguibles por querella, pero no borra antecedentes penales.</td><td>Anula la sentencia condenatoria y sus efectos. Se reconoce que no debió haber existido dicha condena.</td></tr>
+                <tr><td><strong>Alcance</strong></td><td class="cmp-amnistia">Se concede a un determinado grupo social en supuestos establecidos en una ley que emane del Congreso.</td><td>Se concede de manera individual, a una persona en específico.</td><td>Se otorga en casos individuales, normalmente por la víctima u ofendido.</td><td>Se otorga de manera individual al comprobarse la inexistencia del delito o de la responsabilidad penal de la persona sentenciada.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="figuras">
+            <details class="ped-sub"><summary>Indulto</summary><p>Gracia por la cual se remite total o parcialmente una pena o se conmuta por otra más benigna. Es un «mecanismo de perdón, que no de olvido»: sólo puede concederse respecto de una sanción impuesta en sentencia irrevocable (artículo 94 del Código Penal Federal) y lo otorga el Ejecutivo Federal (artículo 89, fracción XIV, constitucional). En ningún caso extingue la obligación de reparar el daño (artículo 98 del Código Penal Federal).</p></details>
+            <details class="ped-sub"><summary>Perdón de la persona ofendida</summary><p>En los delitos perseguibles por querella, el perdón del ofendido generalmente implica la extinción de la acción penal. Es una facultad de la víctima para interrumpir de forma anticipada y definitiva la acción penal, porque considera que así conviene a sus intereses.</p></details>
+            <details class="ped-sub"><summary>Reconocimiento de inocencia o anulación de la sentencia</summary><p>Procede cuando, después de dictada la sentencia, aparecen pruebas de las que se desprende que no existió el delito o que la persona sentenciada no participó en él (artículo 486 del Código Nacional de Procedimientos Penales). La anulación de la sentencia ejecutoria procede, entre otros casos, cuando hubo condena por los mismos hechos en juicios diversos o cuando se deroga o modifica el tipo penal o la pena (artículo 487). A diferencia de la amnistía y del indulto, el reconocimiento de inocencia sí extingue la obligación de reparar el daño.</p></details>
+          </div>
+        </div>
+      </details>
+
+      <details class="ped">
+        <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M9 8h7M9 12h7M9 16h4"/></svg></span><span class="ped-t"><span class="ped-n">3</span> Exposición de motivos de la Ley de Amnistía</span></summary>
+        <div class="ped-body">
+          <blockquote class="cita">«(…) hay una relación inversa entre el acceso a la justicia y la condición económica de las personas: (…) se reconoce que existen grupos en vulnerabilidad social por encontrarse en situación de pobreza y por carecer de falta de oportunidades de educación y empleo, principalmente se trata de las mujeres, personas jóvenes, y pertenecientes a comunidades indígenas. Por ello, el Ejecutivo Federal dispuso que cuando estas personas no representen una amenaza para la sociedad deben tener la oportunidad de recobrar su libertad para reincorporarse a la sociedad».</blockquote>
+          <p>Conforme a esa exposición de motivos, la amnistía beneficiaría a personas en situación de vulnerabilidad que hayan cometido cierto catálogo de delitos, siempre que:</p>
+          <ul class="checks">
+            <li>no sean reincidentes;</li>
+            <li>no hayan cometido otros delitos considerados como graves;</li>
+            <li>no hayan atentado contra la integridad corporal de otras personas;</li>
+            <li>no sean homicidas ni secuestradores;</li>
+            <li>no hayan utilizado armas de fuego en la comisión del delito.</li>
+          </ul>
+          <p class="small muted">Ese catálogo de restricciones es fiel a la exposición de motivos que le dio origen: la amnistía únicamente beneficiaría a quienes no representen una amenaza para la sociedad.</p>
+        </div>
+      </details>
+    </div>
+
+    <details class="ped ped-ancho" open>
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span class="ped-t"><span class="ped-n">4</span> Antecedentes de amnistías en México · línea del tiempo</span></summary>
+      <div class="ped-body">
+        <p>Desde el siglo XIX, la amnistía ha servido en México como instrumento de pacificación, reconciliación política y reconstrucción nacional. Abre cada hito para conocer a quién benefició y en qué contexto.</p>
+        <ol class="linea-tiempo">
+          <li class="hito"><span class="hito-punto" aria-hidden="true"></span><details class="hito-d"><summary><span class="hito-fecha">1824</span><span class="hito-t">Constitución de 1824</span></summary><p>La amnistía aparece por primera vez en la Constitución de 1824, cuyo artículo 50, fracción XXV, la estableció como facultad exclusiva del Congreso General para conceder amnistías o indultos por delitos cuyo conocimiento pertenezca a los tribunales de la Federación.</p></details></li>
+          <li class="hito"><span class="hito-punto" aria-hidden="true"></span><details class="hito-d"><summary><span class="hito-fecha">1857</span><span class="hito-t">Constitución de 1857</span></summary><p>Se reafirmó como facultad exclusiva del Congreso conceder amnistía (artículo 72, fracción XXV), limitada a los delitos cuyo conocimiento pertenezca a los tribunales de la Federación.</p></details></li>
+          <li class="hito"><span class="hito-punto" aria-hidden="true"></span><details class="hito-d"><summary><span class="hito-fecha">13 de octubre de 1870</span><span class="hito-t">Amnistía de Benito Juárez · República restaurada</span></summary><p>Decreto que concedió amnistía a quienes, hasta el 19 de septiembre de 1870, hubieran sido culpables de infidencia a la patria, sedición, conspiración y demás delitos del orden público, así como a los militares que hubieran desertado. Excluyó a los regentes y lugartenientes del Imperio y a los generales que se pasaron al invasor. Contexto: pacificación y consolidación de la República después de la Intervención Francesa y la caída del Imperio de Maximiliano.</p></details></li>
+          <li class="hito"><span class="hito-punto" aria-hidden="true"></span><details class="hito-d"><summary><span class="hito-fecha">27 de julio de 1872</span><span class="hito-t">Amnistía de Sebastián Lerdo de Tejada</span></summary><p>Como presidente interino tras la muerte de Benito Juárez, Lerdo de Tejada expidió una ley de amnistía por delitos políticos «a fin de que pudieran estar representadas todas las opiniones políticas». Buscaba ampliar la participación política y legitimar el proceso electoral; quienes habían participado en la rebelión de La Noria, entre ellos Porfirio Díaz, podían acogerse al beneficio.</p></details></li>
+          <li class="hito"><span class="hito-punto" aria-hidden="true"></span><details class="hito-d"><summary><span class="hito-fecha">1917</span><span class="hito-t">Constitución de 1917</span></summary><p>Queda reservada como facultad exclusiva del Congreso de la Unión conceder amnistía por los delitos cuyo conocimiento pertenezca a los tribunales de la Federación (artículo 73, fracción XXII).</p></details></li>
+          <li class="hito"><span class="hito-punto" aria-hidden="true"></span><details class="hito-d"><summary><span class="hito-fecha">10 de febrero de 1937</span><span class="hito-t">Ley de Amnistía de Lázaro Cárdenas</span></summary><p>En favor de militares que hubieran cometido el delito de rebelión, y de civiles por rebelión, sedición, asonada o motín de competencia federal. Buscaba olvidar delitos con motivación política y reivindicar socialmente a sus autores. Fue expedida mediante facultades extraordinarias conferidas por el Congreso para legislar en materia penal.</p></details></li>
+          <li class="hito"><span class="hito-punto" aria-hidden="true"></span><details class="hito-d"><summary><span class="hito-fecha">31 de diciembre de 1940</span><span class="hito-t">Ley de Amnistía de Manuel Ávila Camacho</span></summary><p>Para civiles responsables de rebelión, sedición, asonada o motín del orden federal, y militares responsables de rebelión o sedición. Su exposición de motivos aludía a «consumar la obra de pacificación espiritual del país» tras la contienda electoral; fue más acotada que la de 1937.</p></details></li>
+          <li class="hito"><span class="hito-punto" aria-hidden="true"></span><details class="hito-d"><summary><span class="hito-fecha">20 de mayo de 1976</span><span class="hito-t">Decreto de amnistía de Luis Echeverría</span></summary><p>Para personas contra las que se ejercitó acción penal por sedición e invitación a la rebelión, resistencia de particulares y delitos conexos, cometidos durante el conflicto estudiantil de 1968. Se enmarca en la política de distensión al final del sexenio, después de la represión de ese movimiento.</p></details></li>
+          <li class="hito"><span class="hito-punto" aria-hidden="true"></span><details class="hito-d"><summary><span class="hito-fecha">28 de septiembre de 1978</span><span class="hito-t">Ley de Amnistía de José López Portillo</span></summary><p>Para personas procesadas por sedición, invitación a la rebelión, conspiración u otros delitos con móviles políticos, siempre que no fueran contra la vida, la integridad corporal, terrorismo o secuestro. Formó parte de la Reforma Política orientada a ampliar la participación de fuerzas de oposición.</p></details></li>
+          <li class="hito"><span class="hito-punto" aria-hidden="true"></span><details class="hito-d"><summary><span class="hito-fecha">22 de enero de 1994</span><span class="hito-t">Ley de Amnistía de Carlos Salinas de Gortari</span></summary><p>Para personas relacionadas con los hechos de violencia ocurridos en varios municipios de Chiapas entre el 1 y el 20 de enero de 1994. Fue una respuesta inmediata al levantamiento del Ejército Zapatista de Liberación Nacional (EZLN); se buscó contener el conflicto y abrir un espacio para el diálogo.</p></details></li>
+          <li class="hito hito-actual"><span class="hito-punto" aria-hidden="true"></span><details class="hito-d"><summary><span class="hito-fecha">22 de abril de 2020</span><span class="hito-t">Ley de Amnistía vigente · Andrés Manuel López Obrador</span></summary><p>En favor de personas procesadas o sentenciadas por ciertos delitos —aborto, delitos contra la salud en contextos de pobreza o vulnerabilidad, robo simple sin violencia, entre otros— y de personas indígenas que no accedieron de manera plena a la jurisdicción del Estado, por hechos cometidos antes de su entrada en vigor y sin reincidencia. Se inscribe en el discurso de paz y seguridad 2018-2024 y busca corregir injusticias derivadas de la pobreza, la marginación y la exclusión social.</p></details></li>
+          <li class="hito hito-actual"><span class="hito-punto" aria-hidden="true"></span><details class="hito-d"><summary><span class="hito-fecha">2024</span><span class="hito-t">Reforma: amnistía directa</span></summary><p>Reforma a la Ley de Amnistía de 2020, publicada en el Diario Oficial de la Federación el 14 de junio de 2024, que adicionó el artículo 9º para facultar al titular del Poder Ejecutivo Federal a otorgar el beneficio de manera directa: amnistía directa para cualquier delito, a personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado mexicano.</p></details></li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="ped ped-ancho">
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><span class="ped-t"><span class="ped-n">5</span> Ejemplos internacionales</span></summary>
+      <div class="ped-body">
+        <p>En el ámbito interamericano, varias leyes de amnistía surgieron de procesos de justicia transicional tras dictaduras o guerras civiles, a diferencia de la Ley de Amnistía mexicana de 2020, orientada a la política criminal ordinaria y a personas en situación de vulnerabilidad.</p>
+        <div class="intl-grid">
+          <details class="ped-sub intl"><summary><span class="intl-pais">Chile</span><span class="intl-anio">1978</span></summary><p>El Decreto Ley 2191, publicado el 19 de abril de 1978 durante el régimen de Augusto Pinochet, amnistió delitos cometidos entre el 11 de septiembre de 1973 y el 10 de marzo de 1978. Funcionó como una autoamnistía que impidió investigar y sancionar crímenes de lesa humanidad; tras declararse su inconvencionalidad, desde 2006 el Poder Judicial se abstuvo de aplicarla en casos de víctimas de la dictadura.</p></details>
+          <details class="ped-sub intl"><summary><span class="intl-pais">Argentina</span><span class="intl-anio">1986-1987</span></summary><p>La Ley 23.492 de «Punto Final» (24 de diciembre de 1986) y la Ley 23.521 de «Obediencia Debida» (9 de junio de 1987), durante el gobierno de Raúl Alfonsín, limitaron el juzgamiento de responsables de desapariciones forzadas y otros delitos de la dictadura. El Congreso argentino las declaró insanablemente nulas el 2 de septiembre de 2003 (Ley 25.779), lo que permitió reabrir casos.</p></details>
+          <details class="ped-sub intl"><summary><span class="intl-pais">El Salvador</span><span class="intl-anio">1993</span></summary><p>Tras doce años de guerra civil y los Acuerdos de Paz de Chapultepec (1992), el Decreto Legislativo N.° 486, Ley de Amnistía General para la Consolidación de la Paz (20 de marzo de 1993), estableció un perdón absoluto. La Corte IDH, en el caso <em>Masacres de El Mozote</em> (2012), determinó que no pueden otorgarse amnistías que obstaculicen la investigación de crímenes de guerra y graves violaciones a derechos humanos; en 2016 la Sala de lo Constitucional declaró inconstitucionales sus artículos 1 y 4.</p></details>
+          <details class="ped-sub intl"><summary><span class="intl-pais">Colombia</span><span class="intl-anio">2016</span></summary><p>Tras el Acuerdo Final de Paz con las FARC-EP (24 de noviembre de 2016), la Ley 1820 del 30 de diciembre de 2016 concedió amnistía por delitos políticos y conexos, pero excluyó graves violaciones de derechos humanos, que corresponden a la Jurisdicción Especial para la Paz (JEP). La Corte Constitucional (Sentencia C-007 de 2018) condicionó las amnistías a aportar verdad plena ante la JEP y garantizar la no repetición.</p></details>
+        </div>
+      </div>
+    </details>
   </section>
 
   <!-- ===================== 1. SEGUIMIENTO FEDERAL ===================== -->
@@ -70,8 +180,12 @@
       <p class="muted small">Las cifras por sesión corresponden a la Tabla 1 del Informe Anual 2026. Para las sesiones 2ª a 7ª se conservan además las cifras en casos de la base de seguimiento 2022. Las actas y anexos de la 1ª a la 6ª sesión están alojados en este repositorio (carpeta <a href="https://github.com/josedejesusgc/justiciaconleydeamnistia/tree/main/actas" target="_blank" rel="noopener">/actas/</a>); las sesiones posteriores se irán subiendo conforme se hagan públicas.</p>
     </article>
 
-    <article class="card audit">
-      <h3>Auditoría de inconsistencias</h3>
+    <div class="plegar-bar" role="group" aria-label="Desplegar o contraer los bloques de este apartado">
+      <button type="button" class="btn btn-plegar" data-plegar="abrir">⊞ Desplegar todo</button>
+      <button type="button" class="btn btn-plegar" data-plegar="cerrar">⊟ Contraer todo</button>
+    </div>
+    <details class="card audit plegable" open>
+      <summary><h3>Auditoría de inconsistencias</h3></summary>
       <p class="muted">Diferencias detectadas al contrastar la base de seguimiento 2022, las notas al pie y el Informe Anual 2026. Se documentan tal como aparecen en las fuentes, sin corregirlas.</p>
       <div class="audit-grid">
         <div class="audit-item"><span class="badge warn">S02 · casos vs. personas</span><h4>Segunda Sesión Ordinaria: 181 vs. 184</h4><p>La base de seguimiento 2022 registra <strong>181</strong> improcedentes (casos/proyectos); el Informe 2026 registra <strong>184</strong>. La nota 2 del Informe explica que 181 proyectos corresponden a 184 personas, porque 3 solicitudes se incluyeron en un proyecto y 2 en otro.</p></div>
@@ -81,14 +195,15 @@
         <div class="audit-item"><span class="badge alert">Informe 2026 · interno</span><h4>Nota 1: 2,061 vs. 2,062</h4><p>El texto reporta <strong>2,062</strong> solicitudes determinadas, pero la nota 1 comienza “De estas (2,061)”. La misma nota indica que 14 solicitudes se sesionaron en varias sesiones (13 contadas dos veces y una tres veces).</p></div>
         <div class="audit-item"><span class="badge alert">Informe 2026 · interno</span><h4>Amnistía directa (art. 9): 98 vs. 132</h4><p>El apartado 4.2 reporta <strong>132</strong> solicitudes de amnistía directa recibidas entre el 30/08/2025 y el 31/08/2026, pero sólo desglosa 87 en análisis, 3 en integración y 8 desechadas (<strong>98</strong>). Quedan 34 sin estatus reportado.</p></div>
       </div>
-    </article>
+    </details>
 
     <article class="card">
       <h3>Estatus de las solicitudes de amnistía</h3>
       <div class="table-scroll"><table class="data" id="tabla-estatus"><thead><tr><th>Corte</th><th>Concepto</th><th class="num">Valor</th><th>Estatus del dato</th><th>Fuente</th><th>Observaciones</th></tr></thead><tbody></tbody></table></div>
     </article>
 
-    <article class="card">
+    <details class="card plegable" open>
+      <summary class="solo-plegado">Documentos de referencia: marco normativo, informes y solicitudes PNT</summary>
       <div class="subtabs" role="tablist" aria-label="Documentos de referencia">
         <button class="subtab active" data-sub="marco" role="tab" aria-selected="true">Marco normativo</button>
         <button class="subtab" data-sub="informes" role="tab" aria-selected="false">Informes</button>
@@ -97,7 +212,7 @@
       <div class="subpanel" id="sub-marco"><div class="table-scroll"><table class="data" id="tabla-marco"><thead><tr><th>No.</th><th>Norma</th><th>Tipo</th><th>Fecha DOF</th><th>Acceso</th><th>Observaciones</th></tr></thead><tbody></tbody></table></div></div>
       <div class="subpanel" id="sub-informes" hidden><div class="table-scroll"><table class="data" id="tabla-informes"><thead><tr><th>No.</th><th>Informe o colaboración</th><th>Año</th><th>Emisor</th><th>Acceso</th><th>Observaciones</th></tr></thead><tbody></tbody></table></div></div>
       <div class="subpanel" id="sub-pnt" hidden><div class="table-scroll"><table class="data" id="tabla-pnt"><thead><tr><th>Folio</th><th>Institución</th><th>Recepción</th><th>Fecha límite</th><th>Estatus</th><th>Descripción</th></tr></thead><tbody></tbody></table></div></div>
-    </article>
+    </details>
   </section>
 
   <!-- ===================== 2. CALIFICACIONES ===================== -->
@@ -107,22 +222,26 @@
       <p>152 personas: 125 calificadas de legal, 22 no calificadas de legal y 5 que quedaron sin materia.</p>
     </div>
 
-    <aside class="note">
-      <h3>Nota metodológica</h3>
+    <div class="plegar-bar" role="group" aria-label="Desplegar o contraer los bloques de este apartado">
+      <button type="button" class="btn btn-plegar" data-plegar="abrir">⊞ Desplegar todo</button>
+      <button type="button" class="btn btn-plegar" data-plegar="cerrar">⊟ Contraer todo</button>
+    </div>
+    <details class="note plegable" open>
+      <summary><h3>Nota metodológica</h3></summary>
       <p>Esta base se construyó a partir de información obtenida mediante una <strong>solicitud de transparencia</strong> y llega hasta la 3ª sesión de la Comisión de Amnistía. Es el <strong>ejemplo y estándar del máximo nivel de desagregación que se ha hecho público</strong>: sexo, población LGBT, adscripción indígena, entidad federativa, centro penitenciario, situación jurídica, sistema penal, supuesto de amnistía, situación de vulnerabilidad, <strong>narcótico y peso neto</strong>.</p>
       <p>En las actas públicas posteriores, SEGOB sólo permite desagregar una parte limitada de los casos procedentes. Por eso esta base sirve como referencia del nivel de desagregación que debería hacerse público en todas las sesiones.</p>
-    </aside>
+    </details>
 
 
-    <section class="cal-explica" aria-labelledby="cal-explica-titulo">
-      <h3 id="cal-explica-titulo">¿Qué es la calificación de amnistía?</h3>
+    <details class="cal-explica plegable" open>
+      <summary><h3 id="cal-explica-titulo">¿Qué es la calificación de amnistía?</h3></summary>
       <p>En términos del Artículo 3 y 7 de la Ley de Amnistía, los efectos de esta Ley se producirán a partir de que el juez federal competente resuelva o califique sobre el otorgamiento de la amnistía que determine la Comisión de Amnistía. Tratándose de personas sujetas a proceso, o indiciadas pero prófugas, el juez federal ordenará a la Fiscalía General de la República el desistimiento de la acción penal, y tratándose de personas con sentencia firme, se realizarán las actuaciones conducentes para, en su caso, ordenar su liberación.</p>
       <p>Al respecto, como ejercicio de rendición de cuentas, transparencia proactiva y de acceso a la información se muestran los siguientes conceptos y datos desagregados, los cuales fueron creados a raíz del proyecto de investigación: <em>La amnistía como proceso de pacificación. Análisis de su implementación en el ámbito federal y propuestas para el fortalecimiento y mejora institucional</em>, que se encuentra realizando José de Jesús González Cruz.</p>
 
-    </section>
+    </details>
 
-    <section class="contraste" id="contraste-desagregacion" aria-labelledby="contraste-titulo">
-      <h3 id="contraste-titulo">Contraste de desagregación de datos (¿por qué importa desagregar?)</h3>
+    <details class="contraste plegable" id="contraste-desagregacion" open>
+      <summary><h3 id="contraste-titulo">Contraste de desagregación de datos (¿por qué importa desagregar?)</h3></summary>
       <p>Para entender las cifras de amnistía hay que distinguir <strong>dos etapas distintas</strong>, porque lo que aprueba la Comisión de Amnistía <u>no es lo mismo</u> que lo que después califica el juzgado:</p>
       <div class="etapas">
         <article class="etapa etapa-admin">
@@ -183,7 +302,7 @@
         </table>
       </div>
       <p class="small muted">Cifras tomadas de cada informe tal como se publican (Tabla 4 «Estado de las calificaciones por sesión» en 2022–2026; apartado 2 «Calificación de amnistía por parte del Poder Judicial de la Federación» en 2021, que usa las expresiones «en sentido positivo» y «en sentido no procedente» y no reporta sin materia). El informe 2022 señala además 42 determinaciones procedentes en proceso de envío a la autoridad judicial.</p>
-    </section>
+    </details>
 
     <section class="cal-explica cal-categorias" id="cal-categorias" aria-label="Resultados de la calificación de amnistía">
       <div class="cal-cat-bar" role="group" aria-label="Filtrar por resultado de la calificación">
@@ -213,7 +332,7 @@
 
     <article class="card">
       <h3>Mapa interactivo por entidad federativa</h3>
-      <p class="muted">Haz clic en un estado para ver su resumen por sexo y calificación. Al mismo tiempo, la tabla de abajo se filtra como en Excel para mostrar sólo los registros de ese estado.</p>
+      <p class="muted">Haz clic en un estado para ver su resumen por sexo y calificación. Al mismo tiempo, la tabla de abajo se filtra como en Excel para mostrar sólo los registros de ese estado. El mapa se combina con los filtros de categoría, sexo, grupo indígena y narcótico.</p>
       <div class="map-layout">
         <div class="map-wrap">
           <svg id="mapa-cal" class="mapa" viewBox="0 0 960 600" role="group" aria-label="Mapa de México por entidad federativa"></svg>
@@ -226,17 +345,6 @@
       <p class="small muted" id="nota-guatemala"></p>
     </article>
 
-    <div class="grid-2" id="cal-graficas">
-      <p class="vista-actual" id="cal-vista-actual" aria-live="polite">Vista actual: Todos los registros (152 personas)</p>
-      <article class="card"><h3>Sexo por categoría de calificación</h3><div class="chart-box sm"><canvas id="chart-sexo" role="img" aria-label="Sexo por categoría"></canvas></div>
-        <table class="mini-tabla" id="tabla-sexo-cat"><thead><tr><th>Categoría</th><th class="num">Hombres</th><th class="num">Mujeres</th><th class="num">Total</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
-        <h4 class="mini-titulo">Sexo por adscripción o grupo indígena</h4>
-        <table class="mini-tabla" id="tabla-sexo-indigena"><thead><tr><th>Grupo / adscripción indígena</th><th class="num">Hombres</th><th class="num">Mujeres</th><th class="num">Total</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
-        <p class="small muted">«No aplica»: la persona no tiene adscripción indígena registrada en la base.</p></article>
-      <article class="card"><h3>Distribución por narcótico</h3><div class="chart-box sm"><canvas id="chart-narcotico" role="img" aria-label="Distribución por narcótico"></canvas></div>
-        <table class="mini-tabla" id="tabla-narcoticos"><thead><tr><th>Narcótico</th><th class="num">Personas</th><th class="num">Peso total (g)</th><th class="num">Peso total (kg / g)</th><th class="num">%</th></tr></thead><tbody></tbody><tfoot></tfoot></table></article>
-    </div>
-
     <article class="card">
       <div class="table-head">
         <h3>Registros desagregados <span class="muted" id="cal-contexto"></span></h3>
@@ -248,8 +356,9 @@
         <label class="ctrl"><span>Calificación</span><select id="cal-categoria"><option value="">Todas</option><option value="calificada_de_legal">De legal</option><option value="no_calificada_de_legal">No de legal</option><option value="sin_materia">Sin materia</option></select></label>
         <label class="ctrl"><span>Narcótico</span><select id="cal-narcotico"><option value="">Todos</option></select></label>
         <label class="ctrl"><span>Sexo</span><select id="cal-sexo"><option value="">Todos</option><option>Hombre</option><option>Mujer</option></select></label>
+        <label class="ctrl"><span>Grupo indígena</span><select id="cal-indigena"><option value="">Todos</option></select></label>
         <div class="ctrl-buttons">
-          <button class="btn" id="cal-todos" type="button">Ver todos (152)</button>
+          <button class="btn" id="cal-todos" type="button">Limpiar filtros · Ver todos (152)</button>
           <button class="btn btn-ghost" id="cal-guatemala" type="button">Fuera de catálogo: GUATEMALA (CAL-119)</button>
           <button class="btn btn-primary" id="cal-descargar" type="button">Descargar vista filtrada (CSV)</button>
         </div>
@@ -265,6 +374,34 @@
       </div>
     </article>
 
+    <div class="grid-2" id="cal-graficas">
+      <p class="vista-actual" id="cal-vista-actual" aria-live="polite">Vista actual: Todos los registros (152 personas)</p>
+      <p class="small muted filtro-ayuda">Haz clic en una barra o en una fila de estas tablas para filtrar por sexo, grupo indígena o narcótico. Los filtros se combinan entre sí y con la categoría y la entidad; vuelve a hacer clic para quitarlos.</p>
+      <article class="card"><h3>Sexo por categoría de calificación</h3><div class="chart-box sm"><canvas id="chart-sexo" role="img" aria-label="Sexo por categoría"></canvas></div>
+        <table class="mini-tabla filtrable" id="tabla-sexo-cat"><thead><tr><th>Categoría</th><th class="num">Hombres</th><th class="num">Mujeres</th><th class="num">Total</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+        <h4 class="mini-titulo">Sexo por adscripción o grupo indígena</h4>
+        <table class="mini-tabla filtrable" id="tabla-sexo-indigena"><thead><tr><th>Grupo / adscripción indígena</th><th class="num">Hombres</th><th class="num">Mujeres</th><th class="num">Total</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+        <p class="small muted">«No aplica»: la persona no tiene adscripción indígena registrada en la base.</p></article>
+      <article class="card"><h3>Distribución por narcótico</h3><div class="chart-box sm"><canvas id="chart-narcotico" role="img" aria-label="Distribución por narcótico"></canvas></div>
+        <table class="mini-tabla filtrable" id="tabla-narcoticos"><thead><tr><th>Narcótico</th><th class="num">Personas</th><th class="num">Peso total (g)</th><th class="num">Peso total (kg / g)</th><th class="num">%</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+        <details class="acotacion" id="acotacion-no-aplica">
+          <summary><span class="acot-ico" aria-hidden="true">ⓘ</span> ¿Por qué aparece «No aplica» en narcótico?</summary>
+          <div class="acot-body">
+            <p>En la base de 152 personas, <strong>5 registros</strong> tienen «NO APLICA» tanto en la columna <em>Narcótico</em> como en <em>Peso neto</em>: <strong>CAL-079, CAL-080 y CAL-081</strong> (la fila 87 del Excel original, que registraba 3 personas y se desagregó en 3 registros), <strong>CAL-143</strong> y <strong>CAL-144</strong>. En los cinco casos el supuesto de amnistía <strong>no es un delito contra la salud</strong>, por lo que no hay narcótico ni peso que registrar:</p>
+            <ul>
+              <li>CAL-079, CAL-080, CAL-081 y CAL-144: <em>Art. 1, fracción V, robo simple</em> (4 registros).</li>
+              <li>CAL-143: <em>Art. 1, fracción IV, cualquier delito (tráfico de personas) · personas indígenas</em> (1 registro).</li>
+            </ul>
+            <p>Por tanto, «No aplica» <strong>no se debe a las pastillas</strong>. Los casos con pastillas o tabletas son distintos y conservan su narcótico:</p>
+            <ul>
+              <li><strong>3 registros</strong> expresan la cantidad sólo en pastillas o tabletas, sin equivalencia en peso: CAL-075 («PASTILLAS DE DIACEPAM Y FENPROPOREX», 60 pastillas), CAL-089 (fentanilo, 6,843 tabletas) y CAL-090 (fentanilo, 2,489 tabletas). En ellos el peso en gramos queda vacío (—), porque no puede convertirse sin inventar un dato.</li>
+              <li><strong>3 registros</strong> sí combinan tabletas con peso y se cuantifican: CAL-094 (fentanilo, «221 gr. 400 mg. (2008 TABLETAS)», 221.4 g), CAL-101 (fentanilo, «3 kg. 770 gr. (24648 TABLETAS)», 3,770 g) y CAL-120 (clonazepam, 14 tabletas de 2 mg c/u, junto con cocaína y metanfetamina).</li>
+            </ul>
+            <p>Además, <strong>7 registros</strong> de delitos contra la salud tienen peso «SIN DATO» (CAL-042, CAL-045, CAL-071, CAL-083, CAL-107, CAL-141 y CAL-149), también con el peso en gramos vacío. En total, 15 registros no suman peso; por eso el total indica cuántos registros tienen peso cuantificado.</p>
+          </div>
+        </details>
+      </article>
+    </div>
   </section>
 
   <!-- ===================== 3. SILALERM ===================== -->
@@ -275,9 +412,13 @@
     </div>
 
     <div class="kpis" id="kpis-sil"></div>
+    <div class="plegar-bar" role="group" aria-label="Desplegar o contraer los bloques de este apartado">
+      <button type="button" class="btn btn-plegar" data-plegar="abrir">⊞ Desplegar todo</button>
+      <button type="button" class="btn btn-plegar" data-plegar="cerrar">⊟ Contraer todo</button>
+    </div>
 
-    <article class="card">
-      <h3>Mapa del avance legislativo local (2026)</h3>
+    <details class="card plegable" open>
+      <summary><h3>Mapa del avance legislativo local (2026)</h3></summary>
       <p class="muted">Haz clic en un estado para filtrar la tabla de las 32 entidades.</p>
       <div class="map-layout">
         <div class="map-wrap">
@@ -286,7 +427,7 @@
         </div>
         <div class="state-dialog" id="dialogo-sil" aria-live="polite"><p class="muted">Selecciona un estado en el mapa.</p></div>
       </div>
-    </article>
+    </details>
 
     <article class="card">
       <div class="table-head">
@@ -316,6 +457,10 @@
       <h2>Blog · Artículos de opinión</h2>
       <p>Textos de análisis sobre la aplicación de la Ley de Amnistía y la transparencia de sus datos. Más artículos en el perfil de <a href="https://forojuridico.mx/author/jose-de-jesus-gonzalez-cruz/" target="_blank" rel="noopener">José de Jesús González Cruz en Foro Jurídico</a>.</p>
     </div>
+    <div class="plegar-bar" role="group" aria-label="Desplegar o contraer los bloques de este apartado">
+      <button type="button" class="btn btn-plegar" data-plegar="abrir">⊞ Desplegar todo</button>
+      <button type="button" class="btn btn-plegar" data-plegar="cerrar">⊟ Contraer todo</button>
+    </div>
     <div id="blog-lista" class="blog-list"></div>
 
     <div class="section-head" id="descargas">
@@ -324,6 +469,87 @@
     </div>
     <div class="downloads" id="lista-descargas"></div>
   </section>
+  <!-- ===================== ACERCA DEL SITIO ===================== -->
+  <section id="acerca" class="panel" role="tabpanel" aria-labelledby="tab-acerca" hidden>
+    <div class="section-head">
+      <h2>Acerca del sitio · Proyecto «Justicia con Ley de Amnistía»</h2>
+      <p>Origen, objetivos, alcance y fundamento de esta plataforma, según la propuesta documentada por su autor.</p>
+    </div>
+    <p class="fuente-nota small">Fuente: González Cruz, José de Jesús, <em>La amnistía como proceso de pacificación. Análisis de su implementación en el ámbito federal y propuestas para el fortalecimiento y mejora institucional</em>, memoria de trabajo profesional, FES Acatlán, UNAM, 2026, capítulo VIII, «Propuestas de seguimiento para fortalecimiento institucional», apartado 8.1, «Modelo de Proyecto “Justicia con Ley de Amnistía”».</p>
+
+    <div class="acerca-hero">
+      <div>
+        <p class="eyebrow">Proyecto de fortalecimiento y mejora institucional</p>
+        <h3>Justicia con Ley de Amnistía</h3>
+        <p>Plataforma tecnológica que brinda seguimiento a la implementación de la Ley de Amnistía y a sus resultados. Fomenta e impulsa prácticas de transparencia y rendición de cuentas de las autoridades responsables.</p>
+      </div>
+      <div class="acerca-dato"><span class="acerca-dato-n">13 de julio de 2022</span><span>Fecha de puesta en marcha de la plataforma para el público en general.</span></div>
+    </div>
+
+    <div class="plegar-bar" role="group" aria-label="Desplegar o contraer este apartado">
+      <button type="button" class="btn btn-plegar" data-plegar="abrir">⊞ Desplegar todo</button>
+      <button type="button" class="btn btn-plegar" data-plegar="cerrar">⊟ Contraer todo</button>
+    </div>
+
+    <div class="ped-grid">
+      <details class="ped" open>
+        <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="ped-t">Objetivos, finalidad, misión y visión</span></summary>
+        <div class="ped-body">
+          <ul class="ped-lista">
+            <li><strong>Objetivo general:</strong> identificar y transparentar los procesos que involucran la implementación de la Ley de Amnistía.</li>
+            <li><strong>Finalidad:</strong> fortalecer la actividad pública de las autoridades responsables de instrumentar la Ley de Amnistía a través de procesos de transparencia y de trabajo colaborativo.</li>
+            <li><strong>Visión:</strong> constituirse como un canal para la generación y promoción de contenido que sirva para el seguimiento de la consolidación e instrumentación de la Ley de Amnistía y de las amnistías locales.</li>
+            <li><strong>Misión:</strong> lograr el acceso pleno y la disponibilidad de la información en materia de amnistía.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="ped" open>
+        <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span><span class="ped-t">Problemática que atiende</span></summary>
+        <div class="ped-body">
+          <ul class="ped-lista">
+            <li><strong>Disponibilidad de la información:</strong> no existía una plataforma oficial que permitiera localizar información sistematizada y de calidad sobre la implementación de la Ley de Amnistía.</li>
+            <li><strong>Rendición de cuentas:</strong> para obtener información específica y actualizada, las personas interesadas deben presentar solicitudes de acceso a la información y, en ocasiones, acudir a un recurso de revisión ante el órgano garante cuando la respuesta no es congruente o exhaustiva.</li>
+            <li><strong>Mejora de servicios públicos y atención ciudadana:</strong> dar seguimiento a las legislaturas locales que impulsan leyes de amnistía y acercar la información a quienes requieran solicitar el beneficio.</li>
+            <li><strong>Generación de conocimiento:</strong> responder qué resultados ha tenido la Ley de Amnistía, a quiénes beneficia, si se reconocen plenamente los factores de vulnerabilidad y cuántas personas están por recibir el beneficio.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="ped">
+        <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><span class="ped-t">Alcance y ejes temáticos</span></summary>
+        <div class="ped-body">
+          <p>La plataforma identifica los procesos de implementación de la Ley de Amnistía, las calificaciones de amnistía y el seguimiento de las leyes de amnistía locales, así como las variables que se desprenden del marco normativo vinculante.</p>
+          <p>Da acceso a un repositorio de consulta directa de información obtenida mediante solicitudes de información y permite descargar bases de datos abiertos para manipularlas y generar conocimiento. También busca fomentar el trabajo colaborativo con instituciones o con cualquier persona interesada.</p>
+          <div class="ejes"><span class="chip">Transparencia proactiva</span><span class="chip">Acceso a la información</span><span class="chip">Mejora al servicio público</span><span class="chip">Rendición de cuentas</span><span class="chip">Apertura gubernamental</span><span class="chip">Datos abiertos</span></div>
+          <ul class="ped-lista">
+            <li><strong>Transparencia proactiva:</strong> identificar, generar y publicar información adicional en materia de amnistía.</li>
+            <li><strong>Acceso a la información:</strong> tiene como base el ejercicio de solicitudes de acceso a la información con los sujetos obligados.</li>
+            <li><strong>Mejora al servicio público:</strong> impulsar que los sujetos obligados adopten herramientas tecnológicas para transparentar su actividad.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="ped">
+        <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg></span><span class="ped-t">Fundamento: transparencia y rendición de cuentas</span></summary>
+        <div class="ped-body">
+          <ul class="ped-lista">
+            <li>Sistematización y consulta de datos «al alcance de un solo click» en repositorios sobre la implementación de la Ley de Amnistía.</li>
+            <li>Fuentes con soporte en solicitudes de acceso a la información y en repositorios de recursos de revisión sometidos al entonces Instituto Nacional de Transparencia, Acceso a la Información y Protección de Datos Personales.</li>
+            <li>Mapas interactivos relacionados con bases de datos, para comprender de manera amigable los avances de la Ley de Amnistía y de las leyes locales.</li>
+            <li>Exportación de datos en formatos abiertos, para que las personas usuarias los manipulen y analicen.</li>
+          </ul>
+          <p class="small muted">Con solicitudes de acceso a la información y un presupuesto austero, se demostró que se puede sistematizar y publicar datos de amnistía desagregados en un micrositio web.</p>
+        </div>
+      </details>
+    </div>
+
+    <details class="ped ped-ancho certamen" open>
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-2 7 5.5-3 5.5 3-2-7"/></svg></span><span class="ped-t">Participación en el Certamen de Innovación en Transparencia 2022</span></summary>
+      <div class="ped-body">
+        <p>El proyecto <strong>se expuso en un certamen de transparencia</strong>: el <strong>Certamen de Innovación en Transparencia 2022</strong>, espacio en el que entidades gubernamentales, educativas y organizaciones de la sociedad civil presentan proyectos que acercan la información pública a la ciudadanía.</p>
+        <p>El certamen fue organizado por la Comisión del INAI, representada por la Dra. Norma Julieta del Río Venegas, Coordinadora de la Comisión Permanente de Vinculación y Promoción del Derecho, que otorgó un reconocimiento por la participación. La intervención del autor en la sesión de exposición de proyectos puede consultarse en <a href="https://www.youtube.com/live/Mue_DjFSxEg?si=DKWDelRkcDoso4oZ&amp;t=2990" target="_blank" rel="noopener">YouTube (a partir del minuto 49:40)</a>.</p>
+      </div>
+    </details>
+  </section>
+
 </main>
 
 <footer class="footer">
