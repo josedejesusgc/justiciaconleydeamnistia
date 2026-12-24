@@ -1295,7 +1295,21 @@ function renderPnt() {
     window.addEventListener("resize", alDesplazar, { passive: true });
     if (subir) {
       subir.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: reducido ? "auto" : "smooth" });
+        const panelCal = document.getElementById("calificaciones");
+        const calCats = document.getElementById("cal-categorias");
+        const behavior = reducido ? "auto" : "smooth";
+        if (panelCal && !panelCal.hidden && calCats) {
+          const offset = (barra ? barra.offsetHeight : 0) + 14;
+          const destino = Math.max(0, Math.round(calCats.getBoundingClientRect().top + window.scrollY - offset));
+          const yActual = window.scrollY || document.documentElement.scrollTop || 0;
+          if (yActual > destino + 24) {
+            window.scrollTo({ top: destino, behavior });
+            const primerBtn = calCats.querySelector(".cal-cat-btn");
+            if (primerBtn) primerBtn.focus({ preventScroll: true });
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, behavior });
         const activa = document.querySelector('.tab[aria-selected="true"]');
         if (activa) activa.focus({ preventScroll: true });
       });
