@@ -28,8 +28,8 @@ Acatlán, Universidad Nacional Autónoma de México].
 
 4. NOTA SOBRE DOCUMENTOS PÚBLICOS OFICIALES
 -------------------------------------------
-La licencia CC BY 4.0 cubre la sistematización, limpieza, estructura de variables,
-textos originales y visualizaciones elaborados por el autor. Los documentos oficiales
+La licencia CC BY 4.0 cubre la sistematización, metodología, limpieza, estructura de
+variables, textos originales y visualizaciones creados por el autor. Los documentos oficiales
 anexos (leyes, actas, minutas, informes anuales, respuestas vía PNT y resoluciones
 del INAI) son información pública oficial emitida por las autoridades responsables en
 los Estados Unidos Mexicanos. Ninguna base contiene datos confidenciales, reservados
