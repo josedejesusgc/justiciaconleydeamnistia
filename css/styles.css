@@ -511,3 +511,126 @@ dialog .eyebrow, .modal h3, dialog h3{
 }
 main table th, main table td{text-align:left}
 main table td.num, main table th.num, main .num{text-align:right}
+
+/* =====================================================================
+   Mejoras visuales: sombras de cristal violeta, acentos en indicadores,
+   auditoría agrupada, encabezado y cabeceras fijas, transición de
+   pestañas y botón «Subir».
+   ===================================================================== */
+
+/* 1. Sombras en capas con tinte violeta y brillo interior (se conserva el cristal translúcido) */
+:root{
+  --sombra-cristal:0 4px 18px rgba(74,29,114,.08), 0 1px 3px rgba(42,16,68,.05), inset 0 1px 0 rgba(255,255,255,.65);
+  --sombra-cristal-alta:0 10px 28px rgba(74,29,114,.16), 0 2px 6px rgba(42,16,68,.07), inset 0 1px 0 rgba(255,255,255,.75);
+}
+.card,.kpi,details.ped,details.ped-sub,.audit-item,.state-dialog,.dl-group,.post,.note,.cal-explica,.contraste{
+  box-shadow:var(--sombra-cristal);
+}
+.modal{box-shadow:0 24px 64px rgba(42,16,68,.38), 0 4px 14px rgba(74,29,114,.18), inset 0 1px 0 rgba(255,255,255,.75)}
+dialog.dialogo-cristal{box-shadow:0 24px 64px rgba(42,16,68,.40), 0 4px 14px rgba(74,29,114,.18), inset 0 1px 0 rgba(255,255,255,.8)}
+details.ped,details.hito-d,.audit-item{transition:box-shadow .18s ease,border-color .18s ease}
+details.ped:hover,.audit-item:hover{box-shadow:var(--sombra-cristal-alta)}
+
+/* 2. Acento superior semántico y elevación suave en los indicadores */
+.kpi{
+  position:relative;overflow:hidden;
+  border-top:3px solid #6d28b5;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.kpi.kpi-ok{border-top-color:#1e8449}
+.kpi.kpi-alerta{border-top-color:#c0392b}
+.kpi.kpi-neutro{border-top-color:#6b7280}
+.kpi.alt{border-top-color:#b8a3c9}
+.kpi:hover{transform:translateY(-2px);box-shadow:var(--sombra-cristal-alta)}
+
+/* 3. Auditoría agrupada en tres bloques temáticos */
+.audit-grupos{display:grid;gap:18px;margin-top:6px}
+.audit-grupo{margin:0}
+.audit-grupo-t{
+  display:flex;align-items:center;gap:10px;margin:0 0 10px;
+  font-family:var(--sans);font-size:.98rem;font-weight:700;letter-spacing:.01em;color:var(--p1);
+  padding-bottom:7px;border-bottom:1px solid rgba(123,44,191,.20);
+}
+.audit-grupo-n{
+  display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:999px;
+  background:linear-gradient(135deg,var(--morado-profundo,#470085),var(--p2));color:#fff;
+  font:700 .8rem var(--sans);box-shadow:0 2px 6px rgba(74,29,114,.22);
+}
+.audit-grupo .audit-grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.audit-grupo .audit-item{height:100%}
+@media (max-width:420px){.audit-grupo .audit-grid{grid-template-columns:1fr}}
+
+/* 4a. Encabezado superior fijo (logotipo + pestañas), compacto al desplazar */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  backdrop-filter:blur(12px) saturate(1.15);-webkit-backdrop-filter:blur(12px) saturate(1.15);
+  box-shadow:0 6px 20px rgba(42,16,68,.22), 0 1px 0 rgba(255,255,255,.10) inset;
+  transition:box-shadow .2s ease;
+}
+.tabs{position:static;background:linear-gradient(90deg,rgba(30,0,60,.46),rgba(48,0,92,.40))}
+.topbar .topbar-in,.topbar .brand img,.topbar .brand-sub,.topbar .tab{transition:padding .2s ease,height .2s ease,font-size .2s ease}
+.topbar.compacta .topbar-in{padding-top:6px;padding-bottom:6px}
+.topbar.compacta .brand img{height:42px}
+.topbar.compacta .tab{padding-top:8px;padding-bottom:8px}
+@media (max-width:760px){
+  .topbar .topbar-in{padding-top:8px;padding-bottom:8px;gap:10px}
+  .topbar .brand img{height:42px}
+  .topbar .brand-sub{display:none}
+  .topbar .tab{padding:9px 12px}
+  .topbar.compacta .brand img{height:34px}
+  .topbar.compacta .topbar-in{padding-top:5px;padding-bottom:5px}
+  .topbar.compacta .tab{padding-top:7px;padding-bottom:7px}
+}
+
+/* 4b. Cabeceras fijas dentro de las tablas desplazables y rayado lila sutil */
+.table-scroll{max-height:min(72vh,760px)}
+.table-scroll thead th,
+table.data thead th{
+  position:sticky;top:0;z-index:3;
+  background:#f1e7fa;
+  color:#3a0d5e;
+  box-shadow:inset 0 -2px 0 rgba(109,40,181,.38), 0 1px 0 rgba(109,40,181,.10);
+}
+table.data.comparativa thead th.cmp-amnistia{background:#e6d3f4;color:#3a0d5e}
+table.data tbody tr:nth-child(even),
+table.data tbody tr:nth-child(even) td{background-color:rgba(118,46,179,.03)}
+table.data tbody tr:hover td,
+table.data tbody tr:hover{background-color:rgba(118,46,179,.08)}
+.mini-tabla thead th{position:sticky;top:0;background:#f1e7fa;z-index:2}
+
+/* 5a. Transición suave al cambiar de pestaña */
+@keyframes tabIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel:not([hidden]){animation:tabIn .18s ease-out both}
+
+/* 5b. Botón flotante «Subir» */
+.btn-subir{
+  position:fixed;right:18px;bottom:18px;z-index:45;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:9px 14px 9px 12px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(71,0,133,.78);color:#fff;
+  font:600 .86rem var(--sans);cursor:pointer;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 8px 22px rgba(42,16,68,.28), inset 0 1px 0 rgba(255,255,255,.22);
+  opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s,background .18s ease;
+}
+.btn-subir.visible{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .2s ease,transform .2s ease,background .18s ease}
+.btn-subir:hover{background:rgba(91,10,153,.90)}
+.btn-subir:focus-visible{outline:3px solid var(--p3);outline-offset:2px}
+.btn-subir-ico{font-size:1.05rem;line-height:1}
+@media (max-width:600px){.btn-subir{right:12px;bottom:12px;padding:9px 12px}}
+
+@media (prefers-reduced-motion:reduce){
+  .panel:not([hidden]){animation:none}
+  .kpi,.btn-subir,.topbar .topbar-in,.topbar .brand img,.topbar .tab{transition:none}
+  .kpi:hover{transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* Pestañas del encabezado fijo: más compactas para caber en una sola fila en escritorio amplio */
+@media (min-width:1180px){
+  .tabs-in{gap:2px;flex-wrap:nowrap}
+  .tab{padding-left:9px;padding-right:9px;font-size:.88rem}
+  .tab-n{margin-right:5px}
+}
