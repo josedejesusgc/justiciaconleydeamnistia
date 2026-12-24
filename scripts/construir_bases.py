@@ -289,6 +289,15 @@ def build_informes():
                          institucion_emisora="Secretaría de Gobernación" if "Secretaría de Gobernación" in nom else "",
                          url_externa="" if drive else url, archivo_github="",
                          observaciones=("El enlace original apunta a Google Drive; pendiente alojar los archivos en GitHub." if drive else "")))
+    # Informes anuales alojados en documentos/ (copias enviadas por José, dic. 2026). El de 2021 es la fila 1 de la base.
+    for r in rows:
+        if r["anio"] == "2021" and r["denominacion"].startswith("Informe anual sobre solicitudes"):
+            r["archivo_github"] = "documentos/informe_anual_amnistia_2021.pdf"
+    for anio in ("2022", "2023", "2024", "2025"):
+        rows.append(dict(no=len(rows) + 1,
+                         denominacion=f"Informe Anual {anio} sobre solicitudes de amnistía pendientes y resueltas, así como de los supuestos por los cuales se han concedido, dirigido al Congreso de la Unión",
+                         anio=anio, institucion_emisora="Comisión de Amnistía / Secretaría Técnica, Secretaría de Gobernación",
+                         url_externa="", archivo_github=f"documentos/informe_anual_amnistia_{anio}.pdf", observaciones=""))
     rows.append(dict(no=len(rows) + 1,
                      denominacion="Informe Anual 2026 sobre solicitudes de amnistía pendientes y resueltas, así como de los supuestos por los cuales se han concedido, dirigido al Congreso de la Unión",
                      anio="2026", institucion_emisora="Comisión de Amnistía / Secretaría Técnica, Secretaría de Gobernación (oficio STCA/722/2026, 01/09/2026)",

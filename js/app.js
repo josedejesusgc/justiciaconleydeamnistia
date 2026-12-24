@@ -240,6 +240,7 @@ function renderTablaCal() {
   $("#cal-filtros-activos").innerHTML = chips.map((c) => '<span class="chip">' + esc(c) + "</span>").join("");
   $("#cal-contexto").textContent = F.cve ? "· " + titulo(nombreEnt(F.cve)) : "";
   colorearMapa($("#mapa-cal"), colorCal, F.cve);
+  actualizarGraficasCal();
 }
 let maxCal = 1;
 function conteoCalMapa(cve) {
@@ -353,19 +354,57 @@ function initCalificaciones() {
   sincronizarCategoria();
   renderDialogoCal(""); renderTablaCal();
 
-  if (window.Chart) {
-    const cats = ["calificada_de_legal", "no_calificada_de_legal", "sin_materia"];
-    new Chart($("#chart-sexo"), { type: "bar",
-      data: { labels: cats.map((c) => CAT[c]), datasets: [
-        { label: "Hombres", data: cats.map((c) => C.filter((r) => r.categoria_calificacion === c && r.sexo === "Hombre").length), backgroundColor: "#55007a" },
-        { label: "Mujeres", data: cats.map((c) => C.filter((r) => r.categoria_calificacion === c && r.sexo === "Mujer").length), backgroundColor: "#c8a2e0" }] },
+  actualizarGraficasCal();
+}
+
+
+/* Gráficas y tablas compactas de Sexo y Narcóticos, reactivas al subconjunto filtrado */
+let chartSexo = null, chartNarc = null;
+const CATS_G = ["calificada_de_legal", "no_calificada_de_legal", "sin_materia"];
+function etiquetaVistaCal(n) {
+  const p = [];
+  if (F.cat) p.push({ calificada_de_legal: "Calificadas de legal", no_calificada_de_legal: "No calificadas de legal", sin_materia: "Sin materia" }[F.cat]);
+  if (F.cve) p.push(titulo(nombreEnt(F.cve)));
+  if (F.ids) p.push("GUATEMALA (CAL-119)");
+  if (F.sexo) p.push(F.sexo === "Hombre" ? "Hombres" : "Mujeres");
+  if (F.narc) p.push("Narcótico: " + F.narc);
+  if (F.q) p.push("Búsqueda: “" + F.q + "”");
+  return "Vista actual: " + (p.length ? p.join(" · ") : "Todos los registros") + " (" + n + (n === 1 ? " persona" : " personas") + ")";
+}
+function actualizarGraficasCal() {
+  const rs = calFiltradas();
+  const va = $("#cal-vista-actual"); if (va) va.textContent = etiquetaVistaCal(rs.length);
+  const sexo = CATS_G.map((c) => { const x = rs.filter((r) => r.categoria_calificacion === c); const h = x.filter((r) => r.sexo === "Hombre").length, m = x.filter((r) => r.sexo === "Mujer").length; return { c, h, m, t: x.length }; });
+  const tb = $("#tabla-sexo-cat");
+  if (tb) {
+    tb.querySelector("tbody").innerHTML = sexo.map((s) => "<tr><td><span class=\"tag " + s.c + "\">" + CAT[s.c] + "</span></td><td class=\"num\">" + s.h + "</td><td class=\"num\">" + s.m + "</td><td class=\"num\">" + s.t + "</td></tr>").join("");
+    tb.querySelector("tfoot").innerHTML = "<tr><td>Total</td><td class=\"num\">" + sexo.reduce((a, s) => a + s.h, 0) + "</td><td class=\"num\">" + sexo.reduce((a, s) => a + s.m, 0) + "</td><td class=\"num\">" + rs.length + "</td></tr>";
+  }
+  const nc = {};
+  rs.forEach((r) => { const k = r.narcotico_categoria || "Sin dato"; nc[k] = (nc[k] || 0) + 1; });
+  const ord = Object.entries(nc).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "es"));
+  const tn = $("#tabla-narcoticos");
+  if (tn) {
+    tn.querySelector("tbody").innerHTML = ord.map(([k, v]) => "<tr><td>" + esc(k) + "</td><td class=\"num\">" + v + "</td><td class=\"num\">" + (rs.length ? (100 * v / rs.length).toFixed(1) : "0.0") + "%</td></tr>").join("") || '<tr><td colspan="3" class="muted">Sin registros con estos filtros.</td></tr>';
+    tn.querySelector("tfoot").innerHTML = "<tr><td>Total</td><td class=\"num\">" + rs.length + "</td><td class=\"num\">" + (rs.length ? "100.0%" : "—") + "</td></tr>";
+  }
+  if (!window.Chart) return;
+  if (!chartSexo) {
+    chartSexo = new Chart($("#chart-sexo"), { type: "bar",
+      data: { labels: CATS_G.map((c) => CAT[c]), datasets: [
+        { label: "Hombres", data: sexo.map((s) => s.h), backgroundColor: "#55007a" },
+        { label: "Mujeres", data: sexo.map((s) => s.m), backgroundColor: "#c8a2e0" }] },
       options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
-    const nc = {};
-    C.forEach((r) => { nc[r.narcotico_categoria] = (nc[r.narcotico_categoria] || 0) + 1; });
-    const ord = Object.entries(nc).sort((a, b) => b[1] - a[1]);
-    new Chart($("#chart-narcotico"), { type: "bar",
+    chartNarc = new Chart($("#chart-narcotico"), { type: "bar",
       data: { labels: ord.map((x) => x[0]), datasets: [{ label: "Personas", data: ord.map((x) => x[1]), backgroundColor: "#7b2cbf" }] },
       options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } } });
+  } else {
+    chartSexo.data.datasets[0].data = sexo.map((s) => s.h);
+    chartSexo.data.datasets[1].data = sexo.map((s) => s.m);
+    chartSexo.update();
+    chartNarc.data.labels = ord.map((x) => x[0]);
+    chartNarc.data.datasets[0].data = ord.map((x) => x[1]);
+    chartNarc.update();
   }
 }
 
@@ -455,7 +494,8 @@ function initBlog() {
       ["datos/json/blog_posts.json", "blog_posts.json", "JSON"],
       ["datos/json/mexico_estados.geojson", "Mapa de México (GeoJSON, claves INEGI)", "GEOJSON"]]],
     ["Documentos, actas y scripts", [
-      ["documentos/informe_anual_amnistia_2026.pdf", "Informe Anual 2026 de la Comisión de Amnistía", "PDF"],
+      ...[2021, 2022, 2023, 2024, 2025, 2026].map((y) => ["documentos/informe_anual_amnistia_" + y + ".pdf", "Informe Anual " + y + " de la Comisión de Amnistía", "PDF"]),
+      ["datos/json/contraste_desagregacion.json", "Contraste de desagregación de las calificaciones (matriz)", "JSON"],
       [REPO + "/tree/main/actas", "Carpeta de actas de las sesiones (/actas/)", "GitHub"],
       ...DB.sesiones.flatMap((s) => [s.archivo_acta_github, ...(s.anexos_actas_github || "").split("|")].filter(Boolean).map((a) => [a, s.id_sesion + " · " + (a === s.archivo_acta_github ? (/minuta/.test(a) ? "Minuta" : "Acta") + " de la " + s.nombre_sesion : nombreAnexo(a)), "PDF"])),
       [REPO + "/blob/main/scripts/validar_y_compilar.py", "Script de validación y compilación", "PY"],

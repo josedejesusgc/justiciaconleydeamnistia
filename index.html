@@ -142,6 +142,67 @@
       </div>
     </section>
 
+    <section class="contraste" id="contraste-desagregacion" aria-labelledby="contraste-titulo">
+      <h3 id="contraste-titulo">Contraste de desagregación de datos (¿por qué importa desagregar?)</h3>
+      <p>Para entender las cifras de amnistía hay que distinguir <strong>dos etapas distintas</strong>, porque lo que aprueba la Comisión de Amnistía <u>no es lo mismo</u> que lo que después califica el juzgado:</p>
+      <div class="etapas">
+        <article class="etapa etapa-admin">
+          <span class="etapa-n">Etapa 1</span>
+          <h4>Etapa administrativa · Comisión de Amnistía / SEGOB</h4>
+          <p>La Comisión determina si una solicitud es <strong>procedente</strong>, <strong>improcedente</strong> o <strong>concluida</strong>. Es lo que reflejan las actas de sesiones y sus anexos.</p>
+        </article>
+        <div class="etapa-flecha" aria-hidden="true">→</div>
+        <article class="etapa etapa-juris">
+          <span class="etapa-n">Etapa 2</span>
+          <h4>Etapa jurisdiccional · Juzgado federal competente (arts. 3 y 7)</h4>
+          <p>El juzgado recibe la determinación favorable de la Comisión y la <strong>califica</strong> como <strong>de legal</strong>, <strong>no de legal</strong> o <strong>sin materia</strong>. Sólo esta etapa produce las calificaciones judiciales.</p>
+        </article>
+      </div>
+
+      <h4 class="contraste-sub">¿Qué variables permite ver cada fuente sobre las calificaciones judiciales?</h4>
+      <div class="table-scroll">
+        <table class="data matriz" id="matriz-desagregacion">
+          <thead><tr>
+            <th>Variable</th>
+            <th class="col-actas">1. Actas, minutas y anexos de sesiones<br><span class="th-sub">Comisión de Amnistía · etapa administrativa</span></th>
+            <th class="col-informes">2. Informes anuales oficiales al Congreso (2021–2026)<br><span class="th-sub">Etapa jurisdiccional · cifras agregadas</span></th>
+            <th class="col-transp">3. Base de Calificaciones vía solicitud de transparencia<br><span class="th-sub">Caso testigo hasta la 3ª sesión · 152 personas</span></th>
+          </tr></thead>
+          <tbody>
+            <tr class="fila-nivel"><td><strong>Nivel de desagregación</strong></td><td><span class="niv niv-bajo">Fase administrativa previa</span></td><td><span class="niv niv-medio">Desagregación muy baja</span></td><td><span class="niv niv-alto">Máxima desagregación, caso por caso</span></td></tr>
+            <tr><td>Resultado de la calificación judicial</td><td class="m-no">No: no contienen resoluciones de calificación judicial</td><td class="m-parcial">Sólo totales agregados y por sesión (de legal, no de legal, pendientes, sin materia/imposibilidad)</td><td class="m-si">Sí, en cada caso</td></tr>
+            <tr><td>Sexo</td><td class="m-no">No</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
+            <tr><td>Población LGBT</td><td class="m-no">No</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
+            <tr><td>Adscripción indígena</td><td class="m-no">No</td><td class="m-parcial">Sólo como tipo de delito de las calificadas de legal (materia migratoria de personas indígenas)</td><td class="m-si">Sí</td></tr>
+            <tr><td>Entidad federativa</td><td class="m-parcial">Sólo en las listas de procedentes de algunas sesiones (3ª y 4ª), sobre la etapa administrativa</td><td class="m-parcial">Sólo para las determinaciones pendientes de calificación, por entidad del juzgado</td><td class="m-si">Sí</td></tr>
+            <tr><td>Centro penitenciario / de reinserción</td><td class="m-no">No</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
+            <tr><td>Situación jurídica, motivo sin materia y estatus procesal</td><td class="m-no">No</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
+            <tr><td>Sistema penal</td><td class="m-no">No</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
+            <tr><td>Supuesto de amnistía / condición de vulnerabilidad</td><td class="m-parcial">Motivo de procedencia en las listas de procedentes (etapa administrativa)</td><td class="m-parcial">Sólo en 2021 y 2022, para las calificadas de legal (agregado)</td><td class="m-si">Sí</td></tr>
+            <tr><td>Tipo de narcótico</td><td class="m-parcial">En las listas de procedentes (etapa administrativa), no ligado a la calificación judicial</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
+            <tr><td>Peso neto por caso</td><td class="m-parcial">Gramaje en las listas de procedentes (etapa administrativa), no ligado a la calificación judicial</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Lectura: los informes anuales (al 31/08/2026: 425 de legal, 46 no de legal, 5 pendientes y 15 sin materia/imposibilidad para calificar) permiten conocer cuántas calificaciones hubo, pero no permiten cruzarlas por entidad federativa, sexo, población LGBT, adscripción indígena, centro penitenciario, sistema penal, narcótico ni peso neto. La base obtenida por solicitud de transparencia sí lo permite, caso por caso, y es el estándar de desagregación que debería publicarse para todas las sesiones. Matriz en datos abiertos: <a href="datos/json/contraste_desagregacion.json" download>contraste_desagregacion.json</a>.</p>
+
+      <h4 class="contraste-sub">Cifras agregadas de calificaciones judiciales en los informes anuales (2021–2026)</h4>
+      <div class="table-scroll">
+        <table class="data compact" id="tabla-informes-cal">
+          <thead><tr><th>Informe</th><th>Corte</th><th class="num">De legal</th><th class="num">No de legal</th><th class="num">Pendientes de calificación</th><th class="num">Sin materia / imposibilidad para calificar</th><th>Desagregación de las calificaciones</th><th>PDF</th></tr></thead>
+          <tbody>
+            <tr><td><strong>2021</strong></td><td>10/08/2021</td><td class="num">34 <span class="small muted">(en sentido positivo)</span></td><td class="num">4 <span class="small muted">(en sentido no procedente)</span></td><td class="num">9</td><td class="num">—</td><td class="small">Texto por sesión (3ª y 4ª); positivas por supuesto de amnistía</td><td><a href="documentos/informe_anual_amnistia_2021.pdf" target="_blank" rel="noopener">Informe 2021</a></td></tr>
+            <tr><td><strong>2022</strong></td><td>Agosto 2022</td><td class="num">131</td><td class="num">21</td><td class="num">8</td><td class="num">7</td><td class="small">Por sesión; de legal por tipo de delito y supuesto; pendientes por entidad del juzgado</td><td><a href="documentos/informe_anual_amnistia_2022.pdf" target="_blank" rel="noopener">Informe 2022</a></td></tr>
+            <tr><td><strong>2023</strong></td><td>30/08/2023</td><td class="num">315</td><td class="num">33</td><td class="num">15</td><td class="num">13</td><td class="small">Por sesión; de legal por tipo de delito; pendientes por entidad del juzgado</td><td><a href="documentos/informe_anual_amnistia_2023.pdf" target="_blank" rel="noopener">Informe 2023</a></td></tr>
+            <tr><td><strong>2024</strong></td><td>30/08/2024</td><td class="num">393</td><td class="num">38</td><td class="num">15</td><td class="num">13</td><td class="small">Por sesión; de legal por tipo de delito; pendientes por entidad del juzgado</td><td><a href="documentos/informe_anual_amnistia_2024.pdf" target="_blank" rel="noopener">Informe 2024</a></td></tr>
+            <tr><td><strong>2025</strong></td><td>29/08/2025</td><td class="num">411</td><td class="num">45</td><td class="num">9</td><td class="num">14</td><td class="small">Por sesión; de legal por tipo de delito; pendientes por entidad del juzgado</td><td><a href="documentos/informe_anual_amnistia_2025.pdf" target="_blank" rel="noopener">Informe 2025</a></td></tr>
+            <tr><td><strong>2026</strong></td><td>31/08/2026</td><td class="num">425</td><td class="num">46</td><td class="num">5</td><td class="num">15 <span class="small muted">(12 sin materia + 3 imposibilidad)</span></td><td class="small">Por sesión; de legal por tipo de delito; pendientes por entidad del juzgado</td><td><a href="documentos/informe_anual_amnistia_2026.pdf" target="_blank" rel="noopener">Informe 2026</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Cifras tomadas de cada informe tal como se publican (Tabla 4 «Estado de las calificaciones por sesión» en 2022–2026; apartado 2 «Calificación de amnistía por parte del Poder Judicial de la Federación» en 2021, que usa las expresiones «en sentido positivo» y «en sentido no procedente» y no reporta sin materia). El informe 2022 señala además 42 determinaciones procedentes en proceso de envío a la autoridad judicial.</p>
+    </section>
+
     <div class="kpis" id="kpis-cal"></div>
 
     <article class="card">
@@ -187,9 +248,12 @@
       </div>
     </article>
 
-    <div class="grid-2">
-      <article class="card"><h3>Sexo por categoría de calificación</h3><div class="chart-box sm"><canvas id="chart-sexo" role="img" aria-label="Sexo por categoría"></canvas></div></article>
-      <article class="card"><h3>Distribución por narcótico</h3><div class="chart-box sm"><canvas id="chart-narcotico" role="img" aria-label="Distribución por narcótico"></canvas></div></article>
+    <div class="grid-2" id="cal-graficas">
+      <p class="vista-actual" id="cal-vista-actual" aria-live="polite">Vista actual: Todos los registros (152 personas)</p>
+      <article class="card"><h3>Sexo por categoría de calificación</h3><div class="chart-box sm"><canvas id="chart-sexo" role="img" aria-label="Sexo por categoría"></canvas></div>
+        <table class="mini-tabla" id="tabla-sexo-cat"><thead><tr><th>Categoría</th><th class="num">Hombres</th><th class="num">Mujeres</th><th class="num">Total</th></tr></thead><tbody></tbody><tfoot></tfoot></table></article>
+      <article class="card"><h3>Distribución por narcótico</h3><div class="chart-box sm"><canvas id="chart-narcotico" role="img" aria-label="Distribución por narcótico"></canvas></div>
+        <table class="mini-tabla" id="tabla-narcoticos"><thead><tr><th>Narcótico</th><th class="num">Personas</th><th class="num">%</th></tr></thead><tbody></tbody><tfoot></tfoot></table></article>
     </div>
   </section>
 
