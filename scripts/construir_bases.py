@@ -82,7 +82,7 @@ def build_sesiones():
             "procedentes_casos","improcedentes_casos","total_determinadas_casos","concluidas_stca",
             "total_sesion_informe","personas_procedentes","personas_totales","desechadas_stca",
             "suma_verificada","inconsistencia_detectada","tipo_inconsistencia","observaciones_metodologicas",
-            "url_comunicado_prensa","url_minuta_drive_historico","archivo_acta_github","anexos_actas_github","folio_pnt_fuente","fuente_dato"]
+            "url_comunicado_prensa","archivo_acta_github","anexos_actas_github","folio_pnt_fuente","fuente_dato"]
     rows = []
     for i, (tipo, num, nombre, fiso, ftxt, p, im, co, tot) in enumerate(INF, 1):
         sid = f"S{i:02d}"
@@ -92,7 +92,7 @@ def build_sesiones():
                    fecha_texto=(d["fecha"] if d else ftxt), fecha_iso=fiso,
                    archivo_acta_github="", folio_pnt_fuente=(FOLIO_DGSILA if d else ""),
                    url_comunicado_prensa=(d["comunicado"] if d else ""),
-                   url_minuta_drive_historico=(d["minuta"] if d else ""))
+                   )
         if p is None:  # instalación
             row.update(procedentes_casos="", improcedentes_casos="", total_determinadas_casos="",
                        concluidas_stca="", total_sesion_informe="", personas_procedentes="", personas_totales="",
@@ -147,13 +147,13 @@ def build_sesiones():
             row["suma_verificada"] = "si" if ok else "no"
             if not ok_inf: tipos.append("suma_informe_no_cuadra")
         if d and d["minuta"]:
-            None if ((REPO / "actas" / f"{sid}_minuta.pdf").exists() or (REPO / "actas" / f"{sid}_acta.pdf").exists()) else obs.append("La minuta/acta está en Google Drive (enlace histórico); pendiente de subir a actas/ en GitHub.")
+            None if ((REPO / "actas" / f"{sid}_minuta.pdf").exists() or (REPO / "actas" / f"{sid}_acta.pdf").exists()) else obs.append("Minuta/acta pendiente de incorporar en actas/ en GitHub.")
         row["inconsistencia_detectada"] = "si" if tipos else "no"
         row["tipo_inconsistencia"] = "; ".join(tipos)
         row["observaciones_metodologicas"] = " ".join(obs)
         rows.append(row)
 
-    # --- Actas y anexos alojados en GitHub (carpeta actas/), sesiones S01-S06 descargadas de Google Drive
+    # --- Actas y anexos alojados en GitHub (carpeta actas/), sesiones S01-S06 alojadas en GitHub
     ACTAS_GH = {
         "S01": ("actas/S01_minuta.pdf", []),
         "S02": ("actas/S02_minuta.pdf", ["actas/S02_lista_improcedentes.pdf"]),
@@ -284,11 +284,11 @@ def build_informes():
         if ws.cell(r, 2).value is None: continue
         nom = s(ws.cell(r, 2).value); url = link(ws.cell(r, 3))
         m = re.search(r"\((\d{4})\)", nom)
-        drive = "drive.google.com" in url
+        ext_no_pub = "drive.google.com" in url
         rows.append(dict(no=int(ws.cell(r, 1).value), denominacion=nom, anio=m.group(1) if m else "",
                          institucion_emisora="Secretaría de Gobernación" if "Secretaría de Gobernación" in nom else "",
-                         url_externa="" if drive else url, archivo_github="",
-                         observaciones=("El enlace original apunta a Google Drive; pendiente alojar los archivos en GitHub." if drive else "")))
+                         url_externa="" if ext_no_pub else url, archivo_github="",
+                         observaciones=("Pendiente incorporar enlace oficial o documento en el repositorio." if ext_no_pub else "")))
     # Informes anuales alojados en documentos/ (copias enviadas por José, dic. 2026). El de 2021 es la fila 1 de la base.
     for r in rows:
         if r["anio"] == "2021" and r["denominacion"].startswith("Informe anual sobre solicitudes"):

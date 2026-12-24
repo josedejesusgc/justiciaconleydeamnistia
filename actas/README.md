@@ -1,7 +1,7 @@
 # Actas públicas de las sesiones de la Comisión de Amnistía
 
 Esta carpeta aloja las actas (minutas y anexos) públicas de las sesiones de la Comisión de Amnistía.
-Los archivos viven en este repositorio de GitHub y ya no en Google Drive.
+Todos los archivos de minutas y anexos se alojan directamente en este repositorio de GitHub.
 
 ## Cómo subir un acta
 

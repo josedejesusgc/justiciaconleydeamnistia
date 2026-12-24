@@ -1,6 +1,6 @@
 # Solicitudes de transparencia y recursos de revisión
 
-Documentos de las solicitudes de acceso a la información (PNT) y de los recursos de revisión ante el INAI relacionados con la Ley de Amnistía, tomados de las carpetas del proyecto en Google Drive.
+Documentos de las solicitudes de acceso a la información (PNT) y de los recursos de revisión ante el INAI relacionados con la Ley de Amnistía, obtenidos mediante transparencia y alojados directamente en este repositorio de GitHub.
 
 La sistematización (folio, fechas, qué se solicitó, respuesta o resolución y enlaces a cada archivo) está en `datos/dgsila/solicitudes_pnt.csv` y se muestra en el apartado **Seguimiento → Solicitudes de transparencia** del sitio.
 

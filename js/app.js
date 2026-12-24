@@ -749,7 +749,7 @@ function pntDocs(r) {
   add("url_respuesta_github", r.tipo_registro === "Recurso de revisión" ? "Cumplimiento de SEGOB" : "Respuesta");
   add("url_recurso_github", "Recurso de revisión");
   add("url_anexos_github", "Anexo");
-  return partes.length ? '<div class="doc-links">' + partes.join("") + "</div>" : '<span class="muted small">No localizado en Drive</span>';
+  return partes.length ? '<div class="doc-links">' + partes.join("") + "</div>" : '<span class="muted small">Sin archivo adjunto (datos de resolución del INAI)</span>';
 }
 function renderPnt() {
   const tb = $("#tabla-pnt tbody");
