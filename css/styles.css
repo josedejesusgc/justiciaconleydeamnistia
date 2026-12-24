@@ -312,6 +312,10 @@ details.ped-sub p{font-size:.92rem;margin:.5em 0 0}
 .checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 14px}
 .checks li{padding:6px 10px 6px 32px;position:relative;background:#fcfafe;border:1px solid var(--line);border-radius:8px}
 .checks li::before{content:"✓";position:absolute;left:11px;color:var(--ok);font-weight:700}
+.checks.checks-full{grid-template-columns:1fr}
+.prohibs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 14px}
+.prohibs li{padding:6px 10px 6px 32px;position:relative;background:rgba(255,244,244,.72);border:1px solid rgba(192,57,43,.22);border-radius:8px}
+.prohibs li::before{content:"⊘";position:absolute;left:10px;color:#c0392b;font-weight:700}
 
 /* Línea del tiempo */
 .linea-tiempo{list-style:none;margin:14px 0 4px;padding:0 0 0 26px;position:relative}
