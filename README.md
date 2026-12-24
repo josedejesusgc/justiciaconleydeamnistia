@@ -2,7 +2,7 @@
 
 Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en México.
 
-**Autor:** José de Jesús González Cruz — Articulista en [Foro Jurídico](https://forojuridico.mx/author/jose-de-jesus-gonzalez-cruz/) · [X](https://x.com/josedejesusgc) · [LinkedIn](https://mx.linkedin.com/in/josedejesusgc) · ORCID [0009-0003-2595-5866](https://orcid.org/0009-0003-2595-5866)
+**Autor:** José de Jesús González Cruz — Articulista en [Foro Jurídico](https://forojuridico.mx/author/jose-de-jesus-gonzalez-cruz/) · [X](https://x.com/josedejesusgc) · [LinkedIn](https://mx.linkedin.com/in/josedejesusgc)
 
 Sitio publicado: https://josedejesusgc.github.io/justiciaconleydeamnistia/
 
