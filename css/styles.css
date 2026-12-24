@@ -648,11 +648,11 @@ table.data tbody tr:hover{background-color:rgba(118,46,179,.08)}
 .footer-nombre{margin:0;font-size:.95rem;line-height:1.3}
 .footer-rol{font-weight:400;color:#e3d3ef;font-size:.86rem}
 .footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
-.footer-link{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);color:#fff;text-decoration:none;font-size:.84rem;font-weight:600;line-height:1.2;white-space:nowrap;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.footer-link{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.11);color:#fff;text-decoration:none;transition:background .16s ease,border-color .16s ease,transform .16s ease}
 .footer-link:hover,.footer-link:focus-visible{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.45);color:#fff;transform:translateY(-1px)}
 .footer-link:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.footer-ico{width:18px;height:18px;flex:none;display:block;object-fit:contain}
-.footer-ico-outlook{width:19px;height:19px}
+.footer-ico{width:20px;height:20px;flex:none;display:block;object-fit:contain}
+.footer-ico-outlook{width:21px;height:21px}
 
 /* Contención: ningún elemento de cuadrícula o flex debe ensanchar la página */
 img,svg,iframe,video,canvas{max-width:100%}
@@ -704,7 +704,7 @@ dialog.dialogo-cristal,dialog.dialogo-cristal *{overflow-wrap:anywhere}
   .footer-logo{height:36px}
   .footer-credit{align-items:center}
   .footer-links{justify-content:center}
-  .footer-link{font-size:.82rem;padding:4px 10px 4px 7px}
+  .footer-link{width:36px;height:36px;padding:0}
 }
 @media (max-width:380px){
   .kpis{gap:8px}
