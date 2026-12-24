@@ -1291,6 +1291,13 @@ function renderPnt() {
         subir.classList.toggle("visible", visible);
         subir.setAttribute("aria-hidden", visible ? "false" : "true");
         subir.tabIndex = visible ? 0 : -1;
+        const pie = document.querySelector(".footer");
+        if (pie && visible) {
+          const solape = Math.max(0, window.innerHeight - pie.getBoundingClientRect().top);
+          subir.style.bottom = solape > 0 ? Math.round(solape + 18) + "px" : "";
+        } else {
+          subir.style.bottom = "";
+        }
       }
     };
     const alDesplazar = () => { if (!pendiente) { pendiente = true; window.requestAnimationFrame(actualizar); } };
