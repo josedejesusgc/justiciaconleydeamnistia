@@ -184,11 +184,9 @@ function renderSeguimiento() {
     const tot = s.total_sesion_informe;
     const proc = s.personas_procedentes;
     const impr = tot === null ? null : tot - proc - (s.concluidas_stca || 0);
-    const anexos = (s.anexos_actas_github || "").split("|").filter(Boolean);
-    const nDocs = (s.archivo_acta_github ? 1 : 0) + anexos.length + (s.url_comunicado_prensa ? 1 : 0);
     return '<tr class="' + (s.inconsistencia_detectada === "si" ? "flag" : "") + '">' +
       "<td><strong>" + s.id_sesion + "</strong></td>" +
-      '<td><button type="button" class="btn-desag" data-sesion-id="' + esc(s.id_sesion) + '" aria-haspopup="dialog" style="margin:0;text-align:left">' + esc(s.nombre_sesion) + (nDocs ? ' <span class="small muted">(' + nDocs + ')</span>' : "") + "</button></td>" +
+      '<td><button type="button" class="btn-desag" data-sesion-id="' + esc(s.id_sesion) + '" aria-haspopup="dialog" style="margin:0;text-align:left">' + esc(s.nombre_sesion) + "</button></td>" +
       "<td>" + fecha(s.fecha_iso) + "</td>" +
       '<td class="num">' + fmt(proc) + '</td><td class="num">' + fmt(impr) + '</td><td class="num"><strong>' + fmt(tot === null ? null : proc + impr) + "</strong></td>" +
       '<td class="obs">' + (s.inconsistencia_detectada === "si" ? '<span class="badge warn">Inconsistencia</span> ' : "") + esc(s.observaciones_metodologicas) + "</td></tr>";
@@ -229,6 +227,81 @@ function renderSeguimiento() {
   $("#tabla-informes tbody").innerHTML = DB.informes.map((r) => "<tr><td>" + esc(r.no) + "</td><td>" + esc(r.denominacion) + "</td><td>" + (esc(r.anio) || "—") + '</td><td class="small">' + (esc(r.institucion_emisora) || "—") + "</td><td>" + (r.archivo_github ? '<a href="' + esc(r.archivo_github) + '" target="_blank">Descargar PDF</a>' : (r.url_externa ? link(r.url_externa, "Consultar") : "—")) + "</td></tr>").join("");
   renderPnt();
 
+  // Periodos anuales bajo el eje X de la gráfica de sesiones: corchetes con el año y divisores sutiles entre años
+  const periodosAnuales = {
+    id: "periodosAnuales",
+    afterDraw(chart) {
+      const x = chart.scales.x;
+      if (!x || !conDatos.length) return;
+      const { ctx, chartArea } = chart;
+      const grupos = [];
+      conDatos.forEach((s, i) => {
+        const anio = String(s.fecha_iso || "").slice(0, 4);
+        const g = grupos[grupos.length - 1];
+        if (g && g.anio === anio) g.fin = i; else grupos.push({ anio, ini: i, fin: i });
+      });
+      const paso = x.getPixelForValue(Math.min(1, conDatos.length - 1)) - x.getPixelForValue(0) || (chartArea.right - chartArea.left);
+      const medio = Math.abs(paso) / 2;
+      const yLinea = x.bottom - 31;
+      ctx.save();
+      const tramos = [];
+      grupos.forEach((g, k) => {
+        const xi = x.getPixelForValue(g.ini);
+        const xf = x.getPixelForValue(g.fin);
+        const izq = Math.max(chartArea.left, Math.min(xi, xf) - medio) + 3;
+        const der = Math.min(chartArea.right + medio, Math.max(xi, xf) + medio) - 3;
+        // divisor vertical sutil entre años dentro del área de la gráfica
+        if (k > 0) {
+          const xd = (x.getPixelForValue(g.ini - 1) + xi) / 2;
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([3, 4]);
+          ctx.strokeStyle = "rgba(92, 13, 158, 0.14)";
+          ctx.lineWidth = 1;
+          ctx.moveTo(xd, chartArea.top);
+          ctx.lineTo(xd, chartArea.bottom);
+          ctx.stroke();
+          ctx.restore();
+        }
+        // corchete horizontal con pequeñas marcas verticales en los extremos
+        ctx.strokeStyle = "rgba(92, 13, 158, 0.55)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(izq, yLinea - 4);
+        ctx.lineTo(izq, yLinea);
+        ctx.lineTo(der, yLinea);
+        ctx.lineTo(der, yLinea - 4);
+        ctx.stroke();
+        tramos.push({ anio: g.anio, izq, der });
+      });
+        // año centrado bajo el corchete; si no cabe en su tramo, baja a un segundo renglón y, si aun así no cabe, se abrevia ('25)
+      ctx.font = "700 11px Inter, system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      const limiteDer = chart.width - 2;
+      // 1) asignar renglón: si choca con la etiqueta previa del mismo renglón, baja al siguiente (máx. 2)
+      const colocar = (lado) => {
+        const fin = [-Infinity, -Infinity];
+        return tramos.map((t) => {
+          const w = ctx.measureText(t.anio).width;
+          let cx = (t.izq + t.der) / 2;
+          if (lado) cx = Math.min(Math.max(cx, w / 2 + 2), limiteDer - w / 2);
+          let renglon = 0;
+          if (cx - w / 2 < fin[0] + 4) renglon = 1;
+          if (renglon === 1 && cx - w / 2 < fin[1] + 4) renglon = 2;
+          if (renglon < 2) fin[renglon] = cx + w / 2;
+          return { texto: t.anio, cx, renglon };
+        });
+      };
+      const puestos = colocar(true);
+      puestos.forEach((p) => {
+        ctx.fillStyle = "rgba(74, 0, 112, 0.95)";
+        ctx.fillText(p.texto, p.cx, yLinea + 3 + Math.min(p.renglon, 1) * 13);
+      });
+      ctx.restore();
+    },
+  };
+
   if (window.Chart) {
     new Chart($("#chart-sesiones"), {
       type: "bar",
@@ -238,8 +311,11 @@ function renderSeguimiento() {
           { label: "Improcedentes", data: conDatos.map((s) => s.total_sesion_informe - s.personas_procedentes - (s.concluidas_stca || 0)), backgroundColor: "#b79ad1" },
         ] },
       options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
-        scales: { x: { stacked: true, ticks: { maxRotation: 60, minRotation: 45, font: { size: 10 } } }, y: { stacked: true, title: { display: true, text: "Solicitudes" } } },
+        layout: { padding: { bottom: 26 } },
+
+        scales: { x: { stacked: true, ticks: { maxRotation: 60, minRotation: 45, font: { size: 10 } }, afterFit(escala) { escala.height += 36; } }, y: { stacked: true, title: { display: true, text: "Solicitudes" } } },
         plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { footer: (items) => { const s = conDatos[items[0].dataIndex]; return "Total: " + (s.personas_procedentes + (s.total_sesion_informe - s.personas_procedentes - (s.concluidas_stca || 0))) + " · " + fecha(s.fecha_iso); } } } } },
+      plugins: [periodosAnuales],
     });
   }
 }

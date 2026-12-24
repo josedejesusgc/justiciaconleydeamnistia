@@ -6,16 +6,16 @@
 <title>Justicia con Ley de Amnistía · Observatorio de datos abiertos</title>
 <meta name="description" content="Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en México: sesiones de la Comisión de Amnistía, calificaciones y leyes locales.">
 <meta name="author" content="José de Jesús González Cruz">
-<link rel="icon" href="assets/favicon.svg?v=20261224z1" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png?v=20261224z1" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261224z1">
-<link rel="preload" href="assets/logo-dark.svg?v=20261224z1" as="image" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=20261224z2" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png?v=20261224z2" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261224z2">
+<link rel="preload" href="assets/logo-dark.svg?v=20261224z2" as="image" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261224z1">
+<link rel="stylesheet" href="css/styles.css?v=20261224z2">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261224z1" defer></script>
+<script src="js/app.js?v=20261224z2" defer></script>
 </head>
 <body>
 <div id="splash-intro" aria-hidden="true">
@@ -184,7 +184,7 @@ fill="#000000" stroke="none">
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio" aria-label="Justicia con Ley de Amnistía, inicio">
-      <img src="assets/logo-dark.svg?v=20261224z1" alt="Justicia con Ley de Amnistía" width="1864" height="657">
+      <img src="assets/logo-dark.svg?v=20261224z2" alt="Justicia con Ley de Amnistía" width="1864" height="657">
     </a>
     <p class="brand-sub">Observatorio de datos abiertos sobre la aplicación de la Ley de Amnistía</p>
   </div>
@@ -208,7 +208,6 @@ fill="#000000" stroke="none">
       <h2>¿Qué es la Amnistía?</h2>
       <p>Guía breve para entender la figura de la Amnistía, sus diferencias con otras figuras jurídicas, los motivos de la Ley de Amnistía de 2020, sus antecedentes en México y algunas experiencias internacionales.</p>
     </div>
-    <p class="fuente-nota small">Fuente: González Cruz, José de Jesús, <em>La Amnistía como proceso de pacificación. Análisis de su implementación en el ámbito federal y propuestas para el fortalecimiento y mejora institucional</em>, memoria de trabajo profesional, FES Acatlán, UNAM, 2026 (capítulos I, II y III e introducción).</p>
     <div class="plegar-bar" role="group" aria-label="Desplegar o contraer este apartado">
       <button type="button" class="btn btn-plegar" data-plegar="abrir">⊞ Desplegar todo</button>
       <button type="button" class="btn btn-plegar" data-plegar="cerrar">⊟ Contraer todo</button>
@@ -333,7 +332,7 @@ fill="#000000" stroke="none">
     <div class="kpis" id="kpis-federal"></div>
 
     <article class="card">
-      <h3>Determinaciones por sesión de la Comisión de Amnistía</h3>
+      <h3>Determinaciones por sesión de la Comisión de Amnistía <button type="button" class="info-btn" data-dialogo="dialogo-comision" aria-haspopup="dialog" aria-label="Cómo está conformada la Comisión de Amnistía y su fundamento">i</button></h3>
       <p class="muted">Procedentes e improcedentes en cada una de las 17 sesiones (14 ordinarias y 3 extraordinarias), según la Tabla 1 del Informe Anual 2026.</p>
       <div class="chart-box"><canvas id="chart-sesiones" aria-label="Gráfica de determinaciones por sesión" role="img"></canvas></div>
     </article>
@@ -674,6 +673,26 @@ fill="#000000" stroke="none">
           <p>De forma paralela, en la Plataforma Nacional de Transparencia (PNT) <strong>tampoco se pueden localizar las minutas ni los anexos de las sesiones de la Comisión de Amnistía</strong>, a pesar de tratarse de información pública comprendida dentro de las obligaciones de transparencia del sujeto obligado. En la práctica, esto obliga a requerirlos mediante solicitudes de acceso a la información en versión pública, como ocurrió con la solicitud <strong>330026222000896</strong>, que permitió obtener las minutas y anexos de las sesiones 1.ª a 6.ª. De la 7.ª a la 17.ª sesión no se cuenta con minutas ni anexos públicos.</p>
         </div>
       </details>
+      <details class="ped-sub">
+        <summary>5. Ritmo anual de operación: sesiones, solicitudes recibidas y determinaciones en promedio por año</summary>
+        <div class="ped-body">
+          <p>Periodo considerado: del <strong>23 de junio de 2020</strong> (instalación de la Comisión de Amnistía) al <strong>31 de agosto de 2026</strong> (corte del Informe Anual 2026), es decir, <strong>6.19 años</strong> efectivos, a lo largo de 7 años calendario (2020–2026). Cifras calculadas a partir de <code>sesiones_ca.csv</code> y <code>estatus_expedientes.csv</code>.</p>
+          <div class="table-scroll">
+            <table class="mini-tabla ritmo-anual">
+              <thead><tr><th>Año</th><th class="num">2020</th><th class="num">2021</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026</th><th class="num">Total</th></tr></thead>
+              <tbody><tr><td>Sesiones celebradas</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">3</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num"><strong>17</strong></td></tr></tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Sesiones por año:</strong> 17 sesiones (14 ordinarias, incluida la de instalación, y 3 extraordinarias) en 6.19 años, es decir, <strong>17 / 6.19 ≈ 2.7 sesiones por año</strong>.</li>
+            <li><strong>Solicitudes recibidas en promedio al año:</strong> 2,395 solicitudes recibidas / 6.19 ≈ <strong>386.9 solicitudes por año</strong>.</li>
+            <li><strong>Determinaciones resueltas en promedio al año:</strong> las determinaciones procedentes e improcedentes suman 491 + 1,353 = <strong>1,844</strong>; así, 1,844 / 6.19 ≈ <strong>297.9 determinaciones por año</strong>, de las cuales 491 / 6.19 ≈ <strong>79.3 son procedentes por año</strong>. Si se toma el total de 2,062 solicitudes determinadas reportado en la Tabla 1 del Informe Anual 2026 (que incluye 218 concluidas por la Secretaría Técnica), el promedio es 2,062 / 6.19 ≈ <strong>333.1 por año</strong>.</li>
+            <li><strong>Promedio por sesión con determinaciones:</strong> en las 16 sesiones que resolvieron solicitudes (S02 a S17), 1,844 / 16 ≈ <strong>115.3 determinaciones por sesión</strong> (491 / 16 ≈ 30.7 procedentes y 1,353 / 16 ≈ 84.6 improcedentes por sesión); con el total de la Tabla 1, 2,062 / 16 ≈ 128.9 por sesión.</li>
+          </ul>
+          <p>Este ritmo —menos de tres sesiones al año y alrededor de 79 determinaciones procedentes anuales frente a casi 387 solicitudes recibidas cada año— revela una capacidad institucional limitada y discontinua, cuyo impacto real sobre las personas privadas de la libertad o sujetas a proceso resulta modesto frente al universo de solicitudes ingresadas.</p>
+          <p class="small muted">Fuentes: <code>datos/dgsila/sesiones_ca.csv</code> (fechas y determinaciones por sesión, Tabla 1 del Informe Anual 2026) y <code>datos/dgsila/estatus_expedientes.csv</code> (2,395 solicitudes recibidas, 2,062 determinadas y 491 procedentes, Informe Anual 2026).</p>
+        </div>
+      </details>
     </details>
   </section>
 
@@ -759,6 +778,15 @@ fill="#000000" stroke="none">
       <div class="acerca-dato"><span class="acerca-dato-n">13 de julio de 2022</span><span>Fecha de puesta en marcha de la plataforma para el público en general.</span></div>
     </div>
 
+    <article class="card autor-card" id="autor-card" aria-labelledby="autor-card-t">
+      <img class="autor-foto" src="assets/autor_jose_gonzalez.png" alt="José de Jesús González Cruz" width="400" height="400" loading="lazy">
+      <div class="autor-txt">
+        <p class="eyebrow">Autor</p>
+        <h3 id="autor-card-t">José de Jesús González Cruz</h3>
+        <p>Egresado de la Licenciatura en Derecho por la Facultad de Estudios Superiores Acatlán de la Universidad Nacional Autónoma de México. Cuenta con formación especializada en diversas materias jurídicas y en gestión de proyectos, así como experiencia en el diseño e implementación de iniciativas orientadas al fortalecimiento del sistema de justicia y al desarrollo de buenas prácticas en materia de gobierno corporativo.</p>
+      </div>
+    </article>
+
     <div class="plegar-bar" role="group" aria-label="Desplegar o contraer este apartado">
       <button type="button" class="btn btn-plegar" data-plegar="abrir">⊞ Desplegar todo</button>
       <button type="button" class="btn btn-plegar" data-plegar="cerrar">⊟ Contraer todo</button>
@@ -843,15 +871,34 @@ fill="#000000" stroke="none">
 
 <footer class="footer">
   <div class="wrap footer-in">
-    <div>
-      <img src="assets/logo-dark.svg?v=20261224z1" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
+    <div class="footer-brand">
+      <img src="assets/logo-dark.svg?v=20261224z2" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
       <p class="small">Datos abiertos para la investigación jurídica sobre la Ley de Amnistía.</p>
     </div>
     <div class="footer-credit">
-      <p><strong>José de Jesús González Cruz</strong></p>
-      <p>Articulista en <a href="https://forojuridico.mx/author/jose-de-jesus-gonzalez-cruz/" target="_blank" rel="noopener">Foro Jurídico</a></p>
-      <p><a href="https://x.com/josedejesusgc" target="_blank" rel="noopener">X @josedejesusgc</a> · <a href="https://mx.linkedin.com/in/josedejesusgc" target="_blank" rel="noopener">LinkedIn</a></p>
-      <p><a href="https://github.com/josedejesusgc/justiciaconleydeamnistia" target="_blank" rel="noopener">Repositorio en GitHub</a></p>
+      <p class="footer-nombre"><strong>José de Jesús González Cruz</strong> <span class="footer-rol">· Articulista en Foro Jurídico</span></p>
+      <nav class="footer-links" aria-label="Contacto y perfiles de José de Jesús González Cruz">
+        <a class="footer-link" href="mailto:josedejesusgc@outlook.com" aria-label="Correo electrónico: josedejesusgc@outlook.com">
+          <svg class="footer-ico footer-ico-outlook" viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" focusable="false"><rect x="12" y="6" width="18" height="20" rx="1.6" fill="#28a8ea"/><path d="M13 9.5h16v3.2l-8 5-8-5z" fill="#fff" opacity=".95"/><path d="M13 12.7l8 5 8-5V24a1 1 0 0 1-1 1H14a1 1 0 0 1-1-1z" fill="#50d9ff" opacity=".55"/><rect x="1.5" y="3" width="17" height="26" rx="2.2" fill="#0364b8"/><path d="M10 9.2c-3.3 0-5.6 2.7-5.6 6.8s2.3 6.8 5.6 6.8 5.6-2.7 5.6-6.8-2.3-6.8-5.6-6.8zm0 2.7c1.6 0 2.6 1.6 2.6 4.1s-1 4.1-2.6 4.1-2.6-1.6-2.6-4.1 1-4.1 2.6-4.1z" fill="#fff"/></svg>
+          <span>josedejesusgc@outlook.com</span>
+        </a>
+        <a class="footer-link" href="https://x.com/josedejesusgc" target="_blank" rel="noopener" aria-label="X: @josedejesusgc">
+          <svg class="footer-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>@josedejesusgc</span>
+        </a>
+        <a class="footer-link" href="https://mx.linkedin.com/in/josedejesusgc" target="_blank" rel="noopener" aria-label="LinkedIn de José de Jesús González Cruz">
+          <svg class="footer-ico footer-ico-linkedin" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="3.2" fill="#0a66c2"/><path fill="#fff" d="M7.1 9.3H4.4v10.1h2.7zm.2-3.2a1.55 1.55 0 1 0-3.1 0 1.55 1.55 0 0 0 3.1 0zM19.6 19.4h-2.7v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.58v4.99h-2.7V9.3h2.59v1.37h.04c.36-.68 1.24-1.4 2.56-1.4 2.74 0 3.72 1.8 3.72 4.15z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a class="footer-link" href="https://github.com/josedejesusgc/justiciaconleydeamnistia" target="_blank" rel="noopener" aria-label="Repositorio en GitHub">
+          <svg class="footer-ico" viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.22 1.87.88 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.94.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="footer-link" href="https://forojuridico.mx/author/jose-de-jesus-gonzalez-cruz/" target="_blank" rel="noopener" aria-label="Foro Jurídico: articulista José de Jesús González Cruz">
+          <img class="footer-ico footer-ico-fj" src="assets/foro-juridico-icon.png" alt="" width="18" height="18" loading="lazy">
+          <span>Foro Jurídico</span>
+        </a>
+      </nav>
     </div>
   </div>
 </footer>
@@ -879,6 +926,29 @@ fill="#000000" stroke="none">
     <li>Peso del narcótico (registro original y conversión en gramos)</li>
   </ol>
   <p class="small muted">Documentos: <a href="transparencia/SOL_330026222000999_acuse.pdf" target="_blank" rel="noopener">acuse</a> · <a href="transparencia/SOL_330026222000999_respuesta_UT.pdf" target="_blank" rel="noopener">respuesta</a> · <a href="transparencia/SOL_330026222000999_anexo_respuesta.xlsx" target="_blank" rel="noopener">anexo de la respuesta</a></p>
+  <button type="button" class="btn" data-cerrar-dialogo>Cerrar</button>
+</dialog>
+
+<dialog id="dialogo-comision" class="dialogo-cristal" aria-labelledby="dialogo-comision-t">
+  <button type="button" class="modal-cerrar" data-cerrar-dialogo aria-label="Cerrar">×</button>
+  <p class="eyebrow" style="margin-bottom:2px">Ley de Amnistía · ámbito federal</p>
+  <h3 id="dialogo-comision-t">Comisión de Amnistía: integración y fundamento</h3>
+  <h4>Integración de la Comisión de Amnistía</h4>
+  <p>De conformidad con el Acuerdo por el que se crea la Comisión de Amnistía, ésta se integra por las personas titulares de:</p>
+  <ol class="lista-desag">
+    <li>La <strong>Secretaría de Gobernación</strong>, quien la preside;</li>
+    <li>La <strong>Secretaría de Seguridad y Protección Ciudadana</strong>;</li>
+    <li>La <strong>Secretaría de Bienestar</strong>;</li>
+    <li>El <strong>Instituto Nacional de las Mujeres</strong> (ahora Secretaría de las Mujeres), y</li>
+    <li>El <strong>Instituto Nacional de los Pueblos Indígenas</strong>.</li>
+  </ol>
+  <p>La Comisión cuenta con una <strong>Secretaría Técnica</strong>, cuya persona titular es designada por quien la preside y asiste a las sesiones sólo con voz (artículo 8 del Acuerdo). En la operación, la Secretaría Técnica se apoya en la <strong>Unidad de Apoyo al Sistema de Justicia</strong> de la Secretaría de Gobernación.</p>
+  <h4>Fundamento normativo</h4>
+  <ul>
+    <li><strong>Artículo 3 de la Ley de Amnistía</strong> (DOF 22 de abril de 2020): <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmn_220420.pdf" target="_blank" rel="noopener">texto de la Ley de Amnistía</a>.</li>
+    <li><a href="https://dof.gob.mx/nota_detalle.php?codigo=5595165&amp;fecha=18/06/2020" target="_blank" rel="noopener"><strong>Acuerdo por el que se crea la Comisión de Amnistía</strong></a> (DOF 18 de junio de 2020).</li>
+    <li><a href="https://dof.gob.mx/nota_detalle.php?codigo=5598725&amp;fecha=19/08/2020" target="_blank" rel="noopener"><strong>Lineamientos para el procedimiento de atención de las solicitudes de Amnistía</strong></a> (DOF 19 de agosto de 2020), y su <a href="https://www.dof.gob.mx/nota_detalle.php?codigo=5645186&amp;fecha=10/03/2022" target="_blank" rel="noopener">modificación publicada en el DOF el 10 de marzo de 2022</a>.</li>
+  </ul>
   <button type="button" class="btn" data-cerrar-dialogo>Cerrar</button>
 </dialog>
 
