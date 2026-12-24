@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261224p">
+<link rel="stylesheet" href="css/styles.css?v=20261224q">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261224p" defer></script>
+<script src="js/app.js?v=20261224q" defer></script>
 </head>
 <body>
 <canvas id="bg-constelacion" aria-hidden="true"></canvas>
@@ -416,6 +416,20 @@
         </details>
       </article>
     </div>
+    <article class="card sup-vul-card" id="cal-supuesto-vulnerabilidad">
+      <div class="table-head">
+        <h3>Supuesto legal y situación de vulnerabilidad</h3>
+        <span class="count-pill" id="supvul-conteo">152 registros</span>
+      </div>
+      <p class="small muted filtro-ayuda">Cruza el supuesto de la Ley de Amnistía con la situación de vulnerabilidad o condición del beneficio, desglosado por sexo. Haz clic en una fila para filtrar por esa combinación, o en el supuesto o en la situación para filtrar sólo por ese valor; al hacer clic, se filtran todos los indicadores, el mapa, los registros y las gráficas de sexo y narcótico. Vuelve a hacer clic para quitar el filtro.</p>
+      <div class="table-scroll">
+        <table class="mini-tabla filtrable tabla-supvul" id="tabla-supuesto-vulnerabilidad">
+          <thead><tr><th>Supuesto de la Ley de Amnistía</th><th>Situación de vulnerabilidad / condición del beneficio</th><th class="num">Hombres</th><th class="num">Mujeres</th><th class="num">Total</th></tr></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+    </article>
     <details class="card plegable hallazgos-cal" id="hallazgos-calificaciones" open>
       <summary><h3>Hallazgos</h3></summary>
 
@@ -613,11 +627,26 @@
       </details>
     </div>
 
+    <p class="note actualizacion-github" id="nota-actualizacion-github"><strong>Nota:</strong> este sitio alojado en GitHub es una actualización del sitio original <code>justiciaconleydeamnistia.com.mx</code>, el cual actualmente ya no se encuentra activo.</p>
     <details class="ped ped-ancho certamen" open>
       <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-2 7 5.5-3 5.5 3-2-7"/></svg></span><span class="ped-t">Participación en el Certamen de Innovación en Transparencia 2022</span></summary>
       <div class="ped-body">
         <p>El proyecto <strong>se expuso en un certamen de transparencia</strong>: el <strong>Certamen de Innovación en Transparencia 2022</strong>, espacio en el que entidades gubernamentales, educativas y organizaciones de la sociedad civil presentan proyectos que acercan la información pública a la ciudadanía.</p>
-        <p>El certamen fue organizado por la Comisión del INAI, representada por la Dra. Norma Julieta del Río Venegas, Coordinadora de la Comisión Permanente de Vinculación y Promoción del Derecho, que otorgó un reconocimiento por la participación. La intervención del autor en la sesión de exposición de proyectos puede consultarse en <a href="https://www.youtube.com/live/Mue_DjFSxEg?si=DKWDelRkcDoso4oZ&amp;t=2990" target="_blank" rel="noopener">YouTube (a partir del minuto 49:40)</a>.</p>
+        <p>El certamen fue organizado por la Comisión del INAI, representada por la Dra. Norma Julieta del Río Venegas, Coordinadora de la Comisión Permanente de Vinculación y Promoción del Derecho, que otorgó un reconocimiento por la participación. La intervención del autor en la sesión de exposición de proyectos puede consultarse en el video siguiente, que inicia en el minuto 49:40.</p>
+        <div class="certamen-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/Mue_DjFSxEg?start=2990&amp;rel=0" title="Sesión de exposición de proyectos del Certamen de Innovación en Transparencia 2022: intervención de Justicia con Ley de Amnistía desde el minuto 49:40" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p class="small"><a href="https://www.youtube.com/live/Mue_DjFSxEg?si=DKWDelRkcDoso4oZ&amp;t=2990" target="_blank" rel="noopener">Ver en YouTube (a partir del minuto 49:40)</a></p>
+        <div class="certamen-constancia">
+          <a class="constancia-thumb" href="documentos/constancia_certamen_innovacion_transparencia_2022.pdf" target="_blank" rel="noopener" aria-label="Abrir la constancia del Certamen de Innovación en Transparencia 2022 en PDF">
+            <img src="assets/constancia_certamen_2022.png" alt="Constancia del Certamen de Innovación en Transparencia 2022 otorgada a José de Jesús González Cruz y Luis Enrique Sotelo Jaimes por el proyecto Justicia con Ley de Amnistía" width="1650" height="1275" loading="lazy">
+          </a>
+          <div class="constancia-txt">
+            <h4>Constancia de participación</h4>
+            <p class="small">Constancia otorgada por el Certamen de Innovación en Transparencia 2022 a José de Jesús González Cruz y Luis Enrique Sotelo Jaimes por el proyecto <em>Justicia con Ley de Amnistía</em> (Ciudad de México, 16 de noviembre de 2022).</p>
+            <p><a class="btn btn-primary" href="documentos/constancia_certamen_innovacion_transparencia_2022.pdf" target="_blank" rel="noopener">Ver constancia (PDF)</a> <a class="btn" href="documentos/constancia_certamen_innovacion_transparencia_2022.pdf" download>Descargar PDF</a></p>
+          </div>
+        </div>
       </div>
     </details>
   </section>

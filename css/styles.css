@@ -388,3 +388,30 @@ dialog.dialogo-cristal h3{margin-top:0;padding-right:2rem;color:var(--p1)}
 
 .hallazgos-cal>summary h3{display:inline;margin:0}
 .hallazgos-cal details.ped-sub{margin:.6rem 0}
+
+/* Tabla Supuesto legal y situación de vulnerabilidad (Calificaciones) */
+.sup-vul-card{margin:18px 0}
+.sup-vul-card .table-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sup-vul-card h3{margin:0}
+.tabla-supvul td.wide{white-space:normal;min-width:220px;line-height:1.35}
+.tabla-supvul td.celda-sv{cursor:pointer}
+.tabla-supvul td.celda-sv.sel{background:#e9d8f5;box-shadow:inset 0 -2px 0 var(--p2);font-weight:600}
+.tabla-supvul tbody tr.fila-f:hover td{background:var(--p-soft)}
+
+/* Acerca del sitio: encabezado morado translúcido (restaura el degradado sobre el cristal) */
+.acerca-hero{background:linear-gradient(135deg,rgba(42,16,68,.88),rgba(74,29,114,.86));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.acerca-hero h3,.acerca-hero p{color:#fff}
+.acerca-hero .eyebrow{color:#e3c9f5}
+
+/* Certamen 2022: video incrustado y constancia */
+.certamen-video{position:relative;width:100%;max-width:860px;aspect-ratio:16/9;margin:.8rem 0 .5rem;border-radius:12px;overflow:hidden;border:1px solid rgba(123,44,191,.25);box-shadow:var(--shadow);background:#1d0030}
+.certamen-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.certamen-constancia{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:18px;align-items:center;margin-top:1rem;padding:14px;border-radius:12px;border:1px solid rgba(123,44,191,.22);background:rgba(255,255,255,.55)}
+.constancia-thumb{display:block;border-radius:8px;overflow:hidden;border:1px solid rgba(123,44,191,.25);box-shadow:0 6px 18px rgba(61,0,88,.15);transition:transform .15s}
+.constancia-thumb:hover{transform:translateY(-2px)}
+.constancia-thumb img{display:block;width:100%;height:auto}
+.constancia-txt h4{margin:0 0 .4rem;color:var(--p1)}
+.constancia-txt .btn{display:inline-block;text-decoration:none;margin:.2rem .3rem .2rem 0}
+@media (max-width:760px){.certamen-constancia{grid-template-columns:1fr}}
+.actualizacion-github{margin:16px 0 6px;border-left:4px solid var(--p1)}
+.actualizacion-github code{font-size:.95em;padding:.05em .35em;border-radius:5px;background:rgba(123,44,191,.10);color:var(--p1)}

@@ -205,7 +205,9 @@ function renderSeguimiento() {
 }
 
 /* ======================= 2. CALIFICACIONES ======================= */
-const F = { cve: "", cat: "", narc: "", sexo: "", ind: "", q: "", ids: null };
+const F = { cve: "", cat: "", narc: "", sexo: "", ind: "", q: "", ids: null, sup: "", vul: "" };
+const valSup = (r) => (r.supuesto_amnistia || "").trim() || "Sin dato";
+const valVul = (r) => (r.situacion_vulnerabilidad || "").trim() || "Sin dato";
 const grupoInd = (r) => { const k = (r.adscripcion_indigena || "").trim(); return !k ? "Sin dato" : (/^no aplica$/i.test(k) ? "No aplica" : k); };
 /* omitir: dimensión que no se aplica (para que una gráfica muestre todas sus opciones y permita cambiar de filtro) */
 function calFiltradas(omitir) {
@@ -215,6 +217,7 @@ function calFiltradas(omitir) {
     (om_("cve") || !F.cve || r.cve_ent === F.cve) && (om_("ids") || !F.ids || F.ids.includes(r.id_caso)) &&
     (om_("cat") || !F.cat || r.categoria_calificacion === F.cat) && (om_("narc") || !F.narc || r.narcotico_categoria === F.narc) &&
     (om_("sexo") || !F.sexo || r.sexo === F.sexo) && (om_("ind") || !F.ind || grupoInd(r) === F.ind) &&
+    (om_("supvul") || !F.sup || valSup(r) === F.sup) && (om_("supvul") || !F.vul || valVul(r) === F.vul) &&
     (!q || norm([r.id_caso, r.centro_penitenciario, r.narcotico_original, r.supuesto_amnistia, r.situacion_vulnerabilidad, r.entidad_federativa, r.entidad_original, r.adscripcion_indigena, r.situacion_juridica_previa, r.motivo_sin_materia, r.peso_original].join(" ")).includes(q)));
 }
 
@@ -262,6 +265,8 @@ function renderTablaCal() {
   if (F.narc) chips.push(["narc", "Narcótico: " + F.narc]);
   if (F.sexo) chips.push(["sexo", "Sexo: " + F.sexo]);
   if (F.ind) chips.push(["ind", "Grupo indígena: " + F.ind]);
+  if (F.sup) chips.push(["sup", "Supuesto: " + fmtSupuesto(F.sup)]);
+  if (F.vul) chips.push(["vul", "Situación: " + fmtVul(F.vul)]);
   if (F.q) chips.push(["q", "Búsqueda: “" + F.q + "”"]);
   $("#cal-filtros-activos").innerHTML = (chips.length ? '<span class="small muted filtros-lbl">Filtros activos:</span>' : "") +
     chips.map(([k, c]) => '<button type="button" class="chip chip-filtro" data-quitar-filtro="' + k + '" title="Quitar este filtro" aria-label="Quitar filtro ' + esc(c) + '">' + esc(c) + ' <span aria-hidden="true">×</span></button>').join("") +
@@ -367,7 +372,7 @@ function initCalificaciones() {
     refrescarTodo();
   };
   const limpiarTodo = () => {
-    Object.assign(F, { cve: "", cat: "", narc: "", sexo: "", ind: "", q: "", ids: null });
+    Object.assign(F, { cve: "", cat: "", narc: "", sexo: "", ind: "", q: "", ids: null, sup: "", vul: "" });
     ["#cal-categoria", "#cal-narcotico", "#cal-sexo", "#cal-indigena", "#cal-buscar", "#cal-entidad"].forEach((x) => { $(x).value = ""; });
     $("#cal-guatemala").classList.remove("active");
     sincronizarCategoria();
@@ -401,6 +406,22 @@ function initCalificaciones() {
   const tn = $("#tabla-narcoticos");
   tn.addEventListener("click", (e) => { const tr = e.target.closest("tr[data-narc]"); if (tr) alternar("narc", tr.dataset.narc); });
   tn.addEventListener("keydown", teclado);
+  const tsv = $("#tabla-supuesto-vulnerabilidad");
+  if (tsv) {
+    tsv.addEventListener("click", (e) => {
+      const tr = e.target.closest("tr[data-sup]"); if (!tr) return;
+      const td = e.target.closest("[data-sv]");
+      const modo = td ? td.dataset.sv : "par";
+      if (modo === "sup") { const on = F.sup === tr.dataset.sup && !F.vul; F.sup = on ? "" : tr.dataset.sup; F.vul = ""; }
+      else if (modo === "vul") { const on = F.vul === tr.dataset.vul && !F.sup; F.vul = on ? "" : tr.dataset.vul; F.sup = ""; }
+      else {
+        const on = F.sup === tr.dataset.sup && F.vul === tr.dataset.vul;
+        F.sup = on ? "" : tr.dataset.sup; F.vul = on ? "" : tr.dataset.vul;
+      }
+      refrescarTodo();
+    });
+    tsv.addEventListener("keydown", teclado);
+  }
   window.__calAlternar = alternar;
 
   selE.addEventListener("change", () => seleccionarEstadoCal(selE.value));
@@ -494,11 +515,56 @@ function etiquetaVistaCal(n) {
   if (F.sexo) p.push(F.sexo === "Hombre" ? "Hombres" : "Mujeres");
   if (F.ind) p.push("Grupo indígena: " + F.ind);
   if (F.narc) p.push("Narcótico: " + F.narc);
+  if (F.sup) p.push("Supuesto: " + fmtSupuesto(F.sup));
+  if (F.vul) p.push("Situación: " + fmtVul(F.vul));
   if (F.q) p.push("Búsqueda: “" + F.q + "”");
   return "Vista actual: " + (p.length ? p.join(" · ") : "Todos los registros") + " (" + n + (n === 1 ? " persona" : " personas") + ")";
 }
 const celdaF = (campo, valor, txt, cls) => '<td class="' + (cls || "") + ' celda-f' + ((campo === "sexo" ? F.sexo : campo === "cat" ? F.cat : F.ind) === valor ? " sel" : "") + '" data-f="' + campo + '" data-v="' + esc(valor) + '" tabindex="0" role="button" title="Filtrar por ' + esc(txt) + '">' + txt + "</td>";
+/* Etiquetas legibles (el filtro usa siempre el texto original de la fuente) */
+function fmtSupuesto(s) {
+  const t = (s || "").trim();
+  if (/FRACCI[ÓO]N\s+III/i.test(t)) return "Art. 1, fracción III · Delitos contra la salud";
+  if (/FRACCI[ÓO]N\s+V\b/i.test(t)) return "Art. 1, fracción V · Robo simple";
+  if (/FRACCI[ÓO]N\s+IV/i.test(t) && /TRANSPORTE/i.test(t)) return "Art. 1, fracción IV · Cualquier delito (contra la salud en la modalidad de transporte) · Personas indígenas";
+  if (/FRACCI[ÓO]N\s+IV/i.test(t) && /TR[ÁA]FICO DE PERSONAS/i.test(t)) return "Art. 1, fracción IV · Cualquier delito (tráfico de personas) · Personas indígenas";
+  return t;
+}
+function fmtVul(s) {
+  let t = (s || "").trim().replace(/[;.\s]+$/, "");
+  if (!t) return "Sin dato";
+  if (/^no aplica$/i.test(t)) return "No aplica";
+  t = t.toLocaleLowerCase("es-MX");
+  return t.charAt(0).toLocaleUpperCase("es-MX") + t.slice(1);
+}
+function actualizarTablaSupVul() {
+  const t = $("#tabla-supuesto-vulnerabilidad"); if (!t) return;
+  /* Se omiten los filtros de supuesto y situación para mostrar todas las combinaciones de la vista y poder cambiar de filtro */
+  const rs = calFiltradas("supvul");
+  const g = {};
+  rs.forEach((r) => {
+    const s = valSup(r), v = valVul(r), k = s + "\u0000" + v;
+    if (!g[k]) g[k] = { s, v, h: 0, m: 0, t: 0 };
+    if (r.sexo === "Hombre") g[k].h++; else if (r.sexo === "Mujer") g[k].m++;
+    g[k].t++;
+  });
+  const ord = Object.values(g).sort((a, b) => b.t - a.t || a.s.localeCompare(b.s, "es") || a.v.localeCompare(b.v, "es"));
+  const propio = !!(F.sup || F.vul);
+  t.querySelector("tbody").innerHTML = ord.map((x) => {
+    const selPar = F.sup === x.s && F.vul === x.v;
+    return '<tr class="fila-f' + (selPar ? " sel" : "") + '" data-sup="' + esc(x.s) + '" data-vul="' + esc(x.v) + '" tabindex="0" role="button" aria-pressed="' + selPar + '" title="Filtrar por este supuesto y esta situación">' +
+      '<td class="wide celda-sv' + (F.sup === x.s && !F.vul ? " sel" : "") + '" data-sv="sup" title="Texto original: ' + esc(x.s) + ' · Filtrar sólo por este supuesto">' + esc(fmtSupuesto(x.s)) + "</td>" +
+      '<td class="wide celda-sv' + (F.vul === x.v && !F.sup ? " sel" : "") + '" data-sv="vul" title="Texto original: ' + esc(x.v) + ' · Filtrar sólo por esta situación">' + esc(fmtVul(x.v)) + "</td>" +
+      '<td class="num">' + x.h + '</td><td class="num">' + x.m + '</td><td class="num">' + x.t + "</td></tr>";
+  }).join("") || '<tr><td colspan="5" class="muted">Sin registros con estos filtros.</td></tr>';
+  const full = calFiltradas();
+  const hF = full.filter((r) => r.sexo === "Hombre").length, mF = full.filter((r) => r.sexo === "Mujer").length;
+  t.querySelector("tfoot").innerHTML = "<tr><td colspan=\"2\">Total general" + (propio ? ' <span class="small muted">(subconjunto filtrado)</span>' : "") + '</td><td class="num">' + hF + '</td><td class="num">' + mF + '</td><td class="num">' + full.length + "</td></tr>";
+  const c = $("#supvul-conteo");
+  if (c) c.textContent = propio ? full.length + " de " + rs.length + " registros de la vista" : rs.length + (rs.length === 1 ? " registro" : " registros");
+}
 function actualizarGraficasCal() {
+  actualizarTablaSupVul();
   const rs = calFiltradas();
   const va = $("#cal-vista-actual"); if (va) va.textContent = etiquetaVistaCal(rs.length);
   /* Sexo por categoría: se omite el filtro de sexo para poder alternar entre hombres y mujeres */
