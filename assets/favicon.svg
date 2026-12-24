@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Justicia con Ley de Amnistía">
+<defs>
+<linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a45d6"/><stop offset=".5" stop-color="#6a12ad"/><stop offset="1" stop-color="#470085"/></linearGradient>
+<radialGradient id="fsh" cx=".2" cy=".1" r=".9"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<filter id="fds" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#1c0030" flood-opacity=".6"/></filter>
+<clipPath id="fcp"><rect width="64" height="64" rx="12"/></clipPath>
+</defs>
+<g clip-path="url(#fcp)"><rect width="64" height="64" fill="url(#fbg)"/><rect width="64" height="64" fill="url(#fsh)"/></g>
+<g filter="url(#fds)">
+<path d="M32.00 2.45 L51.00 21.45 L32.00 40.45 L13.00 21.45 Z" fill="#ffffff" fill-opacity="0.28"/>
+<path d="M32.00 13.00 L51.00 32.00 L32.00 51.00 L13.00 32.00 Z" fill="#ffffff" fill-opacity="0.28"/>
+<path d="M32.00 23.55 L51.00 42.55 L32.00 61.55 L13.00 42.55 Z" fill="#ffffff" fill-opacity="0.56"/>
+</g></svg>

@@ -415,3 +415,95 @@ dialog.dialogo-cristal h3{margin-top:0;padding-right:2rem;color:var(--p1)}
 @media (max-width:760px){.certamen-constancia{grid-template-columns:1fr}}
 .actualizacion-github{margin:16px 0 6px;border-left:4px solid var(--p1)}
 .actualizacion-github code{font-size:.95em;padding:.05em .35em;border-radius:5px;background:rgba(123,44,191,.10);color:var(--p1)}
+
+/* ===== Identidad visual: logo translúcido, pantalla de inicio y paleta morado real ===== */
+:root{
+  --p1:#5b0a99; --p2:#7b2cbf; --p3:#9d4edd; --p-soft:#f2e9fa;
+  --morado-vivo:#8f3fd1; --morado-real:#5c0d9e; --morado-profundo:#470085;
+}
+body{background:#f6f1fb}
+.topbar{background:
+  radial-gradient(120% 160% at 0% 0%,rgba(143,63,209,.55) 0%,rgba(143,63,209,0) 55%),
+  linear-gradient(125deg,rgba(71,0,133,.84) 0%,rgba(92,13,158,.82) 48%,rgba(123,44,191,.78) 100%);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(255,255,255,.10)}
+.brand img{filter:drop-shadow(0 2px 6px rgba(20,0,35,.25))}
+.tabs{background:linear-gradient(90deg,rgba(48,0,92,.42),rgba(71,0,133,.34));border-bottom:1px solid rgba(255,255,255,.10)}
+.tab[aria-selected="true"]{border-bottom-color:#fff;background:rgba(255,255,255,.14)}
+.footer{background:
+  radial-gradient(120% 180% at 100% 100%,rgba(123,44,191,.45) 0%,rgba(123,44,191,0) 60%),
+  linear-gradient(125deg,rgba(50,0,96,.90) 0%,rgba(71,0,133,.86) 55%,rgba(92,13,158,.84) 100%);
+  border-top:1px solid rgba(255,255,255,.16)}
+.acerca-hero{background:
+  radial-gradient(90% 160% at 0% 0%,rgba(143,63,209,.50) 0%,rgba(143,63,209,0) 60%),
+  linear-gradient(135deg,rgba(58,0,110,.88),rgba(92,13,158,.84) 55%,rgba(106,20,170,.82));
+  border:1px solid rgba(255,255,255,.20)}
+
+/* Pantalla de inicio: 2 s con el logotipo sobre el degradado morado real */
+#splash-intro{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  padding:6vmin;
+  cursor:pointer;
+  background:
+    radial-gradient(90% 70% at 12% 8%,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 60%),
+    radial-gradient(80% 70% at 95% 100%,rgba(40,0,80,.35) 0%,rgba(40,0,80,0) 60%),
+    linear-gradient(150deg,#9a45d6 0%,#7a22bd 28%,#5c0d9e 62%,#470085 100%);
+  opacity:1;
+  animation:splash-salida .45s ease 2s forwards;
+}
+#splash-intro.splash-fuera{animation:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}
+@keyframes splash-salida{to{opacity:0;visibility:hidden;pointer-events:none}}
+.splash-logo{width:min(720px,82vw);height:auto;display:block;overflow:visible}
+.splash-logo .lg-rombo{transform-box:fill-box;transform-origin:center;animation:splash-rombo .9s cubic-bezier(.2,.8,.2,1) both}
+.splash-logo .lg-rombo1{animation-delay:.05s;--dy:-70px}
+.splash-logo .lg-rombo2{animation-delay:.18s;--dy:0px;--dx:-60px}
+.splash-logo .lg-rombo3{animation-delay:.30s;--dy:70px}
+@keyframes splash-rombo{
+  from{opacity:0;transform:translate(var(--dx,0px),var(--dy,0px)) scale(.92)}
+  to{opacity:1;transform:translate(0,0) scale(1)}
+}
+.splash-logo .lg-texto{animation:splash-texto .8s cubic-bezier(.2,.8,.2,1) .45s both}
+@keyframes splash-texto{
+  from{opacity:0;transform:translateX(36px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@media (max-width:600px){.splash-logo{width:92vw}}
+@media (prefers-reduced-motion:reduce){
+  .splash-logo .lg-rombo,.splash-logo .lg-texto{animation:splash-suave .6s ease both;transform:none}
+  @keyframes splash-suave{from{opacity:0}to{opacity:1}}
+  #splash-intro{animation-duration:.3s}
+  #splash-intro.splash-fuera{transition-duration:.3s}
+}
+
+/* Texto justificado en la prosa (párrafos y listas narrativas) */
+main p,
+main li,
+.ped-body p, .ped-body li,
+.audit-item p,
+.hito-d p,
+.modal p, .modal li,
+dialog.dialogo-cristal p, dialog.dialogo-cristal li,
+.post .body p, .post .body li,
+.state-dialog p{
+  text-align:justify;
+  text-justify:inter-word;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+/* Elementos que no deben justificarse */
+main h1, main h2, main h3, main h4, main h5,
+main .eyebrow, main .kpi, main .kpi *,
+main button, main .btn, main .badge, main .chip, main .niv,
+main table, main table *, main .legend, main .legend *,
+main .count-pill, main .hito-fecha, main .hito-t,
+main .ctrl, main .ctrl *, main .subtabs, main .subtabs *,
+main .cal-cat-btn, main .cal-cat-btn *,
+.tooltip, .footer, .footer *, .topbar, .topbar *, .tabs, .tabs *,
+dialog .eyebrow, .modal h3, dialog h3{
+  text-align:revert;
+  hyphens:manual;
+  -webkit-hyphens:manual;
+}
+main table th, main table td{text-align:left}
+main table td.num, main table th.num, main .num{text-align:right}
