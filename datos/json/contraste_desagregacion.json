@@ -30,85 +30,136 @@
    "variable": "Resultado de la calificación judicial (de legal / no de legal / sin materia)",
    "actas": "no",
    "informes": "si_agregado",
-   "transparencia": "si"
+   "transparencia": "si",
+   "detalle_actas": "No contienen resoluciones de calificación judicial.",
+   "detalle_informes": "Sólo totales agregados y por sesión.",
+   "detalle_transparencia": "Sí, en cada caso."
   },
   {
-   "variable": "Sesión de la Comisión",
-   "actas": "si",
+   "variable": "Llave de concatenación caso por caso con la calificación judicial (identificar qué caso específico fue calificado de legal, no legal o sin materia)",
+   "actas": "no",
+   "informes": "no",
+   "transparencia": "si",
+   "detalle_actas": "No: sólo fase administrativa; las listas describen la determinación de la Comisión, no la resolución del juzgado sobre ese caso.",
+   "detalle_informes": "No: sólo totales numéricos agregados.",
+   "detalle_transparencia": "Sí: cada registro vincula la calificación judicial con todas sus variables."
+  },
+  {
+   "variable": "Número de personas",
+   "actas": "parcial",
    "informes": "si_agregado",
-   "transparencia": "no"
+   "transparencia": "si",
+   "detalle_actas": "Sí, de la etapa administrativa: numeración (No.) caso por caso en las listas y conteos de asuntos en minutas y actas.",
+   "detalle_informes": "Sí, sólo totales agregados de calificaciones.",
+   "detalle_transparencia": "Sí, una persona por registro."
   },
   {
-   "variable": "Sexo",
-   "actas": "no",
-   "informes": "no",
-   "transparencia": "si"
-  },
-  {
-   "variable": "Población LGBT",
-   "actas": "no",
-   "informes": "no",
-   "transparencia": "si"
-  },
-  {
-   "variable": "Adscripción indígena",
-   "actas": "no",
-   "informes": "parcial",
-   "transparencia": "si"
-  },
-  {
-   "variable": "Entidad federativa",
+   "variable": "Supuesto de amnistía / condición de vulnerabilidad",
    "actas": "parcial",
    "informes": "parcial",
-   "transparencia": "si"
+   "transparencia": "si",
+   "detalle_actas": "Sí, en las listas de procedentes: «Condición de vulnerabilidad al cometer el delito» (3ª) y «Motivo de procedencia» (4ª, 5ª y 6ª); etapa administrativa.",
+   "detalle_informes": "Sólo en 2021 y 2022, para las calificadas de legal (agregado).",
+   "detalle_transparencia": "Sí."
   },
   {
-   "variable": "Centro penitenciario / de reinserción",
-   "actas": "no",
-   "informes": "no",
-   "transparencia": "si"
-  },
-  {
-   "variable": "Situación jurídica o motivo sin materia",
-   "actas": "no",
-   "informes": "no",
-   "transparencia": "si"
-  },
-  {
-   "variable": "Estatus procesal",
-   "actas": "no",
-   "informes": "no",
-   "transparencia": "si"
-  },
-  {
-   "variable": "Sistema penal",
-   "actas": "no",
-   "informes": "no",
-   "transparencia": "si"
-  },
-  {
-   "variable": "Supuesto de amnistía",
+   "variable": "Delito / modalidad",
    "actas": "parcial",
    "informes": "parcial",
-   "transparencia": "si"
-  },
-  {
-   "variable": "Condición de vulnerabilidad",
-   "actas": "parcial",
-   "informes": "no",
-   "transparencia": "si"
+   "transparencia": "si",
+   "detalle_actas": "Sí, en las listas de procedentes: «Delito amnistía» y «Modalidad» en columnas separadas (3ª y 4ª); «Delito por el que solicita amnistía», que incluye la modalidad (5ª y 6ª); etapa administrativa.",
+   "detalle_informes": "Sólo tipo de delito de las calificadas de legal (agregado).",
+   "detalle_transparencia": "Sí (supuesto de amnistía y narcótico)."
   },
   {
    "variable": "Tipo de narcótico",
    "actas": "parcial",
    "informes": "no",
-   "transparencia": "si"
+   "transparencia": "si",
+   "detalle_actas": "Sí, en las listas de procedentes: columna «Narcótico» (3ª y 4ª); en la 5ª y 6ª se indica dentro de «Delito por el que solicita amnistía». No ligado a la calificación judicial.",
+   "detalle_informes": "No.",
+   "detalle_transparencia": "Sí."
   },
   {
-   "variable": "Peso neto (gramaje)",
+   "variable": "Peso neto (gramaje) por caso",
    "actas": "parcial",
    "informes": "no",
-   "transparencia": "si"
+   "transparencia": "si",
+   "detalle_actas": "Sí, columna «Gramaje» en las listas de procedentes de la 3ª a la 6ª sesión; etapa administrativa, no ligado a la calificación judicial.",
+   "detalle_informes": "No.",
+   "detalle_transparencia": "Sí."
+  },
+  {
+   "variable": "Entidad federativa",
+   "actas": "parcial",
+   "informes": "parcial",
+   "transparencia": "si",
+   "detalle_actas": "Sólo en las listas de procedentes de la 3ª y 4ª sesión (columna «Entidad federativa»); las de la 5ª y 6ª no la incluyen. Etapa administrativa.",
+   "detalle_informes": "Sólo para las determinaciones pendientes de calificación, por entidad del juzgado.",
+   "detalle_transparencia": "Sí."
+  },
+  {
+   "variable": "Sexo",
+   "actas": "no",
+   "informes": "no",
+   "transparencia": "si",
+   "detalle_actas": "No: ninguna minuta, acta ni anexo tiene columna de sexo (en la 5ª y 6ª el nombre está testado).",
+   "detalle_informes": "No.",
+   "detalle_transparencia": "Sí."
+  },
+  {
+   "variable": "Grupo / adscripción indígena",
+   "actas": "parcial",
+   "informes": "parcial",
+   "transparencia": "si",
+   "detalle_actas": "Parcial: no hay columna de grupo indígena; la condición indígena sólo se menciona dentro de la condición de vulnerabilidad o del motivo de procedencia de algunos casos procedentes, sin nombre del grupo.",
+   "detalle_informes": "Sólo como tipo de delito de las calificadas de legal (materia migratoria de personas indígenas).",
+   "detalle_transparencia": "Sí, con el grupo o pueblo indígena."
+  },
+  {
+   "variable": "Población LGBT",
+   "actas": "no",
+   "informes": "no",
+   "transparencia": "si",
+   "detalle_actas": "No.",
+   "detalle_informes": "No.",
+   "detalle_transparencia": "Sí."
+  },
+  {
+   "variable": "Centro penitenciario / de reinserción",
+   "actas": "no",
+   "informes": "no",
+   "transparencia": "si",
+   "detalle_actas": "No.",
+   "detalle_informes": "No.",
+   "detalle_transparencia": "Sí."
+  },
+  {
+   "variable": "Situación jurídica o motivo sin materia",
+   "actas": "no",
+   "informes": "no",
+   "transparencia": "si",
+   "detalle_actas": "No.",
+   "detalle_informes": "No.",
+   "detalle_transparencia": "Sí."
+  },
+  {
+   "variable": "Estatus procesal",
+   "actas": "no",
+   "informes": "no",
+   "transparencia": "si",
+   "detalle_actas": "No.",
+   "detalle_informes": "No.",
+   "detalle_transparencia": "Sí."
+  },
+  {
+   "variable": "Sistema penal",
+   "actas": "no",
+   "informes": "no",
+   "transparencia": "si",
+   "detalle_actas": "No.",
+   "detalle_informes": "No.",
+   "detalle_transparencia": "Sí."
   }
  ],
  "leyenda": {
@@ -118,7 +169,7 @@
   "no": "No"
  },
  "notas_fuentes": {
-  "actas": "Las actas y anexos corresponden a la etapa administrativa (procedentes, improcedentes, concluidos, reserva, desechadas) y no contienen resoluciones de calificación judicial. Las listas de procedentes de la 3ª y 4ª sesión incluyen delito, modalidad, narcótico, gramaje y entidad federativa; las de la 5ª y 6ª incluyen delito, motivo de procedencia, valor económico y gramaje, sin entidad federativa. Ninguna lista indica el resultado de la calificación judicial.",
+  "actas": "Las actas, minutas y anexos corresponden a la etapa administrativa (procedentes, improcedentes, concluidos, reserva, desechadas) y no contienen resoluciones de calificación judicial. Listas de procedentes: 3ª sesión con persona, condición de vulnerabilidad, delito amnistía, modalidad, narcótico, gramaje y entidad federativa; 4ª con nombre, delito amnistía, modalidad, narcótico, gramaje, entidad federativa, motivo de procedencia y valor económico; 5ª y 6ª con nombre (testado), delito por el que solicita amnistía, motivo de procedencia, valor económico y gramaje, sin entidad federativa. Ninguna incluye sexo; la condición indígena sólo se menciona en algunos motivos. Ninguna indica el resultado de la calificación judicial de cada caso.",
   "informes": "Los informes 2022–2026 presentan la Tabla 4 'Estado de las calificaciones por sesión' con totales de calificadas de legal, calificadas de no legal, pendientes de calificación y sin materia/imposibilidad para calificar; desglosan las calificadas de legal por tipo de delito (salud con narcóticos, robo simple, materia migratoria de personas indígenas) y ubican sólo las pendientes por entidad del juzgado. El informe 2021 reporta en texto, por sesión, las calificaciones de la 3ª y 4ª sesión, con desglose por supuesto de las calificadas en sentido positivo.",
   "transparencia": "Base caso por caso de 152 personas: categoría de calificación, sexo, población LGBT, adscripción indígena, entidad federativa, centro penitenciario, motivo sin materia, situación jurídica previa, estatus procesal, sistema penal, supuesto de amnistía, situación de vulnerabilidad, narcótico y peso neto."
  },
@@ -201,5 +252,69 @@
    "detalle": "15 = 12 sin materia por cambio de situación jurídica + 3 en que la autoridad consideró no contar con parámetros suficientes para calificar. De legal por delito: 415 salud con narcóticos, 5 robo simple, 5 materia migratoria (personas indígenas). Pendientes por entidad del juzgado: Baja California 1, Estado de México 1, Nuevo León 1, Quintana Roo 1, Hermosillo 1.",
    "desagregacion": "Tabla por sesión; de legal por tipo de delito; pendientes por entidad del juzgado. Sin sexo, centro, narcótico ni peso."
   }
- ]
+ ],
+ "verificacion_actas": {
+  "metodo": "Revisión visual de las páginas renderizadas con pdftoppm (sin OCR) y del texto extraído con pdftotext cuando existe capa de texto.",
+  "listas_procedentes": {
+   "S03": {
+    "columnas": [
+     "#",
+     "Persona interesada",
+     "Condición de vulnerabilidad al cometer el delito",
+     "Delito amnistía",
+     "Modalidad",
+     "Narcótico",
+     "Gramaje",
+     "Entidad federativa"
+    ],
+    "archivo": "actas/S03_lista_procedentes.pdf"
+   },
+   "S04": {
+    "columnas": [
+     "No.",
+     "Nombre de la persona",
+     "Delito amnistía",
+     "Modalidad",
+     "Narcótico",
+     "Gramaje",
+     "Entidad federativa",
+     "Motivo de procedencia",
+     "Valor económico del narcótico (pesos)"
+    ],
+    "archivo": "actas/S04_lista_procedentes.pdf"
+   },
+   "S05": {
+    "columnas": [
+     "No.",
+     "Nombre de la persona (testado)",
+     "Delito por el que solicita amnistía",
+     "Motivo de procedencia",
+     "Valor económico del narcótico",
+     "Gramaje"
+    ],
+    "archivo": "actas/S05_lista_procedentes.pdf"
+   },
+   "S06": {
+    "columnas": [
+     "No.",
+     "Nombre de la persona (testado)",
+     "Delito por el que solicita amnistía",
+     "Motivo de procedencia",
+     "Valor económico del narcótico",
+     "Gramaje"
+    ],
+    "archivo": "actas/S06_lista_procedentes.pdf"
+   }
+  },
+  "hallazgos": [
+   "Número de personas: sí, como numeración de las listas y conteos en minutas/actas (etapa administrativa).",
+   "Supuesto de amnistía: sí, como condición de vulnerabilidad (3ª) o motivo de procedencia (4ª–6ª).",
+   "Delito / modalidad: sí en las cuatro listas.",
+   "Narcótico y gramaje: sí; gramaje en columna propia en las cuatro listas; narcótico en columna propia en 3ª y 4ª y dentro del delito en 5ª y 6ª.",
+   "Entidad federativa: sólo en las listas de procedentes de la 3ª y 4ª sesión.",
+   "Sexo: no aparece como variable en ninguna minuta, acta ni anexo.",
+   "Grupo / adscripción indígena: no hay columna; sólo menciones de la condición indígena dentro de la condición de vulnerabilidad o motivo de procedencia.",
+   "Ninguna acta, minuta o anexo permite identificar qué caso procedente fue después calificado de legal, no de legal o sin materia."
+  ]
+ }
 }

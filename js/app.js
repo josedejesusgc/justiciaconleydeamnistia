@@ -381,12 +381,38 @@ function actualizarGraficasCal() {
     tb.querySelector("tfoot").innerHTML = "<tr><td>Total</td><td class=\"num\">" + sexo.reduce((a, s) => a + s.h, 0) + "</td><td class=\"num\">" + sexo.reduce((a, s) => a + s.m, 0) + "</td><td class=\"num\">" + rs.length + "</td></tr>";
   }
   const nc = {};
-  rs.forEach((r) => { const k = r.narcotico_categoria || "Sin dato"; nc[k] = (nc[k] || 0) + 1; });
-  const ord = Object.entries(nc).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "es"));
+  const pesoNum = (r) => (typeof r.peso_total_gramos === "number" && isFinite(r.peso_total_gramos)) ? r.peso_total_gramos
+    : (r.peso_total_gramos !== null && r.peso_total_gramos !== "" && r.peso_total_gramos !== undefined && isFinite(Number(r.peso_total_gramos)) ? Number(r.peso_total_gramos) : null);
+  rs.forEach((r) => {
+    const k = r.narcotico_categoria || "Sin dato";
+    if (!nc[k]) nc[k] = { n: 0, g: 0, con: 0 };
+    nc[k].n++;
+    const p = pesoNum(r); if (p !== null) { nc[k].g += p; nc[k].con++; }
+  });
+  const ord = Object.entries(nc).sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0], "es"));
+  const fG = (x) => x.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fKg = (g, con) => !con ? "—" : (g >= 1000 ? fG(g / 1000) + " kg" : fG(g) + " g");
   const tn = $("#tabla-narcoticos");
   if (tn) {
-    tn.querySelector("tbody").innerHTML = ord.map(([k, v]) => "<tr><td>" + esc(k) + "</td><td class=\"num\">" + v + "</td><td class=\"num\">" + (rs.length ? (100 * v / rs.length).toFixed(1) : "0.0") + "%</td></tr>").join("") || '<tr><td colspan="3" class="muted">Sin registros con estos filtros.</td></tr>';
-    tn.querySelector("tfoot").innerHTML = "<tr><td>Total</td><td class=\"num\">" + rs.length + "</td><td class=\"num\">" + (rs.length ? "100.0%" : "—") + "</td></tr>";
+    tn.querySelector("tbody").innerHTML = ord.map(([k, v]) => "<tr><td>" + esc(k) + "</td><td class=\"num\">" + v.n + "</td><td class=\"num\">" + (v.con ? fG(v.g) : "—") + "</td><td class=\"num\">" + fKg(v.g, v.con) + "</td><td class=\"num\">" + (rs.length ? (100 * v.n / rs.length).toFixed(1) : "0.0") + "%</td></tr>").join("") || '<tr><td colspan="5" class="muted">Sin registros con estos filtros.</td></tr>';
+    const totG = Object.values(nc).reduce((a, v) => a + v.g, 0), totCon = Object.values(nc).reduce((a, v) => a + v.con, 0);
+    tn.querySelector("tfoot").innerHTML = "<tr><td>Total</td><td class=\"num\">" + rs.length + (rs.length && totCon < rs.length ? " <span class=\"small muted\">(" + totCon + " con peso cuantificado)</span>" : "") + "</td><td class=\"num\">" + (totCon ? fG(totG) : "—") + "</td><td class=\"num\">" + fKg(totG, totCon) + "</td><td class=\"num\">" + (rs.length ? "100.0%" : "—") + "</td></tr>";
+  }
+  /* Sexo por adscripción o grupo indígena */
+  const gi = {};
+  rs.forEach((r) => {
+    let k = (r.adscripcion_indigena || "").trim();
+    k = !k ? "Sin dato" : (/^no aplica$/i.test(k) ? "No aplica" : k);
+    if (!gi[k]) gi[k] = { h: 0, m: 0, t: 0 };
+    if (r.sexo === "Hombre") gi[k].h++; else if (r.sexo === "Mujer") gi[k].m++;
+    gi[k].t++;
+  });
+  const fin = (k) => k === "No aplica" || k === "Sin dato";
+  const ordG = Object.entries(gi).sort((a, b) => (fin(a[0]) - fin(b[0])) || (b[1].t - a[1].t) || a[0].localeCompare(b[0], "es"));
+  const ti = $("#tabla-sexo-indigena");
+  if (ti) {
+    ti.querySelector("tbody").innerHTML = ordG.map(([k, v]) => "<tr><td>" + esc(k) + "</td><td class=\"num\">" + v.h + "</td><td class=\"num\">" + v.m + "</td><td class=\"num\">" + v.t + "</td></tr>").join("") || '<tr><td colspan="4" class="muted">Sin registros con estos filtros.</td></tr>';
+    ti.querySelector("tfoot").innerHTML = "<tr><td>Total</td><td class=\"num\">" + rs.filter((r) => r.sexo === "Hombre").length + "</td><td class=\"num\">" + rs.filter((r) => r.sexo === "Mujer").length + "</td><td class=\"num\">" + rs.length + "</td></tr>";
   }
   if (!window.Chart) return;
   if (!chartSexo) {
@@ -396,14 +422,14 @@ function actualizarGraficasCal() {
         { label: "Mujeres", data: sexo.map((s) => s.m), backgroundColor: "#c8a2e0" }] },
       options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
     chartNarc = new Chart($("#chart-narcotico"), { type: "bar",
-      data: { labels: ord.map((x) => x[0]), datasets: [{ label: "Personas", data: ord.map((x) => x[1]), backgroundColor: "#7b2cbf" }] },
+      data: { labels: ord.map((x) => x[0]), datasets: [{ label: "Personas", data: ord.map((x) => x[1].n), backgroundColor: "#7b2cbf" }] },
       options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } } });
   } else {
     chartSexo.data.datasets[0].data = sexo.map((s) => s.h);
     chartSexo.data.datasets[1].data = sexo.map((s) => s.m);
     chartSexo.update();
     chartNarc.data.labels = ord.map((x) => x[0]);
-    chartNarc.data.datasets[0].data = ord.map((x) => x[1]);
+    chartNarc.data.datasets[0].data = ord.map((x) => x[1].n);
     chartNarc.update();
   }
 }

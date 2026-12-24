@@ -119,27 +119,6 @@
       <p>En términos del Artículo 3 y 7 de la Ley de Amnistía, los efectos de esta Ley se producirán a partir de que el juez federal competente resuelva o califique sobre el otorgamiento de la amnistía que determine la Comisión de Amnistía. Tratándose de personas sujetas a proceso, o indiciadas pero prófugas, el juez federal ordenará a la Fiscalía General de la República el desistimiento de la acción penal, y tratándose de personas con sentencia firme, se realizarán las actuaciones conducentes para, en su caso, ordenar su liberación.</p>
       <p>Al respecto, como ejercicio de rendición de cuentas, transparencia proactiva y de acceso a la información se muestran los siguientes conceptos y datos desagregados, los cuales fueron creados a raíz del proyecto de investigación: <em>La amnistía como proceso de pacificación. Análisis de su implementación en el ámbito federal y propuestas para el fortalecimiento y mejora institucional</em>, que se encuentra realizando José de Jesús González Cruz.</p>
 
-      <div class="cal-cat-bar" role="group" aria-label="Filtrar por resultado de la calificación">
-        <button type="button" class="cal-cat-btn sin_materia" data-calcat="sin_materia" aria-pressed="false"><span class="cal-cat-t">Solicitudes que se declararon sin materia</span> <span class="cal-cat-n">(5)</span></button>
-        <button type="button" class="cal-cat-btn calificada_de_legal" data-calcat="calificada_de_legal" aria-pressed="false"><span class="cal-cat-t">Solicitudes que se calificaron de legal</span> <span class="cal-cat-n">(125)</span></button>
-        <button type="button" class="cal-cat-btn no_calificada_de_legal" data-calcat="no_calificada_de_legal" aria-pressed="false"><span class="cal-cat-t">Solicitudes que no se calificaron de legal</span> <span class="cal-cat-n">(22)</span></button>
-        <button type="button" class="cal-cat-btn cal-cat-todas" data-calcat="" aria-pressed="true">Ver todas (152)</button>
-      </div>
-
-      <div class="cal-conceptos" id="cal-conceptos">
-        <article class="cal-concepto sin_materia" data-concepto="sin_materia">
-          <h4>Solicitudes que se declararon sin materia <button type="button" class="info-btn" data-modal="modal-sin-materia" aria-haspopup="dialog" aria-label="Más información: solicitudes que se declararon sin materia">i</button></h4>
-          <p>Se considera que se declara sin materia la calificación de amnistía, cuando la intervención jurisdiccional o del juzgado de ejecución ha culminado, en atención a que la situación jurídica de la persona interesada ha cambiado en ulterior incidente de ejecución, modificación o extinción de la pena, en la que se le otorgó a la persona interesada el beneficio de libertad anticipada quedando exánime la sanción penal.</p>
-        </article>
-        <article class="cal-concepto calificada_de_legal" data-concepto="calificada_de_legal">
-          <h4>Solicitudes que se calificaron de legal <button type="button" class="info-btn" data-modal="modal-de-legal" aria-haspopup="dialog" aria-label="Más información: solicitudes que se calificaron de legal">i</button></h4>
-          <p>Se considera que se califica de legal la determinación administrativa adoptada por la Comisión de Amnistía que otorgó el beneficio de amnistía a la persona interesada, cuando en la intervención jurisdiccional se confirma dicha determinación y se resuelve ordenar la libertad inmediata, así como la materialización de la extinción de la acción penal o la ejecución de la pena, también en la medida posible, los antecedentes penales que se registraron con motivo de la sanción penal.</p>
-        </article>
-        <article class="cal-concepto no_calificada_de_legal" data-concepto="no_calificada_de_legal">
-          <h4>Solicitudes que no se calificaron de legal <button type="button" class="info-btn" data-modal="modal-no-de-legal" aria-haspopup="dialog" aria-label="Más información: solicitudes que no se calificaron de legal">i</button></h4>
-          <p>Se considera que no se califica de legal la determinación administrativa adoptada por la Comisión de Amnistía, en virtud de que en la intervención jurisdiccional no se confirma dicha determinación, o bien, se califica de improcedente la determinación de la Comisión de Amnistía en el sentido de no conceder el beneficio y efectos de la amnistía.</p>
-        </article>
-      </div>
     </section>
 
     <section class="contraste" id="contraste-desagregacion" aria-labelledby="contraste-titulo">
@@ -171,16 +150,19 @@
           <tbody>
             <tr class="fila-nivel"><td><strong>Nivel de desagregación</strong></td><td><span class="niv niv-bajo">Fase administrativa previa</span></td><td><span class="niv niv-medio">Desagregación muy baja</span></td><td><span class="niv niv-alto">Máxima desagregación, caso por caso</span></td></tr>
             <tr><td>Resultado de la calificación judicial</td><td class="m-no">No: no contienen resoluciones de calificación judicial</td><td class="m-parcial">Sólo totales agregados y por sesión (de legal, no de legal, pendientes, sin materia/imposibilidad)</td><td class="m-si">Sí, en cada caso</td></tr>
-            <tr><td>Sexo</td><td class="m-no">No</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
+            <tr class="fila-llave"><td><strong>Llave de concatenación caso por caso con la calificación judicial</strong> <span class="small">(identificar qué caso específico fue calificado de legal, no legal o sin materia)</span></td><td class="m-no">No: sólo fase administrativa; las listas describen la determinación de la Comisión, no la resolución del juzgado sobre ese caso</td><td class="m-no">No: sólo totales numéricos agregados</td><td class="m-si">Sí: cada registro vincula la calificación judicial con todas sus variables</td></tr>
+            <tr><td>Número de personas</td><td class="m-parcial">Sí, de la etapa administrativa: numeración (No.) caso por caso en las listas de procedentes y conteos de asuntos en minutas y actas</td><td class="m-parcial">Sí, sólo totales agregados de calificaciones</td><td class="m-si">Sí, una persona por registro</td></tr>
+            <tr><td>Supuesto de amnistía / condición de vulnerabilidad</td><td class="m-parcial">Sí, en las listas de procedentes: «Condición de vulnerabilidad al cometer el delito» (3ª) y «Motivo de procedencia» (4ª, 5ª y 6ª); etapa administrativa</td><td class="m-parcial">Sólo en 2021 y 2022, para las calificadas de legal (agregado)</td><td class="m-si">Sí</td></tr>
+            <tr><td>Delito / modalidad</td><td class="m-parcial">Sí, en las listas de procedentes: «Delito amnistía» y «Modalidad» en columnas separadas (3ª y 4ª); «Delito por el que solicita amnistía», que incluye la modalidad (5ª y 6ª); etapa administrativa</td><td class="m-parcial">Sólo tipo de delito de las calificadas de legal (agregado)</td><td class="m-si">Sí (supuesto de amnistía y narcótico)</td></tr>
+            <tr><td>Tipo de narcótico</td><td class="m-parcial">Sí, en las listas de procedentes: columna «Narcótico» (3ª y 4ª); en la 5ª y 6ª el narcótico se indica dentro de «Delito por el que solicita amnistía». No ligado a la calificación judicial</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
+            <tr><td>Peso neto (gramaje) por caso</td><td class="m-parcial">Sí, columna «Gramaje» en las listas de procedentes de la 3ª a la 6ª sesión (etapa administrativa), no ligado a la calificación judicial</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
+            <tr><td>Entidad federativa</td><td class="m-parcial">Sólo en las listas de procedentes de la 3ª y 4ª sesión (columna «Entidad federativa»); las de la 5ª y 6ª no la incluyen. Etapa administrativa</td><td class="m-parcial">Sólo para las determinaciones pendientes de calificación, por entidad del juzgado</td><td class="m-si">Sí</td></tr>
+            <tr><td>Sexo</td><td class="m-no">No: ninguna minuta, acta ni anexo tiene columna de sexo (en la 5ª y 6ª el nombre está testado)</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
+            <tr><td>Grupo / adscripción indígena</td><td class="m-parcial">Parcial: no hay columna de grupo indígena; la condición indígena sólo se menciona dentro de la condición de vulnerabilidad o del motivo de procedencia de algunos casos procedentes, sin nombre del grupo</td><td class="m-parcial">Sólo como tipo de delito de las calificadas de legal (materia migratoria de personas indígenas)</td><td class="m-si">Sí, con el grupo o pueblo indígena</td></tr>
             <tr><td>Población LGBT</td><td class="m-no">No</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
-            <tr><td>Adscripción indígena</td><td class="m-no">No</td><td class="m-parcial">Sólo como tipo de delito de las calificadas de legal (materia migratoria de personas indígenas)</td><td class="m-si">Sí</td></tr>
-            <tr><td>Entidad federativa</td><td class="m-parcial">Sólo en las listas de procedentes de algunas sesiones (3ª y 4ª), sobre la etapa administrativa</td><td class="m-parcial">Sólo para las determinaciones pendientes de calificación, por entidad del juzgado</td><td class="m-si">Sí</td></tr>
             <tr><td>Centro penitenciario / de reinserción</td><td class="m-no">No</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
             <tr><td>Situación jurídica, motivo sin materia y estatus procesal</td><td class="m-no">No</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
             <tr><td>Sistema penal</td><td class="m-no">No</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
-            <tr><td>Supuesto de amnistía / condición de vulnerabilidad</td><td class="m-parcial">Motivo de procedencia en las listas de procedentes (etapa administrativa)</td><td class="m-parcial">Sólo en 2021 y 2022, para las calificadas de legal (agregado)</td><td class="m-si">Sí</td></tr>
-            <tr><td>Tipo de narcótico</td><td class="m-parcial">En las listas de procedentes (etapa administrativa), no ligado a la calificación judicial</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
-            <tr><td>Peso neto por caso</td><td class="m-parcial">Gramaje en las listas de procedentes (etapa administrativa), no ligado a la calificación judicial</td><td class="m-no">No</td><td class="m-si">Sí</td></tr>
           </tbody>
         </table>
       </div>
@@ -203,6 +185,30 @@
       <p class="small muted">Cifras tomadas de cada informe tal como se publican (Tabla 4 «Estado de las calificaciones por sesión» en 2022–2026; apartado 2 «Calificación de amnistía por parte del Poder Judicial de la Federación» en 2021, que usa las expresiones «en sentido positivo» y «en sentido no procedente» y no reporta sin materia). El informe 2022 señala además 42 determinaciones procedentes en proceso de envío a la autoridad judicial.</p>
     </section>
 
+    <section class="cal-explica cal-categorias" id="cal-categorias" aria-label="Resultados de la calificación de amnistía">
+      <div class="cal-cat-bar" role="group" aria-label="Filtrar por resultado de la calificación">
+        <button type="button" class="cal-cat-btn sin_materia" data-calcat="sin_materia" aria-pressed="false"><span class="cal-cat-t">Solicitudes que se declararon sin materia</span> <span class="cal-cat-n">(5)</span></button>
+        <button type="button" class="cal-cat-btn calificada_de_legal" data-calcat="calificada_de_legal" aria-pressed="false"><span class="cal-cat-t">Solicitudes que se calificaron de legal</span> <span class="cal-cat-n">(125)</span></button>
+        <button type="button" class="cal-cat-btn no_calificada_de_legal" data-calcat="no_calificada_de_legal" aria-pressed="false"><span class="cal-cat-t">Solicitudes que no se calificaron de legal</span> <span class="cal-cat-n">(22)</span></button>
+        <button type="button" class="cal-cat-btn cal-cat-todas" data-calcat="" aria-pressed="true">Ver todas (152)</button>
+      </div>
+
+      <div class="cal-conceptos" id="cal-conceptos">
+        <article class="cal-concepto sin_materia" data-concepto="sin_materia">
+          <h4>Solicitudes que se declararon sin materia <button type="button" class="info-btn" data-modal="modal-sin-materia" aria-haspopup="dialog" aria-label="Más información: solicitudes que se declararon sin materia">i</button></h4>
+          <p>Se considera que se declara sin materia la calificación de amnistía, cuando la intervención jurisdiccional o del juzgado de ejecución ha culminado, en atención a que la situación jurídica de la persona interesada ha cambiado en ulterior incidente de ejecución, modificación o extinción de la pena, en la que se le otorgó a la persona interesada el beneficio de libertad anticipada quedando exánime la sanción penal.</p>
+        </article>
+        <article class="cal-concepto calificada_de_legal" data-concepto="calificada_de_legal">
+          <h4>Solicitudes que se calificaron de legal <button type="button" class="info-btn" data-modal="modal-de-legal" aria-haspopup="dialog" aria-label="Más información: solicitudes que se calificaron de legal">i</button></h4>
+          <p>Se considera que se califica de legal la determinación administrativa adoptada por la Comisión de Amnistía que otorgó el beneficio de amnistía a la persona interesada, cuando en la intervención jurisdiccional se confirma dicha determinación y se resuelve ordenar la libertad inmediata, así como la materialización de la extinción de la acción penal o la ejecución de la pena, también en la medida posible, los antecedentes penales que se registraron con motivo de la sanción penal.</p>
+        </article>
+        <article class="cal-concepto no_calificada_de_legal" data-concepto="no_calificada_de_legal">
+          <h4>Solicitudes que no se calificaron de legal <button type="button" class="info-btn" data-modal="modal-no-de-legal" aria-haspopup="dialog" aria-label="Más información: solicitudes que no se calificaron de legal">i</button></h4>
+          <p>Se considera que no se califica de legal la determinación administrativa adoptada por la Comisión de Amnistía, en virtud de que en la intervención jurisdiccional no se confirma dicha determinación, o bien, se califica de improcedente la determinación de la Comisión de Amnistía en el sentido de no conceder el beneficio y efectos de la amnistía.</p>
+        </article>
+      </div>
+    </section>
+
     <div class="kpis" id="kpis-cal"></div>
 
     <article class="card">
@@ -219,6 +225,17 @@
       </div>
       <p class="small muted" id="nota-guatemala"></p>
     </article>
+
+    <div class="grid-2" id="cal-graficas">
+      <p class="vista-actual" id="cal-vista-actual" aria-live="polite">Vista actual: Todos los registros (152 personas)</p>
+      <article class="card"><h3>Sexo por categoría de calificación</h3><div class="chart-box sm"><canvas id="chart-sexo" role="img" aria-label="Sexo por categoría"></canvas></div>
+        <table class="mini-tabla" id="tabla-sexo-cat"><thead><tr><th>Categoría</th><th class="num">Hombres</th><th class="num">Mujeres</th><th class="num">Total</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+        <h4 class="mini-titulo">Sexo por adscripción o grupo indígena</h4>
+        <table class="mini-tabla" id="tabla-sexo-indigena"><thead><tr><th>Grupo / adscripción indígena</th><th class="num">Hombres</th><th class="num">Mujeres</th><th class="num">Total</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+        <p class="small muted">«No aplica»: la persona no tiene adscripción indígena registrada en la base.</p></article>
+      <article class="card"><h3>Distribución por narcótico</h3><div class="chart-box sm"><canvas id="chart-narcotico" role="img" aria-label="Distribución por narcótico"></canvas></div>
+        <table class="mini-tabla" id="tabla-narcoticos"><thead><tr><th>Narcótico</th><th class="num">Personas</th><th class="num">Peso total (g)</th><th class="num">Peso total (kg / g)</th><th class="num">%</th></tr></thead><tbody></tbody><tfoot></tfoot></table></article>
+    </div>
 
     <article class="card">
       <div class="table-head">
@@ -248,13 +265,6 @@
       </div>
     </article>
 
-    <div class="grid-2" id="cal-graficas">
-      <p class="vista-actual" id="cal-vista-actual" aria-live="polite">Vista actual: Todos los registros (152 personas)</p>
-      <article class="card"><h3>Sexo por categoría de calificación</h3><div class="chart-box sm"><canvas id="chart-sexo" role="img" aria-label="Sexo por categoría"></canvas></div>
-        <table class="mini-tabla" id="tabla-sexo-cat"><thead><tr><th>Categoría</th><th class="num">Hombres</th><th class="num">Mujeres</th><th class="num">Total</th></tr></thead><tbody></tbody><tfoot></tfoot></table></article>
-      <article class="card"><h3>Distribución por narcótico</h3><div class="chart-box sm"><canvas id="chart-narcotico" role="img" aria-label="Distribución por narcótico"></canvas></div>
-        <table class="mini-tabla" id="tabla-narcoticos"><thead><tr><th>Narcótico</th><th class="num">Personas</th><th class="num">%</th></tr></thead><tbody></tbody><tfoot></tfoot></table></article>
-    </div>
   </section>
 
   <!-- ===================== 3. SILALERM ===================== -->

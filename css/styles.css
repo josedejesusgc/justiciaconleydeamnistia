@@ -227,3 +227,19 @@ body.modal-abierto{overflow:hidden}
 .mini-tabla tfoot td{font-weight:700;border-top:2px solid var(--p3)}
 @media (max-width:860px){.etapas{grid-template-columns:1fr}.etapa-flecha{transform:rotate(90deg);justify-self:center}}
 table.data.matriz thead th{white-space:normal}.matriz th:first-child{width:16%}.matriz th:not(:first-child){width:28%}
+
+/* GEN-14: colores de botones de categoría */
+.cal-cat-btn.sin_materia{background:#f3f4f6;border-color:#9ca3af;color:#374151}
+.cal-cat-btn.sin_materia:hover{background:#e5e7eb}
+.cal-cat-btn.sin_materia.active{background:#4b5563;border-color:#4b5563;color:#fff;box-shadow:0 4px 14px rgba(75,85,99,.3)}
+.cal-cat-btn.no_calificada_de_legal{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+.cal-cat-btn.no_calificada_de_legal:hover{background:#fecaca}
+.cal-cat-btn.no_calificada_de_legal.active{background:#dc2626;border-color:#b91c1c;color:#fff;box-shadow:0 4px 14px rgba(220,38,38,.3)}
+.cal-cat-btn.calificada_de_legal{background:#ede9fe;border-color:#8b5cf6;color:#4c1d95}
+.cal-cat-btn.calificada_de_legal:hover{background:#ddd6fe}
+.cal-cat-btn.calificada_de_legal.active{background:#55007a;border-color:#55007a;color:#fff}
+.cal-concepto.no_calificada_de_legal{border-top-color:#f87171}
+.cal-categorias .cal-cat-bar{margin-top:.2rem}
+.matriz tr.fila-llave td{background:#fff8e6}
+.mini-titulo{margin:.9rem 0 .35rem;font-size:.98rem}
+.mini-tabla td.num,.mini-tabla th.num{white-space:nowrap}
