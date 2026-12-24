@@ -303,20 +303,83 @@ function renderSeguimiento() {
   };
 
   if (window.Chart) {
+    const wrap = $("#chart-sesiones-wrap");
+    let arrastro = false;
     new Chart($("#chart-sesiones"), {
       type: "bar",
       data: { labels: conDatos.map((s) => s.id_sesion + " · " + s.nombre_sesion.replace(" Sesión", "").replace(" Ordinaria", " Ord.").replace(" Extraordinaria", " Ext.")),
         datasets: [
-          { label: "Procedentes", data: conDatos.map((s) => s.personas_procedentes), backgroundColor: "#55007a" },
-          { label: "Improcedentes", data: conDatos.map((s) => s.total_sesion_informe - s.personas_procedentes - (s.concluidas_stca || 0)), backgroundColor: "#b79ad1" },
+          { label: "Procedentes", data: conDatos.map((s) => s.personas_procedentes), backgroundColor: "#55007a", borderRadius: 3, maxBarThickness: 42 },
+          { label: "Improcedentes", data: conDatos.map((s) => s.total_sesion_informe - s.personas_procedentes - (s.concluidas_stca || 0)), backgroundColor: "#b79ad1", borderRadius: 3, maxBarThickness: 42 },
         ] },
-      options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
-        layout: { padding: { bottom: 26 } },
-
-        scales: { x: { stacked: true, ticks: { maxRotation: 60, minRotation: 45, font: { size: 10 } }, afterFit(escala) { escala.height += 36; } }, y: { stacked: true, title: { display: true, text: "Solicitudes" } } },
-        plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { footer: (items) => { const s = conDatos[items[0].dataIndex]; return "Total: " + (s.personas_procedentes + (s.total_sesion_informe - s.personas_procedentes - (s.concluidas_stca || 0))) + " · " + fecha(s.fecha_iso); } } } } },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        layout: { padding: { bottom: 26, right: 12 } },
+        onHover: (ev, elems) => {
+          const canvas = ev.native && ev.native.target;
+          if (!canvas || (wrap && wrap.classList.contains("arrastrando"))) return;
+          canvas.style.cursor = elems.length ? "pointer" : "grab";
+        },
+        onClick: (ev, elems) => {
+          if (arrastro || !elems.length) return;
+          const s = conDatos[elems[0].index];
+          if (!s) return;
+          const btn = $('#tabla-sesiones [data-sesion-id="' + s.id_sesion + '"]');
+          if (btn) btn.click();
+        },
+        scales: {
+          x: { stacked: true, ticks: { maxRotation: 35, minRotation: 25, font: { size: 11 } }, afterFit(escala) { escala.height += 38; } },
+          y: { stacked: true, title: { display: true, text: "Solicitudes" } }
+        },
+        plugins: {
+          legend: { position: "bottom" },
+          tooltip: {
+            callbacks: {
+              footer: (items) => {
+                const s = conDatos[items[0].dataIndex];
+                return "Total: " + (s.personas_procedentes + (s.total_sesion_informe - s.personas_procedentes - (s.concluidas_stca || 0))) + " · " + fecha(s.fecha_iso) + " (clic para ver documentos)";
+              }
+            }
+          }
+        }
+      },
       plugins: [periodosAnuales],
     });
+
+    if (wrap) {
+      let presionado = false, inicioX = 0, scrollInicio = 0;
+      const btnIzq = $("#chart-sesiones-izq"), btnDer = $("#chart-sesiones-der");
+      const syncFlechas = () => {
+        if (!btnIzq || !btnDer) return;
+        const maxScroll = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
+        btnIzq.disabled = wrap.scrollLeft <= 2;
+        btnDer.disabled = wrap.scrollLeft >= maxScroll - 2;
+      };
+      wrap.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "touch") return;
+        presionado = true; arrastro = false;
+        inicioX = e.clientX; scrollInicio = wrap.scrollLeft;
+        wrap.classList.add("arrastrando");
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!presionado) return;
+        const dx = e.clientX - inicioX;
+        if (Math.abs(dx) > 5) arrastro = true;
+        wrap.scrollLeft = scrollInicio - dx;
+      });
+      window.addEventListener("pointerup", () => {
+        if (!presionado) return;
+        presionado = false;
+        wrap.classList.remove("arrastrando");
+        setTimeout(() => { arrastro = false; }, 60);
+      });
+      wrap.addEventListener("scroll", syncFlechas, { passive: true });
+      window.addEventListener("resize", syncFlechas, { passive: true });
+      if (btnIzq) btnIzq.addEventListener("click", () => wrap.scrollBy({ left: -340, behavior: "smooth" }));
+      if (btnDer) btnDer.addEventListener("click", () => wrap.scrollBy({ left: 340, behavior: "smooth" }));
+      requestAnimationFrame(syncFlechas);
+    }
   }
 }
 
