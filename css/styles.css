@@ -374,3 +374,17 @@ details.hito-d,.audit-item,.efecto,.etapa,details.ped-sub,.acotacion{background:
 .reflexion-hist{margin-top:18px;padding:16px 18px;border-radius:12px;border:1px solid rgba(123,44,191,.22);border-left:4px solid var(--p1);background:rgba(248,243,253,.72)}
 .reflexion-hist h4{margin:0 0 8px;color:var(--p1);font-size:1.05rem}
 .reflexion-hist p{margin:.45em 0;font-size:.93rem}
+
+/* Diálogo: variables de la máxima desagregación */
+dialog.dialogo-cristal{border:1px solid rgba(123,44,191,.35);border-radius:14px;max-width:720px;width:calc(100% - 2rem);max-height:88vh;overflow:auto;padding:1.6rem 1.8rem 1.3rem;color:inherit;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog.dialogo-cristal::backdrop{background:rgba(30,20,40,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+dialog.dialogo-cristal h3{margin-top:0;padding-right:2rem;color:var(--p1)}
+.lista-desag{padding-left:1.4rem}
+.lista-desag li{margin:.3rem 0}
+.lista-desag li::marker{color:var(--p1);font-weight:700}
+.btn-desag{display:inline-block;margin:.2rem 0 0 .2rem;padding:.2rem .7rem;border-radius:999px;border:1.5px solid var(--p1);background:rgba(255,255,255,.7);color:var(--p1);font:inherit;font-size:.85rem;cursor:pointer}
+.btn-desag:hover,.btn-desag:focus-visible{background:var(--p1);color:#fff;outline:none}
+.audit-item .info-btn,.matriz .info-btn{vertical-align:middle;margin-left:.25rem}
+
+.hallazgos-cal>summary h3{display:inline;margin:0}
+.hallazgos-cal details.ped-sub{margin:.6rem 0}

@@ -9,19 +9,21 @@ Sitio publicado: https://josedejesusgc.github.io/justiciaconleydeamnistia/
 ## Apartados
 
 1. **Seguimiento de casos de Amnistía (Comisión de Amnistía):** indicadores al 31/08/2026, gráfica y tabla de las 17 sesiones, auditoría de inconsistencias, marco normativo, informes y solicitudes PNT.
-2. **Calificaciones de Amnistía (caso testigo hasta la 3ª sesión, 152 personas):** mapa interactivo de México; al hacer clic en un estado se muestra el resumen por sexo y calificación y se filtra la tabla desagregada de abajo.
+2. **Calificaciones de Amnistía (caso testigo con corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria; 152 personas):** mapa interactivo de México; al hacer clic en un estado se muestra el resumen por sexo y calificación y se filtra la tabla desagregada de abajo.
 3. **Implementación Local (SILALERM, 32 entidades, corte Informe 2026):** mapa por estatus legislativo y comparativo 2022 → 2026.
 4. **Blog y Centro de Descargas Abiertas:** artículos y descargas de todos los CSV, JSON, el GeoJSON del mapa y el Informe Anual 2026.
 
 ## Fuentes
 
-- `BASE_DE_DATOS_DGSILA.xlsx`: seguimiento federal hasta la 7ª sesión (30/08/2022), solicitudes PNT, marco normativo e informes.
-- `Base_de_datos_Calificaciones_A.xlsx`: calificaciones hasta la 3ª sesión, obtenidas mediante solicitud de transparencia.
-- `Base_de_datos_SILALERM.xlsx`: leyes de amnistía locales (corte 2022).
+Los datos son una sistematización propia construida directamente a partir de:
+
+1. Solicitudes de acceso a la información pública (PNT) y recursos de revisión ante el INAI (documentos en `transparencia/`), entre ellas la solicitud 330026222000896 (minutas y anexos de las sesiones 1.ª a 6.ª), la 330026222000999 (calificaciones judiciales desagregadas, oficio STCA/1327/2022, corte al 17 de junio de 2022) y la 330026222000642 (leyes de amnistía locales).
+2. Minutas y anexos de las sesiones de la Comisión de Amnistía (`actas/`).
+3. Informes anuales oficiales 2021–2026 (`documentos/`).
 - *Informe Anual 2026 sobre solicitudes de amnistía pendientes y resueltas…* (Comisión de Amnistía, SEGOB, STCA/722/2026, corte 31/08/2026): `documentos/informe_anual_amnistia_2026.pdf`.
 - Mapa: `datos/json/mexico_estados.geojson`, 32 entidades con clave INEGI `01`–`32`, guardado en el repositorio (sin dependencia de servicios externos).
 
-> **Nota metodológica.** En las actas públicas de la Comisión de Amnistía, SEGOB sólo permite desagregar una parte limitada de los casos procedentes; en cambio, la base `datos/calificaciones/calificaciones_3a_sesion.csv` (hasta la 3ª sesión) se construyó mediante una solicitud de transparencia y sirve como ejemplo/estándar del nivel de desagregación que debería hacerse público.
+> **Nota metodológica.** En las minutas y anexos públicos de la Comisión de Amnistía, SEGOB sólo permite desagregar una parte limitada de los casos procedentes; en cambio, la base `datos/calificaciones/calificaciones_3a_sesion.csv` (corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria) se construyó mediante la solicitud de transparencia folio 330026222000999 (oficio STCA/1327/2022) y sirve como ejemplo/estándar del nivel de desagregación que debería hacerse público.
 
 ## Estructura
 
@@ -47,7 +49,7 @@ scripts/                            construir_bases.py, diccionario.py, validar_
 ## Validar y regenerar los JSON
 
 ```bash
-python3 scripts/construir_bases.py      # reconstruye los CSV desde los Excel originales (carpeta ../insumos)
+# Nota: scripts/construir_bases.py sólo sirve para la construcción inicial y sobrescribiría las sistematizaciones actuales; no ejecutarlo.
 python3 scripts/diccionario.py         # regenera el diccionario de variables
 python3 scripts/validar_y_compilar.py  # valida integridad y regenera datos/json/*.json
 ```

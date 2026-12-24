@@ -110,7 +110,7 @@ for t, rows in tablas.items():
 # --- JSON
 J.mkdir(parents=True, exist_ok=True)
 INTS = {"numero_sesion","procedentes_casos","improcedentes_casos","total_determinadas_casos","concluidas_stca","total_sesion_informe",
-        "personas_procedentes","personas_totales","desechadas_stca","valor_numerico","no","fila_excel_origen","numero_personas",
+        "personas_procedentes","personas_totales","desechadas_stca","valor_numerico","no","fila_anexo_origen","numero_personas",
         "personas_en_registro_origen","secuencia_en_registro","hombres","mujeres"}
 def conv(r):
     o = {}
@@ -158,17 +158,17 @@ resumen = {
   "sesiones": {"total": len(ses), "ordinarias": sum(r["tipo_sesion"] == "ordinaria" for r in ses),
                "extraordinarias": sum(r["tipo_sesion"] == "extraordinaria" for r in ses),
                "ultima": ult[-1]["nombre_sesion"] if ult else None, "fecha_ultima": ult[-1]["fecha_iso"] if ult else None,
-               "suma_tabla1_informe": {"procedentes": int(tp), "improcedentes": int(ti), "concluidos": int(tc), "total": int(tt)}},
+               "suma_tabla1_informe": {"procedentes": int(tp), "improcedentes": int(ti), "total": int(tt)}},
   "estatus_expedientes": [conv(r) for r in est],
   "calificaciones_3a_sesion": {"personas": len(cal), "por_categoria": dict(cc),
        "por_sexo": dict(Counter(r["sexo"] for r in cal)),
        "peso_estandarizado_en_gramos": sum(1 for r in cal if r["peso_total_gramos"] != ""),
        "peso_sin_estandarizar": sum(1 for r in cal if r["peso_total_gramos"] == ""),
        "con_observaciones": sum(1 for r in cal if r["observaciones_consistencia"])},
-  "silalerm": {"entidades": len(sil), "corte_vigente": "Informe Anual 2026 (31/08/2026)", "informe_2026": dict(sil_est), "excel_corte_2022": dict(sil_2022), "avance_con_ley_2022_2026": sil_est["con_ley"] - sil_2022["con_ley"]},
+  "silalerm": {"entidades": len(sil), "corte_vigente": "Informe Anual 2026 (31/08/2026)", "informe_2026": dict(sil_est), "seguimiento_corte_2022": dict(sil_2022), "avance_con_ley_2022_2026": sil_est["con_ley"] - sil_2022["con_ley"]},
   "inconsistencias_sesiones": incons,
-  "nota_metodologica": ("En las actas públicas de la Comisión de Amnistía, SEGOB sólo permite desagregar una parte limitada de los casos "
-       "procedentes; la base calificaciones_3a_sesion (hasta la 3ª sesión), construida mediante solicitud de transparencia, sirve como "
+  "nota_metodologica": ("En las minutas y anexos públicos de la Comisión de Amnistía, SEGOB sólo permite desagregar una parte limitada de los casos "
+       "procedentes; la base calificaciones_3a_sesion (corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria), construida mediante la solicitud de transparencia folio 330026222000999 (oficio STCA/1327/2022), sirve como "
        "ejemplo/estándar del nivel de desagregación que debería hacerse público."),
 }
 guardar("resumen_general.json", resumen)

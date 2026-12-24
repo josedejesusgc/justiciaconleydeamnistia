@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261224n">
+<link rel="stylesheet" href="css/styles.css?v=20261224o">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261224n" defer></script>
+<script src="js/app.js?v=20261224o" defer></script>
 </head>
 <body>
 <canvas id="bg-constelacion" aria-hidden="true"></canvas>
@@ -156,14 +156,14 @@
   <section id="seguimiento" class="panel" role="tabpanel" aria-labelledby="tab-seguimiento">
     <div class="section-head">
       <h2>Seguimiento de casos de Amnistía · Comisión de Amnistía</h2>
-      <p>Fuente principal: <a href="documentos/informe_anual_amnistia_2026.pdf" target="_blank">Informe Anual 2026 de la Comisión de Amnistía</a> (STCA/722/2026, corte al 31 de agosto de 2026), complementado con la base de seguimiento hasta la 7ª sesión (solicitud PNT 330026222000896).</p>
+      <p>Fuente principal: <a href="documentos/informe_anual_amnistia_2026.pdf" target="_blank">Informe Anual 2026 de la Comisión de Amnistía</a> (STCA/722/2026, corte al 31 de agosto de 2026), complementado con las minutas y anexos de las sesiones 1.ª a 6.ª obtenidos mediante la solicitud PNT 330026222000896.</p>
     </div>
 
     <div class="kpis" id="kpis-federal"></div>
 
     <article class="card">
       <h3>Determinaciones por sesión de la Comisión de Amnistía</h3>
-      <p class="muted">Procedentes, improcedentes y concluidas en cada una de las 17 sesiones (14 ordinarias y 3 extraordinarias), según la Tabla 1 del Informe Anual 2026.</p>
+      <p class="muted">Procedentes e improcedentes en cada una de las 17 sesiones (14 ordinarias y 3 extraordinarias), según la Tabla 1 del Informe Anual 2026.</p>
       <div class="chart-box"><canvas id="chart-sesiones" aria-label="Gráfica de determinaciones por sesión" role="img"></canvas></div>
     </article>
 
@@ -172,12 +172,12 @@
       <div class="table-scroll">
         <table class="data" id="tabla-sesiones">
           <thead><tr>
-            <th>ID</th><th>Sesión</th><th>Fecha</th><th class="num">Procedentes</th><th class="num">Improcedentes</th><th class="num">Concluidas</th><th class="num">Total</th><th>Comunicado</th><th>Acta y anexos</th><th>Observaciones / inconsistencias</th>
+            <th>ID</th><th>Sesión</th><th>Fecha</th><th class="num">Procedentes</th><th class="num">Improcedentes</th><th class="num">Total</th><th>Comunicado</th><th>Acta y anexos</th><th>Observaciones / inconsistencias</th>
           </tr></thead>
           <tbody></tbody>
         </table>
       </div>
-      <p class="muted small">Las cifras por sesión corresponden a la Tabla 1 del Informe Anual 2026. Para las sesiones 2ª a 7ª se conservan además las cifras en casos de la base de seguimiento 2022. Las actas y anexos de la 1ª a la 6ª sesión están alojados en este repositorio (carpeta <a href="https://github.com/josedejesusgc/justiciaconleydeamnistia/tree/main/actas" target="_blank" rel="noopener">/actas/</a>); las sesiones posteriores se irán subiendo conforme se hagan públicas.</p>
+      <p class="muted small">Las cifras por sesión corresponden a las determinaciones procedentes e improcedentes de la Tabla 1 del Informe Anual 2026; el total es la suma de ambas. Las cifras de la 2.ª a la 7.ª sesión se contrastaron con las minutas y anexos obtenidos mediante la solicitud PNT 330026222000896. Las actas y anexos de la 1ª a la 6ª sesión están alojados en este repositorio (carpeta <a href="https://github.com/josedejesusgc/justiciaconleydeamnistia/tree/main/actas" target="_blank" rel="noopener">/actas/</a>); las sesiones posteriores se irán subiendo conforme se hagan públicas.</p>
     </article>
 
     <div class="plegar-bar" role="group" aria-label="Desplegar o contraer los bloques de este apartado">
@@ -185,15 +185,20 @@
       <button type="button" class="btn btn-plegar" data-plegar="cerrar">⊟ Contraer todo</button>
     </div>
     <details class="card audit plegable" open>
-      <summary><h3>Auditoría de inconsistencias</h3></summary>
-      <p class="muted">Diferencias detectadas al contrastar la base de seguimiento 2022, las notas al pie y el Informe Anual 2026. Se documentan tal como aparecen en las fuentes, sin corregirlas.</p>
+      <summary><h3>Auditoría de inconsistencias y hallazgos relevantes</h3></summary>
+      <p class="muted">Hallazgos obtenidos al sistematizar y contrastar las solicitudes de acceso a la información pública (PNT) y los recursos de revisión ante el INAI, las minutas y anexos de las sesiones de la Comisión de Amnistía y los informes anuales oficiales (2021–2026). Se documentan tal como aparecen en esos documentos, sin corregirlos.</p>
       <div class="audit-grid">
-        <div class="audit-item"><span class="badge warn">S02 · casos vs. personas</span><h4>Segunda Sesión Ordinaria: 181 vs. 184</h4><p>La base de seguimiento 2022 registra <strong>181</strong> improcedentes (casos/proyectos); el Informe 2026 registra <strong>184</strong>. La nota 2 del Informe explica que 181 proyectos corresponden a 184 personas, porque 3 solicitudes se incluyeron en un proyecto y 2 en otro.</p></div>
-        <div class="audit-item"><span class="badge warn">S03 · casos vs. personas</span><h4>Tercera Sesión Ordinaria: 38 vs. 39</h4><p>La base 2022 registra <strong>38</strong> procedentes (casos); el Informe 2026 registra <strong>39</strong>. La nota 3 del Informe y la nota de la base 2022 coinciden: 38 proyectos corresponden a 39 personas, porque 2 solicitudes se incluyen en un proyecto.</p></div>
-        <div class="audit-item"><span class="badge alert">S06 · sin explicación</span><h4>Sexta Sesión Ordinaria: 13 vs. 17 desechadas</h4><p>La base 2022 registra <strong>13</strong> solicitudes desechadas por la Secretaría Técnica; el Informe 2026 registra <strong>17</strong> concluidas en esa sesión. Las fuentes no explican la diferencia.</p></div>
+        <div class="audit-item"><span class="badge ok">Transparencia · máxima desagregación</span><h4>Folio 330026222000999: 152 calificaciones desagregadas caso por caso</h4><p>La solicitud <strong>330026222000999</strong>, presentada el 26/05/2022 y respondida el 17/06/2022 mediante oficio <strong>STCA/1327/2022</strong> (<a href="transparencia/SOL_330026222000999_acuse.pdf" target="_blank" rel="noopener">acuse</a>, <a href="transparencia/SOL_330026222000999_respuesta_UT.pdf" target="_blank" rel="noopener">respuesta</a>, <a href="transparencia/SOL_330026222000999_anexo_respuesta.xlsx" target="_blank" rel="noopener">anexo de la respuesta</a>), entregó 152 calificaciones judiciales (125 de legal, 22 no de legal y 5 sin materia) con corte al 17 de junio de 2022 (posterior a la 6.ª Sesión Ordinaria). Es el mayor nivel de desagregación que se ha hecho público sobre las calificaciones. <button type="button" class="btn-desag" data-dialogo="dialogo-desagregacion" aria-haspopup="dialog">Ver variables de la máxima desagregación</button></p></div>
+        <div class="audit-item"><span class="badge alert">Transparencia · negativas <em>ad hoc</em></span><h4>SEGOB invocó el criterio 3/17 para no desglosar información</h4><p>En la solicitud <strong>330026222000899</strong> (11/05/2022), que pidió las bases de datos de registro de solicitudes de amnistía con todas sus variables, SEGOB respondió el 08/06/2022: «No se cuenta con la información solicitada», invocando el criterio 3/17 del INAI («No existe obligación de elaborar documentos <em>ad hoc</em>…»). El recurso <strong>RRA 8916/22</strong> <strong>revocó</strong> esa respuesta (13/07/2022) y ordenó una búsqueda amplia; en cumplimiento (30/08/2022) SEGOB remitió al apartado de datos abiertos de su micrositio (<a href="transparencia/SOL_330026222000899_escrito_recurso_revision.pdf" target="_blank" rel="noopener">escrito del recurso</a>, <a href="transparencia/RRA_8916-22_resolucion.pdf" target="_blank" rel="noopener">resolución</a>, <a href="transparencia/RRA_8916-22_cumplimiento_SEGOB.pdf" target="_blank" rel="noopener">cumplimiento</a>). En la solicitud <strong>330026222000645</strong>, SEGOB sostuvo que «no cuenta con la información desglosada como lo solicita el peticionario» con el mismo criterio; el recurso <strong>RRA 6812/22</strong> se sobreseyó porque durante su trámite entregó información adicional (<a href="transparencia/RRA_6812-22_resolucion.pdf" target="_blank" rel="noopener">resolución</a>). Estas negativas contrastan con la desagregación entregada en el folio 330026222000999.</p></div>
+        <div class="audit-item"><span class="badge warn">Supuestos sin aplicación</span><h4>Sin casos de aborto ni de sedición</h4><p>En las 152 calificaciones judiciales desagregadas (corte al 17 de junio de 2022), <strong>ningún registro</strong> corresponde a aborto ni a sedición: 146 son delitos contra la salud (art. 1, fracción III), 4 robo simple (fracción V) y 2 delitos cometidos por personas indígenas (fracción IV). El <a href="documentos/informe_anual_amnistia_2026.pdf" target="_blank" rel="noopener">Informe Anual 2026</a> confirma que «hasta el momento no se tiene registro de solicitudes ingresadas por los delitos de aborto, homicidio en razón de parentesco […] ni sedición». Ambos supuestos, centrales en la exposición de motivos de la Ley de 2020, no han tenido aplicación registrada.</p></div>
+        <div class="audit-item"><span class="badge alert">Opacidad documental</span><h4>Minutas y anexos sólo de la 1.ª a la 6.ª sesión</h4><p>Las minutas o actas y sus anexos sólo están disponibles para las sesiones 1.ª a 6.ª (obtenidas con la solicitud 330026222000896). De la 7.ª a la 17.ª no hay minutas ni anexos públicos. La 4.ª sesión no tuvo comunicado de prensa oficial, y la 3.ª extraordinaria y la 14.ª ordinaria sólo se conocen por los informes anuales.</p></div>
+        <div class="audit-item"><span class="badge warn">S02 · casos vs. personas</span><h4>Segunda Sesión Ordinaria: 181 vs. 184</h4><p>La minuta y sus anexos registran <strong>181</strong> improcedentes (proyectos); el Informe 2026 registra <strong>184</strong>. La nota 2 del Informe explica que 181 proyectos corresponden a 184 personas, porque 3 solicitudes se incluyeron en un proyecto y 2 en otro.</p></div>
+        <div class="audit-item"><span class="badge warn">S03 · casos vs. personas</span><h4>Tercera Sesión Ordinaria: 38 vs. 39</h4><p>El comunicado, la minuta y sus anexos registran <strong>38</strong> procedentes (proyectos); el Informe 2026 registra <strong>39</strong>. La nota 3 del Informe lo explica: 38 proyectos corresponden a 39 personas, porque 2 solicitudes se incluyeron en un mismo proyecto.</p></div>
+        <div class="audit-item"><span class="badge alert">S11 · comunicado vs. informe</span><h4>Primera Sesión Extraordinaria: 44 vs. 45 procedentes</h4><p>El comunicado oficial reporta <strong>44</strong> nuevos casos procedentes (acumulado de 376), mientras que el Informe Anual 2026 registra <strong>45</strong> en esa sesión.</p></div>
         <div class="audit-item"><span class="badge alert">Informe 2026 · interno</span><h4>493 beneficios vs. 491 procedentes (486 personas)</h4><p>El apartado II del Informe señala que se otorgaron <strong>493</strong> beneficios, mientras que la Tabla 1 suma <strong>491</strong> determinaciones procedentes. La nota 9 indica que esas 491 determinaciones corresponden a <strong>486</strong> personas.</p></div>
         <div class="audit-item"><span class="badge alert">Informe 2026 · interno</span><h4>Nota 1: 2,061 vs. 2,062</h4><p>El texto reporta <strong>2,062</strong> solicitudes determinadas, pero la nota 1 comienza “De estas (2,061)”. La misma nota indica que 14 solicitudes se sesionaron en varias sesiones (13 contadas dos veces y una tres veces).</p></div>
-        <div class="audit-item"><span class="badge alert">Informe 2026 · interno</span><h4>Amnistía directa (art. 9): 98 vs. 132</h4><p>El apartado 4.2 reporta <strong>132</strong> solicitudes de amnistía directa recibidas entre el 30/08/2025 y el 31/08/2026, pero sólo desglosa 87 en análisis, 3 en integración y 8 desechadas (<strong>98</strong>). Quedan 34 sin estatus reportado.</p></div>
+        <div class="audit-item"><span class="badge alert">Brecha administrativa-judicial</span><h4>De 491 procedencias, 425 calificadas de legal</h4><p>Al 31/08/2026 la Comisión determinó <strong>491</strong> procedencias; la autoridad judicial calificó de legal el beneficio para <strong>425</strong> personas, <strong>46</strong> fueron calificadas de no legal, <strong>5</strong> siguen pendientes y <strong>15</strong> quedaron sin materia o sin parámetros para calificar. Además, no hay datos públicos desagregados sobre las solicitudes de amnistía directa del artículo 9 (reforma del 14/06/2024): se reportan <strong>132</strong> recibidas entre el 30/08/2025 y el 31/08/2026, pero sólo se desglosan 87 en análisis, 3 en integración y 8 desechadas (<strong>98</strong>); 34 quedan sin estatus.</p></div>
+        <div class="audit-item"><span class="badge warn">Asimetría federal-local</span><h4>15 entidades con ley local, 17 sin ley</h4><p>Según la Tabla 5 del Informe 2026, <strong>15</strong> entidades cuentan con ley de amnistía local y <strong>17</strong> no: <strong>12</strong> tienen iniciativa pendiente, <strong>4</strong> no tienen iniciativa y en <strong>Guanajuato</strong> la iniciativa fue desechada. En 2022 sólo 7 entidades tenían ley local.</p></div>
       </div>
     </details>
 
@@ -227,7 +232,7 @@
   <!-- ===================== 2. CALIFICACIONES ===================== -->
   <section id="calificaciones" class="panel" role="tabpanel" aria-labelledby="tab-calificaciones" hidden>
     <div class="section-head">
-      <h2>Calificaciones de Amnistía · Caso testigo hasta la 3ª Sesión</h2>
+      <h2>Calificaciones de Amnistía · Caso testigo con corte al 17 de junio de 2022 (posterior a la 6.ª Sesión Ordinaria)</h2>
       <p>152 personas: 125 calificadas de legal, 22 no calificadas de legal y 5 que quedaron sin materia.</p>
     </div>
 
@@ -237,8 +242,8 @@
     </div>
     <details class="note plegable" open>
       <summary><h3>Nota metodológica</h3></summary>
-      <p>Esta base se construyó a partir de información obtenida mediante la solicitud de transparencia folio <strong>330026222000999</strong> (oficio STCA/1327/2022; <a href="transparencia/SOL_330026222000999_acuse.pdf" target="_blank" rel="noopener">acuse</a>, <a href="transparencia/SOL_330026222000999_respuesta_UT.pdf" target="_blank" rel="noopener">respuesta</a> y <a href="transparencia/SOL_330026222000999_anexo_respuesta.xlsx" target="_blank" rel="noopener">anexo en Excel</a>) y llega hasta la 3ª sesión de la Comisión de Amnistía. Es el <strong>ejemplo y estándar del máximo nivel de desagregación que se ha hecho público</strong>: sexo, población LGBT, adscripción indígena, entidad federativa, centro penitenciario, situación jurídica, sistema penal, supuesto de amnistía, situación de vulnerabilidad, <strong>narcótico y peso neto</strong>.</p>
-      <p>En las actas públicas posteriores, SEGOB sólo permite desagregar una parte limitada de los casos procedentes. Por eso esta base sirve como referencia del nivel de desagregación que debería hacerse público en todas las sesiones.</p>
+      <p>Esta base se construyó a partir de información obtenida mediante la solicitud de transparencia folio <strong>330026222000999</strong> (oficio STCA/1327/2022; <a href="transparencia/SOL_330026222000999_acuse.pdf" target="_blank" rel="noopener">acuse</a>, <a href="transparencia/SOL_330026222000999_respuesta_UT.pdf" target="_blank" rel="noopener">respuesta</a> y <a href="transparencia/SOL_330026222000999_anexo_respuesta.xlsx" target="_blank" rel="noopener">anexo de la respuesta</a>). La solicitud se presentó el 26/05/2022 y se respondió el 17/06/2022, por lo que la base tiene corte al 17 de junio de 2022 (posterior a la 6.ª Sesión Ordinaria). Es el <strong>ejemplo y estándar del máximo nivel de desagregación que se ha hecho público</strong> <button type="button" class="info-btn" data-dialogo="dialogo-desagregacion" aria-haspopup="dialog" aria-label="Ver las variables de la máxima desagregación">i</button>: sexo, población LGBT, adscripción indígena, entidad federativa, centro penitenciario, situación jurídica, sistema penal, supuesto de amnistía, situación de vulnerabilidad, <strong>narcótico y peso neto</strong>.</p>
+      <p>En las minutas y anexos públicos de las sesiones, SEGOB sólo permite desagregar una parte limitada de los casos procedentes. Por eso esta base sirve como referencia del nivel de desagregación que debería hacerse público en todas las sesiones.</p>
     </details>
 
 
@@ -256,7 +261,7 @@
         <article class="etapa etapa-admin">
           <span class="etapa-n">Etapa 1</span>
           <h4>Etapa administrativa · Comisión de Amnistía / SEGOB</h4>
-          <p>La Comisión determina si una solicitud es <strong>procedente</strong>, <strong>improcedente</strong> o <strong>concluida</strong>. Es lo que reflejan las actas de sesiones y sus anexos.</p>
+          <p>La Comisión determina si una solicitud es <strong>procedente</strong> o <strong>improcedente</strong>. Es lo que reflejan las actas de sesiones y sus anexos.</p>
         </article>
         <div class="etapa-flecha" aria-hidden="true">→</div>
         <article class="etapa etapa-juris">
@@ -273,10 +278,10 @@
             <th>Variable</th>
             <th class="col-actas">1. Actas, minutas y anexos de sesiones<br><span class="th-sub">Comisión de Amnistía · etapa administrativa</span></th>
             <th class="col-informes">2. Informes anuales oficiales al Congreso (2021–2026)<br><span class="th-sub">Etapa jurisdiccional · cifras agregadas</span></th>
-            <th class="col-transp">3. Base de Calificaciones vía solicitud de transparencia<br><span class="th-sub">Caso testigo hasta la 3ª sesión · 152 personas</span></th>
+            <th class="col-transp">3. Base de Calificaciones vía solicitud de transparencia<br><span class="th-sub">Caso testigo · corte al 17 de junio de 2022 (posterior a la 6.ª Sesión Ordinaria) · 152 personas</span></th>
           </tr></thead>
           <tbody>
-            <tr class="fila-nivel"><td><strong>Nivel de desagregación</strong></td><td><span class="niv niv-bajo">Fase administrativa previa</span></td><td><span class="niv niv-medio">Desagregación muy baja</span></td><td><span class="niv niv-alto">Máxima desagregación, caso por caso</span></td></tr>
+            <tr class="fila-nivel"><td><strong>Nivel de desagregación</strong></td><td><span class="niv niv-bajo">Fase administrativa previa</span></td><td><span class="niv niv-medio">Desagregación muy baja</span></td><td><span class="niv niv-alto">Máxima desagregación, caso por caso <button type="button" class="info-btn" data-dialogo="dialogo-desagregacion" aria-haspopup="dialog" aria-label="Ver las variables de la máxima desagregación">i</button></span></td></tr>
             <tr><td>Resultado de la calificación judicial</td><td class="m-no">No: no contienen resoluciones de calificación judicial</td><td class="m-parcial">Sólo totales agregados y por sesión (de legal, no de legal, pendientes, sin materia/imposibilidad)</td><td class="m-si">Sí, en cada caso</td></tr>
             <tr class="fila-llave"><td><strong>Llave de concatenación caso por caso con la calificación judicial</strong> <span class="small">(identificar qué caso específico fue calificado de legal, no legal o sin materia)</span></td><td class="m-no">No: sólo fase administrativa; las listas describen la determinación de la Comisión, no la resolución del juzgado sobre ese caso</td><td class="m-no">No: sólo totales numéricos agregados</td><td class="m-si">Sí: cada registro vincula la calificación judicial con todas sus variables</td></tr>
             <tr><td>Número de personas</td><td class="m-parcial">Sí, de la etapa administrativa: numeración (No.) caso por caso en las listas de procedentes y conteos de asuntos en minutas y actas</td><td class="m-parcial">Sí, sólo totales agregados de calificaciones</td><td class="m-si">Sí, una persona por registro</td></tr>
@@ -341,7 +346,7 @@
 
     <article class="card">
       <h3>Mapa interactivo por entidad federativa</h3>
-      <p class="muted">Haz clic en un estado para ver su resumen por sexo y calificación. Al mismo tiempo, la tabla de abajo se filtra como en Excel para mostrar sólo los registros de ese estado. El mapa se combina con los filtros de categoría, sexo, grupo indígena y narcótico.</p>
+      <p class="muted">Haz clic en un estado para ver su resumen por sexo y calificación. Al mismo tiempo, la tabla de abajo se filtra para mostrar sólo los registros de ese estado. El mapa se combina con los filtros de categoría, sexo, grupo indígena y narcótico.</p>
       <div class="map-layout">
         <div class="map-wrap">
           <svg id="mapa-cal" class="mapa" viewBox="0 0 960 600" role="group" aria-label="Mapa de México por entidad federativa"></svg>
@@ -396,7 +401,7 @@
         <details class="acotacion" id="acotacion-no-aplica">
           <summary><span class="acot-ico" aria-hidden="true">ⓘ</span> ¿Por qué aparece «No aplica» en narcótico?</summary>
           <div class="acot-body">
-            <p>En la base de 152 personas, <strong>5 registros</strong> tienen «NO APLICA» tanto en la columna <em>Narcótico</em> como en <em>Peso neto</em>: <strong>CAL-079, CAL-080 y CAL-081</strong> (la fila 87 del Excel original, que registraba 3 personas y se desagregó en 3 registros), <strong>CAL-143</strong> y <strong>CAL-144</strong>. En los cinco casos el supuesto de amnistía <strong>no es un delito contra la salud</strong>, por lo que no hay narcótico ni peso que registrar:</p>
+            <p>En la base de 152 personas, <strong>5 registros</strong> tienen «NO APLICA» tanto en la columna <em>Narcótico</em> como en <em>Peso neto</em>: <strong>CAL-079, CAL-080 y CAL-081</strong> (un mismo registro del anexo de la respuesta, que agrupaba 3 personas y se desagregó en 3 registros), <strong>CAL-143</strong> y <strong>CAL-144</strong>. En los cinco casos el supuesto de amnistía <strong>no es un delito contra la salud</strong>, por lo que no hay narcótico ni peso que registrar:</p>
             <ul>
               <li>CAL-079, CAL-080, CAL-081 y CAL-144: <em>Art. 1, fracción V, robo simple</em> (4 registros).</li>
               <li>CAL-143: <em>Art. 1, fracción IV, cualquier delito (tráfico de personas) · personas indígenas</em> (1 registro).</li>
@@ -411,13 +416,70 @@
         </details>
       </article>
     </div>
+    <details class="card plegable hallazgos-cal" id="hallazgos-calificaciones" open>
+      <summary><h3>Hallazgos</h3></summary>
+
+      <details class="ped-sub" open>
+        <summary>1. Brecha entre el universo total y la muestra con máxima desagregación</summary>
+        <div class="ped-body">
+          <p>La única base con desagregación caso por caso de las calificaciones judiciales reúne <strong>152 personas</strong> (125 calificadas de legal, 22 no calificadas de legal y 5 sin materia). Proviene de la solicitud <strong>330026222000999</strong> (oficio <strong>STCA/1327/2022</strong>) y tiene corte al 17 de junio de 2022 (posterior a la 6.ª Sesión Ordinaria). <button type="button" class="info-btn" data-dialogo="dialogo-desagregacion" aria-haspopup="dialog" aria-label="Ver las variables de la máxima desagregación">i</button></p>
+          <p>Ese corte es anterior a las cifras acumuladas que hoy publican los informes anuales:</p>
+          <ul>
+            <li>Al cierre de la 6.ª Sesión Ordinaria (07/04/2022), la Comisión acumulaba <strong>167</strong> determinaciones procedentes; al cierre de la 7.ª (30/08/2022), <strong>209</strong>.</li>
+            <li>Al 31/08/2026, la Comisión suma <strong>491</strong> determinaciones procedentes, que corresponden a <strong>486</strong> personas (Informe Anual 2026, Tabla 1 y nota 9).</li>
+            <li>En la etapa judicial, el Informe Anual 2026 reporta <strong>425</strong> calificaciones de legal, <strong>46</strong> de no legal, <strong>5</strong> pendientes y <strong>15</strong> sin materia o sin parámetros para calificar: <strong>491</strong> asuntos en total.</li>
+          </ul>
+          <p>Así, las 152 personas desagregadas equivalen a cerca de un tercio (<strong>30.9 %</strong>) de los 491 asuntos de calificación reportados en 2026. De los asuntos posteriores no existe una base pública con el mismo nivel de detalle.</p>
+        </div>
+      </details>
+
+      <details class="ped-sub">
+        <summary>2. Qué datos se pierden cuando no se desagrega como en el folio 330026222000999</summary>
+        <div class="ped-body">
+          <p>Cuando sólo se publican conteos agregados —totales por sesión o por resultado de la calificación—, desaparecen las variables que permiten caracterizar a cada persona y su caso:</p>
+          <ul>
+            <li>Situación jurídica previa.</li>
+            <li>Etapa o estatus del proceso penal.</li>
+            <li>Sistema penal (tradicional o acusatorio).</li>
+            <li>Supuesto legal de la Ley de Amnistía (artículo 1 y fracción aplicable).</li>
+            <li>Situación de vulnerabilidad acreditada.</li>
+            <li>Adscripción o raíz indígena.</li>
+            <li>Población LGBT.</li>
+            <li>Entidad federativa y centro penitenciario.</li>
+            <li>Tipo de narcótico y peso en gramos.</li>
+            <li>Motivo de la declaración sin materia.</li>
+          </ul>
+          <p>En la muestra de 152 personas, por ejemplo, 63 son mujeres, 25 tienen adscripción indígena registrada, 2 pertenecen a la población LGBT, 117 fueron procesadas en el sistema acusatorio y 98 mediante procedimiento abreviado, y los 5 casos sin materia se explican por libertad anticipada (3), fallecimiento (1) y deportación al obtener libertad condicionada (1). Ninguno de estos cruces puede reconstruirse a partir de los totales agregados.</p>
+        </div>
+      </details>
+
+      <details class="ped-sub">
+        <summary>3. Qué nos impide evaluar sobre el impacto real de la Ley de Amnistía</summary>
+        <div class="ped-body">
+          <p>Sin esas variables no es posible:</p>
+          <ul>
+            <li><strong>Verificar</strong> si la ley llega efectivamente a personas en situación de pobreza o extrema vulnerabilidad, a mujeres, a personas indígenas o a población LGBT.</li>
+            <li><strong>Evaluar la proporcionalidad punitiva</strong> en los delitos contra la salud: qué narcóticos y qué gramajes obtienen calificación de legal y cuáles se niegan.</li>
+            <li><strong>Medir los cuellos de botella</strong> por entidad federativa, centro penitenciario y etapa procesal (personas procesadas frente a sentenciadas) entre la procedencia administrativa y la calificación judicial.</li>
+            <li><strong>Distinguir</strong> cuántas personas salen realmente por la amnistía frente a los casos declarados <em>sin materia</em> por libertad anticipada, compurga total de la pena o fallecimiento.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="ped-sub">
+        <summary>4. Falta de localización de minutas y anexos en la PNT</summary>
+        <div class="ped-body">
+          <p>Actualmente, en la Plataforma Nacional de Transparencia (PNT) <strong>no se pueden localizar las minutas ni los anexos de las sesiones de la Comisión de Amnistía</strong>, a pesar de tratarse de información pública comprendida dentro de las obligaciones de transparencia del sujeto obligado. En la práctica, esto obliga a requerirlas mediante solicitudes de acceso a la información, en versión pública, como ocurrió con la solicitud <strong>330026222000896</strong>, que permitió obtener las minutas y anexos de las sesiones 1.ª a 6.ª. De la 7.ª a la 17.ª sesión no se cuenta con minutas ni anexos públicos.</p>
+        </div>
+      </details>
+    </details>
   </section>
 
   <!-- ===================== 3. SILALERM ===================== -->
   <section id="silalerm" class="panel" role="tabpanel" aria-labelledby="tab-silalerm" hidden>
     <div class="section-head">
       <h2>Implementación Local · Leyes de amnistía en las entidades federativas</h2>
-      <p>Estatus vigente según la Tabla 5 del Informe Anual 2026 (corte al 31 de agosto de 2026), comparado con el corte 2022 de la base SILALERM. Los enlaces a leyes, reglamentos e iniciativas provienen de la base 2022.</p>
+      <p>Estatus vigente según la Tabla 5 del Informe Anual 2026 (corte al 31 de agosto de 2026), comparado con el seguimiento legislativo local sistematizado con corte 2022. Los enlaces a leyes, reglamentos e iniciativas provienen de ese seguimiento.</p>
     </div>
 
     <div class="kpis" id="kpis-sil"></div>
@@ -453,7 +515,7 @@
       </div>
       <div class="table-scroll tall">
         <table class="data compact" id="tabla-sil">
-          <thead><tr><th>Clave</th><th>Entidad</th><th>2022 → 2026</th><th>Estatus 2026</th><th>Ley local</th><th>Reglamento / lineamientos</th><th>Iniciativa</th><th>Seguimiento (base 2022)</th><th>Observaciones</th></tr></thead>
+          <thead><tr><th>Clave</th><th>Entidad</th><th>2022 → 2026</th><th>Estatus 2026</th><th>Ley local</th><th>Reglamento / lineamientos</th><th>Iniciativa</th><th>Seguimiento (corte 2022)</th><th>Observaciones</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -474,7 +536,7 @@
 
     <div class="section-head" id="descargas">
       <h2>Centro de Descargas Abiertas</h2>
-      <p>Archivos alojados en este repositorio de GitHub, listos para manipularse y reutilizarse. Los CSV están codificados en UTF-8 con BOM para abrirse correctamente en Excel.</p>
+      <p>Archivos alojados en este repositorio de GitHub, listos para manipularse y reutilizarse. Los CSV están codificados en UTF-8 con BOM para abrirse correctamente en hojas de cálculo.</p>
     </div>
     <div class="downloads" id="lista-descargas"></div>
   </section>
@@ -576,6 +638,31 @@
   </div>
 </footer>
 <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<dialog id="dialogo-desagregacion" class="dialogo-cristal" aria-labelledby="dialogo-desagregacion-t">
+  <button type="button" class="modal-cerrar" data-cerrar-dialogo aria-label="Cerrar">×</button>
+  <p class="eyebrow" style="margin-bottom:2px">Solicitud PNT 330026222000999 · oficio STCA/1327/2022</p>
+  <h3 id="dialogo-desagregacion-t">Variables de la máxima desagregación</h3>
+  <p>Variables que permiten desagregar los 152 registros de calificaciones judiciales obtenidos mediante el folio <strong>330026222000999</strong> (oficio STCA/1327/2022), con corte al 17 de junio de 2022 (posterior a la 6.ª Sesión Ordinaria):</p>
+  <ol class="lista-desag">
+    <li>Categoría de calificación judicial (sin materia / calificada de legal / no calificada de legal)</li>
+    <li>Número de personas por registro</li>
+    <li>Sexo (hombres / mujeres)</li>
+    <li>Población LGBT (sí / no)</li>
+    <li>Adscripción o raíz indígena (pueblo o lengua indígena, o no aplica)</li>
+    <li>Entidad federativa</li>
+    <li>Centro penitenciario (CEFERESO / CERESO de origen o egreso)</li>
+    <li>Motivo de declaración sin materia (libertad anticipada, compurga total de la pena, fallecimiento, etc.)</li>
+    <li>Situación jurídica previa</li>
+    <li>Estatus del proceso penal (procesada, sentenciada, procedimiento abreviado, etc.)</li>
+    <li>Sistema penal (tradicional / acusatorio)</li>
+    <li>Supuesto de la Ley de Amnistía (artículo 1 y fracción aplicable)</li>
+    <li>Situación de vulnerabilidad (pobreza, extrema vulnerabilidad por exclusión o discriminación, etc.)</li>
+    <li>Tipo de narcótico</li>
+    <li>Peso del narcótico (registro original y conversión en gramos)</li>
+  </ol>
+  <p class="small muted">Documentos: <a href="transparencia/SOL_330026222000999_acuse.pdf" target="_blank" rel="noopener">acuse</a> · <a href="transparencia/SOL_330026222000999_respuesta_UT.pdf" target="_blank" rel="noopener">respuesta</a> · <a href="transparencia/SOL_330026222000999_anexo_respuesta.xlsx" target="_blank" rel="noopener">anexo de la respuesta</a></p>
+  <button type="button" class="btn" data-cerrar-dialogo>Cerrar</button>
+</dialog>
 
 <div class="modal-fondo" id="modal-sin-materia" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-sin-materia-t">

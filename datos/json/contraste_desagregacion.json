@@ -2,7 +2,7 @@
  "titulo": "Contraste de desagregación de datos sobre calificaciones judiciales de amnistía",
  "nota": "Matriz verificada directamente en los documentos alojados en el repositorio (actas y anexos en /actas/, informes anuales en /documentos/) y en la base calificaciones_3a_sesion.",
  "etapas": {
-  "administrativa": "Comisión de Amnistía / SEGOB: determina si una solicitud es procedente, improcedente o concluida (actas de sesiones y anexos).",
+  "administrativa": "Comisión de Amnistía / SEGOB: determina si una solicitud es procedente o improcedente (minutas, actas y anexos de sesiones).",
   "jurisdiccional": "Juzgado federal competente (arts. 3 y 7 de la Ley de Amnistía): recibe la determinación favorable de la Comisión y la califica como de legal, no de legal o sin materia."
  },
  "fuentes": [
@@ -20,7 +20,7 @@
   },
   {
    "id": "transparencia",
-   "nombre": "Base de Calificaciones vía solicitud de transparencia (caso testigo hasta la 3ª sesión, 152 personas)",
+   "nombre": "Base de Calificaciones vía solicitud de transparencia (caso testigo con corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria; folio PNT 330026222000999, 152 personas)",
    "etapa": "jurisdiccional (caso por caso)",
    "archivos": "datos/calificaciones/calificaciones_3a_sesion.csv"
   }
@@ -169,7 +169,7 @@
   "no": "No"
  },
  "notas_fuentes": {
-  "actas": "Las actas, minutas y anexos corresponden a la etapa administrativa (procedentes, improcedentes, concluidos, reserva, desechadas) y no contienen resoluciones de calificación judicial. Listas de procedentes: 3ª sesión con persona, condición de vulnerabilidad, delito amnistía, modalidad, narcótico, gramaje y entidad federativa; 4ª con nombre, delito amnistía, modalidad, narcótico, gramaje, entidad federativa, motivo de procedencia y valor económico; 5ª y 6ª con nombre (testado), delito por el que solicita amnistía, motivo de procedencia, valor económico y gramaje, sin entidad federativa. Ninguna incluye sexo; la condición indígena sólo se menciona en algunos motivos. Ninguna indica el resultado de la calificación judicial de cada caso.",
+  "actas": "Las actas, minutas y anexos corresponden a la etapa administrativa (procedentes, improcedentes, reserva, desechadas) y no contienen resoluciones de calificación judicial. Listas de procedentes: 3ª sesión con persona, condición de vulnerabilidad, delito amnistía, modalidad, narcótico, gramaje y entidad federativa; 4ª con nombre, delito amnistía, modalidad, narcótico, gramaje, entidad federativa, motivo de procedencia y valor económico; 5ª y 6ª con nombre (testado), delito por el que solicita amnistía, motivo de procedencia, valor económico y gramaje, sin entidad federativa. Ninguna incluye sexo; la condición indígena sólo se menciona en algunos motivos. Ninguna indica el resultado de la calificación judicial de cada caso.",
   "informes": "Los informes 2022–2026 presentan la Tabla 4 'Estado de las calificaciones por sesión' con totales de calificadas de legal, calificadas de no legal, pendientes de calificación y sin materia/imposibilidad para calificar; desglosan las calificadas de legal por tipo de delito (salud con narcóticos, robo simple, materia migratoria de personas indígenas) y ubican sólo las pendientes por entidad del juzgado. El informe 2021 reporta en texto, por sesión, las calificaciones de la 3ª y 4ª sesión, con desglose por supuesto de las calificadas en sentido positivo.",
   "transparencia": "Base caso por caso de 152 personas: categoría de calificación, sexo, población LGBT, adscripción indígena, entidad federativa, centro penitenciario, motivo sin materia, situación jurídica previa, estatus procesal, sistema penal, supuesto de amnistía, situación de vulnerabilidad, narcótico y peso neto."
  },

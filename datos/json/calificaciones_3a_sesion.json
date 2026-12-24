@@ -2,7 +2,7 @@
  {
   "id_caso": "CAL-001",
   "categoria_calificacion": "sin_materia",
-  "fila_excel_origen": 4,
+  "fila_anexo_origen": 4,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -30,7 +30,7 @@
  {
   "id_caso": "CAL-002",
   "categoria_calificacion": "sin_materia",
-  "fila_excel_origen": 5,
+  "fila_anexo_origen": 5,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -58,7 +58,7 @@
  {
   "id_caso": "CAL-003",
   "categoria_calificacion": "sin_materia",
-  "fila_excel_origen": 6,
+  "fila_anexo_origen": 6,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -86,7 +86,7 @@
  {
   "id_caso": "CAL-004",
   "categoria_calificacion": "sin_materia",
-  "fila_excel_origen": 7,
+  "fila_anexo_origen": 7,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -114,7 +114,7 @@
  {
   "id_caso": "CAL-005",
   "categoria_calificacion": "sin_materia",
-  "fila_excel_origen": 8,
+  "fila_anexo_origen": 8,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -142,7 +142,7 @@
  {
   "id_caso": "CAL-006",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 16,
+  "fila_anexo_origen": 16,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -170,7 +170,7 @@
  {
   "id_caso": "CAL-007",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 17,
+  "fila_anexo_origen": 17,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -198,7 +198,7 @@
  {
   "id_caso": "CAL-008",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 18,
+  "fila_anexo_origen": 18,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -226,7 +226,7 @@
  {
   "id_caso": "CAL-009",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 19,
+  "fila_anexo_origen": 19,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -254,7 +254,7 @@
  {
   "id_caso": "CAL-010",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 20,
+  "fila_anexo_origen": 20,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -282,7 +282,7 @@
  {
   "id_caso": "CAL-011",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 21,
+  "fila_anexo_origen": 21,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -310,7 +310,7 @@
  {
   "id_caso": "CAL-012",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 22,
+  "fila_anexo_origen": 22,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -338,7 +338,7 @@
  {
   "id_caso": "CAL-013",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 23,
+  "fila_anexo_origen": 23,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -366,7 +366,7 @@
  {
   "id_caso": "CAL-014",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 24,
+  "fila_anexo_origen": 24,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -394,7 +394,7 @@
  {
   "id_caso": "CAL-015",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 25,
+  "fila_anexo_origen": 25,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -422,7 +422,7 @@
  {
   "id_caso": "CAL-016",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 26,
+  "fila_anexo_origen": 26,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -450,7 +450,7 @@
  {
   "id_caso": "CAL-017",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 27,
+  "fila_anexo_origen": 27,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -478,7 +478,7 @@
  {
   "id_caso": "CAL-018",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 28,
+  "fila_anexo_origen": 28,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -506,7 +506,7 @@
  {
   "id_caso": "CAL-019",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 29,
+  "fila_anexo_origen": 29,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -534,7 +534,7 @@
  {
   "id_caso": "CAL-020",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 30,
+  "fila_anexo_origen": 30,
   "numero_personas": 1,
   "personas_en_registro_origen": 2,
   "secuencia_en_registro": 1,
@@ -557,12 +557,12 @@
   "narcotico_categoria": "Metanfetamina",
   "peso_original": "274 gr. 23 mg.",
   "peso_total_gramos": 274.023,
-  "observaciones_consistencia": "El Excel registra 2 personas en una sola fila (fila 30); se desagregó en 2 registros de 1 persona con los mismos atributos."
+  "observaciones_consistencia": "El anexo de la respuesta registraba 2 personas en una sola fila (fila 30); se desagregó en 2 registros de 1 persona con los mismos atributos."
  },
  {
   "id_caso": "CAL-021",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 30,
+  "fila_anexo_origen": 30,
   "numero_personas": 1,
   "personas_en_registro_origen": 2,
   "secuencia_en_registro": 2,
@@ -585,12 +585,12 @@
   "narcotico_categoria": "Metanfetamina",
   "peso_original": "274 gr. 23 mg.",
   "peso_total_gramos": 274.023,
-  "observaciones_consistencia": "El Excel registra 2 personas en una sola fila (fila 30); se desagregó en 2 registros de 1 persona con los mismos atributos."
+  "observaciones_consistencia": "El anexo de la respuesta registraba 2 personas en una sola fila (fila 30); se desagregó en 2 registros de 1 persona con los mismos atributos."
  },
  {
   "id_caso": "CAL-022",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 31,
+  "fila_anexo_origen": 31,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -618,7 +618,7 @@
  {
   "id_caso": "CAL-023",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 32,
+  "fila_anexo_origen": 32,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -646,7 +646,7 @@
  {
   "id_caso": "CAL-024",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 33,
+  "fila_anexo_origen": 33,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -674,7 +674,7 @@
  {
   "id_caso": "CAL-025",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 34,
+  "fila_anexo_origen": 34,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -702,7 +702,7 @@
  {
   "id_caso": "CAL-026",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 35,
+  "fila_anexo_origen": 35,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -730,7 +730,7 @@
  {
   "id_caso": "CAL-027",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 36,
+  "fila_anexo_origen": 36,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -758,7 +758,7 @@
  {
   "id_caso": "CAL-028",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 37,
+  "fila_anexo_origen": 37,
   "numero_personas": 1,
   "personas_en_registro_origen": 2,
   "secuencia_en_registro": 1,
@@ -781,12 +781,12 @@
   "narcotico_categoria": "Marihuana",
   "peso_original": "1 kg. 500 mg.",
   "peso_total_gramos": 1000.5,
-  "observaciones_consistencia": "El Excel registra 2 personas en una sola fila (fila 37); se desagregó en 2 registros de 1 persona con los mismos atributos."
+  "observaciones_consistencia": "El anexo de la respuesta registraba 2 personas en una sola fila (fila 37); se desagregó en 2 registros de 1 persona con los mismos atributos."
  },
  {
   "id_caso": "CAL-029",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 37,
+  "fila_anexo_origen": 37,
   "numero_personas": 1,
   "personas_en_registro_origen": 2,
   "secuencia_en_registro": 2,
@@ -809,12 +809,12 @@
   "narcotico_categoria": "Marihuana",
   "peso_original": "1 kg. 500 mg.",
   "peso_total_gramos": 1000.5,
-  "observaciones_consistencia": "El Excel registra 2 personas en una sola fila (fila 37); se desagregó en 2 registros de 1 persona con los mismos atributos."
+  "observaciones_consistencia": "El anexo de la respuesta registraba 2 personas en una sola fila (fila 37); se desagregó en 2 registros de 1 persona con los mismos atributos."
  },
  {
   "id_caso": "CAL-030",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 38,
+  "fila_anexo_origen": 38,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -842,7 +842,7 @@
  {
   "id_caso": "CAL-031",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 39,
+  "fila_anexo_origen": 39,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -870,7 +870,7 @@
  {
   "id_caso": "CAL-032",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 40,
+  "fila_anexo_origen": 40,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -898,7 +898,7 @@
  {
   "id_caso": "CAL-033",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 41,
+  "fila_anexo_origen": 41,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -926,7 +926,7 @@
  {
   "id_caso": "CAL-034",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 42,
+  "fila_anexo_origen": 42,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -954,7 +954,7 @@
  {
   "id_caso": "CAL-035",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 43,
+  "fila_anexo_origen": 43,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -982,7 +982,7 @@
  {
   "id_caso": "CAL-036",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 44,
+  "fila_anexo_origen": 44,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1010,7 +1010,7 @@
  {
   "id_caso": "CAL-037",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 45,
+  "fila_anexo_origen": 45,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1038,7 +1038,7 @@
  {
   "id_caso": "CAL-038",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 46,
+  "fila_anexo_origen": 46,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1066,7 +1066,7 @@
  {
   "id_caso": "CAL-039",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 47,
+  "fila_anexo_origen": 47,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1094,7 +1094,7 @@
  {
   "id_caso": "CAL-040",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 48,
+  "fila_anexo_origen": 48,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1122,7 +1122,7 @@
  {
   "id_caso": "CAL-041",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 49,
+  "fila_anexo_origen": 49,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1150,7 +1150,7 @@
  {
   "id_caso": "CAL-042",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 50,
+  "fila_anexo_origen": 50,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1178,7 +1178,7 @@
  {
   "id_caso": "CAL-043",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 51,
+  "fila_anexo_origen": 51,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1206,7 +1206,7 @@
  {
   "id_caso": "CAL-044",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 52,
+  "fila_anexo_origen": 52,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1234,7 +1234,7 @@
  {
   "id_caso": "CAL-045",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 53,
+  "fila_anexo_origen": 53,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1262,7 +1262,7 @@
  {
   "id_caso": "CAL-046",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 54,
+  "fila_anexo_origen": 54,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1290,7 +1290,7 @@
  {
   "id_caso": "CAL-047",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 55,
+  "fila_anexo_origen": 55,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1318,7 +1318,7 @@
  {
   "id_caso": "CAL-048",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 56,
+  "fila_anexo_origen": 56,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1346,7 +1346,7 @@
  {
   "id_caso": "CAL-049",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 57,
+  "fila_anexo_origen": 57,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1374,7 +1374,7 @@
  {
   "id_caso": "CAL-050",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 58,
+  "fila_anexo_origen": 58,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1402,7 +1402,7 @@
  {
   "id_caso": "CAL-051",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 59,
+  "fila_anexo_origen": 59,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1430,7 +1430,7 @@
  {
   "id_caso": "CAL-052",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 60,
+  "fila_anexo_origen": 60,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1458,7 +1458,7 @@
  {
   "id_caso": "CAL-053",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 61,
+  "fila_anexo_origen": 61,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1486,7 +1486,7 @@
  {
   "id_caso": "CAL-054",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 62,
+  "fila_anexo_origen": 62,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1514,7 +1514,7 @@
  {
   "id_caso": "CAL-055",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 63,
+  "fila_anexo_origen": 63,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1542,7 +1542,7 @@
  {
   "id_caso": "CAL-056",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 64,
+  "fila_anexo_origen": 64,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1570,7 +1570,7 @@
  {
   "id_caso": "CAL-057",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 65,
+  "fila_anexo_origen": 65,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1598,7 +1598,7 @@
  {
   "id_caso": "CAL-058",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 66,
+  "fila_anexo_origen": 66,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1626,7 +1626,7 @@
  {
   "id_caso": "CAL-059",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 67,
+  "fila_anexo_origen": 67,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1654,7 +1654,7 @@
  {
   "id_caso": "CAL-060",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 68,
+  "fila_anexo_origen": 68,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1682,7 +1682,7 @@
  {
   "id_caso": "CAL-061",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 69,
+  "fila_anexo_origen": 69,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1710,7 +1710,7 @@
  {
   "id_caso": "CAL-062",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 70,
+  "fila_anexo_origen": 70,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1738,7 +1738,7 @@
  {
   "id_caso": "CAL-063",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 71,
+  "fila_anexo_origen": 71,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1766,7 +1766,7 @@
  {
   "id_caso": "CAL-064",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 72,
+  "fila_anexo_origen": 72,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1794,7 +1794,7 @@
  {
   "id_caso": "CAL-065",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 73,
+  "fila_anexo_origen": 73,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1822,7 +1822,7 @@
  {
   "id_caso": "CAL-066",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 74,
+  "fila_anexo_origen": 74,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1850,7 +1850,7 @@
  {
   "id_caso": "CAL-067",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 75,
+  "fila_anexo_origen": 75,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1878,7 +1878,7 @@
  {
   "id_caso": "CAL-068",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 76,
+  "fila_anexo_origen": 76,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1906,7 +1906,7 @@
  {
   "id_caso": "CAL-069",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 77,
+  "fila_anexo_origen": 77,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1934,7 +1934,7 @@
  {
   "id_caso": "CAL-070",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 78,
+  "fila_anexo_origen": 78,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1962,7 +1962,7 @@
  {
   "id_caso": "CAL-071",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 79,
+  "fila_anexo_origen": 79,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -1990,7 +1990,7 @@
  {
   "id_caso": "CAL-072",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 80,
+  "fila_anexo_origen": 80,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2018,7 +2018,7 @@
  {
   "id_caso": "CAL-073",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 81,
+  "fila_anexo_origen": 81,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2046,7 +2046,7 @@
  {
   "id_caso": "CAL-074",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 82,
+  "fila_anexo_origen": 82,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2074,7 +2074,7 @@
  {
   "id_caso": "CAL-075",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 83,
+  "fila_anexo_origen": 83,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2102,7 +2102,7 @@
  {
   "id_caso": "CAL-076",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 84,
+  "fila_anexo_origen": 84,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2130,7 +2130,7 @@
  {
   "id_caso": "CAL-077",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 85,
+  "fila_anexo_origen": 85,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2158,7 +2158,7 @@
  {
   "id_caso": "CAL-078",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 86,
+  "fila_anexo_origen": 86,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2186,7 +2186,7 @@
  {
   "id_caso": "CAL-079",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 87,
+  "fila_anexo_origen": 87,
   "numero_personas": 1,
   "personas_en_registro_origen": 3,
   "secuencia_en_registro": 1,
@@ -2209,12 +2209,12 @@
   "narcotico_categoria": "No aplica",
   "peso_original": "NO APLICA",
   "peso_total_gramos": null,
-  "observaciones_consistencia": "El Excel registra 3 personas en una sola fila (fila 87); se desagregó en 3 registros de 1 persona con los mismos atributos. peso_total_gramos vacío: peso 'NO APLICA'."
+  "observaciones_consistencia": "El anexo de la respuesta registraba 3 personas en una sola fila (fila 87); se desagregó en 3 registros de 1 persona con los mismos atributos. peso_total_gramos vacío: peso 'NO APLICA'."
  },
  {
   "id_caso": "CAL-080",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 87,
+  "fila_anexo_origen": 87,
   "numero_personas": 1,
   "personas_en_registro_origen": 3,
   "secuencia_en_registro": 2,
@@ -2237,12 +2237,12 @@
   "narcotico_categoria": "No aplica",
   "peso_original": "NO APLICA",
   "peso_total_gramos": null,
-  "observaciones_consistencia": "El Excel registra 3 personas en una sola fila (fila 87); se desagregó en 3 registros de 1 persona con los mismos atributos. peso_total_gramos vacío: peso 'NO APLICA'."
+  "observaciones_consistencia": "El anexo de la respuesta registraba 3 personas en una sola fila (fila 87); se desagregó en 3 registros de 1 persona con los mismos atributos. peso_total_gramos vacío: peso 'NO APLICA'."
  },
  {
   "id_caso": "CAL-081",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 87,
+  "fila_anexo_origen": 87,
   "numero_personas": 1,
   "personas_en_registro_origen": 3,
   "secuencia_en_registro": 3,
@@ -2265,12 +2265,12 @@
   "narcotico_categoria": "No aplica",
   "peso_original": "NO APLICA",
   "peso_total_gramos": null,
-  "observaciones_consistencia": "El Excel registra 3 personas en una sola fila (fila 87); se desagregó en 3 registros de 1 persona con los mismos atributos. peso_total_gramos vacío: peso 'NO APLICA'."
+  "observaciones_consistencia": "El anexo de la respuesta registraba 3 personas en una sola fila (fila 87); se desagregó en 3 registros de 1 persona con los mismos atributos. peso_total_gramos vacío: peso 'NO APLICA'."
  },
  {
   "id_caso": "CAL-082",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 88,
+  "fila_anexo_origen": 88,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2298,7 +2298,7 @@
  {
   "id_caso": "CAL-083",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 89,
+  "fila_anexo_origen": 89,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2326,7 +2326,7 @@
  {
   "id_caso": "CAL-084",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 90,
+  "fila_anexo_origen": 90,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2354,7 +2354,7 @@
  {
   "id_caso": "CAL-085",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 91,
+  "fila_anexo_origen": 91,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2382,7 +2382,7 @@
  {
   "id_caso": "CAL-086",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 92,
+  "fila_anexo_origen": 92,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2410,7 +2410,7 @@
  {
   "id_caso": "CAL-087",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 93,
+  "fila_anexo_origen": 93,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2438,7 +2438,7 @@
  {
   "id_caso": "CAL-088",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 94,
+  "fila_anexo_origen": 94,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2466,7 +2466,7 @@
  {
   "id_caso": "CAL-089",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 95,
+  "fila_anexo_origen": 95,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2494,7 +2494,7 @@
  {
   "id_caso": "CAL-090",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 96,
+  "fila_anexo_origen": 96,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2522,7 +2522,7 @@
  {
   "id_caso": "CAL-091",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 97,
+  "fila_anexo_origen": 97,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2550,7 +2550,7 @@
  {
   "id_caso": "CAL-092",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 98,
+  "fila_anexo_origen": 98,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2578,7 +2578,7 @@
  {
   "id_caso": "CAL-093",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 99,
+  "fila_anexo_origen": 99,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2606,7 +2606,7 @@
  {
   "id_caso": "CAL-094",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 100,
+  "fila_anexo_origen": 100,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2634,7 +2634,7 @@
  {
   "id_caso": "CAL-095",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 101,
+  "fila_anexo_origen": 101,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2662,7 +2662,7 @@
  {
   "id_caso": "CAL-096",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 102,
+  "fila_anexo_origen": 102,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2690,7 +2690,7 @@
  {
   "id_caso": "CAL-097",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 103,
+  "fila_anexo_origen": 103,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2718,7 +2718,7 @@
  {
   "id_caso": "CAL-098",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 104,
+  "fila_anexo_origen": 104,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2746,7 +2746,7 @@
  {
   "id_caso": "CAL-099",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 105,
+  "fila_anexo_origen": 105,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2774,7 +2774,7 @@
  {
   "id_caso": "CAL-100",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 106,
+  "fila_anexo_origen": 106,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2802,7 +2802,7 @@
  {
   "id_caso": "CAL-101",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 107,
+  "fila_anexo_origen": 107,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2830,7 +2830,7 @@
  {
   "id_caso": "CAL-102",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 108,
+  "fila_anexo_origen": 108,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2858,7 +2858,7 @@
  {
   "id_caso": "CAL-103",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 109,
+  "fila_anexo_origen": 109,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2886,7 +2886,7 @@
  {
   "id_caso": "CAL-104",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 110,
+  "fila_anexo_origen": 110,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2914,7 +2914,7 @@
  {
   "id_caso": "CAL-105",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 111,
+  "fila_anexo_origen": 111,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2942,7 +2942,7 @@
  {
   "id_caso": "CAL-106",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 112,
+  "fila_anexo_origen": 112,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2970,7 +2970,7 @@
  {
   "id_caso": "CAL-107",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 113,
+  "fila_anexo_origen": 113,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -2998,7 +2998,7 @@
  {
   "id_caso": "CAL-108",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 114,
+  "fila_anexo_origen": 114,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3026,7 +3026,7 @@
  {
   "id_caso": "CAL-109",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 115,
+  "fila_anexo_origen": 115,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3054,7 +3054,7 @@
  {
   "id_caso": "CAL-110",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 116,
+  "fila_anexo_origen": 116,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3082,7 +3082,7 @@
  {
   "id_caso": "CAL-111",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 117,
+  "fila_anexo_origen": 117,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3110,7 +3110,7 @@
  {
   "id_caso": "CAL-112",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 118,
+  "fila_anexo_origen": 118,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3138,7 +3138,7 @@
  {
   "id_caso": "CAL-113",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 119,
+  "fila_anexo_origen": 119,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3166,7 +3166,7 @@
  {
   "id_caso": "CAL-114",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 120,
+  "fila_anexo_origen": 120,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3194,7 +3194,7 @@
  {
   "id_caso": "CAL-115",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 121,
+  "fila_anexo_origen": 121,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3222,7 +3222,7 @@
  {
   "id_caso": "CAL-116",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 122,
+  "fila_anexo_origen": 122,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3250,7 +3250,7 @@
  {
   "id_caso": "CAL-117",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 123,
+  "fila_anexo_origen": 123,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3278,7 +3278,7 @@
  {
   "id_caso": "CAL-118",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 124,
+  "fila_anexo_origen": 124,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3306,7 +3306,7 @@
  {
   "id_caso": "CAL-119",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 125,
+  "fila_anexo_origen": 125,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3334,7 +3334,7 @@
  {
   "id_caso": "CAL-120",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 126,
+  "fila_anexo_origen": 126,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3362,7 +3362,7 @@
  {
   "id_caso": "CAL-121",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 127,
+  "fila_anexo_origen": 127,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3390,7 +3390,7 @@
  {
   "id_caso": "CAL-122",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 128,
+  "fila_anexo_origen": 128,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3418,7 +3418,7 @@
  {
   "id_caso": "CAL-123",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 129,
+  "fila_anexo_origen": 129,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3446,7 +3446,7 @@
  {
   "id_caso": "CAL-124",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 130,
+  "fila_anexo_origen": 130,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3474,7 +3474,7 @@
  {
   "id_caso": "CAL-125",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 131,
+  "fila_anexo_origen": 131,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3502,7 +3502,7 @@
  {
   "id_caso": "CAL-126",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 132,
+  "fila_anexo_origen": 132,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3530,7 +3530,7 @@
  {
   "id_caso": "CAL-127",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 133,
+  "fila_anexo_origen": 133,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3558,7 +3558,7 @@
  {
   "id_caso": "CAL-128",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 134,
+  "fila_anexo_origen": 134,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3586,7 +3586,7 @@
  {
   "id_caso": "CAL-129",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 135,
+  "fila_anexo_origen": 135,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3614,7 +3614,7 @@
  {
   "id_caso": "CAL-130",
   "categoria_calificacion": "calificada_de_legal",
-  "fila_excel_origen": 136,
+  "fila_anexo_origen": 136,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3642,7 +3642,7 @@
  {
   "id_caso": "CAL-131",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 146,
+  "fila_anexo_origen": 146,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3670,7 +3670,7 @@
  {
   "id_caso": "CAL-132",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 147,
+  "fila_anexo_origen": 147,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3698,7 +3698,7 @@
  {
   "id_caso": "CAL-133",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 148,
+  "fila_anexo_origen": 148,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3726,7 +3726,7 @@
  {
   "id_caso": "CAL-134",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 149,
+  "fila_anexo_origen": 149,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3754,7 +3754,7 @@
  {
   "id_caso": "CAL-135",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 150,
+  "fila_anexo_origen": 150,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3782,7 +3782,7 @@
  {
   "id_caso": "CAL-136",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 151,
+  "fila_anexo_origen": 151,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3810,7 +3810,7 @@
  {
   "id_caso": "CAL-137",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 152,
+  "fila_anexo_origen": 152,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3838,7 +3838,7 @@
  {
   "id_caso": "CAL-138",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 153,
+  "fila_anexo_origen": 153,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3866,7 +3866,7 @@
  {
   "id_caso": "CAL-139",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 154,
+  "fila_anexo_origen": 154,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3894,7 +3894,7 @@
  {
   "id_caso": "CAL-140",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 155,
+  "fila_anexo_origen": 155,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3922,7 +3922,7 @@
  {
   "id_caso": "CAL-141",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 156,
+  "fila_anexo_origen": 156,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3950,7 +3950,7 @@
  {
   "id_caso": "CAL-142",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 157,
+  "fila_anexo_origen": 157,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -3978,7 +3978,7 @@
  {
   "id_caso": "CAL-143",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 158,
+  "fila_anexo_origen": 158,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -4006,7 +4006,7 @@
  {
   "id_caso": "CAL-144",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 159,
+  "fila_anexo_origen": 159,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -4034,7 +4034,7 @@
  {
   "id_caso": "CAL-145",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 160,
+  "fila_anexo_origen": 160,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -4062,7 +4062,7 @@
  {
   "id_caso": "CAL-146",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 161,
+  "fila_anexo_origen": 161,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -4090,7 +4090,7 @@
  {
   "id_caso": "CAL-147",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 162,
+  "fila_anexo_origen": 162,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -4118,7 +4118,7 @@
  {
   "id_caso": "CAL-148",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 163,
+  "fila_anexo_origen": 163,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -4146,7 +4146,7 @@
  {
   "id_caso": "CAL-149",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 164,
+  "fila_anexo_origen": 164,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -4174,7 +4174,7 @@
  {
   "id_caso": "CAL-150",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 165,
+  "fila_anexo_origen": 165,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -4202,7 +4202,7 @@
  {
   "id_caso": "CAL-151",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 166,
+  "fila_anexo_origen": 166,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,
@@ -4230,7 +4230,7 @@
  {
   "id_caso": "CAL-152",
   "categoria_calificacion": "no_calificada_de_legal",
-  "fila_excel_origen": 167,
+  "fila_anexo_origen": 167,
   "numero_personas": 1,
   "personas_en_registro_origen": 1,
   "secuencia_en_registro": 1,

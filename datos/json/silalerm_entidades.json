@@ -19,9 +19,9 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Coat_of_arms_of_Aguascalientes.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_iniciativa",
-  "observaciones": "Evolución: en el Excel SILALERM (corte 2022) figuraba como 'sin_proyecto'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_iniciativa'."
+  "observaciones": "Evolución: en el seguimiento legislativo local (corte 2022) figuraba como 'sin_proyecto'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_iniciativa'."
  },
  {
   "cve_ent": "02",
@@ -43,9 +43,9 @@
   "seguimiento_iniciativa": "*Iniciativa presentada el 1 de diciembre de 2021. *Actualización al 7 de julio de 2022, discutirá Congreso de BC Ley de Amnistía para presos del fuero común (Vía La Jornada BC).",
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Coat_of_arms_of_Baja_California.svg",
   "fecha_ultima_actualizacion": "2022-07-07",
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_ley",
-  "observaciones": "Evolución: en el Excel SILALERM (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
+  "observaciones": "Evolución: en el seguimiento legislativo local (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
  },
  {
   "cve_ent": "03",
@@ -67,9 +67,9 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/d/da/Coat_of_arms_of_Baja_California_Sur.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_iniciativa",
-  "observaciones": "Evolución: en el Excel SILALERM (corte 2022) figuraba como 'sin_proyecto'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_iniciativa'."
+  "observaciones": "Evolución: en el seguimiento legislativo local (corte 2022) figuraba como 'sin_proyecto'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_iniciativa'."
  },
  {
   "cve_ent": "04",
@@ -91,9 +91,9 @@
   "seguimiento_iniciativa": "*El 29 de marzo de 2022, se aprobó en la legislatura local el dictamen de proyecto de iniciativa de ley de amnistía. *Con actualización de 28 de julio de 2022, se informa que la iniciativa se encuentra aún en procedimiento legislativo y por veto de la Gobernatura (Vía Tribuna Campeche).",
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Coat_of_arms_of_Campeche.svg",
   "fecha_ultima_actualizacion": "2022-07-28",
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_ley",
-  "observaciones": "Evolución: en el Excel SILALERM (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
+  "observaciones": "Evolución: en el seguimiento legislativo local (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
  },
  {
   "cve_ent": "05",
@@ -115,7 +115,7 @@
   "seguimiento_iniciativa": "Iniciativa presentada el 17 de noviembre de 2021",
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Coat_of_arms_of_Coahuila.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_iniciativa",
   "observaciones": null
  },
@@ -139,7 +139,7 @@
   "seguimiento_iniciativa": "Iniciativa presentada el 24 de enero de 2022",
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Coat_of_arms_of_Colima.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_iniciativa",
   "observaciones": null
  },
@@ -163,7 +163,7 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Coat_of_arms_of_Chiapas.svg/384px-Coat_of_arms_of_Chiapas.svg.png?20220723013312",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "sin_proyecto",
   "observaciones": null
  },
@@ -187,7 +187,7 @@
   "seguimiento_iniciativa": "*Iniciativa presentada el 20 de octubre*; *Actualización al 20 de abril de 2022, Vota Comisión en sentido negativo propuesta de Ley de Amnistía para Chihuahua (Vía Congreso Chih).",
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Coat_of_arms_of_Chihuahua.svg",
   "fecha_ultima_actualizacion": "2022-04-20",
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_iniciativa",
   "observaciones": "Fecha de presentación de iniciativa incompleta en el original: '20 de octubre'."
  },
@@ -211,9 +211,9 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/2/21/Coat_of_arms_of_Mexico_City%2C_Mexico.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_iniciativa",
-  "observaciones": "Evolución: en el Excel SILALERM (corte 2022) figuraba como 'sin_proyecto'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_iniciativa'."
+  "observaciones": "Evolución: en el seguimiento legislativo local (corte 2022) figuraba como 'sin_proyecto'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_iniciativa'."
  },
  {
   "cve_ent": "10",
@@ -235,7 +235,7 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Coat_of_arms_of_Durango.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_ley",
   "observaciones": "Reglamento/lineamientos: 'No se localizó/Por confirmar' en el original."
  },
@@ -259,9 +259,9 @@
   "seguimiento_iniciativa": "Iniciativa presentada el 25 de marzo de 2021, sin embargo, fue desechada",
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Coat_of_arms_of_Guanajuato.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "iniciativa_desechada",
-  "observaciones": "La iniciativa fue desechada según el seguimiento del propio Excel. Evolución: en el Excel SILALERM (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'iniciativa_desechada'."
+  "observaciones": "La iniciativa fue desechada según el seguimiento legislativo de 2022. Evolución: en el seguimiento legislativo local (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'iniciativa_desechada'."
  },
  {
   "cve_ent": "12",
@@ -283,9 +283,9 @@
   "seguimiento_iniciativa": "*Iniciativa presentada el 14 de enero de 2022*; *Actualización al 20 de julio de 2022, En Guerrero, dan plazo de 30 días para que Congreso dictamine Ley de Amnistía (Vía Milenio).",
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Coat_of_arms_of_Guerrero.svg",
   "fecha_ultima_actualizacion": "2022-07-20",
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_ley",
-  "observaciones": "Evolución: en el Excel SILALERM (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
+  "observaciones": "Evolución: en el seguimiento legislativo local (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
  },
  {
   "cve_ent": "13",
@@ -307,7 +307,7 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Escudo_del_Estado_Libre_y_Soberano_de_Hidalgo.png",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_ley",
   "observaciones": null
  },
@@ -331,7 +331,7 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Coat_of_arms_of_Jalisco.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "sin_proyecto",
   "observaciones": null
  },
@@ -355,7 +355,7 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Coat_of_arms_of_Mexico_State.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_ley",
   "observaciones": null
  },
@@ -379,7 +379,7 @@
   "seguimiento_iniciativa": "Iniciativa presentada el 27 de octubre*",
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Coat_of_arms_of_Michoacan.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_iniciativa",
   "observaciones": "Fecha de presentación de iniciativa incompleta en el original: '27 de octubre'."
  },
@@ -403,9 +403,9 @@
   "seguimiento_iniciativa": "Iniciativa presentada el 30 de septiembre 2021",
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Coat_of_arms_of_Morelos.svg/300px-Coat_of_arms_of_Morelos.svg.png?20090813004801",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_ley",
-  "observaciones": "Evolución: en el Excel SILALERM (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
+  "observaciones": "Evolución: en el seguimiento legislativo local (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
  },
  {
   "cve_ent": "18",
@@ -427,7 +427,7 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Coat_of_arms_of_Nayarit.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_ley",
   "observaciones": "Reglamento/lineamientos: 'No se localizó/Por confirmar' en el original."
  },
@@ -451,9 +451,9 @@
   "seguimiento_iniciativa": "*Iniciativa presentada el 16 de noviembre de 2021*; *Actualización al 29 de junio de 2022, Aprueban Ley de Amnistía de Nuevo León (Vía Milenio).",
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Coat_of_arms_of_Nuevo_Leon.svg",
   "fecha_ultima_actualizacion": "2022-06-29",
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_ley",
-  "observaciones": "Evolución: en el Excel SILALERM (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
+  "observaciones": "Evolución: en el seguimiento legislativo local (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
  },
  {
   "cve_ent": "20",
@@ -475,9 +475,9 @@
   "seguimiento_iniciativa": "El 22/nov/21 se publicaron las partes no vetadas del decreto 2903 por el que se expide la Ley de Amnistía para el Estado de Oaxaca; el 5/ene/22 se publicó el decreto numero 4 mediante el cual se determina procedente aceptar parcialmente las observaciones enviadas por el Gobernador del estado a la Ley de Amnistía para el Estado de Oaxaca expedida mediante decreto 2903 por la Sexagésima Cuarta Legislatura Constitucional del Estado. *Actualización al 12 de agosto de 2022: A la fecha no se ha publicado la vigencia de la Ley de Amnistía para el Estado de Oaxaca en el sitio oficial del Congreso del Estado.",
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Coat_of_arms_of_Oaxaca.svg",
   "fecha_ultima_actualizacion": "2022-08-12",
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_ley",
-  "observaciones": "Marcada 'No' en ley local, pero el seguimiento indica que se expidió la Ley de Amnistía para el Estado de Oaxaca (decreto 2903, partes no vetadas publicadas el 22/nov/21) sin publicación de su vigencia al 12/ago/2022. Evolución: en el Excel SILALERM (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
+  "observaciones": "Marcada 'No' en ley local, pero el seguimiento indica que se expidió la Ley de Amnistía para el Estado de Oaxaca (decreto 2903, partes no vetadas publicadas el 22/nov/21) sin publicación de su vigencia al 12/ago/2022. Evolución: en el seguimiento legislativo local (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
  },
  {
   "cve_ent": "21",
@@ -499,9 +499,9 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Coat_of_arms_of_Puebla.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_ley",
-  "observaciones": "Evolución: en el Excel SILALERM (corte 2022) figuraba como 'sin_proyecto'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
+  "observaciones": "Evolución: en el seguimiento legislativo local (corte 2022) figuraba como 'sin_proyecto'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
  },
  {
   "cve_ent": "22",
@@ -523,7 +523,7 @@
   "seguimiento_iniciativa": "Iniciativa presentada el 14 de enero de 2022",
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Coat_of_arms_of_Queretaro.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_iniciativa",
   "observaciones": null
  },
@@ -547,7 +547,7 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/7/77/Coat_of_arms_of_Quintana_Roo.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_ley",
   "observaciones": "Reglamento/lineamientos: 'No se localizó/Por confirmar' en el original."
  },
@@ -571,9 +571,9 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Coat_of_arms_of_San_Luis_Potosi.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_iniciativa",
-  "observaciones": "Evolución: en el Excel SILALERM (corte 2022) figuraba como 'sin_proyecto'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_iniciativa'."
+  "observaciones": "Evolución: en el seguimiento legislativo local (corte 2022) figuraba como 'sin_proyecto'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_iniciativa'."
  },
  {
   "cve_ent": "25",
@@ -595,7 +595,7 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Coat_of_arms_of_Sinaloa.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_ley",
   "observaciones": "Reglamento/lineamientos: 'No se localizó/Por confirmar' en el original."
  },
@@ -619,9 +619,9 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Coat_of_arms_of_Sonora.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_iniciativa",
-  "observaciones": "Evolución: en el Excel SILALERM (corte 2022) figuraba como 'sin_proyecto'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_iniciativa'."
+  "observaciones": "Evolución: en el seguimiento legislativo local (corte 2022) figuraba como 'sin_proyecto'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_iniciativa'."
  },
  {
   "cve_ent": "27",
@@ -643,7 +643,7 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/3/36/Escudo_Tabasco.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "sin_proyecto",
   "observaciones": null
  },
@@ -667,9 +667,9 @@
   "seguimiento_iniciativa": "Congreso Estatal publicó Decreto mediante el cual se expide la Ley de Amnistía para el Estado de Tamaulipas - 20 de enero de 2022; sin embargo, a la fecha no ha sido publicada por el Gobierno local para el inicio de su vigencia. (Actualización al 12 de agosto de 2022, con datos de consulta en Decretos publicados por el Congreso de Tamaulipas)",
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/9/90/Coat_of_arms_of_Tamaulipas.svg",
   "fecha_ultima_actualizacion": "2022-08-12",
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_ley",
-  "observaciones": "Marcada 'No' en ley local; el seguimiento indica que el Congreso publicó el decreto de la Ley de Amnistía (20/01/2022) pero no había sido publicado por el Gobierno local. Evolución: en el Excel SILALERM (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
+  "observaciones": "Marcada 'No' en ley local; el seguimiento indica que el Congreso publicó el decreto de la Ley de Amnistía (20/01/2022) pero no había sido publicado por el Gobierno local. Evolución: en el seguimiento legislativo local (corte 2022) figuraba como 'con_iniciativa'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como 'con_ley'."
  },
  {
   "cve_ent": "29",
@@ -691,7 +691,7 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/1/18/Coat_of_arms_of_Tlaxcala.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_ley",
   "observaciones": "Reglamento/lineamientos: 'No se localizó/Por confirmar' en el original."
  },
@@ -715,7 +715,7 @@
   "seguimiento_iniciativa": null,
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/8/84/Coat_of_arms_of_Veracruz.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "sin_proyecto",
   "observaciones": null
  },
@@ -739,7 +739,7 @@
   "seguimiento_iniciativa": "Iniciativa presentada el 23 de marzo de 2022",
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/5/54/Coat_of_arms_of_Yucatan.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_iniciativa",
   "observaciones": null
  },
@@ -763,7 +763,7 @@
   "seguimiento_iniciativa": "*Iniciativa presentada el 24 de enero de 2022.",
   "url_escudo": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Coat_of_arms_of_Zacatecas.svg",
   "fecha_ultima_actualizacion": null,
-  "fuente_verificacion": "Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)",
+  "fuente_verificacion": "Seguimiento legislativo local sistematizado (corte 2022)",
   "estatus_informe_2026": "con_iniciativa",
   "observaciones": null
  }

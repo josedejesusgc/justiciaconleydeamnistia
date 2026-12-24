@@ -14,4 +14,4 @@ La sistematización (folio, fechas, qué se solicitó, respuesta o resolución y
 | `RRA_<expediente>_resumen_ciudadano.pdf` | Resumen ciudadano de la resolución |
 | `RRA_<expediente>_*cumplimiento*` | Cumplimientos y acuerdos de cumplimiento, incumplimiento o ampliación |
 
-Nota: `scripts/construir_bases.py` regenera `datos/dgsila/solicitudes_pnt.csv` desde el Excel original (solo 2 folios). Si se vuelve a ejecutar, hay que reconstruir esta sistematización.
+Nota: `scripts/construir_bases.py` regenera `datos/dgsila/solicitudes_pnt.csv` desde los insumos iniciales (solo 2 folios). Si se vuelve a ejecutar, hay que reconstruir esta sistematización.

@@ -194,8 +194,8 @@ def build_estatus():
         num = int(v) if isinstance(v, (int, float)) else ""
         rows.append(dict(id_registro=f"EE-{k:02d}", fecha_corte="2022-08-30", concepto=c, valor_numerico=num,
                          valor_texto=s(v) if num == "" else "", estatus_dato="indeterminado" if num == "" else "confirmado",
-                         fuente_dato="BASE_DE_DATOS_DGSILA.xlsx (hoja ESTATUS DE INTEGRACIÓN DE EXP)", folio_pnt_fuente="",
-                         observaciones="Sin cifra en el Excel original (celda vacía)." if v is None else ("Marcado 'indet.' en el Excel original." if num == "" else "")))
+                         fuente_dato="Sistematización de solicitudes PNT e informes anuales (corte 30/08/2022)", folio_pnt_fuente="",
+                         observaciones="Sin cifra disponible a ese corte." if v is None else ("Indeterminado a ese corte." if num == "" else "")))
     F = SRC_INF.replace(", Tabla 1", "")
     inf = [
      ("Solicitudes de amnistía recibidas (acumulado)", 2395, "confirmado", "Texto, apartado I, pág. 1."),
@@ -365,7 +365,7 @@ def cat_narcotico(n):
         if key in x: return val
     return "Otro"
 
-CAL_COLS = ["id_caso","categoria_calificacion","fila_excel_origen","numero_personas","personas_en_registro_origen","secuencia_en_registro",
+CAL_COLS = ["id_caso","categoria_calificacion","fila_anexo_origen","numero_personas","personas_en_registro_origen","secuencia_en_registro",
  "sexo","hombres","mujeres","poblacion_lgbt","adscripcion_indigena","cve_ent","entidad_federativa","entidad_original","centro_penitenciario",
  "motivo_sin_materia","situacion_juridica_previa","estatus_proceso_penal","sistema_penal","supuesto_amnistia","situacion_vulnerabilidad",
  "narcotico_original","narcotico_categoria","peso_original","peso_total_gramos","observaciones_consistencia"]
@@ -392,7 +392,7 @@ def build_calificaciones():
                 k += 1
                 obs = []
                 if n > 1:
-                    obs.append(f"El Excel registra {n} personas en una sola fila (fila {r}); se desagregó en {n} registros de 1 persona con los mismos atributos.")
+                    obs.append(f"El anexo de la respuesta registraba {n} personas en una sola fila (fila {r}); se desagregó en {n} registros de 1 persona con los mismos atributos.")
                 if not cve:
                     obs.append(f"'{ent_o}' no es una entidad federativa mexicana; cve_ent vacío." + (" El centro penitenciario está en Chiapas." if "CHIAPAS" in g(7).upper() else ""))
                 if peso_g == "":
@@ -403,7 +403,7 @@ def build_calificaciones():
                     obs.append("El peso original incluye decigramos (dg), convertidos a 0.1 g.")
                 if not g(4): obs.append("Población LGBT sin dato en el original.")
                 if sexo == "No especificado": obs.append("Sexo no especificado.")
-                rows.append(dict(id_caso=f"CAL-{k:03d}", categoria_calificacion=cat, fila_excel_origen=r, numero_personas=1,
+                rows.append(dict(id_caso=f"CAL-{k:03d}", categoria_calificacion=cat, fila_anexo_origen=r, numero_personas=1,
                     personas_en_registro_origen=n, secuencia_en_registro=seq, sexo=sexo,
                     hombres=(1 if sexo == "Hombre" else 0), mujeres=(1 if sexo == "Mujer" else 0),
                     poblacion_lgbt=g(4), adscripcion_indigena=g(5), cve_ent=cve,
@@ -460,12 +460,12 @@ def build_silalerm():
         fult = max((fecha_es(x) for x in fechas), default="")
         obs = []
         if m and not fp_ini: obs.append(f"Fecha de presentación de iniciativa incompleta en el original: '{m.group(1).strip()}'.")
-        if est == "con_iniciativa" and "desechada" in seg.lower(): obs.append("La iniciativa fue desechada según el seguimiento del propio Excel.")
+        if est == "con_iniciativa" and "desechada" in seg.lower(): obs.append("La iniciativa fue desechada según el seguimiento legislativo de 2022.")
         if ent.upper() == "OAXACA": obs.append("Marcada 'No' en ley local, pero el seguimiento indica que se expidió la Ley de Amnistía para el Estado de Oaxaca (decreto 2903, partes no vetadas publicadas el 22/nov/21) sin publicación de su vigencia al 12/ago/2022.")
         if ent.upper() == "TAMAULIPAS": obs.append("Marcada 'No' en ley local; el seguimiento indica que el Congreso publicó el decreto de la Ley de Amnistía (20/01/2022) pero no había sido publicado por el Gobierno local.")
         inf = INF_MAP.get(ent.upper(), "")
         if inf and inf != est:
-            obs.append(f"Evolución: en el Excel SILALERM (corte 2022) figuraba como '{est}'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como '{inf}'.")
+            obs.append(f"Evolución: en el seguimiento legislativo local (corte 2022) figuraba como '{est}'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como '{inf}'.")
         if g(6).lower().startswith("no se localiz"): obs.append("Reglamento/lineamientos: 'No se localizó/Por confirmar' en el original.")
         inf = INF_MAP.get(ent.upper(), "")
         rows.append(dict(cve_ent=cve, entidad_federativa=ent, estatus_legislativo=inf, estatus_2022=est, tiene_ley_local=ley, denominacion_ley_local=denom,
@@ -473,7 +473,7 @@ def build_silalerm():
             hipotesis_amnistia_local=g(9), sitio_web_atencion=g(10) if not g(10).lower().startswith("no se localiz") else g(10),
             tiene_iniciativa_local=inic, fecha_presentacion_iniciativa=fp_ini, url_iniciativa_local=L(12), seguimiento_iniciativa=seg,
             url_escudo=L(14), fecha_ultima_actualizacion=fult,
-            fuente_verificacion="Base_de_datos_SILALERM.xlsx (hoja PARTICULAR)", estatus_informe_2026=inf, observaciones=" ".join(obs)))
+            fuente_verificacion="Seguimiento legislativo local sistematizado (corte 2022)", estatus_informe_2026=inf, observaciones=" ".join(obs)))
     rows.sort(key=lambda x: x["cve_ent"])
     write_csv(D / "silalerm/silalerm_entidades.csv", SIL_COLS, rows)
     return rows

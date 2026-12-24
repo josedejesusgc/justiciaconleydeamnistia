@@ -151,7 +151,7 @@ const titulo = (s) => (s || "").toLowerCase().replace(/(^|\s)(\S)/g, (m) => m.to
 function nombreEnt(cve) { const e = DB.sil.find((x) => x.cve_ent === cve); return e ? e.entidad_federativa : cve; }
 
 /* ======================= 1. SEGUIMIENTO ======================= */
-const ANEXO_NOMBRES = { lista_procedentes_retirados_5ta_reconsideracion: "Procedentes retirados de la 5ª (reconsideración)", lista_procedentes: "Lista de procedentes", lista_improcedentes: "Lista de improcedentes", lista_expedientes_concluidos: "Expedientes concluidos", lista_expedientes_reserva_inactividad: "Expedientes en reserva por inactividad", lista_expedientes_reserva: "Expedientes en reserva", lista_solicitudes_desechadas: "Solicitudes desechadas", acuerdo_modificacion_lineamientos: "Acuerdo de modificación de lineamientos" };
+const ANEXO_NOMBRES = { lista_procedentes_retirados_5ta_reconsideracion: "Procedentes retirados de la 5ª (reconsideración)", lista_procedentes: "Lista de procedentes", lista_improcedentes: "Lista de improcedentes", lista_expedientes_concluidos: "Lista de expedientes (anexo)", lista_expedientes_reserva_inactividad: "Expedientes en reserva por inactividad", lista_expedientes_reserva: "Expedientes en reserva", lista_solicitudes_desechadas: "Solicitudes desechadas", acuerdo_modificacion_lineamientos: "Acuerdo de modificación de lineamientos" };
 function nombreAnexo(ruta) { const k = ruta.replace(/^.*\/S\d\d_/, "").replace(/\.pdf$/, ""); return ANEXO_NOMBRES[k] || k.replace(/_/g, " "); }
 function renderSeguimiento() {
   const S = DB.sesiones, E = DB.estatus;
@@ -163,23 +163,22 @@ function renderSeguimiento() {
     [g("Solicitudes analizadas y determinadas por la Comisión (acumulado, 17 sesiones)"), "Determinadas por la Comisión"],
     [suma((s) => s.personas_procedentes), "Procedentes"],
     [suma((s) => s.total_sesion_informe - s.personas_procedentes - s.concluidas_stca), "Improcedentes"],
-    [suma((s) => s.concluidas_stca), "Concluidas (STCA)"],
     [S.length, "Sesiones (" + S.filter((s) => s.tipo_sesion === "ordinaria").length + " ordinarias y " + S.filter((s) => s.tipo_sesion === "extraordinaria").length + " extraordinarias)"],
   ];
   $("#kpis-federal").innerHTML = kpis.map(([v, l]) => '<div class="kpi"><div class="v" data-meta="' + Number(v) + '">' + fmt(v) + '</div><div class="l">' + l + "</div></div>").join("") +
-    '<p class="muted small" style="grid-column:1/-1;margin:0">Cifras al 31/08/2026. Procedentes, improcedentes y concluidas: totales de la Tabla 1 del Informe Anual 2026.</p>';
+    '<p class="muted small" style="grid-column:1/-1;margin:0">Cifras al 31/08/2026. Procedentes e improcedentes: Tabla 1 del Informe Anual 2026.</p>';
   animarConteo($("#kpis-federal"), 1050);
 
   $("#tabla-sesiones tbody").innerHTML = S.map((s) => {
     const tot = s.total_sesion_informe;
     const proc = s.personas_procedentes;
-    const impr = tot === null ? null : tot - proc - s.concluidas_stca;
+    const impr = tot === null ? null : tot - proc - (s.concluidas_stca || 0);
     const anexos = (s.anexos_actas_github || "").split("|").filter(Boolean);
     const acta = (s.archivo_acta_github ? link(s.archivo_acta_github, s.id_sesion === "S06" || !/minuta/.test(s.archivo_acta_github) ? "Acta" : "Minuta") : '<span class="muted">Pendiente</span>') +
       (anexos.length ? '<ul class="anexos-lista">' + anexos.map((a) => "<li>" + link(a, nombreAnexo(a)) + "</li>").join("") + "</ul>" : "");
     return '<tr class="' + (s.inconsistencia_detectada === "si" ? "flag" : "") + '">' +
       "<td><strong>" + s.id_sesion + "</strong></td><td>" + esc(s.nombre_sesion) + "</td><td>" + fecha(s.fecha_iso) + "</td>" +
-      '<td class="num">' + fmt(proc) + '</td><td class="num">' + fmt(impr) + '</td><td class="num">' + fmt(s.concluidas_stca) + '</td><td class="num"><strong>' + fmt(tot) + "</strong></td>" +
+      '<td class="num">' + fmt(proc) + '</td><td class="num">' + fmt(impr) + '</td><td class="num"><strong>' + fmt(tot === null ? null : proc + impr) + "</strong></td>" +
       "<td>" + (s.url_comunicado_prensa ? link(s.url_comunicado_prensa, s.tipo_difusion_publica || "Comunicado") : esc(s.tipo_difusion_publica || "—")) + "</td><td>" + acta + "</td>" +
       '<td class="obs">' + (s.inconsistencia_detectada === "si" ? '<span class="badge warn">Inconsistencia</span> ' : "") + esc(s.observaciones_metodologicas) + "</td></tr>";
   }).join("");
@@ -196,11 +195,11 @@ function renderSeguimiento() {
       data: { labels: conDatos.map((s) => s.id_sesion + " · " + s.nombre_sesion.replace(" Sesión", "").replace(" Ordinaria", " Ord.").replace(" Extraordinaria", " Ext.")),
         datasets: [
           { label: "Procedentes", data: conDatos.map((s) => s.personas_procedentes), backgroundColor: "#55007a" },
-          { label: "Improcedentes", data: conDatos.map((s) => s.total_sesion_informe - s.personas_procedentes - s.concluidas_stca), backgroundColor: "#b79ad1" },
+          { label: "Improcedentes", data: conDatos.map((s) => s.total_sesion_informe - s.personas_procedentes - (s.concluidas_stca || 0)), backgroundColor: "#b79ad1" },
         ] },
       options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
         scales: { x: { stacked: true, ticks: { maxRotation: 60, minRotation: 45, font: { size: 10 } } }, y: { stacked: true, title: { display: true, text: "Solicitudes" } } },
-        plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { footer: (items) => { const s = conDatos[items[0].dataIndex]; return "Total: " + s.total_sesion_informe + " · " + fecha(s.fecha_iso); } } } } },
+        plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { footer: (items) => { const s = conDatos[items[0].dataIndex]; return "Total: " + (s.personas_procedentes + (s.total_sesion_informe - s.personas_procedentes - (s.concluidas_stca || 0))) + " · " + fecha(s.fecha_iso); } } } } },
     });
   }
 }
@@ -233,7 +232,7 @@ function renderDialogoCal(cve) {
     '<div class="dlg-cell"><div class="n">' + c("calificada_de_legal") + '</div><div class="t">De legal</div></div>' +
     '<div class="dlg-cell"><div class="n">' + c("no_calificada_de_legal") + '</div><div class="t">No de legal</div></div>' +
     '<div class="dlg-cell"><div class="n">' + c("sin_materia") + '</div><div class="t">Sin materia</div></div></div>' +
-    (rs.length ? '<p class="small muted" style="margin:.4em 0">La tabla inferior muestra sólo los registros de esta entidad.</p>' : '<p class="small muted">Sin registros en esta base (hasta la 3ª sesión).</p>') +
+    (rs.length ? '<p class="small muted" style="margin:.4em 0">La tabla inferior muestra sólo los registros de esta entidad.</p>' : '<p class="small muted">Sin registros en esta base (corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria).</p>') +
     '<button class="btn" type="button" data-quitar>Quitar filtro de estado</button>';
   $("[data-quitar]", d).addEventListener("click", () => seleccionarEstadoCal(""));
 }
@@ -688,13 +687,13 @@ function initBlog() {
     (p.enlaces ? "<p>" + p.enlaces.map((e) => link(e.url, e.texto)).join(" · ") + "</p>" : "") + "</details></article>").join("");
 
   const grupos = [
-    ["Seguimiento de casos de Amnistía (DGSILA)", [
+    ["Seguimiento de casos de Amnistía", [
       ["datos/dgsila/sesiones_ca.csv", "Sesiones de la Comisión de Amnistía (17)", "CSV"],
       ["datos/dgsila/estatus_expedientes.csv", "Estatus de expedientes", "CSV"],
       ["datos/dgsila/solicitudes_pnt.csv", "Solicitudes de información PNT", "CSV"],
       ["datos/dgsila/marco_normativo.csv", "Marco normativo", "CSV"],
       ["datos/dgsila/informes_colaboracion.csv", "Informes y colaboración", "CSV"]]],
-    ["Calificaciones (caso testigo)", [["datos/calificaciones/calificaciones_3a_sesion.csv", "Calificaciones hasta la 3ª sesión (152 personas)", "CSV"]]],
+    ["Calificaciones (caso testigo)", [["datos/calificaciones/calificaciones_3a_sesion.csv", "Calificaciones, corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria (152 personas)", "CSV"]]],
     ["Implementación local (SILALERM)", [
       ["datos/silalerm/silalerm_entidades.csv", "32 entidades: estatus 2022 → 2026", "CSV"],
       ["datos/silalerm/silalerm_solicitudes_pnt.csv", "Solicitudes PNT SILALERM (plantilla)", "CSV"],
@@ -765,7 +764,7 @@ function pntDocs(r) {
     else if (/anexo_acta/.test(n)) t = "Anexo: acta del Comité de Transparencia";
     else if (/anexo_oficio/.test(n)) t = "Anexo: oficio STCA";
     else if (/CALIFICACIONES_solicitado/.test(n)) t = "Anexo: formato CALIFICACIONES solicitado";
-    else if (/anexo_respuesta/.test(n)) t = "Anexo de la respuesta (Excel)";
+    else if (/anexo_respuesta/.test(n)) t = "Anexo de la respuesta";
     else if (/escrito_recurso/.test(n)) t = "Escrito del recurso de revisión";
     else if (/_resolucion/.test(n)) t = "Resolución del INAI";
     else if (/cumplimiento_SEGOB/.test(n)) t = "Cumplimiento de SEGOB";
@@ -943,4 +942,31 @@ function renderPnt() {
   window.addEventListener("resize", () => { clearTimeout(tRes); tRes = setTimeout(init, 150); });
   init();
   frame();
+})();
+
+/* ---------------- Diálogo: variables de la máxima desagregación ---------------- */
+(function initDialogoDesagregacion() {
+  const dlg = document.getElementById("dialogo-desagregacion");
+  if (!dlg) return;
+  let origen = null;
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-dialogo]");
+    if (b) {
+      e.preventDefault(); e.stopPropagation();
+      const d = document.getElementById(b.dataset.dialogo);
+      if (!d) return;
+      origen = b;
+      if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+      document.body.classList.add("modal-abierto");
+      const c = d.querySelector("[data-cerrar-dialogo]");
+      if (c) c.focus();
+      return;
+    }
+    if (e.target.closest("[data-cerrar-dialogo]")) { const d = e.target.closest("dialog"); if (d) d.close ? d.close() : d.removeAttribute("open"); return; }
+    if (e.target.tagName === "DIALOG" && e.target.open) {
+      const r = e.target.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.target.close();
+    }
+  });
+  dlg.addEventListener("close", () => { document.body.classList.remove("modal-abierto"); if (origen) { origen.focus(); origen = null; } });
 })();

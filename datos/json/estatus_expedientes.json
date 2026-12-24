@@ -6,9 +6,9 @@
   "valor_numerico": null,
   "valor_texto": null,
   "estatus_dato": "indeterminado",
-  "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja ESTATUS DE INTEGRACIÓN DE EXP)",
+  "fuente_dato": "Sistematización de solicitudes PNT e informes anuales (corte 30/08/2022)",
   "folio_pnt_fuente": null,
-  "observaciones": "Sin cifra en el Excel original (celda vacía)."
+  "observaciones": "Sin cifra disponible a ese corte."
  },
  {
   "id_registro": "EE-02",
@@ -17,9 +17,9 @@
   "valor_numerico": null,
   "valor_texto": "indet.",
   "estatus_dato": "indeterminado",
-  "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja ESTATUS DE INTEGRACIÓN DE EXP)",
+  "fuente_dato": "Sistematización de solicitudes PNT e informes anuales (corte 30/08/2022)",
   "folio_pnt_fuente": null,
-  "observaciones": "Marcado 'indet.' en el Excel original."
+  "observaciones": "Indeterminado a ese corte."
  },
  {
   "id_registro": "EE-03",
@@ -28,9 +28,9 @@
   "valor_numerico": null,
   "valor_texto": "indet.",
   "estatus_dato": "indeterminado",
-  "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja ESTATUS DE INTEGRACIÓN DE EXP)",
+  "fuente_dato": "Sistematización de solicitudes PNT e informes anuales (corte 30/08/2022)",
   "folio_pnt_fuente": null,
-  "observaciones": "Marcado 'indet.' en el Excel original."
+  "observaciones": "Indeterminado a ese corte."
  },
  {
   "id_registro": "EE-04",
@@ -39,9 +39,9 @@
   "valor_numerico": null,
   "valor_texto": "indet.",
   "estatus_dato": "indeterminado",
-  "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja ESTATUS DE INTEGRACIÓN DE EXP)",
+  "fuente_dato": "Sistematización de solicitudes PNT e informes anuales (corte 30/08/2022)",
   "folio_pnt_fuente": null,
-  "observaciones": "Marcado 'indet.' en el Excel original."
+  "observaciones": "Indeterminado a ese corte."
  },
  {
   "id_registro": "EE-05",

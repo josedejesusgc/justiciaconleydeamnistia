@@ -39,9 +39,9 @@ Todos los archivos de minutas y anexos se alojan directamente en este repositori
 
 ## Nota metodológica sobre el nivel de desagregación
 
-En las actas públicas de la Comisión de Amnistía, SEGOB sólo permite desagregar una parte limitada de
+En las minutas y anexos públicos de la Comisión de Amnistía, SEGOB sólo permite desagregar una parte limitada de
 los casos procedentes. En cambio, la base `datos/calificaciones/calificaciones_3a_sesion.csv`
-(hasta la 3ª sesión) se construyó mediante una solicitud de transparencia y sirve como
+(corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria) se construyó mediante la solicitud de transparencia folio 330026222000999 (oficio STCA/1327/2022) y sirve como
 ejemplo/estándar del nivel de desagregación que debería hacerse público (sexo, población LGBT,
 adscripción indígena, entidad, centro penitenciario, situación jurídica, supuesto de amnistía,
 narcótico y peso). Al sistematizar cada acta conviene registrar qué variables de ese estándar

@@ -23,7 +23,7 @@
   "archivo_acta_github": "actas/S01_minuta.pdf",
   "anexos_actas_github": null,
   "folio_pnt_fuente": "330026222000896",
-  "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1; BASE_DE_DATOS_DGSILA.xlsx (hoja SESIONES CA)"
+  "fuente_dato": "Minutas y anexos de la sesión (solicitud PNT 330026222000896); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
  {
   "id_sesion": "S02",
@@ -49,7 +49,7 @@
   "archivo_acta_github": "actas/S02_minuta.pdf",
   "anexos_actas_github": "actas/S02_lista_improcedentes.pdf",
   "folio_pnt_fuente": "330026222000896",
-  "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja SESIONES CA); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
+  "fuente_dato": "Minutas y anexos de la sesión (solicitud PNT 330026222000896); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
  {
   "id_sesion": "S03",
@@ -75,7 +75,7 @@
   "archivo_acta_github": "actas/S03_minuta.pdf",
   "anexos_actas_github": "actas/S03_lista_procedentes.pdf|actas/S03_lista_improcedentes.pdf",
   "folio_pnt_fuente": "330026222000896",
-  "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja SESIONES CA); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
+  "fuente_dato": "Minutas y anexos de la sesión (solicitud PNT 330026222000896); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
  {
   "id_sesion": "S04",
@@ -101,7 +101,7 @@
   "archivo_acta_github": "actas/S04_minuta.pdf",
   "anexos_actas_github": "actas/S04_lista_procedentes.pdf|actas/S04_lista_improcedentes.pdf",
   "folio_pnt_fuente": "330026222000896",
-  "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja SESIONES CA); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
+  "fuente_dato": "Minutas y anexos de la sesión (solicitud PNT 330026222000896); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
  {
   "id_sesion": "S05",
@@ -121,13 +121,13 @@
   "suma_verificada": "si",
   "inconsistencia_detectada": "no",
   "tipo_inconsistencia": null,
-  "observaciones_metodologicas": "Inconsistencia 14 vs. 13 en concluidos: el listado de expedientes concluidos llega al consecutivo 14 frente a 13 reportados en el total de la sesión.",
+  "observaciones_metodologicas": null,
   "tipo_difusion_publica": "Comunicado oficial SEGOB",
   "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/se-celebra-quinta-sesion-ordinaria-de-la-comision-de-amnistia?idiom=es",
   "archivo_acta_github": "actas/S05_minuta.pdf",
   "anexos_actas_github": "actas/S05_lista_procedentes.pdf|actas/S05_lista_improcedentes.pdf|actas/S05_lista_expedientes_concluidos.pdf|actas/S05_lista_expedientes_reserva_inactividad.pdf|actas/S05_acuerdo_modificacion_lineamientos.pdf",
   "folio_pnt_fuente": "330026222000896",
-  "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja SESIONES CA); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
+  "fuente_dato": "Minutas y anexos de la sesión (solicitud PNT 330026222000896); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
  {
   "id_sesion": "S06",
@@ -145,15 +145,15 @@
   "personas_totales": 303,
   "desechadas_stca": 17,
   "suma_verificada": "si",
-  "inconsistencia_detectada": "si",
-  "tipo_inconsistencia": "desechadas_dgsila_vs_concluidas_informe",
-  "observaciones_metodologicas": "Aclaración 13 vs. 17: son dos categorías distintas (13 solicitudes desechadas y 17 expedientes concluidos). En procedentes, 35 asuntos nuevos + 29 reconsiderados de la 5ª Sesión = 64.",
+  "inconsistencia_detectada": "no",
+  "tipo_inconsistencia": null,
+  "observaciones_metodologicas": "En procedentes, 35 asuntos nuevos + 29 reconsiderados de la 5ª Sesión = 64.",
   "tipo_difusion_publica": "Comunicado oficial SEGOB",
   "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/beneficiadas-64-personas-privadas-de-su-libertad-en-sexta-sesion-de-la-comision-de-amnistia",
   "archivo_acta_github": "actas/S06_acta.pdf",
   "anexos_actas_github": "actas/S06_lista_procedentes.pdf|actas/S06_lista_procedentes_retirados_5ta_reconsideracion.pdf|actas/S06_lista_improcedentes.pdf|actas/S06_lista_expedientes_concluidos.pdf|actas/S06_lista_expedientes_reserva.pdf|actas/S06_lista_solicitudes_desechadas.pdf",
   "folio_pnt_fuente": "330026222000896",
-  "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja SESIONES CA); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
+  "fuente_dato": "Minutas y anexos de la sesión (solicitud PNT 330026222000896); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
  {
   "id_sesion": "S07",
@@ -179,7 +179,7 @@
   "archivo_acta_github": null,
   "anexos_actas_github": null,
   "folio_pnt_fuente": "330026222000896",
-  "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja SESIONES CA); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
+  "fuente_dato": "Información de la sesión obtenida mediante la solicitud PNT 330026222000896; Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
  {
   "id_sesion": "S08",
@@ -277,7 +277,7 @@
   "suma_verificada": "si",
   "inconsistencia_detectada": "no",
   "tipo_inconsistencia": null,
-  "observaciones_metodologicas": "Inconsistencia 44 vs. 45 procedentes: el comunicado reporta 44 nuevos casos (acumulado 376) frente a 45 en el concentrado anual. Además, 1 solicitud se devolvió por autoridad judicial y 3 concluidos se sesionaron más de una vez por cumplimiento de amparo.",
+  "observaciones_metodologicas": "Inconsistencia 44 vs. 45 procedentes: el comunicado reporta 44 nuevos casos (acumulado 376) frente a 45 en el Informe Anual. Además, 1 solicitud se devolvió por autoridad judicial y 3 asuntos se sesionaron más de una vez por cumplimiento de amparo.",
   "tipo_difusion_publica": "Comunicado oficial SEGOB",
   "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/procedentes-por-la-comision-de-amnistia-44-nuevos-casos-a-la-fecha-suman-376?state=published",
   "archivo_acta_github": null,
