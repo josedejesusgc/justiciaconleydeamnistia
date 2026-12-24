@@ -1137,3 +1137,102 @@ button.kpi.kpi-filtro.activo{
   background:var(--hc,var(--p1));
   filter:brightness(1.08);
 }
+
+
+/* === ACABADO EDITORIAL: sombras en doble capa, relieve y contraste táctil === */
+
+/* 1. Bisel de cristal superior y sombra en doble capa en tarjetas, mapas y paneles */
+.card,.state-dialog,.dl-group,.post,.cal-explica,.contraste{
+  box-shadow:
+    0 12px 32px rgba(42,16,68,.08),
+    0 2px 8px rgba(71,0,133,.05),
+    inset 0 1px 0 rgba(255,255,255,.88);
+}
+.map-canvas-box{
+  background:rgba(255,255,255,.45);
+  border:1px solid rgba(123,44,191,.16);
+  box-shadow:
+    0 10px 28px rgba(42,16,68,.07),
+    inset 0 1px 0 rgba(255,255,255,.82);
+}
+
+/* 2. Pestaña activa con mayor contraste y cápsula luminosa */
+.tabs .tab{
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease,transform .16s ease;
+}
+.tabs .tab:hover:not([aria-selected="true"]){
+  background:rgba(255,255,255,.12);
+}
+.tabs .tab[aria-selected="true"]{
+  background:rgba(255,255,255,.20);
+  box-shadow:
+    0 4px 14px rgba(24,0,48,.26),
+    inset 0 1px 0 rgba(255,255,255,.32),
+    inset 0 -2.5px 0 #e9d5ff;
+}
+
+/* 3. Relieve al pasar el cursor por estados del mapa y filas de tabla */
+svg.mapa path.estado{
+  transition:filter .16s ease,stroke-width .16s ease,opacity .2s ease;
+}
+svg.mapa path.estado:hover{
+  filter:drop-shadow(0 3px 6px rgba(42,16,68,.32));
+  stroke:#2a0d3d;
+  stroke-width:1.45px;
+}
+table.data tbody tr,table.mini-tabla.filtrable tbody tr{
+  transition:background-color .14s ease,box-shadow .14s ease;
+}
+table.data tbody tr:hover,table.mini-tabla.filtrable tbody tr:hover{
+  background-color:rgba(237,224,250,.55)!important;
+  box-shadow:inset 3px 0 0 var(--p2);
+}
+
+/* 4. Marco editorial en foto del Autor y vista previa de constancia Certamen 2022 */
+.autor-foto{
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 5.5px rgba(123,44,191,.36),
+    0 12px 26px rgba(42,16,68,.22);
+  transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease;
+}
+.autor-card:hover .autor-foto{
+  transform:scale(1.03);
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 6px rgba(123,44,191,.50),
+    0 16px 32px rgba(42,16,68,.26);
+}
+.certamen-constancia img,.constancia-previa img{
+  border-radius:10px;
+  border:1px solid rgba(123,44,191,.22);
+  box-shadow:0 12px 30px rgba(42,16,68,.16),0 2px 8px rgba(42,16,68,.08);
+  transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease;
+}
+.certamen-constancia a:hover img,.constancia-previa:hover img{
+  transform:translateY(-2px) scale(1.015);
+  box-shadow:0 18px 38px rgba(42,16,68,.22),0 4px 12px rgba(71,0,133,.12);
+}
+
+/* 5. Profundidad táctil en botones de filtro, chips y acciones */
+.cal-cat-btn,.chip-filtro,.btn,.btn-sec,.btn-plegar{
+  box-shadow:0 2px 6px rgba(42,16,68,.08),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .15s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease;
+}
+.cal-cat-btn:hover,.chip-filtro:hover,.btn:hover,.btn-sec:hover,.btn-plegar:hover{
+  transform:translateY(-1px);
+  box-shadow:0 6px 14px rgba(71,0,133,.15),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.cal-cat-btn:active,.chip-filtro:active,.btn:active,.btn-sec:active,.btn-plegar:active{
+  transform:translateY(0);
+  box-shadow:0 1px 3px rgba(42,16,68,.14);
+}
+.cal-cat-btn[aria-pressed="true"],.chip-filtro.active{
+  box-shadow:0 4px 12px rgba(85,0,122,.26),0 0 0 2px rgba(157,78,221,.22);
+}
+
+@media (prefers-reduced-motion:reduce){
+  .autor-foto,.certamen-constancia img,.constancia-previa img,.cal-cat-btn,.chip-filtro,.btn,.btn-sec,.btn-plegar{
+    transition:none!important;transform:none!important;
+  }
+}
