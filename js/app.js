@@ -168,6 +168,7 @@ function renderSeguimiento() {
   ];
   $("#kpis-federal").innerHTML = kpis.map(([v, l]) => '<div class="kpi"><div class="v" data-meta="' + Number(v) + '">' + fmt(v) + '</div><div class="l">' + l + "</div></div>").join("") +
     '<p class="muted small" style="grid-column:1/-1;margin:0">Cifras al 31/08/2026. Procedentes, improcedentes y concluidas: totales de la Tabla 1 del Informe Anual 2026.</p>';
+  animarConteo($("#kpis-federal"), 1050);
 
   $("#tabla-sesiones tbody").innerHTML = S.map((s) => {
     const tot = s.total_sesion_informe;
