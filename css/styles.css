@@ -980,3 +980,33 @@ button.kpi.kpi-filtro.activo{
 }
 .cc-ico{display:inline-block;flex-shrink:0}
 .cc-badge:hover{background:rgba(255,255,255,.26)}
+
+
+/* === Píldora compacta de atribución cartográfica (estilo Mapbox) === */
+.map-attr-bar{
+  display:flex;justify-content:flex-end;margin-top:8px;
+}
+.map-attr-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(123,44,191,.22);
+  border-radius:999px;
+  padding:3px 4px 3px 11px;
+  font-size:.73rem;font-weight:600;color:#4a3b5c;
+  box-shadow:0 2px 10px rgba(42,16,68,.10);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.map-attr-pill a{color:#4a3b5c;text-decoration:none}
+.map-attr-pill a:hover{color:var(--p1);text-decoration:underline}
+.map-attr-i{
+  width:20px;height:20px;border-radius:50%;
+  border:none;background:#2a0d3d;color:#fff;
+  font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:.78rem;
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;line-height:1;padding:0;margin-left:2px;
+  transition:background .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+.map-attr-i:hover{
+  background:var(--p1);transform:scale(1.08);
+  box-shadow:0 0 0 3px rgba(123,44,191,.24);
+}

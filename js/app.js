@@ -1395,3 +1395,19 @@ function renderPnt() {
   }
   window.addEventListener("load", () => { prepararRevelado(document); actualizarBarra(); });
 })();
+
+
+/* === Diálogo de información cartográfica del mapa === */
+(() => {
+  const initMapaInfo = () => {
+    const dlg = document.getElementById("dialogo-mapa-info");
+    if (!dlg) return;
+    document.querySelectorAll("[data-abrir-mapa-info]").forEach((btn) => {
+      btn.addEventListener("click", () => { if (typeof dlg.showModal === "function") dlg.showModal(); });
+    });
+    dlg.querySelectorAll("[data-cerrar-dlg]").forEach((b) => b.addEventListener("click", () => dlg.close()));
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initMapaInfo);
+  else initMapaInfo();
+})();
