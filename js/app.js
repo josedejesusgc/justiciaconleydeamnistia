@@ -821,11 +821,41 @@ function renderTablaSil() {
       "<td>" + reg + "</td><td>" + (r.url_iniciativa_local ? link(r.url_iniciativa_local, "Iniciativa") : "—") + '</td><td class="obs small">' + (esc(r.seguimiento_iniciativa) || "—") + '</td><td class="obs small">' + esc(r.observaciones) + "</td></tr>";
   }).join("") || '<tr><td colspan="9" class="muted">No hay entidades con estos filtros.</td></tr>';
   $("#sil-conteo").textContent = rs.length + " de 32 entidades";
-  colorearMapa($("#mapa-sil"), (cve) => COL_SIL[(DB.sil.find((x) => x.cve_ent === cve) || {}).estatus_legislativo] || "#eee", FS.cve);
+  colorearMapa($("#mapa-sil"), (cve) => {
+    const r = DB.sil.find((x) => x.cve_ent === cve);
+    return (r && COL_SIL[r.estatus_legislativo]) || "#eee";
+  }, FS.cve);
+  $$("#mapa-sil path[data-cve]").forEach((path) => {
+    const r = DB.sil.find((x) => x.cve_ent === path.dataset.cve);
+    const filtraEst = Boolean(FS.est) && !FS.cve;
+    const coincide = filtraEst && r && r.estatus_legislativo === FS.est;
+    path.classList.toggle("sil-hl", Boolean(coincide));
+    path.classList.toggle("sil-dim", Boolean(filtraEst && !coincide));
+  });
 }
 function renderDialogoSil(cve) {
   const d = $("#dialogo-sil");
-  if (!cve) { d.innerHTML = '<p class="muted">Selecciona un estado en el mapa para ver su estatus y filtrar la tabla.</p>'; return; }
+  if (!cve && FS.est) {
+    const lista = DB.sil.filter((r) => r.estatus_legislativo === FS.est)
+      .sort((a, b) => a.entidad_federativa.localeCompare(b.entidad_federativa, "es"));
+    d.innerHTML = '<p class="eyebrow" style="margin-bottom:4px"><span class="tag ' + FS.est + '">' + EST[FS.est] + '</span></p>' +
+      '<h4>' + lista.length + (lista.length === 1 ? ' entidad federativa' : ' entidades federativas') + '</h4>' +
+      '<p class="small muted">Pulsa cualquier entidad para consultar su ficha y enlaces:</p>' +
+      '<ul class="sil-panel-lista">' + lista.map((r) =>
+        '<li><button type="button" class="sil-panel-ent" data-cve="' + esc(r.cve_ent) + '">' + esc(titulo(r.entidad_federativa)) + '</button></li>'
+      ).join("") + '</ul>' +
+      '<button class="btn" type="button" data-quitar-est>Ver todas las entidades</button>';
+    $$(".sil-panel-ent", d).forEach((b) => b.addEventListener("click", () => seleccionarEstadoSil(b.dataset.cve)));
+    $("[data-quitar-est]", d).addEventListener("click", () => {
+      FS.est = "";
+      $("#sil-estatus").value = "";
+      $$("#kpis-sil .kpi-filtro").forEach((btn) => { btn.classList.remove("activo"); btn.setAttribute("aria-pressed", "false"); });
+      renderDialogoSil("");
+      renderTablaSil();
+    });
+    return;
+  }
+  if (!cve) { d.innerHTML = '<p class="muted">Selecciona un estado en el mapa o uno de los cuadros superiores para ver las entidades y filtrar la tabla.</p>'; return; }
   const r = DB.sil.find((x) => x.cve_ent === cve);
   const enlaces = [r.url_ley_local && link(r.url_ley_local, "Ley local"), r.url_reglamento && link(r.url_reglamento, "Reglamento"), r.url_iniciativa_local && link(r.url_iniciativa_local, "Iniciativa")].filter(Boolean).join(" · ");
   d.innerHTML = '<p class="eyebrow" style="margin-bottom:2px">Entidad ' + cve + "</p><h4>" + esc(titulo(r.entidad_federativa)) + "</h4>" +
@@ -862,55 +892,17 @@ function initSilalerm() {
     });
   };
 
-  const abrirDialogoSilEstatus = (est, etiqueta) => {
-    const dlg = $("#dialogo-sil-estatus");
-    if (!dlg) return;
-    const lista = S.filter((r) => r.estatus_legislativo === est)
-      .sort((a, b) => a.entidad_federativa.localeCompare(b.entidad_federativa, "es"));
-    $("#dialogo-sil-t").textContent = etiqueta + " (" + lista.length + ")";
-    $("#dialogo-sil-sub").textContent = "La tabla de Amnistía Local quedó filtrada por este estatus. Selecciona cualquier entidad para ver su ficha completa.";
-    $("#dialogo-sil-lista").innerHTML = lista.map((r) => {
-      const docUrl = r.url_ley_local || r.url_iniciativa_local || "";
-      const docTxt = r.url_ley_local ? "Ley" : (r.url_iniciativa_local ? "Iniciativa" : "");
-      return '<li><button type="button" class="sil-dlg-ent" data-cve="' + esc(r.cve_ent) + '">' + esc(titulo(r.entidad_federativa)) + '</button>' +
-        (docUrl ? '<a class="sil-dlg-doc" href="' + esc(docUrl) + '" target="_blank" rel="noopener">' + docTxt + ' ↗</a>' : '') + '</li>';
-    }).join("");
-    $$("#dialogo-sil-lista .sil-dlg-ent").forEach((b) => {
-      b.addEventListener("click", () => {
-        dlg.close();
-        seleccionarEstadoSil(b.dataset.cve);
-      });
-    });
-    if (typeof dlg.showModal === "function") dlg.showModal();
-  };
-
   $$("#kpis-sil .kpi-filtro").forEach((btn) => {
     btn.addEventListener("click", () => {
       const est = btn.dataset.silEst;
-      const etiqueta = btn.querySelector(".l").textContent;
-      FS.est = est;
+      FS.est = (FS.est === est && !FS.cve) ? "" : est;
       FS.cve = "";
-      $("#sil-estatus").value = est;
+      $("#sil-estatus").value = FS.est;
       syncKpisSil();
       renderDialogoSil("");
       renderTablaSil();
-      abrirDialogoSilEstatus(est, etiqueta);
     });
   });
-
-  const dlgSil = $("#dialogo-sil-estatus");
-  if (dlgSil) {
-    $$("[data-cerrar-dlg]", dlgSil).forEach((b) => b.addEventListener("click", () => dlgSil.close()));
-    dlgSil.addEventListener("click", (e) => { if (e.target === dlgSil) dlgSil.close(); });
-    const btnLimpiar = $("#dialogo-sil-limpiar");
-    if (btnLimpiar) btnLimpiar.addEventListener("click", () => {
-      FS.est = "";
-      $("#sil-estatus").value = "";
-      syncKpisSil();
-      renderTablaSil();
-      dlgSil.close();
-    });
-  }
 
   dibujarMapa($("#mapa-sil"), DB.geo, {
     onClick: (cve) => seleccionarEstadoSil(FS.cve === cve ? "" : cve),
@@ -918,7 +910,7 @@ function initSilalerm() {
   });
   $("#leyenda-sil").innerHTML = Object.keys(EST).map((k) => '<span><i class="sw" style="background:' + COL_SIL[k] + '"></i>' + EST[k] + "</span>").join("");
   $("#sil-buscar").addEventListener("input", (e) => { FS.q = e.target.value; renderTablaSil(); });
-  $("#sil-estatus").addEventListener("change", (e) => { FS.est = e.target.value; syncKpisSil(); renderTablaSil(); });
+  $("#sil-estatus").addEventListener("change", (e) => { FS.est = e.target.value; FS.cve = ""; syncKpisSil(); renderDialogoSil(""); renderTablaSil(); });
   $("#sil-todos").addEventListener("click", () => { Object.assign(FS, { cve: "", est: "", q: "" }); $("#sil-buscar").value = ""; $("#sil-estatus").value = ""; syncKpisSil(); renderDialogoSil(""); renderTablaSil(); });
   $("#sil-descargar").addEventListener("click", () => descargarCSV("silalerm_vista_filtrada.csv", Object.keys(DB.sil[0]), silFiltradas()));
   renderDialogoSil(""); renderTablaSil();
