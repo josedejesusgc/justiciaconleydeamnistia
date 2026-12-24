@@ -159,7 +159,7 @@ function renderSeguimiento() {
   const conDatos = S.filter((s) => s.total_sesion_informe !== null);
   const suma = (fn) => conDatos.reduce((a, s) => a + fn(s), 0);
   const kpis = [
-    [g("Solicitudes de amnistía recibidas (acumulado)"), "Solicitudes recibidas"],
+    [g("Solicitudes de Amnistía recibidas (acumulado)"), "Solicitudes recibidas"],
     [g("Solicitudes analizadas y determinadas por la Comisión (acumulado, 17 sesiones)"), "Determinadas por la Comisión"],
     [suma((s) => s.personas_procedentes), "Procedentes"],
     [suma((s) => s.total_sesion_informe - s.personas_procedentes - s.concluidas_stca), "Improcedentes"],
