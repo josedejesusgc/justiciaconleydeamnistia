@@ -1,0 +1,46 @@
+﻿no_folio,tipo_solicitud,institucion,estado_o_federacion,forma_recepcion_respuesta,otro_medio_entrega,fecha_recepcion,fecha_limite_entrega,recepcion_solicitud,estatus,descripcion,url_respuesta_github,vinculo_tabla
+330026222000896,Información pública,Secretaría de Gobernación (SEGOB),Federación,Electrónico a través del sistema de solicitudes de acceso a la información de la PNT,,2022-05-11,2022-06-08,Electrónica,Terminada,Solicito las actas de sesión con todos sus anexos de todas las Sesiones de la Comisión de Amnistía.,,sesiones_ca
+330026222000900,Información pública,Secretaría de Gobernación (SEGOB),Federación,Electrónico a través del sistema de solicitudes de acceso a la información de la PNT,,2022-05-11,2022-06-08,Electrónica,Terminada,"""1) ¿Cuántas solicitudes de amnistía se han presentado por familiares de la persona interesada? Desagregar de la siguiente manera
+
+AñO 2020
+TOTAL PRESENTADAS (DESAGREGAR SEXO DE P. INTERESADAS)/ # DETERMINADAS IMPROCEDENTES (DESAGREGAR SEXO)/# DETERMINADAS PROCEDENTES (DESAGREGAR SEXO)
+AñO 2021
+"""""""" """""""" """""""" """""""" """""""" """"""""
+AñO 2022
+"""""""" """""""" """""""" """""""" """"""""
+
+2) ¿Cuántas solicitudes de amnistía se han presentado por propio derecho? Desagregar de la siguiente manera
+AñO 2020
+TOTAL PRESENTADAS (DESAGREGAR SEXO)/ # DETERMINADAS IMPROCEDENTES (DESAGREGAR SEXO)/# DETERMINADAS PROCEDENTES (DESAGREGAR SEXO)
+AñO 2021
+"""""""" """""""" """""""" """""""" """""""" """"""""
+AñO 2022
+"""""""" """""""" """""""" """""""" """"""""
+
+3) ¿Cuántas solicitudes de amnistía han presentado organizaciones de la sociedad civil? Desagregar de la siguiente manera
+
+AñO 2020
+NOMBRE DE ORGANIZACIÓN/TOTAL DE SOLICITUDES PRESENTADAS (DESAGREGAR SEXO DE P. INTERESADA) / # DETERMINADAS IMPROCEDENTES (DESAGREGAR SEXO)/# DETERMINADAS PROCEDENTES (DESAGREGAR SEXO)
+AñO 2021
+"""""""" """""""" """""""" """""""" """""""" """"""""
+AñO 2022
+"""""""" """""""" """""""" """""""" """"""""
+
+4) ¿Cuántas solicitudes de amnistía ha presentado Defesoría Pública y la CNDH? Desagregar de la siguiente manera
+
+AñO 2020
+INSTITUCIÓN/TOTAL DE SOLICITUDES PRESENTADAS (DESAGREGAR SEXO DE P. INTERESADAS )/ # DETERMINADAS IMPROCEDENTES (DESAGREGAR SEXO)/ # DETERMINADAS PROCEDENTES (DESAGREGAR SEXO)
+AñO 2021
+"""""""" """""""" """""""" """"""""
+AñO 2022
+"""""""" """""""" """""""" """"""""
+
+5) ¿Cuántas solicitudes de amnistía han presentado defensores y/o asesores particulares? Desagregar de la siguiente manera
+
+AñO 2020
+DEFENSORES PARTICULARES/TOTAL PRESENTADAS (DESAGREGAR SEXO DE P. INTERESADAS)/ # DETERMINADAS IMPROCEDENTES (DESAGREGAR SEXO)/ # DETERMINADAS PROCEDENTES (DESAGREGAR SEXO)
+AñO 2021
+"""""""" """""""" """""""" """"""""
+AñO 2022
+"""""""" """""""" """""""" """"""""
+""",,

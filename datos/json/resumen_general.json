@@ -1,0 +1,291 @@
+{
+ "corte_mas_reciente": "2026-08-31",
+ "fuente_corte_mas_reciente": "Informe Anual 2026 de la Comisión de Amnistía (STCA/722/2026)",
+ "sesiones": {
+  "total": 17,
+  "ordinarias": 14,
+  "extraordinarias": 3,
+  "ultima": "Décima Cuarta Sesión Ordinaria",
+  "fecha_ultima": "2026-05-14",
+  "suma_tabla1_informe": {
+   "procedentes": 491,
+   "improcedentes": 1353,
+   "concluidos": 218,
+   "total": 2062
+  }
+ },
+ "estatus_expedientes": [
+  {
+   "id_registro": "EE-01",
+   "fecha_corte": "2022-08-30",
+   "concepto": "Solicitudes de amnistía presentadas",
+   "valor_numerico": null,
+   "valor_texto": null,
+   "estatus_dato": "indeterminado",
+   "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja ESTATUS DE INTEGRACIÓN DE EXP)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Sin cifra en el Excel original (celda vacía)."
+  },
+  {
+   "id_registro": "EE-02",
+   "fecha_corte": "2022-08-30",
+   "concepto": "Solicitudes de amnistía pendientes de integración y dictamen",
+   "valor_numerico": null,
+   "valor_texto": "indet.",
+   "estatus_dato": "indeterminado",
+   "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja ESTATUS DE INTEGRACIÓN DE EXP)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Marcado 'indet.' en el Excel original."
+  },
+  {
+   "id_registro": "EE-03",
+   "fecha_corte": "2022-08-30",
+   "concepto": "Desistimiento de solicitudes de amnistía",
+   "valor_numerico": null,
+   "valor_texto": "indet.",
+   "estatus_dato": "indeterminado",
+   "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja ESTATUS DE INTEGRACIÓN DE EXP)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Marcado 'indet.' en el Excel original."
+  },
+  {
+   "id_registro": "EE-04",
+   "fecha_corte": "2022-08-30",
+   "concepto": "Solicitudes de amnistía en archivo por inactividad",
+   "valor_numerico": null,
+   "valor_texto": "indet.",
+   "estatus_dato": "indeterminado",
+   "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja ESTATUS DE INTEGRACIÓN DE EXP)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Marcado 'indet.' en el Excel original."
+  },
+  {
+   "id_registro": "EE-05",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Solicitudes de amnistía recibidas (acumulado)",
+   "valor_numerico": 2395,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Texto, apartado I, pág. 1."
+  },
+  {
+   "id_registro": "EE-06",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Solicitudes analizadas y determinadas por la Comisión (acumulado, 17 sesiones)",
+   "valor_numerico": 2062,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Nota 1: la nota al pie inicia 'De estas (2,061)'; 14 solicitudes fueron sesionadas en varias sesiones (13 contadas dos veces y 1 tres veces), por lo que el número de solicitudes únicas es menor. Además, en la Décima Cuarta Sesión se sesionó un desechamiento en cumplimiento de ejecutoria de amparo."
+  },
+  {
+   "id_registro": "EE-07",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Solicitudes sin proyecto de resolución puesto a consideración de la Comisión",
+   "valor_numerico": 243,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Tabla 2. 182 + 52 + 9 = 243."
+  },
+  {
+   "id_registro": "EE-08",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Solicitudes en análisis",
+   "valor_numerico": 182,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Tabla 2."
+  },
+  {
+   "id_registro": "EE-09",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Solicitudes en reserva (sin información suficiente)",
+   "valor_numerico": 52,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Tabla 2. Nota 8: el estatus de reserva es modificable al recibir información de la persona interesada."
+  },
+  {
+   "id_registro": "EE-10",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Solicitudes retornadas a preliberaciones",
+   "valor_numerico": 9,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Tabla 2. Turnadas por relación con el Acuerdo DOF 25/08/2021 (preliberación, prisión preventiva, tortura)."
+  },
+  {
+   "id_registro": "EE-11",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Registros sin solicitud formal (partidas jurídicas y constancias de reclusión)",
+   "valor_numerico": 92,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Pág. 3; posibles personas candidatas sin formulario requisitado."
+  },
+  {
+   "id_registro": "EE-12",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Solicitudes desechadas (acumulado)",
+   "valor_numerico": 352,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Apartado 4.1. En el periodo 30/08/2025-31/08/2026: 20 desechadas por supuestos/causales y 8 por no cumplir la prevención."
+  },
+  {
+   "id_registro": "EE-13",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Determinaciones procedentes de la Comisión (Tabla 1, acumulado)",
+   "valor_numerico": 491,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Tabla 1 total. Nota 9: corresponden a 486 personas."
+  },
+  {
+   "id_registro": "EE-14",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Beneficios de amnistía otorgados (apartado II)",
+   "valor_numerico": 493,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Apartado II: 'dando un total de 493 beneficios otorgados'. Difiere de las 491 determinaciones procedentes de la Tabla 1 (ver inconsistencias)."
+  },
+  {
+   "id_registro": "EE-15",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Procedencias determinadas entre 30/08/2025 y 31/08/2026",
+   "valor_numerico": 11,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Apartado II y Tabla 3."
+  },
+  {
+   "id_registro": "EE-16",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Calificaciones de legal por la autoridad judicial federal",
+   "valor_numerico": 425,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Apartados II y III. Nota 10: incluye 1 calificación derivada de ejecutoria de amparo que revocó una improcedencia."
+  },
+  {
+   "id_registro": "EE-17",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Calificadas de no legal",
+   "valor_numerico": 46,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Tabla 4."
+  },
+  {
+   "id_registro": "EE-18",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Pendientes de calificación judicial",
+   "valor_numerico": 5,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Tabla 4. Baja California, Estado de México, Nuevo León, Quintana Roo y Sonora (Hermosillo), 1 cada una."
+  },
+  {
+   "id_registro": "EE-19",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Sin materia / imposibilidad para calificar",
+   "valor_numerico": 15,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Tabla 4 (12 sin materia por cambio de situación jurídica + 3 sin parámetros suficientes para calificar)."
+  },
+  {
+   "id_registro": "EE-20",
+   "fecha_corte": "2026-08-31",
+   "concepto": "Solicitudes de amnistía directa (art. 9) recibidas 30/08/2025-31/08/2026",
+   "valor_numerico": 132,
+   "valor_texto": null,
+   "estatus_dato": "confirmado",
+   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026)",
+   "folio_pnt_fuente": null,
+   "observaciones": "Apartado 4.2: 87 en análisis, 3 en integración, 8 desechadas (suma 98; 34 sin estatus reportado)."
+  }
+ ],
+ "calificaciones_3a_sesion": {
+  "personas": 152,
+  "por_categoria": {
+   "sin_materia": 5,
+   "calificada_de_legal": 125,
+   "no_calificada_de_legal": 22
+  },
+  "por_sexo": {
+   "Hombre": 89,
+   "Mujer": 63
+  },
+  "peso_estandarizado_en_gramos": 137,
+  "peso_sin_estandarizar": 15,
+  "con_observaciones": 33
+ },
+ "silalerm": {
+  "entidades": 32,
+  "corte_vigente": "Informe Anual 2026 (31/08/2026)",
+  "informe_2026": {
+   "con_iniciativa": 12,
+   "con_ley": 15,
+   "sin_proyecto": 4,
+   "iniciativa_desechada": 1
+  },
+  "excel_corte_2022": {
+   "sin_proyecto": 10,
+   "con_iniciativa": 15,
+   "con_ley": 7
+  },
+  "avance_con_ley_2022_2026": 8
+ },
+ "inconsistencias_sesiones": [
+  {
+   "id_sesion": "S02",
+   "nombre_sesion": "Segunda Sesión Ordinaria",
+   "tipo": "casos_vs_personas",
+   "observaciones": "DGSILA registra 181 improcedentes (casos/proyectos); el Informe 2026 registra 184 improcedentes. Nota 2 del Informe: 181 proyectos corresponden a 184 personas (3 solicitudes incluidas en un proyecto y 2 en otro). No es contradicción de fondo, sino diferencia casos/personas. La minuta/acta está en Google Drive (enlace histórico); pendiente de subir a actas/ en GitHub."
+  },
+  {
+   "id_sesion": "S03",
+   "nombre_sesion": "Tercera Sesión Ordinaria",
+   "tipo": "casos_vs_personas",
+   "observaciones": "DGSILA registra 38 procedentes (casos); el Informe 2026 registra 39 procedentes. Nota 3 del Informe y nota de DGSILA: 38 proyectos corresponden a 39 personas (2 solicitudes en un proyecto). Nota DGSILA: * De 38 casos reportados por la Comisión de Amnistía, corresponden 39 personas interesadas. ** De 207 casos determinados en total por la Comisión de Amnistía, corresponden 208 personas interesadas. La minuta/acta está en Google Drive (enlace histórico); pendiente de subir a actas/ en GitHub."
+  },
+  {
+   "id_sesion": "S06",
+   "nombre_sesion": "Sexta Sesión Ordinaria",
+   "tipo": "desechadas_dgsila_vs_concluidas_informe",
+   "observaciones": "DGSILA registra 13 solicitudes desechadas por la STCA; el Informe 2026 registra 17 concluidas en esta sesión. La minuta/acta está en Google Drive (enlace histórico); pendiente de subir a actas/ en GitHub."
+  }
+ ],
+ "nota_metodologica": "En las actas públicas de la Comisión de Amnistía, SEGOB sólo permite desagregar una parte limitada de los casos procedentes; la base calificaciones_3a_sesion (hasta la 3ª sesión), construida mediante solicitud de transparencia, sirve como ejemplo/estándar del nivel de desagregación que debería hacerse público."
+}

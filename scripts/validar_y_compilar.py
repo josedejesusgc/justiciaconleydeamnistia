@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Valida las bases abiertas de JUSTICIACONLEYDEAMNISTÍA y genera los JSON para el sitio y el mapa.
+Uso: python3 scripts/validar_y_compilar.py   (termina con código 1 si hay errores)"""
+import csv, json, sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+D = REPO / "datos"
+J = D / "json"
+errores, avisos = [], []
+
+def leer(rel):
+    p = D / rel
+    raw = p.read_bytes()
+    if not raw.startswith(b"\xef\xbb\xbf"):
+        errores.append(f"{rel}: no está en UTF-8 con BOM")
+    with open(p, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+def num(v):
+    if v is None or str(v).strip() == "": return None
+    return float(v)
+
+def err(m): errores.append(m)
+
+ses = leer("dgsila/sesiones_ca.csv")
+est = leer("dgsila/estatus_expedientes.csv")
+pnt = leer("dgsila/solicitudes_pnt.csv")
+mar = leer("dgsila/marco_normativo.csv")
+inf = leer("dgsila/informes_colaboracion.csv")
+cal = leer("calificaciones/calificaciones_3a_sesion.csv")
+sil = leer("silalerm/silalerm_entidades.csv")
+spnt = leer("silalerm/silalerm_solicitudes_pnt.csv")
+dic = leer("diccionario_variables.csv")
+
+# --- sesiones
+ids = [r["id_sesion"] for r in ses]
+if len(ids) != len(set(ids)): err("sesiones_ca: id_sesion duplicado")
+if ids != [f"S{i:02d}" for i in range(1, len(ids) + 1)]: err("sesiones_ca: id_sesion no consecutivos")
+incons = []
+tp = ti = tc = tt = 0
+for r in ses:
+    p, i, t = num(r["procedentes_casos"]), num(r["improcedentes_casos"]), num(r["total_determinadas_casos"])
+    if None not in (p, i, t) and p + i != t:
+        err(f"{r['id_sesion']}: procedentes + improcedentes != total (casos)")
+    ip, ii, ic, it = num(r["personas_procedentes"]), None, num(r["concluidas_stca"]), num(r["total_sesion_informe"])
+    if it is not None:
+        # total del informe = procedentes + improcedentes + concluidos; improcedentes = total - procedentes - concluidos
+        improc_inf = it - ip - ic
+        if improc_inf < 0: err(f"{r['id_sesion']}: total del informe menor que sus componentes")
+        tp += ip; ti += improc_inf; tc += ic; tt += it
+    if r["suma_verificada"] == "no": err(f"{r['id_sesion']}: suma_verificada = no")
+    if r["inconsistencia_detectada"] == "si":
+        incons.append({"id_sesion": r["id_sesion"], "nombre_sesion": r["nombre_sesion"], "tipo": r["tipo_inconsistencia"],
+                       "observaciones": r["observaciones_metodologicas"]})
+    fa = r["archivo_acta_github"]
+    if fa and not (REPO / fa).exists(): avisos.append(f"{r['id_sesion']}: acta {fa} aún no está en el repositorio")
+if tt and tp + ti + tc != tt: err("sesiones_ca: totales del informe no cuadran")
+
+# --- SILALERM
+cves = [r["cve_ent"] for r in sil]
+if len(sil) != 32: err(f"silalerm_entidades: {len(sil)} filas (se esperaban 32)")
+if len(set(cves)) != len(cves): err("silalerm_entidades: cve_ent duplicado")
+if sorted(cves) != [f"{i:02d}" for i in range(1, 33)]: err("silalerm_entidades: cve_ent no cubre 01..32")
+sil_est = Counter(r["estatus_legislativo"] for r in sil)
+if (sil_est["con_ley"], sil_est["con_iniciativa"], sil_est["sin_proyecto"], sil_est["iniciativa_desechada"]) != (15, 12, 4, 1):
+    err(f"silalerm_entidades: distribución 2026 {dict(sil_est)} (se esperaba 15/12/4/1)")
+sil_2022 = Counter(r["estatus_2022"] for r in sil)
+if (sil_2022["con_ley"], sil_2022["con_iniciativa"], sil_2022["sin_proyecto"]) != (7, 15, 10):
+    err(f"silalerm_entidades: distribución 2022 {dict(sil_2022)} (se esperaba 7/15/10)")
+for r in sil:
+    if r["estatus_legislativo"] != r["estatus_informe_2026"]: err(f"silalerm_entidades: {r['entidad_federativa']} estatus_legislativo != estatus_informe_2026")
+    if r["estatus_legislativo"] == "iniciativa_desechada" and r["entidad_federativa"].upper() != "GUANAJUATO": err("iniciativa_desechada fuera de Guanajuato")
+if any("#REF!" in v for r in sil for v in r.values()): err("silalerm_entidades: contiene #REF!")
+sil_inf = Counter(r["estatus_informe_2026"] for r in sil)
+
+# --- calificaciones
+if len(cal) != 152: err(f"calificaciones: {len(cal)} filas (se esperaban 152)")
+cid = [r["id_caso"] for r in cal]
+if len(set(cid)) != len(cid): err("calificaciones: id_caso duplicado")
+cc = Counter(r["categoria_calificacion"] for r in cal)
+if (cc["sin_materia"], cc["calificada_de_legal"], cc["no_calificada_de_legal"]) != (5, 125, 22):
+    err(f"calificaciones: categorías {dict(cc)} (se esperaba 5/125/22)")
+if sum(int(r["numero_personas"]) for r in cal) != 152: err("calificaciones: suma de numero_personas != 152")
+for r in cal:
+    if r["cve_ent"] and r["cve_ent"] not in [f"{i:02d}" for i in range(1, 33)]: err(f"{r['id_caso']}: cve_ent inválido")
+    if not r["cve_ent"] and "no es una entidad" not in r["observaciones_consistencia"]:
+        err(f"{r['id_caso']}: cve_ent vacío sin observación")
+    if r["peso_total_gramos"] == "" and "peso_total_gramos vacío" not in r["observaciones_consistencia"]:
+        err(f"{r['id_caso']}: peso vacío sin observación")
+    if r["sexo"] == "Hombre" and r["hombres"] != "1" or r["sexo"] == "Mujer" and r["mujeres"] != "1":
+        err(f"{r['id_caso']}: sexo incoherente")
+
+# --- diccionario cubre todas las columnas
+tablas = {"sesiones_ca": ses, "estatus_expedientes": est, "solicitudes_pnt": pnt, "marco_normativo": mar,
+          "informes_colaboracion": inf, "calificaciones_3a_sesion": cal, "silalerm_entidades": sil,
+          "silalerm_solicitudes_pnt": spnt}
+dicset = {(r["tabla"], r["variable"]) for r in dic}
+for t, rows in tablas.items():
+    cols = list(rows[0].keys()) if rows else []
+    if t == "silalerm_solicitudes_pnt" and not rows:
+        cols = list(pnt[0].keys())
+    for c in cols:
+        if (t, c) not in dicset: err(f"diccionario: falta {t}.{c}")
+
+# --- JSON
+J.mkdir(parents=True, exist_ok=True)
+INTS = {"numero_sesion","procedentes_casos","improcedentes_casos","total_determinadas_casos","concluidas_stca","total_sesion_informe",
+        "personas_procedentes","personas_totales","desechadas_stca","valor_numerico","no","fila_excel_origen","numero_personas",
+        "personas_en_registro_origen","secuencia_en_registro","hombres","mujeres"}
+def conv(r):
+    o = {}
+    for k, v in r.items():
+        if v == "": o[k] = None
+        elif k in INTS:
+            try: o[k] = int(float(v))
+            except ValueError: o[k] = v
+        elif k == "peso_total_gramos": o[k] = float(v)
+        else: o[k] = v
+    return o
+
+def guardar(nombre, obj):
+    with open(J / nombre, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+    print(f"  datos/json/{nombre}")
+
+guardar("sesiones_ca.json", [conv(r) for r in ses])
+guardar("estatus_expedientes.json", [conv(r) for r in est])
+
+por_ent = {}
+for r in sil:
+    por_ent[r["cve_ent"]] = {"cve_ent": r["cve_ent"], "entidad_federativa": r["entidad_federativa"],
+        "estatus_legislativo": r["estatus_legislativo"], "estatus_2022": r["estatus_2022"], "estatus_informe_2026": r["estatus_informe_2026"],
+        "calificaciones": {"sin_materia": 0, "calificada_de_legal": 0, "no_calificada_de_legal": 0, "total": 0},
+        "sexo": {"Hombre": 0, "Mujer": 0, "No especificado": 0}, "personas_indigenas": 0, "poblacion_lgbt": 0}
+sin_entidad = []
+for r in cal:
+    if r["cve_ent"] in por_ent:
+        e = por_ent[r["cve_ent"]]
+        e["calificaciones"][r["categoria_calificacion"]] += 1; e["calificaciones"]["total"] += 1
+        e["sexo"][r["sexo"]] = e["sexo"].get(r["sexo"], 0) + 1
+        if r["adscripcion_indigena"] and r["adscripcion_indigena"].upper() != "NO APLICA": e["personas_indigenas"] += 1
+        if r["poblacion_lgbt"].upper() == "SI": e["poblacion_lgbt"] += 1
+    else:
+        sin_entidad.append({"id_caso": r["id_caso"], "entidad_original": r["entidad_original"], "categoria_calificacion": r["categoria_calificacion"]})
+guardar("calificaciones_3a_sesion.json", [conv(r) for r in cal])
+guardar("calificaciones_por_entidad.json", {"entidades": list(por_ent.values()), "sin_entidad_federativa": sin_entidad})
+guardar("silalerm_entidades.json", [conv(r) for r in sil])
+
+ult = [r for r in ses if r["total_sesion_informe"]]
+resumen = {
+  "corte_mas_reciente": "2026-08-31",
+  "fuente_corte_mas_reciente": "Informe Anual 2026 de la Comisión de Amnistía (STCA/722/2026)",
+  "sesiones": {"total": len(ses), "ordinarias": sum(r["tipo_sesion"] == "ordinaria" for r in ses),
+               "extraordinarias": sum(r["tipo_sesion"] == "extraordinaria" for r in ses),
+               "ultima": ult[-1]["nombre_sesion"] if ult else None, "fecha_ultima": ult[-1]["fecha_iso"] if ult else None,
+               "suma_tabla1_informe": {"procedentes": int(tp), "improcedentes": int(ti), "concluidos": int(tc), "total": int(tt)}},
+  "estatus_expedientes": [conv(r) for r in est],
+  "calificaciones_3a_sesion": {"personas": len(cal), "por_categoria": dict(cc),
+       "por_sexo": dict(Counter(r["sexo"] for r in cal)),
+       "peso_estandarizado_en_gramos": sum(1 for r in cal if r["peso_total_gramos"] != ""),
+       "peso_sin_estandarizar": sum(1 for r in cal if r["peso_total_gramos"] == ""),
+       "con_observaciones": sum(1 for r in cal if r["observaciones_consistencia"])},
+  "silalerm": {"entidades": len(sil), "corte_vigente": "Informe Anual 2026 (31/08/2026)", "informe_2026": dict(sil_est), "excel_corte_2022": dict(sil_2022), "avance_con_ley_2022_2026": sil_est["con_ley"] - sil_2022["con_ley"]},
+  "inconsistencias_sesiones": incons,
+  "nota_metodologica": ("En las actas públicas de la Comisión de Amnistía, SEGOB sólo permite desagregar una parte limitada de los casos "
+       "procedentes; la base calificaciones_3a_sesion (hasta la 3ª sesión), construida mediante solicitud de transparencia, sirve como "
+       "ejemplo/estándar del nivel de desagregación que debería hacerse público."),
+}
+guardar("resumen_general.json", resumen)
+
+print("\nResumen de validación")
+print(f"  sesiones_ca: {len(ses)} | suma Tabla 1: {int(tp)}+{int(ti)}+{int(tc)}={int(tt)} | inconsistencias marcadas: {len(incons)}")
+print(f"  estatus_expedientes: {len(est)} | solicitudes_pnt: {len(pnt)} | marco_normativo: {len(mar)} | informes_colaboracion: {len(inf)}")
+print(f"  calificaciones: {len(cal)} = {cc['sin_materia']}+{cc['calificada_de_legal']}+{cc['no_calificada_de_legal']} | sin entidad: {len(sin_entidad)}")
+print(f"  silalerm: {len(sil)} = 2026: {sil_est['con_ley']}+{sil_est['con_iniciativa']}+{sil_est['sin_proyecto']}+{sil_est['iniciativa_desechada']} | 2022: {sil_2022['con_ley']}+{sil_2022['con_iniciativa']}+{sil_2022['sin_proyecto']} | silalerm_solicitudes_pnt: {len(spnt)} | diccionario: {len(dic)} variables")
+for a in avisos: print("  AVISO:", a)
+if errores:
+    for e in errores: print("  ERROR:", e)
+    sys.exit(1)
+print("  OK: sin errores")

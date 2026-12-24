@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justicia con Ley de Amnistía · Observatorio de datos abiertos</title>
+<meta name="description" content="Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en México: sesiones de la Comisión de Amnistía, calificaciones y leyes locales.">
+<meta name="author" content="José de Jesús González Cruz">
+<link rel="icon" href="assets/logogrande.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#inicio" aria-label="Justicia con Ley de Amnistía, inicio">
+      <img src="assets/logogrande.png" alt="Justicia con Ley de Amnistía" width="1864" height="657">
+    </a>
+    <p class="brand-sub">Observatorio de datos abiertos sobre la aplicación de la Ley de Amnistía</p>
+  </div>
+  <nav class="tabs" aria-label="Apartados principales">
+    <div class="wrap tabs-in" role="tablist">
+      <button class="tab" role="tab" id="tab-seguimiento" aria-controls="seguimiento" aria-selected="true" data-tab="seguimiento"><span class="tab-n">1</span> Seguimiento Federal</button>
+      <button class="tab" role="tab" id="tab-calificaciones" aria-controls="calificaciones" aria-selected="false" data-tab="calificaciones"><span class="tab-n">2</span> Calificaciones de Amnistía</button>
+      <button class="tab" role="tab" id="tab-silalerm" aria-controls="silalerm" aria-selected="false" data-tab="silalerm"><span class="tab-n">3</span> Implementación Local</button>
+      <button class="tab" role="tab" id="tab-blog" aria-controls="blog" aria-selected="false" data-tab="blog"><span class="tab-n">4</span> Blog y Datos Abiertos</button>
+    </div>
+  </nav>
+</header>
+
+<main id="contenido" class="wrap">
+  <section id="inicio" class="hero">
+    <p class="eyebrow">Investigación jurídica · Datos abiertos · Transparencia</p>
+    <h1>Seguimiento de la Ley de Amnistía en México</h1>
+    <p class="lead">Sistematización de las sesiones y determinaciones de la Comisión de Amnistía, de las calificaciones judiciales con el mayor nivel de desagregación que se ha hecho público, y del avance de las leyes de amnistía en las 32 entidades federativas. Todos los datos pueden descargarse en CSV y JSON para reutilizarse.</p>
+    <p class="byline">Por <strong>José de Jesús González Cruz</strong> · Articulista en <a href="https://forojuridico.mx/author/jose-de-jesus-gonzalez-cruz/" target="_blank" rel="noopener">Foro Jurídico</a> · <a href="https://x.com/josedejesusgc" target="_blank" rel="noopener">X</a> · <a href="https://mx.linkedin.com/in/josedejesusgc" target="_blank" rel="noopener">LinkedIn</a> · ORCID <a href="https://orcid.org/0009-0003-2595-5866" target="_blank" rel="noopener">0009-0003-2595-5866</a></p>
+  </section>
+
+  <!-- ===================== 1. SEGUIMIENTO FEDERAL ===================== -->
+  <section id="seguimiento" class="panel" role="tabpanel" aria-labelledby="tab-seguimiento">
+    <div class="section-head">
+      <h2>Seguimiento Federal · Comisión de Amnistía</h2>
+      <p>Fuente principal: <a href="documentos/informe_anual_amnistia_2026.pdf" target="_blank">Informe Anual 2026 de la Comisión de Amnistía</a> (STCA/722/2026, corte al 31 de agosto de 2026), complementado con la base de seguimiento hasta la 7ª sesión (solicitud PNT 330026222000896).</p>
+    </div>
+
+    <div class="kpis" id="kpis-federal"></div>
+
+    <article class="card">
+      <h3>Determinaciones por sesión de la Comisión de Amnistía</h3>
+      <p class="muted">Procedentes, improcedentes y concluidas en cada una de las 17 sesiones (14 ordinarias y 3 extraordinarias), según la Tabla 1 del Informe Anual 2026.</p>
+      <div class="chart-box"><canvas id="chart-sesiones" aria-label="Gráfica de determinaciones por sesión" role="img"></canvas></div>
+    </article>
+
+    <article class="card">
+      <h3>Tabla de sesiones</h3>
+      <div class="table-scroll">
+        <table class="data" id="tabla-sesiones">
+          <thead><tr>
+            <th>ID</th><th>Sesión</th><th>Fecha</th><th class="num">Procedentes</th><th class="num">Improcedentes</th><th class="num">Concluidas</th><th class="num">Total</th><th>Comunicado</th><th>Acta</th><th>Observaciones / inconsistencias</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="muted small">Las cifras por sesión corresponden a la Tabla 1 del Informe Anual 2026. Para las sesiones 2ª a 7ª se conservan además las cifras en casos de la base de seguimiento 2022.</p>
+    </article>
+
+    <article class="card audit">
+      <h3>Auditoría de inconsistencias</h3>
+      <p class="muted">Diferencias detectadas al contrastar la base de seguimiento 2022, las notas al pie y el Informe Anual 2026. Se documentan tal como aparecen en las fuentes, sin corregirlas.</p>
+      <div class="audit-grid">
+        <div class="audit-item"><span class="badge warn">S02 · casos vs. personas</span><h4>Segunda Sesión Ordinaria: 181 vs. 184</h4><p>La base de seguimiento 2022 registra <strong>181</strong> improcedentes (casos/proyectos); el Informe 2026 registra <strong>184</strong>. La nota 2 del Informe explica que 181 proyectos corresponden a 184 personas, porque 3 solicitudes se incluyeron en un proyecto y 2 en otro.</p></div>
+        <div class="audit-item"><span class="badge warn">S03 · casos vs. personas</span><h4>Tercera Sesión Ordinaria: 38 vs. 39</h4><p>La base 2022 registra <strong>38</strong> procedentes (casos); el Informe 2026 registra <strong>39</strong>. La nota 3 del Informe y la nota de la base 2022 coinciden: 38 proyectos corresponden a 39 personas, porque 2 solicitudes se incluyen en un proyecto.</p></div>
+        <div class="audit-item"><span class="badge alert">S06 · sin explicación</span><h4>Sexta Sesión Ordinaria: 13 vs. 17 desechadas</h4><p>La base 2022 registra <strong>13</strong> solicitudes desechadas por la Secretaría Técnica; el Informe 2026 registra <strong>17</strong> concluidas en esa sesión. Las fuentes no explican la diferencia.</p></div>
+        <div class="audit-item"><span class="badge alert">Informe 2026 · interno</span><h4>493 beneficios vs. 491 procedentes (486 personas)</h4><p>El apartado II del Informe señala que se otorgaron <strong>493</strong> beneficios, mientras que la Tabla 1 suma <strong>491</strong> determinaciones procedentes. La nota 9 indica que esas 491 determinaciones corresponden a <strong>486</strong> personas.</p></div>
+        <div class="audit-item"><span class="badge alert">Informe 2026 · interno</span><h4>Nota 1: 2,061 vs. 2,062</h4><p>El texto reporta <strong>2,062</strong> solicitudes determinadas, pero la nota 1 comienza “De estas (2,061)”. La misma nota indica que 14 solicitudes se sesionaron en varias sesiones (13 contadas dos veces y una tres veces).</p></div>
+        <div class="audit-item"><span class="badge alert">Informe 2026 · interno</span><h4>Amnistía directa (art. 9): 98 vs. 132</h4><p>El apartado 4.2 reporta <strong>132</strong> solicitudes de amnistía directa recibidas entre el 30/08/2025 y el 31/08/2026, pero sólo desglosa 87 en análisis, 3 en integración y 8 desechadas (<strong>98</strong>). Quedan 34 sin estatus reportado.</p></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>Estatus de las solicitudes de amnistía</h3>
+      <div class="table-scroll"><table class="data" id="tabla-estatus"><thead><tr><th>Corte</th><th>Concepto</th><th class="num">Valor</th><th>Estatus del dato</th><th>Fuente</th><th>Observaciones</th></tr></thead><tbody></tbody></table></div>
+    </article>
+
+    <article class="card">
+      <div class="subtabs" role="tablist" aria-label="Documentos de referencia">
+        <button class="subtab active" data-sub="marco" role="tab" aria-selected="true">Marco normativo</button>
+        <button class="subtab" data-sub="informes" role="tab" aria-selected="false">Informes</button>
+        <button class="subtab" data-sub="pnt" role="tab" aria-selected="false">Solicitudes PNT</button>
+      </div>
+      <div class="subpanel" id="sub-marco"><div class="table-scroll"><table class="data" id="tabla-marco"><thead><tr><th>No.</th><th>Norma</th><th>Tipo</th><th>Fecha DOF</th><th>Acceso</th><th>Observaciones</th></tr></thead><tbody></tbody></table></div></div>
+      <div class="subpanel" id="sub-informes" hidden><div class="table-scroll"><table class="data" id="tabla-informes"><thead><tr><th>No.</th><th>Informe o colaboración</th><th>Año</th><th>Emisor</th><th>Acceso</th><th>Observaciones</th></tr></thead><tbody></tbody></table></div></div>
+      <div class="subpanel" id="sub-pnt" hidden><div class="table-scroll"><table class="data" id="tabla-pnt"><thead><tr><th>Folio</th><th>Institución</th><th>Recepción</th><th>Fecha límite</th><th>Estatus</th><th>Descripción</th></tr></thead><tbody></tbody></table></div></div>
+    </article>
+  </section>
+
+  <!-- ===================== 2. CALIFICACIONES ===================== -->
+  <section id="calificaciones" class="panel" role="tabpanel" aria-labelledby="tab-calificaciones" hidden>
+    <div class="section-head">
+      <h2>Calificaciones de Amnistía · Caso testigo hasta la 3ª Sesión</h2>
+      <p>152 personas: 125 calificadas de legal, 22 no calificadas de legal y 5 que quedaron sin materia.</p>
+    </div>
+
+    <aside class="note">
+      <h3>Nota metodológica</h3>
+      <p>Esta base se construyó a partir de información obtenida mediante una <strong>solicitud de transparencia</strong> y llega hasta la 3ª sesión de la Comisión de Amnistía. Es el <strong>ejemplo y estándar del máximo nivel de desagregación que se ha hecho público</strong>: sexo, población LGBT, adscripción indígena, entidad federativa, centro penitenciario, situación jurídica, sistema penal, supuesto de amnistía, situación de vulnerabilidad, <strong>narcótico y peso neto</strong>.</p>
+      <p>En las actas públicas posteriores, SEGOB sólo permite desagregar una parte limitada de los casos procedentes. Por eso esta base sirve como referencia del nivel de desagregación que debería hacerse público en todas las sesiones.</p>
+    </aside>
+
+    <div class="kpis" id="kpis-cal"></div>
+
+    <article class="card">
+      <h3>Mapa interactivo por entidad federativa</h3>
+      <p class="muted">Haz clic en un estado para ver su resumen por sexo y calificación. Al mismo tiempo, la tabla de abajo se filtra como en Excel para mostrar sólo los registros de ese estado.</p>
+      <div class="map-layout">
+        <div class="map-wrap">
+          <svg id="mapa-cal" class="mapa" viewBox="0 0 960 600" role="group" aria-label="Mapa de México por entidad federativa"></svg>
+          <div class="legend" id="leyenda-cal"><span class="legend-title">Personas por entidad</span></div>
+        </div>
+        <div class="state-dialog" id="dialogo-cal" aria-live="polite">
+          <p class="muted">Selecciona un estado en el mapa.</p>
+        </div>
+      </div>
+      <p class="small muted" id="nota-guatemala"></p>
+    </article>
+
+    <article class="card">
+      <div class="table-head">
+        <h3>Registros desagregados <span class="muted" id="cal-contexto"></span></h3>
+        <span class="count-pill" id="cal-conteo">152 registros</span>
+      </div>
+      <div class="controls">
+        <label class="ctrl"><span>Buscar</span><input type="search" id="cal-buscar" placeholder="Centro, narcótico, supuesto…"></label>
+        <label class="ctrl"><span>Entidad</span><select id="cal-entidad"><option value="">Todas</option></select></label>
+        <label class="ctrl"><span>Calificación</span><select id="cal-categoria"><option value="">Todas</option><option value="calificada_de_legal">De legal</option><option value="no_calificada_de_legal">No de legal</option><option value="sin_materia">Sin materia</option></select></label>
+        <label class="ctrl"><span>Narcótico</span><select id="cal-narcotico"><option value="">Todos</option></select></label>
+        <label class="ctrl"><span>Sexo</span><select id="cal-sexo"><option value="">Todos</option><option>Hombre</option><option>Mujer</option></select></label>
+        <div class="ctrl-buttons">
+          <button class="btn" id="cal-todos" type="button">Ver todos (152)</button>
+          <button class="btn btn-ghost" id="cal-guatemala" type="button">Fuera de catálogo: GUATEMALA (CAL-119)</button>
+          <button class="btn btn-primary" id="cal-descargar" type="button">Descargar vista filtrada (CSV)</button>
+        </div>
+      </div>
+      <div class="active-filters" id="cal-filtros-activos"></div>
+      <div class="table-scroll tall">
+        <table class="data compact" id="tabla-cal">
+          <thead><tr>
+            <th>ID</th><th>Categoría</th><th>Sexo</th><th>LGBT</th><th>Adscripción indígena</th><th>Entidad</th><th>Centro penitenciario</th><th>Situación jurídica / motivo sin materia</th><th>Estatus procesal</th><th>Sistema penal</th><th>Supuesto</th><th>Situación</th><th>Narcótico</th><th>Peso neto (original)</th><th class="num">Peso (g)</th><th>Observaciones</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </article>
+
+    <div class="grid-2">
+      <article class="card"><h3>Sexo por categoría de calificación</h3><div class="chart-box sm"><canvas id="chart-sexo" role="img" aria-label="Sexo por categoría"></canvas></div></article>
+      <article class="card"><h3>Distribución por narcótico</h3><div class="chart-box sm"><canvas id="chart-narcotico" role="img" aria-label="Distribución por narcótico"></canvas></div></article>
+    </div>
+  </section>
+
+  <!-- ===================== 3. SILALERM ===================== -->
+  <section id="silalerm" class="panel" role="tabpanel" aria-labelledby="tab-silalerm" hidden>
+    <div class="section-head">
+      <h2>Implementación Local · Leyes de amnistía en las entidades federativas</h2>
+      <p>Estatus vigente según la Tabla 5 del Informe Anual 2026 (corte al 31 de agosto de 2026), comparado con el corte 2022 de la base SILALERM. Los enlaces a leyes, reglamentos e iniciativas provienen de la base 2022.</p>
+    </div>
+
+    <div class="kpis" id="kpis-sil"></div>
+
+    <article class="card">
+      <h3>Mapa del avance legislativo local (2026)</h3>
+      <p class="muted">Haz clic en un estado para filtrar la tabla de las 32 entidades.</p>
+      <div class="map-layout">
+        <div class="map-wrap">
+          <svg id="mapa-sil" class="mapa" viewBox="0 0 960 600" role="group" aria-label="Mapa de México por estatus legislativo"></svg>
+          <div class="legend" id="leyenda-sil"></div>
+        </div>
+        <div class="state-dialog" id="dialogo-sil" aria-live="polite"><p class="muted">Selecciona un estado en el mapa.</p></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="table-head">
+        <h3>Las 32 entidades federativas</h3>
+        <span class="count-pill" id="sil-conteo">32 entidades</span>
+      </div>
+      <div class="controls">
+        <label class="ctrl"><span>Buscar</span><input type="search" id="sil-buscar" placeholder="Entidad, ley, seguimiento…"></label>
+        <label class="ctrl"><span>Estatus 2026</span><select id="sil-estatus"><option value="">Todos</option><option value="con_ley">Con ley publicada</option><option value="con_iniciativa">Iniciativa en proceso</option><option value="sin_proyecto">Sin iniciativa</option><option value="iniciativa_desechada">Iniciativa desechada</option></select></label>
+        <div class="ctrl-buttons">
+          <button class="btn" id="sil-todos" type="button">Ver todas (32)</button>
+          <button class="btn btn-primary" id="sil-descargar" type="button">Descargar vista filtrada (CSV)</button>
+        </div>
+      </div>
+      <div class="table-scroll tall">
+        <table class="data compact" id="tabla-sil">
+          <thead><tr><th>Clave</th><th>Entidad</th><th>2022 → 2026</th><th>Estatus 2026</th><th>Ley local</th><th>Reglamento / lineamientos</th><th>Iniciativa</th><th>Seguimiento (base 2022)</th><th>Observaciones</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== 4. BLOG Y DATOS ===================== -->
+  <section id="blog" class="panel" role="tabpanel" aria-labelledby="tab-blog" hidden>
+    <div class="section-head">
+      <h2>Blog · Artículos de opinión</h2>
+      <p>Textos de análisis sobre la aplicación de la Ley de Amnistía y la transparencia de sus datos. Más artículos en el perfil de <a href="https://forojuridico.mx/author/jose-de-jesus-gonzalez-cruz/" target="_blank" rel="noopener">José de Jesús González Cruz en Foro Jurídico</a>.</p>
+    </div>
+    <div id="blog-lista" class="blog-list"></div>
+
+    <div class="section-head" id="descargas">
+      <h2>Centro de Descargas Abiertas</h2>
+      <p>Archivos alojados en este repositorio de GitHub, listos para manipularse y reutilizarse. Los CSV están codificados en UTF-8 con BOM para abrirse correctamente en Excel.</p>
+    </div>
+    <div class="downloads" id="lista-descargas"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div>
+      <img src="assets/logogrande.png" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657">
+      <p class="small">Datos abiertos para la investigación jurídica sobre la Ley de Amnistía.</p>
+    </div>
+    <div class="footer-credit">
+      <p><strong>José de Jesús González Cruz</strong></p>
+      <p>Articulista en <a href="https://forojuridico.mx/author/jose-de-jesus-gonzalez-cruz/" target="_blank" rel="noopener">Foro Jurídico</a></p>
+      <p><a href="https://x.com/josedejesusgc" target="_blank" rel="noopener">X @josedejesusgc</a> · <a href="https://mx.linkedin.com/in/josedejesusgc" target="_blank" rel="noopener">LinkedIn</a> · ORCID <a href="https://orcid.org/0009-0003-2595-5866" target="_blank" rel="noopener">0009-0003-2595-5866</a></p>
+      <p><a href="https://github.com/josedejesusgc/justiciaconleydeamnistia" target="_blank" rel="noopener">Repositorio en GitHub</a></p>
+    </div>
+  </div>
+</footer>
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+</body>
+</html>

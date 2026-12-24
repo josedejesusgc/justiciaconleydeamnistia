@@ -1,0 +1,651 @@
+{
+ "entidades": [
+  {
+   "cve_ent": "01",
+   "entidad_federativa": "AGUASCALIENTES",
+   "estatus_legislativo": "con_iniciativa",
+   "estatus_2022": "sin_proyecto",
+   "estatus_informe_2026": "con_iniciativa",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 0,
+    "no_calificada_de_legal": 0,
+    "total": 0
+   },
+   "sexo": {
+    "Hombre": 0,
+    "Mujer": 0,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "02",
+   "entidad_federativa": "BAJA CALIFORNIA",
+   "estatus_legislativo": "con_ley",
+   "estatus_2022": "con_iniciativa",
+   "estatus_informe_2026": "con_ley",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 8,
+    "no_calificada_de_legal": 2,
+    "total": 10
+   },
+   "sexo": {
+    "Hombre": 3,
+    "Mujer": 7,
+    "No especificado": 0
+   },
+   "personas_indigenas": 1,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "03",
+   "entidad_federativa": "BAJA CALIFORNIA SUR",
+   "estatus_legislativo": "con_iniciativa",
+   "estatus_2022": "sin_proyecto",
+   "estatus_informe_2026": "con_iniciativa",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 1,
+    "no_calificada_de_legal": 0,
+    "total": 1
+   },
+   "sexo": {
+    "Hombre": 0,
+    "Mujer": 1,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "04",
+   "entidad_federativa": "CAMPECHE",
+   "estatus_legislativo": "con_ley",
+   "estatus_2022": "con_iniciativa",
+   "estatus_informe_2026": "con_ley",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 1,
+    "no_calificada_de_legal": 0,
+    "total": 1
+   },
+   "sexo": {
+    "Hombre": 1,
+    "Mujer": 0,
+    "No especificado": 0
+   },
+   "personas_indigenas": 1,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "05",
+   "entidad_federativa": "COAHUILA",
+   "estatus_legislativo": "con_iniciativa",
+   "estatus_2022": "con_iniciativa",
+   "estatus_informe_2026": "con_iniciativa",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 0,
+    "no_calificada_de_legal": 0,
+    "total": 0
+   },
+   "sexo": {
+    "Hombre": 0,
+    "Mujer": 0,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "06",
+   "entidad_federativa": "COLIMA",
+   "estatus_legislativo": "con_iniciativa",
+   "estatus_2022": "con_iniciativa",
+   "estatus_informe_2026": "con_iniciativa",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 0,
+    "no_calificada_de_legal": 0,
+    "total": 0
+   },
+   "sexo": {
+    "Hombre": 0,
+    "Mujer": 0,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "07",
+   "entidad_federativa": "CHIAPAS",
+   "estatus_legislativo": "sin_proyecto",
+   "estatus_2022": "sin_proyecto",
+   "estatus_informe_2026": "sin_proyecto",
+   "calificaciones": {
+    "sin_materia": 3,
+    "calificada_de_legal": 16,
+    "no_calificada_de_legal": 3,
+    "total": 22
+   },
+   "sexo": {
+    "Hombre": 14,
+    "Mujer": 8,
+    "No especificado": 0
+   },
+   "personas_indigenas": 9,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "08",
+   "entidad_federativa": "CHIHUAHUA",
+   "estatus_legislativo": "con_iniciativa",
+   "estatus_2022": "con_iniciativa",
+   "estatus_informe_2026": "con_iniciativa",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 2,
+    "no_calificada_de_legal": 0,
+    "total": 2
+   },
+   "sexo": {
+    "Hombre": 0,
+    "Mujer": 2,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "09",
+   "entidad_federativa": "CIUDAD DE MÉXICO",
+   "estatus_legislativo": "con_iniciativa",
+   "estatus_2022": "sin_proyecto",
+   "estatus_informe_2026": "con_iniciativa",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 4,
+    "no_calificada_de_legal": 2,
+    "total": 6
+   },
+   "sexo": {
+    "Hombre": 2,
+    "Mujer": 4,
+    "No especificado": 0
+   },
+   "personas_indigenas": 1,
+   "poblacion_lgbt": 2
+  },
+  {
+   "cve_ent": "10",
+   "entidad_federativa": "DURANGO",
+   "estatus_legislativo": "con_ley",
+   "estatus_2022": "con_ley",
+   "estatus_informe_2026": "con_ley",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 6,
+    "no_calificada_de_legal": 0,
+    "total": 6
+   },
+   "sexo": {
+    "Hombre": 6,
+    "Mujer": 0,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "11",
+   "entidad_federativa": "GUANAJUATO",
+   "estatus_legislativo": "iniciativa_desechada",
+   "estatus_2022": "con_iniciativa",
+   "estatus_informe_2026": "iniciativa_desechada",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 0,
+    "no_calificada_de_legal": 0,
+    "total": 0
+   },
+   "sexo": {
+    "Hombre": 0,
+    "Mujer": 0,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "12",
+   "entidad_federativa": "GUERRERO",
+   "estatus_legislativo": "con_ley",
+   "estatus_2022": "con_iniciativa",
+   "estatus_informe_2026": "con_ley",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 23,
+    "no_calificada_de_legal": 1,
+    "total": 24
+   },
+   "sexo": {
+    "Hombre": 16,
+    "Mujer": 8,
+    "No especificado": 0
+   },
+   "personas_indigenas": 6,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "13",
+   "entidad_federativa": "HIDALGO",
+   "estatus_legislativo": "con_ley",
+   "estatus_2022": "con_ley",
+   "estatus_informe_2026": "con_ley",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 2,
+    "no_calificada_de_legal": 0,
+    "total": 2
+   },
+   "sexo": {
+    "Hombre": 1,
+    "Mujer": 1,
+    "No especificado": 0
+   },
+   "personas_indigenas": 1,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "14",
+   "entidad_federativa": "JALISCO",
+   "estatus_legislativo": "sin_proyecto",
+   "estatus_2022": "sin_proyecto",
+   "estatus_informe_2026": "sin_proyecto",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 15,
+    "no_calificada_de_legal": 2,
+    "total": 17
+   },
+   "sexo": {
+    "Hombre": 5,
+    "Mujer": 12,
+    "No especificado": 0
+   },
+   "personas_indigenas": 2,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "15",
+   "entidad_federativa": "ESTADO DE MÉXICO",
+   "estatus_legislativo": "con_ley",
+   "estatus_2022": "con_ley",
+   "estatus_informe_2026": "con_ley",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 1,
+    "no_calificada_de_legal": 2,
+    "total": 3
+   },
+   "sexo": {
+    "Hombre": 3,
+    "Mujer": 0,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "16",
+   "entidad_federativa": "MICHOACÁN DE OCAMPO",
+   "estatus_legislativo": "con_iniciativa",
+   "estatus_2022": "con_iniciativa",
+   "estatus_informe_2026": "con_iniciativa",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 5,
+    "no_calificada_de_legal": 1,
+    "total": 6
+   },
+   "sexo": {
+    "Hombre": 6,
+    "Mujer": 0,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "17",
+   "entidad_federativa": "MORELOS",
+   "estatus_legislativo": "con_ley",
+   "estatus_2022": "con_iniciativa",
+   "estatus_informe_2026": "con_ley",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 4,
+    "no_calificada_de_legal": 1,
+    "total": 5
+   },
+   "sexo": {
+    "Hombre": 0,
+    "Mujer": 5,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "18",
+   "entidad_federativa": "NAYARIT",
+   "estatus_legislativo": "con_ley",
+   "estatus_2022": "con_ley",
+   "estatus_informe_2026": "con_ley",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 3,
+    "no_calificada_de_legal": 1,
+    "total": 4
+   },
+   "sexo": {
+    "Hombre": 3,
+    "Mujer": 1,
+    "No especificado": 0
+   },
+   "personas_indigenas": 1,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "19",
+   "entidad_federativa": "NUEVO LEÓN",
+   "estatus_legislativo": "con_ley",
+   "estatus_2022": "con_iniciativa",
+   "estatus_informe_2026": "con_ley",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 0,
+    "no_calificada_de_legal": 1,
+    "total": 1
+   },
+   "sexo": {
+    "Hombre": 1,
+    "Mujer": 0,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "20",
+   "entidad_federativa": "OAXACA",
+   "estatus_legislativo": "con_ley",
+   "estatus_2022": "con_iniciativa",
+   "estatus_informe_2026": "con_ley",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 4,
+    "no_calificada_de_legal": 0,
+    "total": 4
+   },
+   "sexo": {
+    "Hombre": 2,
+    "Mujer": 2,
+    "No especificado": 0
+   },
+   "personas_indigenas": 2,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "21",
+   "entidad_federativa": "PUEBLA",
+   "estatus_legislativo": "con_ley",
+   "estatus_2022": "sin_proyecto",
+   "estatus_informe_2026": "con_ley",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 1,
+    "no_calificada_de_legal": 0,
+    "total": 1
+   },
+   "sexo": {
+    "Hombre": 0,
+    "Mujer": 1,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "22",
+   "entidad_federativa": "QUERÉTARO",
+   "estatus_legislativo": "con_iniciativa",
+   "estatus_2022": "con_iniciativa",
+   "estatus_informe_2026": "con_iniciativa",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 0,
+    "no_calificada_de_legal": 0,
+    "total": 0
+   },
+   "sexo": {
+    "Hombre": 0,
+    "Mujer": 0,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "23",
+   "entidad_federativa": "QUINTANA ROO",
+   "estatus_legislativo": "con_ley",
+   "estatus_2022": "con_ley",
+   "estatus_informe_2026": "con_ley",
+   "calificaciones": {
+    "sin_materia": 1,
+    "calificada_de_legal": 4,
+    "no_calificada_de_legal": 1,
+    "total": 6
+   },
+   "sexo": {
+    "Hombre": 4,
+    "Mujer": 2,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "24",
+   "entidad_federativa": "SAN LUIS POTOSÍ",
+   "estatus_legislativo": "con_iniciativa",
+   "estatus_2022": "sin_proyecto",
+   "estatus_informe_2026": "con_iniciativa",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 3,
+    "no_calificada_de_legal": 1,
+    "total": 4
+   },
+   "sexo": {
+    "Hombre": 3,
+    "Mujer": 1,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "25",
+   "entidad_federativa": "SINALOA",
+   "estatus_legislativo": "con_ley",
+   "estatus_2022": "con_ley",
+   "estatus_informe_2026": "con_ley",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 15,
+    "no_calificada_de_legal": 1,
+    "total": 16
+   },
+   "sexo": {
+    "Hombre": 11,
+    "Mujer": 5,
+    "No especificado": 0
+   },
+   "personas_indigenas": 1,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "26",
+   "entidad_federativa": "SONORA",
+   "estatus_legislativo": "con_iniciativa",
+   "estatus_2022": "sin_proyecto",
+   "estatus_informe_2026": "con_iniciativa",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 0,
+    "no_calificada_de_legal": 3,
+    "total": 3
+   },
+   "sexo": {
+    "Hombre": 1,
+    "Mujer": 2,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "27",
+   "entidad_federativa": "TABASCO",
+   "estatus_legislativo": "sin_proyecto",
+   "estatus_2022": "sin_proyecto",
+   "estatus_informe_2026": "sin_proyecto",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 0,
+    "no_calificada_de_legal": 0,
+    "total": 0
+   },
+   "sexo": {
+    "Hombre": 0,
+    "Mujer": 0,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "28",
+   "entidad_federativa": "TAMAULIPAS",
+   "estatus_legislativo": "con_ley",
+   "estatus_2022": "con_iniciativa",
+   "estatus_informe_2026": "con_ley",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 0,
+    "no_calificada_de_legal": 0,
+    "total": 0
+   },
+   "sexo": {
+    "Hombre": 0,
+    "Mujer": 0,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "29",
+   "entidad_federativa": "TLAXCALA",
+   "estatus_legislativo": "con_ley",
+   "estatus_2022": "con_ley",
+   "estatus_informe_2026": "con_ley",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 0,
+    "no_calificada_de_legal": 0,
+    "total": 0
+   },
+   "sexo": {
+    "Hombre": 0,
+    "Mujer": 0,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "30",
+   "entidad_federativa": "VERACRUZ DE IGNACIO DE LA LLAVE",
+   "estatus_legislativo": "sin_proyecto",
+   "estatus_2022": "sin_proyecto",
+   "estatus_informe_2026": "sin_proyecto",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 1,
+    "no_calificada_de_legal": 0,
+    "total": 1
+   },
+   "sexo": {
+    "Hombre": 1,
+    "Mujer": 0,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "31",
+   "entidad_federativa": "YUCATÁN",
+   "estatus_legislativo": "con_iniciativa",
+   "estatus_2022": "con_iniciativa",
+   "estatus_informe_2026": "con_iniciativa",
+   "calificaciones": {
+    "sin_materia": 1,
+    "calificada_de_legal": 3,
+    "no_calificada_de_legal": 0,
+    "total": 4
+   },
+   "sexo": {
+    "Hombre": 3,
+    "Mujer": 1,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  },
+  {
+   "cve_ent": "32",
+   "entidad_federativa": "ZACATECAS",
+   "estatus_legislativo": "con_iniciativa",
+   "estatus_2022": "con_iniciativa",
+   "estatus_informe_2026": "con_iniciativa",
+   "calificaciones": {
+    "sin_materia": 0,
+    "calificada_de_legal": 2,
+    "no_calificada_de_legal": 0,
+    "total": 2
+   },
+   "sexo": {
+    "Hombre": 2,
+    "Mujer": 0,
+    "No especificado": 0
+   },
+   "personas_indigenas": 0,
+   "poblacion_lgbt": 0
+  }
+ ],
+ "sin_entidad_federativa": [
+  {
+   "id_caso": "CAL-119",
+   "entidad_original": "GUATEMALA",
+   "categoria_calificacion": "calificada_de_legal"
+  }
+ ]
+}
