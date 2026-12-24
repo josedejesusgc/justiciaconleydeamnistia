@@ -814,3 +814,134 @@ function renderPnt() {
   if (ce) ce.addEventListener("click", () => $$("#tabla-pnt details").forEach((d) => { d.open = false; }));
 })();
 })();
+
+/* ---------------- Fondo: Constelación de polígonos (intensidad media + cursor) ---------------- */
+(() => {
+  const cv = document.getElementById("bg-constelacion");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
+  const reducir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const factor = 1.5;
+  const maxDist = 152;
+  const cursorDist = 165;
+  let w = 0, h = 0, nodos = [];
+  const mouse = { x: -999, y: -999, activo: false };
+
+  function init() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.max(28, Math.min(68, Math.round((w * h) / 21000)));
+    nodos = Array.from({ length: n }, (_, i) => {
+      const esp = i % 6 === 0;
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55,
+        r: esp ? 3.2 + Math.random() * 1.3 : 1.9 + Math.random() * 1.5,
+        alpha: 0.34 + Math.random() * 0.42,
+        tipo: esp ? 2 : i % 2,
+      };
+    });
+  }
+
+  function frame() {
+    if (document.hidden) { if (!reducir) requestAnimationFrame(frame); return; }
+    ctx.clearRect(0, 0, w, h);
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, "#fcfafe");
+    bg.addColorStop(0.55, "#f7f2fb");
+    bg.addColorStop(1, "#efe5f7");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    if (!reducir) {
+      for (let i = 0; i < nodos.length; i++) {
+        const p = nodos[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+      }
+    }
+
+    // Polígonos translúcidos (triángulos entre 3 nodos cercanos)
+    for (let i = 0; i < nodos.length; i++) {
+      const a = nodos[i];
+      for (let j = i + 1; j < nodos.length; j++) {
+        const b = nodos[j];
+        const dab = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dab >= maxDist) continue;
+        for (let k = j + 1; k < nodos.length; k++) {
+          const c = nodos[k];
+          const dac = Math.hypot(a.x - c.x, a.y - c.y);
+          const dbc = Math.hypot(b.x - c.x, b.y - c.y);
+          if (dac < maxDist && dbc < maxDist) {
+            const f = 1 - Math.max(dab, dac, dbc) / maxDist;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.lineTo(c.x, c.y);
+            ctx.closePath();
+            ctx.fillStyle = "rgba(123, 44, 191, " + (f * 0.095 * factor).toFixed(3) + ")";
+            ctx.fill();
+          }
+        }
+      }
+    }
+
+    // Aristas entre nodos y conexión con el cursor
+    for (let i = 0; i < nodos.length; i++) {
+      const p = nodos[i];
+      if (mouse.activo) {
+        const dm = Math.hypot(mouse.x - p.x, mouse.y - p.y);
+        if (dm < cursorDist) {
+          const f = 1 - dm / cursorDist;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = "rgba(85, 0, 122, " + (f * 0.30 * factor).toFixed(3) + ")";
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+      }
+      for (let j = i + 1; j < nodos.length; j++) {
+        const q = nodos[j];
+        const d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < maxDist) {
+          const f = 1 - d / maxDist;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = "rgba(123, 44, 191, " + (f * 0.20 * factor).toFixed(3) + ")";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Nodos
+    for (let i = 0; i < nodos.length; i++) {
+      const p = nodos[i];
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.tipo === 2 ? "#55007a" : p.tipo === 1 ? "#7b2cbf" : "#b388d9";
+      ctx.globalAlpha = Math.min(0.85, p.alpha * factor);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    if (!reducir) requestAnimationFrame(frame);
+  }
+
+  window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.activo = true; }, { passive: true });
+  window.addEventListener("mouseleave", () => { mouse.activo = false; });
+  let tRes;
+  window.addEventListener("resize", () => { clearTimeout(tRes); tRes = setTimeout(init, 150); });
+  init();
+  frame();
+})();
