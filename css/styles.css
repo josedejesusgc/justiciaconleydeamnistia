@@ -1010,3 +1010,44 @@ button.kpi.kpi-filtro.activo{
   background:var(--p1);transform:scale(1.08);
   box-shadow:0 0 0 3px rgba(123,44,191,.24);
 }
+
+
+/* === Subtítulo y controles de zoom de los mapas (estilo Mapbox) === */
+.mapa-subtitulo{
+  margin:-4px 0 8px;
+  font-size:.92rem;font-weight:700;letter-spacing:.01em;
+  color:var(--p2);
+}
+.map-canvas-box{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+}
+.map-canvas-box svg.mapa{display:block;width:100%;height:auto;touch-action:manipulation}
+.map-canvas-box.zoom-activo svg.mapa{cursor:grab;touch-action:none}
+.map-canvas-box.arrastrando svg.mapa{cursor:grabbing;user-select:none}
+.map-zoom-ctrl{
+  position:absolute;top:10px;left:10px;z-index:6;
+  display:flex;flex-direction:column;
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(123,44,191,.24);
+  border-radius:10px;
+  box-shadow:0 3px 12px rgba(42,16,68,.14);
+  overflow:hidden;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.map-zoom-btn{
+  width:32px;height:30px;border:none;background:transparent;
+  color:#2a0d3d;font-size:1.1rem;font-weight:700;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;
+  transition:background .15s ease,color .15s ease,opacity .15s ease;
+}
+.map-zoom-btn + .map-zoom-btn{border-top:1px solid rgba(123,44,191,.16)}
+.map-zoom-btn:hover:not(:disabled){background:rgba(123,44,191,.12);color:var(--p1)}
+.map-zoom-btn:disabled{opacity:.32;cursor:default}
+.map-zoom-reset{font-size:.95rem}
+@media (max-width:600px){
+  .map-zoom-ctrl{top:6px;left:6px}
+  .map-zoom-btn{width:28px;height:27px;font-size:1rem}
+}

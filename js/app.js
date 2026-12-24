@@ -1411,3 +1411,79 @@ function renderPnt() {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initMapaInfo);
   else initMapaInfo();
 })();
+
+
+/* === Controles de zoom y arrastre en mapas SVG === */
+(() => {
+  const BASE_W = 960, BASE_H = 600, MIN_Z = 1, MAX_Z = 4.5, STEP = 1.45;
+
+  function initZoomMapa(ctrl) {
+    const svg = document.getElementById(ctrl.dataset.zoomFor);
+    if (!svg) return;
+    const box = svg.closest(".map-canvas-box");
+    const btnIn = ctrl.querySelector('[data-zoom="in"]');
+    const btnOut = ctrl.querySelector('[data-zoom="out"]');
+    const btnReset = ctrl.querySelector('[data-zoom="reset"]');
+
+    let z = 1, vx = 0, vy = 0;
+
+    function clampView() {
+      const vw = BASE_W / z, vh = BASE_H / z;
+      vx = Math.min(Math.max(0, vx), BASE_W - vw);
+      vy = Math.min(Math.max(0, vy), BASE_H - vh);
+      svg.setAttribute("viewBox", vx.toFixed(1) + " " + vy.toFixed(1) + " " + vw.toFixed(1) + " " + vh.toFixed(1));
+      if (btnIn) btnIn.disabled = z >= MAX_Z - 0.05;
+      if (btnOut) btnOut.disabled = z <= MIN_Z + 0.01;
+      if (btnReset) btnReset.disabled = z <= MIN_Z + 0.01;
+      if (box) box.classList.toggle("zoom-activo", z > 1.01);
+    }
+
+    function zoomPor(factor) {
+      const nuevoZ = Math.min(MAX_Z, Math.max(MIN_Z, z * factor));
+      if (Math.abs(nuevoZ - z) < 0.001) return;
+      const cx = vx + (BASE_W / z) / 2;
+      const cy = vy + (BASE_H / z) / 2;
+      z = nuevoZ;
+      vx = cx - (BASE_W / z) / 2;
+      vy = cy - (BASE_H / z) / 2;
+      clampView();
+    }
+
+    if (btnIn) btnIn.addEventListener("click", () => zoomPor(STEP));
+    if (btnOut) btnOut.addEventListener("click", () => zoomPor(1 / STEP));
+    if (btnReset) btnReset.addEventListener("click", () => { z = 1; vx = 0; vy = 0; clampView(); });
+
+    let arrastrando = false, movio = false, px0 = 0, py0 = 0, vx0 = 0, vy0 = 0;
+    svg.addEventListener("pointerdown", (e) => {
+      if (z <= 1.01 || e.button !== 0) return;
+      arrastrando = true; movio = false;
+      px0 = e.clientX; py0 = e.clientY; vx0 = vx; vy0 = vy;
+      if (box) box.classList.add("arrastrando");
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!arrastrando) return;
+      const dx = e.clientX - px0, dy = e.clientY - py0;
+      if (Math.hypot(dx, dy) > 5) movio = true;
+      const rect = svg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const vw = BASE_W / z, vh = BASE_H / z;
+      vx = vx0 - (dx / rect.width) * vw;
+      vy = vy0 - (dy / rect.height) * vh;
+      clampView();
+    });
+    window.addEventListener("pointerup", () => {
+      if (!arrastrando) return;
+      arrastrando = false;
+      if (box) box.classList.remove("arrastrando");
+    });
+    svg.addEventListener("click", (e) => {
+      if (movio) { e.stopPropagation(); e.preventDefault(); movio = false; }
+    }, true);
+
+    clampView();
+  }
+
+  const iniciar = () => document.querySelectorAll(".map-zoom-ctrl").forEach(initZoomMapa);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
+})();
