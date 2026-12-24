@@ -492,10 +492,16 @@ function actualizarGraficasCal() {
     : (r.peso_total_gramos !== null && r.peso_total_gramos !== "" && r.peso_total_gramos !== undefined && isFinite(Number(r.peso_total_gramos)) ? Number(r.peso_total_gramos) : null);
   rsN.forEach((r) => {
     const k = r.narcotico_categoria || "Sin dato";
-    if (!nc[k]) nc[k] = { n: 0, g: 0, con: 0 };
+    if (!nc[k]) nc[k] = { n: 0, h: 0, m: 0, g: 0, con: 0, ents: {} };
     nc[k].n++;
+    if (r.sexo === "Hombre") nc[k].h++; else if (r.sexo === "Mujer") nc[k].m++;
+    const ent = r.entidad_federativa ? titulo(r.entidad_federativa) : "Sin entidad";
+    if (!nc[k].ents[ent]) nc[k].ents[ent] = { n: 0, h: 0, m: 0 };
+    nc[k].ents[ent].n++;
+    if (r.sexo === "Hombre") nc[k].ents[ent].h++; else if (r.sexo === "Mujer") nc[k].ents[ent].m++;
     const p = pesoNum(r); if (p !== null) { nc[k].g += p; nc[k].con++; }
   });
+  window.__narcDetalle = nc;
   const ord = Object.entries(nc).sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0], "es"));
   const fG = (x) => x.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const fKg = (g, con) => !con ? "—" : (g >= 1000 ? fG(g / 1000) + " kg" : fG(g) + " g");
@@ -549,7 +555,32 @@ function actualizarGraficasCal() {
     chartNarc = new Chart($("#chart-narcotico"), { type: "bar",
       data: { labels: ord.map((x) => x[0]), datasets: [{ label: "Personas", data: ord.map((x) => x[1].n), backgroundColor: colNarc, borderColor: bordeNarc, borderWidth: 2, borderRadius: 4 }] },
       plugins: [pluginIconosNarc],
-      options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, onClick: clicNarc, onHover: hover, layout: { padding: { left: 22 } }, plugins: { legend: { display: false }, tooltip: { callbacks: { footer: () => "Clic para filtrar por este narcótico" } } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } } });
+      options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, onClick: clicNarc, onHover: hover, layout: { padding: { left: 22 } }, plugins: { legend: { display: false }, tooltip: { callbacks: {
+        label: (ctx) => {
+          const d = (window.__narcDetalle || {})[ctx.label];
+          if (!d) return "Personas: " + ctx.parsed.x;
+          return [
+            "Total: " + d.n + (d.n === 1 ? " persona" : " personas"),
+            "Hombres: " + d.h + " · Mujeres: " + d.m,
+            ...(d.con ? ["Peso cuantificado: " + (d.g >= 1000 ? (d.g / 1000).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " kg" : d.g.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " g")] : [])
+          ];
+        },
+        afterBody: (items) => {
+          const lab = items && items[0] ? items[0].label : "";
+          const d = (window.__narcDetalle || {})[lab];
+          if (!d) return [];
+          const ents = Object.entries(d.ents).sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0], "es"));
+          if (!ents.length) return [];
+          const lim = 10;
+          const lines = ["", "Por entidad federativa:"];
+          ents.slice(0, lim).forEach(([e, v]) => {
+            lines.push("• " + e + ": " + v.n + " (" + v.h + " H · " + v.m + " M)");
+          });
+          if (ents.length > lim) lines.push("… y " + (ents.length - lim) + " entidades más (clic para filtrar)");
+          return lines;
+        },
+        footer: () => "Clic para filtrar por este narcótico"
+      } } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } } });
   } else {
     chartSexo.data.datasets[0].data = sexo.map((s) => s.h);
     chartSexo.data.datasets[1].data = sexo.map((s) => s.m);
