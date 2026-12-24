@@ -851,3 +851,35 @@ dialog.dialogo-cristal[open]::backdrop{
   .kpi::after,.autor-card::after,.audit-item::after,.acerca-hero::after{display:none!important}
   dialog.dialogo-cristal[open],dialog.dialogo-cristal[open]::backdrop{animation:none!important}
 }
+
+
+/* === KPIs filtro interactivo Amnistía Local === */
+button.kpi.kpi-filtro{
+  appearance:none;-webkit-appearance:none;
+  width:100%;text-align:left;font:inherit;color:inherit;
+  cursor:pointer;
+}
+button.kpi.kpi-filtro:focus-visible{
+  outline:2px solid var(--p2);outline-offset:2px;
+}
+button.kpi.kpi-filtro.activo{
+  border-color:var(--p1);
+  box-shadow:0 0 0 2px rgba(123,44,191,.28),0 10px 26px rgba(71,0,133,.16);
+  background:rgba(247,240,253,.92);
+}
+.sil-dlg-lista{
+  list-style:none;margin:12px 0 16px;padding:0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;
+}
+.sil-dlg-lista li{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:rgba(247,240,253,.65);border:1px solid rgba(123,44,191,.22);
+  border-radius:10px;padding:8px 11px;font-size:.92rem;
+}
+.sil-dlg-ent{
+  background:none;border:none;padding:0;margin:0;font:inherit;font-weight:600;
+  color:var(--p1);cursor:pointer;text-align:left;
+}
+.sil-dlg-ent:hover{text-decoration:underline;color:var(--p2)}
+.sil-dlg-doc{font-size:.78rem;white-space:nowrap}
+.dlg-acciones{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:8px}

@@ -842,21 +842,84 @@ function initSilalerm() {
   const S = DB.sil;
   const c = (v, col = "estatus_legislativo") => S.filter((r) => r[col] === v).length;
   const avance = c("con_ley") - c("con_ley", "estatus_2022");
-  $("#kpis-sil").innerHTML = [
-    [c("con_ley"), "Entidades con ley publicada (2026)", "+" + avance + " respecto a 2022 (" + c("con_ley", "estatus_2022") + ")"],
-    [c("con_iniciativa"), "Iniciativas en proceso de dictamen", ""],
-    [c("sin_proyecto"), "Sin iniciativa de ley", ""],
-    [c("iniciativa_desechada"), "Iniciativa desechada (Guanajuato)", ""],
-  ].map(([v, l, d]) => '<div class="' + claseKpi(l).trim() + '"><div class="v" data-meta="' + Number(v) + '">' + fmt(v) + '</div><div class="l">' + l + "</div>" + (d ? '<div class="d">' + d + "</div>" : "") + "</div>").join("");
+  const silKpis = [
+    ["con_ley", c("con_ley"), "Entidades con ley publicada (2026)"],
+    ["con_iniciativa", c("con_iniciativa"), "Iniciativas en proceso de dictamen"],
+    ["sin_proyecto", c("sin_proyecto"), "Sin iniciativa de ley"],
+    ["iniciativa_desechada", c("iniciativa_desechada"), "Iniciativa desechada (Guanajuato)"],
+  ];
+  $("#kpis-sil").innerHTML = silKpis.map(([est, v, l]) =>
+    '<button type="button" class="' + claseKpi(l).trim() + ' kpi-filtro" data-sil-est="' + est + '" aria-pressed="false" title="Filtrar y ver entidades">' +
+    '<div class="v" data-meta="' + Number(v) + '">' + fmt(v) + '</div><div class="l">' + l + '</div></button>'
+  ).join("");
   animarConteo($("#kpis-sil"), 900);
+
+  const syncKpisSil = () => {
+    $$("#kpis-sil .kpi-filtro").forEach((btn) => {
+      const activo = FS.est === btn.dataset.silEst;
+      btn.classList.toggle("activo", activo);
+      btn.setAttribute("aria-pressed", activo ? "true" : "false");
+    });
+  };
+
+  const abrirDialogoSilEstatus = (est, etiqueta) => {
+    const dlg = $("#dialogo-sil-estatus");
+    if (!dlg) return;
+    const lista = S.filter((r) => r.estatus_legislativo === est)
+      .sort((a, b) => a.entidad_federativa.localeCompare(b.entidad_federativa, "es"));
+    $("#dialogo-sil-t").textContent = etiqueta + " (" + lista.length + ")";
+    $("#dialogo-sil-sub").textContent = "La tabla de Amnistía Local quedó filtrada por este estatus. Selecciona cualquier entidad para ver su ficha completa.";
+    $("#dialogo-sil-lista").innerHTML = lista.map((r) => {
+      const docUrl = r.url_ley_local || r.url_iniciativa_local || "";
+      const docTxt = r.url_ley_local ? "Ley" : (r.url_iniciativa_local ? "Iniciativa" : "");
+      return '<li><button type="button" class="sil-dlg-ent" data-cve="' + esc(r.cve_ent) + '">' + esc(titulo(r.entidad_federativa)) + '</button>' +
+        (docUrl ? '<a class="sil-dlg-doc" href="' + esc(docUrl) + '" target="_blank" rel="noopener">' + docTxt + ' ↗</a>' : '') + '</li>';
+    }).join("");
+    $$("#dialogo-sil-lista .sil-dlg-ent").forEach((b) => {
+      b.addEventListener("click", () => {
+        dlg.close();
+        seleccionarEstadoSil(b.dataset.cve);
+      });
+    });
+    if (typeof dlg.showModal === "function") dlg.showModal();
+  };
+
+  $$("#kpis-sil .kpi-filtro").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const est = btn.dataset.silEst;
+      const etiqueta = btn.querySelector(".l").textContent;
+      FS.est = est;
+      FS.cve = "";
+      $("#sil-estatus").value = est;
+      syncKpisSil();
+      renderDialogoSil("");
+      renderTablaSil();
+      abrirDialogoSilEstatus(est, etiqueta);
+    });
+  });
+
+  const dlgSil = $("#dialogo-sil-estatus");
+  if (dlgSil) {
+    $$("[data-cerrar-dlg]", dlgSil).forEach((b) => b.addEventListener("click", () => dlgSil.close()));
+    dlgSil.addEventListener("click", (e) => { if (e.target === dlgSil) dlgSil.close(); });
+    const btnLimpiar = $("#dialogo-sil-limpiar");
+    if (btnLimpiar) btnLimpiar.addEventListener("click", () => {
+      FS.est = "";
+      $("#sil-estatus").value = "";
+      syncKpisSil();
+      renderTablaSil();
+      dlgSil.close();
+    });
+  }
+
   dibujarMapa($("#mapa-sil"), DB.geo, {
     onClick: (cve) => seleccionarEstadoSil(FS.cve === cve ? "" : cve),
     tooltip: (cve) => { const r = S.find((x) => x.cve_ent === cve); return "<strong>" + esc(titulo(r.entidad_federativa)) + "</strong><br>" + EST[r.estatus_legislativo]; },
   });
   $("#leyenda-sil").innerHTML = Object.keys(EST).map((k) => '<span><i class="sw" style="background:' + COL_SIL[k] + '"></i>' + EST[k] + "</span>").join("");
   $("#sil-buscar").addEventListener("input", (e) => { FS.q = e.target.value; renderTablaSil(); });
-  $("#sil-estatus").addEventListener("change", (e) => { FS.est = e.target.value; renderTablaSil(); });
-  $("#sil-todos").addEventListener("click", () => { Object.assign(FS, { cve: "", est: "", q: "" }); $("#sil-buscar").value = ""; $("#sil-estatus").value = ""; renderDialogoSil(""); renderTablaSil(); });
+  $("#sil-estatus").addEventListener("change", (e) => { FS.est = e.target.value; syncKpisSil(); renderTablaSil(); });
+  $("#sil-todos").addEventListener("click", () => { Object.assign(FS, { cve: "", est: "", q: "" }); $("#sil-buscar").value = ""; $("#sil-estatus").value = ""; syncKpisSil(); renderDialogoSil(""); renderTablaSil(); });
   $("#sil-descargar").addEventListener("click", () => descargarCSV("silalerm_vista_filtrada.csv", Object.keys(DB.sil[0]), silFiltradas()));
   renderDialogoSil(""); renderTablaSil();
 }

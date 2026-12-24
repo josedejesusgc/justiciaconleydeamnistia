@@ -6,16 +6,16 @@
 <title>Justicia con Ley de Amnistía · Estados Unidos Mexicanos</title>
 <meta name="description" content="Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en los Estados Unidos Mexicanos: sesiones de la Comisión de Amnistía, calificaciones judiciales y leyes locales.">
 <meta name="author" content="José de Jesús González Cruz">
-<link rel="icon" href="assets/favicon.svg?v=20261224z8" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png?v=20261224z8" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261224z8">
-<link rel="preload" href="assets/logo-dark.svg?v=20261224z8" as="image" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=20261224z9" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png?v=20261224z9" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261224z9">
+<link rel="preload" href="assets/logo-dark.svg?v=20261224z9" as="image" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261224z8">
+<link rel="stylesheet" href="css/styles.css?v=20261224z9">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261224z8" defer></script>
+<script src="js/app.js?v=20261224z9" defer></script>
 </head>
 <body>
 <div id="barra-lectura" aria-hidden="true"></div>
@@ -185,7 +185,7 @@ fill="#000000" stroke="none">
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio" aria-label="Justicia con Ley de Amnistía, inicio">
-      <img src="assets/logo-dark.svg?v=20261224z8" alt="Justicia con Ley de Amnistía" width="1864" height="657">
+      <img src="assets/logo-dark.svg?v=20261224z9" alt="Justicia con Ley de Amnistía" width="1864" height="657">
     </a>
     <p class="brand-sub">Observatorio de datos abiertos sobre la aplicación de la Ley de Amnistía</p>
   </div>
@@ -854,7 +854,7 @@ fill="#000000" stroke="none">
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-brand">
-      <img src="assets/logo-dark.svg?v=20261224z8" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
+      <img src="assets/logo-dark.svg?v=20261224z9" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
       <p class="small">Datos abiertos para la investigación jurídica sobre la Ley de Amnistía en los Estados Unidos Mexicanos.</p>
     </div>
     <div class="footer-credit">
@@ -990,5 +990,15 @@ fill="#000000" stroke="none">
   </div>
 </div>
 <button type="button" id="btn-subir" class="btn-subir" aria-label="Subir al inicio de la página" title="Subir"><span aria-hidden="true" class="btn-subir-ico">↑</span><span class="btn-subir-t">Subir</span></button>
+<dialog id="dialogo-sil-estatus" class="dialogo-cristal" aria-labelledby="dialogo-sil-t">
+  <button type="button" class="modal-cerrar" data-cerrar-dlg aria-label="Cerrar">&times;</button>
+  <h3 id="dialogo-sil-t">Entidades federativas</h3>
+  <p class="small muted" id="dialogo-sil-sub"></p>
+  <ul class="sil-dlg-lista" id="dialogo-sil-lista"></ul>
+  <div class="dlg-acciones">
+    <button type="button" class="btn-sec" id="dialogo-sil-limpiar">Quitar filtro</button>
+    <button type="button" class="btn" data-cerrar-dlg>Ver tabla filtrada</button>
+  </div>
+</dialog>
 </body>
 </html>
