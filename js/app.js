@@ -179,19 +179,49 @@ function renderSeguimiento() {
     '<p class="muted small" style="grid-column:1/-1;margin:0">Cifras al 31/08/2026. Procedentes e improcedentes: Tabla 1 del Informe Anual 2026.</p>';
   animarConteo($("#kpis-federal"), 1050);
 
+  const sesionPorId = new Map(S.map((s) => [s.id_sesion, s]));
   $("#tabla-sesiones tbody").innerHTML = S.map((s) => {
     const tot = s.total_sesion_informe;
     const proc = s.personas_procedentes;
     const impr = tot === null ? null : tot - proc - (s.concluidas_stca || 0);
     const anexos = (s.anexos_actas_github || "").split("|").filter(Boolean);
-    const acta = (s.archivo_acta_github ? link(s.archivo_acta_github, s.id_sesion === "S06" || !/minuta/.test(s.archivo_acta_github) ? "Acta" : "Minuta") : '<span class="muted">Pendiente</span>') +
-      (anexos.length ? '<ul class="anexos-lista">' + anexos.map((a) => "<li>" + link(a, nombreAnexo(a)) + "</li>").join("") + "</ul>" : "");
+    const nDocs = (s.archivo_acta_github ? 1 : 0) + anexos.length + (s.url_comunicado_prensa ? 1 : 0);
     return '<tr class="' + (s.inconsistencia_detectada === "si" ? "flag" : "") + '">' +
-      "<td><strong>" + s.id_sesion + "</strong></td><td>" + esc(s.nombre_sesion) + "</td><td>" + fecha(s.fecha_iso) + "</td>" +
+      "<td><strong>" + s.id_sesion + "</strong></td>" +
+      '<td><button type="button" class="btn-desag" data-sesion-id="' + esc(s.id_sesion) + '" aria-haspopup="dialog" style="margin:0;text-align:left">' + esc(s.nombre_sesion) + (nDocs ? ' <span class="small muted">(' + nDocs + ')</span>' : "") + "</button></td>" +
+      "<td>" + fecha(s.fecha_iso) + "</td>" +
       '<td class="num">' + fmt(proc) + '</td><td class="num">' + fmt(impr) + '</td><td class="num"><strong>' + fmt(tot === null ? null : proc + impr) + "</strong></td>" +
-      "<td>" + (s.url_comunicado_prensa ? link(s.url_comunicado_prensa, s.tipo_difusion_publica || "Comunicado") : esc(s.tipo_difusion_publica || "—")) + "</td><td>" + acta + "</td>" +
       '<td class="obs">' + (s.inconsistencia_detectada === "si" ? '<span class="badge warn">Inconsistencia</span> ' : "") + esc(s.observaciones_metodologicas) + "</td></tr>";
   }).join("");
+
+  $("#tabla-sesiones tbody").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-sesion-id]");
+    if (!btn) return;
+    const s = sesionPorId.get(btn.dataset.sesionId);
+    const dlg = $("#dialogo-sesion");
+    if (!s || !dlg) return;
+    const anexos = (s.anexos_actas_github || "").split("|").filter(Boolean);
+    const actaHtml = s.archivo_acta_github
+      ? "<p>" + link(s.archivo_acta_github, s.id_sesion === "S06" || !/minuta/.test(s.archivo_acta_github) ? "Descargar acta (PDF)" : "Descargar minuta (PDF)") + "</p>"
+      : '<p class="muted">Sin acta ni minuta pública disponible.</p>';
+    const anexosHtml = anexos.length
+      ? "<ul>" + anexos.map((a) => "<li>" + link(a, nombreAnexo(a)) + "</li>").join("") + "</ul>"
+      : "";
+    const comHtml = s.url_comunicado_prensa
+      ? "<p>" + link(s.url_comunicado_prensa, s.tipo_difusion_publica || "Consultar comunicado oficial") + "</p>"
+      : '<p class="muted">' + esc(s.tipo_difusion_publica || "Sin comunicado oficial") + "</p>";
+    const obsHtml = s.observaciones_metodologicas
+      ? "<h4>Observaciones / inconsistencias</h4><p>" + (s.inconsistencia_detectada === "si" ? '<span class="badge warn">Inconsistencia</span> ' : "") + esc(s.observaciones_metodologicas) + "</p>"
+      : "";
+    $("#dialogo-sesion-sub").textContent = s.id_sesion + " · " + fecha(s.fecha_iso);
+    $("#dialogo-sesion-t").textContent = s.nombre_sesion;
+    $("#dialogo-sesion-body").innerHTML =
+      "<h4>Difusión pública / comunicado</h4>" + comHtml +
+      "<h4>Acta, minuta y anexos</h4>" + actaHtml + anexosHtml +
+      obsHtml;
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    document.body.classList.add("modal-abierto");
+  });
 
   if ($("#tabla-estatus tbody")) $("#tabla-estatus tbody").innerHTML = E.map((r) => "<tr><td>" + fecha(r.fecha_corte) + "</td><td>" + esc(r.concepto) + '</td><td class="num">' + (r.valor_numerico !== null ? fmt(r.valor_numerico) : (esc(r.valor_texto) || "—")) + "</td><td>" + esc(r.estatus_dato) + '</td><td class="small">' + esc(r.fuente_dato) + '</td><td class="obs small">' + esc(r.observaciones) + "</td></tr>").join("");
 

@@ -6,16 +6,16 @@
 <title>Justicia con Ley de Amnistía · Observatorio de datos abiertos</title>
 <meta name="description" content="Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en México: sesiones de la Comisión de Amnistía, calificaciones y leyes locales.">
 <meta name="author" content="José de Jesús González Cruz">
-<link rel="icon" href="assets/favicon.svg?v=20261224y" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png?v=20261224y" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261224y">
-<link rel="preload" href="assets/logo-dark.svg?v=20261224y" as="image" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=20261224z" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png?v=20261224z" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261224z">
+<link rel="preload" href="assets/logo-dark.svg?v=20261224z" as="image" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261224y">
+<link rel="stylesheet" href="css/styles.css?v=20261224z">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261224y" defer></script>
+<script src="js/app.js?v=20261224z" defer></script>
 </head>
 <body>
 <div id="splash-intro" aria-hidden="true">
@@ -184,7 +184,7 @@ fill="#000000" stroke="none">
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio" aria-label="Justicia con Ley de Amnistía, inicio">
-      <img src="assets/logo-dark.svg?v=20261224y" alt="Justicia con Ley de Amnistía" width="1864" height="657">
+      <img src="assets/logo-dark.svg?v=20261224z" alt="Justicia con Ley de Amnistía" width="1864" height="657">
     </a>
     <p class="brand-sub">Observatorio de datos abiertos sobre la aplicación de la Ley de Amnistía</p>
   </div>
@@ -340,10 +340,11 @@ fill="#000000" stroke="none">
 
     <article class="card">
       <h3>Tabla de sesiones</h3>
+      <p class="muted small" style="margin-top:-4px">Haz clic en cualquier sesión para abrir el cuadro con su acta, anexos y comunicado oficial.</p>
       <div class="table-scroll">
         <table class="data" id="tabla-sesiones">
           <thead><tr>
-            <th>ID</th><th>Sesión</th><th>Fecha</th><th class="num">Procedentes</th><th class="num">Improcedentes</th><th class="num">Total</th><th>Comunicado</th><th>Acta y anexos</th><th>Observaciones / inconsistencias</th>
+            <th>ID</th><th>Sesión</th><th>Fecha</th><th class="num">Procedentes</th><th class="num">Improcedentes</th><th class="num">Total</th><th>Observaciones / inconsistencias</th>
           </tr></thead>
           <tbody></tbody>
         </table>
@@ -843,7 +844,7 @@ fill="#000000" stroke="none">
 <footer class="footer">
   <div class="wrap footer-in">
     <div>
-      <img src="assets/logo-dark.svg?v=20261224y" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
+      <img src="assets/logo-dark.svg?v=20261224z" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
       <p class="small">Datos abiertos para la investigación jurídica sobre la Ley de Amnistía.</p>
     </div>
     <div class="footer-credit">
@@ -879,6 +880,14 @@ fill="#000000" stroke="none">
   </ol>
   <p class="small muted">Documentos: <a href="transparencia/SOL_330026222000999_acuse.pdf" target="_blank" rel="noopener">acuse</a> · <a href="transparencia/SOL_330026222000999_respuesta_UT.pdf" target="_blank" rel="noopener">respuesta</a> · <a href="transparencia/SOL_330026222000999_anexo_respuesta.xlsx" target="_blank" rel="noopener">anexo de la respuesta</a></p>
   <button type="button" class="btn" data-cerrar-dialogo>Cerrar</button>
+</dialog>
+
+<dialog id="dialogo-sesion" class="dialogo-cristal" aria-labelledby="dialogo-sesion-t">
+  <button type="button" class="modal-cerrar" data-cerrar-dialogo aria-label="Cerrar">×</button>
+  <p class="eyebrow" id="dialogo-sesion-sub" style="margin-bottom:2px"></p>
+  <h3 id="dialogo-sesion-t"></h3>
+  <div id="dialogo-sesion-body"></div>
+  <button type="button" class="btn" data-cerrar-dialogo style="margin-top:12px">Cerrar</button>
 </dialog>
 
 <dialog id="dialogo-correo-certamen" class="dialogo-cristal" aria-labelledby="dialogo-correo-certamen-t">
