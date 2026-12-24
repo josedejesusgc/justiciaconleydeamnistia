@@ -156,7 +156,7 @@ function renderSeguimiento() {
     return '<tr class="' + (s.inconsistencia_detectada === "si" ? "flag" : "") + '">' +
       "<td><strong>" + s.id_sesion + "</strong></td><td>" + esc(s.nombre_sesion) + "</td><td>" + fecha(s.fecha_iso) + "</td>" +
       '<td class="num">' + fmt(proc) + '</td><td class="num">' + fmt(impr) + '</td><td class="num">' + fmt(s.concluidas_stca) + '</td><td class="num"><strong>' + fmt(tot) + "</strong></td>" +
-      "<td>" + (s.url_comunicado_prensa ? link(s.url_comunicado_prensa, "Comunicado") : "—") + "</td><td>" + acta + "</td>" +
+      "<td>" + (s.url_comunicado_prensa ? link(s.url_comunicado_prensa, s.tipo_difusion_publica || "Comunicado") : esc(s.tipo_difusion_publica || "—")) + "</td><td>" + acta + "</td>" +
       '<td class="obs">' + (s.inconsistencia_detectada === "si" ? '<span class="badge warn">Inconsistencia</span> ' : "") + esc(s.observaciones_metodologicas) + "</td></tr>";
   }).join("");
 
