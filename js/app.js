@@ -1034,5 +1034,5 @@ function renderPnt() {
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.target.close();
     }
   });
-  dlg.addEventListener("close", () => { document.body.classList.remove("modal-abierto"); if (origen) { origen.focus(); origen = null; } });
+  document.querySelectorAll("dialog.dialogo-cristal").forEach((d) => { d.addEventListener("close", () => { document.body.classList.remove("modal-abierto"); if (origen) { origen.focus(); origen = null; } }); });
 })();

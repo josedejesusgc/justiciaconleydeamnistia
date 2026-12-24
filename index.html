@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261224r">
+<link rel="stylesheet" href="css/styles.css?v=20261224s">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261224r" defer></script>
+<script src="js/app.js?v=20261224s" defer></script>
 </head>
 <body>
 <canvas id="bg-constelacion" aria-hidden="true"></canvas>
@@ -644,6 +644,7 @@
           <div class="constancia-txt">
             <h4>Constancia de participación</h4>
             <p class="small">Constancia otorgada por el Certamen de Innovación en Transparencia 2022 a José de Jesús González Cruz y Luis Enrique Sotelo Jaimes por el proyecto <em>Justicia con Ley de Amnistía</em> (Ciudad de México, 16 de noviembre de 2022).</p>
+            <p class="small" style="margin-top:8px"><button type="button" class="btn-desag" data-dialogo="dialogo-correo-certamen" aria-haspopup="dialog">Ver correo de reconocimiento del INAI</button></p>
           </div>
         </div>
       </div>
@@ -690,6 +691,21 @@
     <li>Peso del narcótico (registro original y conversión en gramos)</li>
   </ol>
   <p class="small muted">Documentos: <a href="transparencia/SOL_330026222000999_acuse.pdf" target="_blank" rel="noopener">acuse</a> · <a href="transparencia/SOL_330026222000999_respuesta_UT.pdf" target="_blank" rel="noopener">respuesta</a> · <a href="transparencia/SOL_330026222000999_anexo_respuesta.xlsx" target="_blank" rel="noopener">anexo de la respuesta</a></p>
+  <button type="button" class="btn" data-cerrar-dialogo>Cerrar</button>
+</dialog>
+
+<dialog id="dialogo-correo-certamen" class="dialogo-cristal" aria-labelledby="dialogo-correo-certamen-t">
+  <button type="button" class="modal-cerrar" data-cerrar-dialogo aria-label="Cerrar">×</button>
+  <p class="eyebrow" style="margin-bottom:2px">Certamen de Innovación en Transparencia 2022 · INAI</p>
+  <h3 id="dialogo-correo-certamen-t">Correo de reconocimiento por participación</h3>
+  <p class="small muted">Ciudad de México, a 14 de diciembre de 2022</p>
+  <p class="small"><strong>Categoría:</strong> PF<br><strong>Proyecto:</strong> Justicia con Ley de Amnistía</p>
+  <p>Estimado(a) José De Jesús González Cruz<br>José de Jesús González Cruz / Luis Enrique Sotelo Jaimes:<br>Presente.</p>
+  <p>Con el gusto de saludarle, por medio del presente deseamos agradecer su participación en el «Certamen de Innovación en Transparencia 2022». Sabemos que implicó un gran reto y compromiso el desarrollo de cada una de las etapas por las que su proyecto fue transitando. La etapa de exposición de proyectos se ha vuelto un referente y una evidencia de los diferentes esfuerzos que realizan instituciones en todos los órdenes de gobierno, en instituciones educativas, organizaciones de la sociedad civil e inclusive personas físicas con la finalidad de acercar información pública a la ciudadanía para que pueda cambiar y/o desarrollar su entorno.</p>
+  <p>Es con información como se empodera al ciudadano y es por ello que el Certamen reconoce los esfuerzos de innovación a través de desarrollos tecnológicos que se realizan en nuestro País.</p>
+  <p>Agradecemos su participación y deseamos nos ayude a promover este tipo de iniciativas para incrementar el fomento de una cultura de información y transparencia entre las instituciones. De igual manera le informamos que la próxima convocatoria se abrirá a finales de febrero del 2023.</p>
+  <p>Reciba este reconocimiento a su esfuerzo, el cual es firmado por la Comisionada del INAI, la Dra. Norma Julieta del Río Venegas, Coordinadora de la Comisión Permanente de Vinculación y Promoción del Derecho, responsable de la organización del Certamen.</p>
+  <p class="small muted">Sin más por el momento, me pongo a sus órdenes.<br><strong>Dayán Martínez Sánchez</strong> · dayan.martinez@inai.org.mx</p>
   <button type="button" class="btn" data-cerrar-dialogo>Cerrar</button>
 </dialog>
 
