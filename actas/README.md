@@ -46,3 +46,16 @@ ejemplo/estándar del nivel de desagregación que debería hacerse público (sex
 adscripción indígena, entidad, centro penitenciario, situación jurídica, supuesto de amnistía,
 narcótico y peso). Al sistematizar cada acta conviene registrar qué variables de ese estándar
 faltan o dejaron de publicarse.
+
+## Archivos alojados (1ª a 6ª sesión)
+
+| Sesión | Acta / minuta principal | Anexos |
+|---|---|---|
+| S01 | `S01_minuta.pdf` | — |
+| S02 | `S02_minuta.pdf` | `S02_lista_improcedentes.pdf` |
+| S03 | `S03_minuta.pdf` | `S03_lista_procedentes.pdf`, `S03_lista_improcedentes.pdf` |
+| S04 | `S04_minuta.pdf` | `S04_lista_procedentes.pdf`, `S04_lista_improcedentes.pdf` |
+| S05 | `S05_minuta.pdf` | `S05_lista_procedentes.pdf`, `S05_lista_improcedentes.pdf`, `S05_lista_expedientes_concluidos.pdf`, `S05_lista_expedientes_reserva_inactividad.pdf`, `S05_acuerdo_modificacion_lineamientos.pdf` |
+| S06 | `S06_acta.pdf` | `S06_lista_procedentes.pdf`, `S06_lista_procedentes_retirados_5ta_reconsideracion.pdf`, `S06_lista_improcedentes.pdf`, `S06_lista_expedientes_concluidos.pdf`, `S06_lista_expedientes_reserva.pdf`, `S06_lista_solicitudes_desechadas.pdf` |
+
+Las rutas se registran en `archivo_acta_github` y `anexos_actas_github` de `datos/dgsila/sesiones_ca.csv`.

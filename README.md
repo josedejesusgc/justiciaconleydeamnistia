@@ -8,7 +8,7 @@ Sitio publicado: https://josedejesusgc.github.io/justiciaconleydeamnistia/
 
 ## Apartados
 
-1. **Seguimiento Federal (Comisión de Amnistía):** indicadores al 31/08/2026, gráfica y tabla de las 17 sesiones, auditoría de inconsistencias, marco normativo, informes y solicitudes PNT.
+1. **Seguimiento de casos de Amnistía (Comisión de Amnistía):** indicadores al 31/08/2026, gráfica y tabla de las 17 sesiones, auditoría de inconsistencias, marco normativo, informes y solicitudes PNT.
 2. **Calificaciones de Amnistía (caso testigo hasta la 3ª sesión, 152 personas):** mapa interactivo de México; al hacer clic en un estado se muestra el resumen por sexo y calificación y se filtra la tabla desagregada de abajo.
 3. **Implementación Local (SILALERM, 32 entidades, corte Informe 2026):** mapa por estatus legislativo y comparativo 2022 → 2026.
 4. **Blog y Centro de Descargas Abiertas:** artículos y descargas de todos los CSV, JSON, el GeoJSON del mapa y el Informe Anual 2026.

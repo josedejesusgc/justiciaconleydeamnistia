@@ -35,7 +35,8 @@ a(T,"tipo_inconsistencia","texto","casos_vs_personas; desechadas_dgsila_vs_concl
 a(T,"observaciones_metodologicas","texto","","Notas de fuente, notas al pie y explicación de discrepancias.","DATOS COMPLEMENTARIOS + notas Informe 2026", NOTA_DESAGREGACION)
 a(T,"url_comunicado_prensa","url","","Comunicado de prensa de la sesión.","ACCESO A COMUNICADO DE PRENSA")
 a(T,"url_minuta_drive_historico","url","","Enlace histórico a la minuta/anexos en Google Drive (se conserva sólo como referencia).","ACCESO A MINUTA DE LA SESIÓN Y ANEXOS","Se sustituirá por archivo_acta_github cuando se suban las actas.")
-a(T,"archivo_acta_github","texto","actas/Sxx_acta.pdf","Ruta del acta en el repositorio GitHub.","nueva","Vacío hasta que se suba el acta.")
+a(T,"archivo_acta_github","texto","actas/Sxx_acta.pdf","Ruta de la minuta o acta principal de la sesión en el repositorio GitHub.","nueva","Lleno para S01-S06 (actas/S01_minuta.pdf … actas/S06_acta.pdf); vacío mientras el acta no se suba.")
+a(T,"anexos_actas_github","texto","rutas actas/Sxx_….pdf separadas por |","Rutas en GitHub de los anexos de la sesión (listas de procedentes, improcedentes, concluidos, reserva, desechadas y acuerdos), separadas por '|'.","nueva (carpeta de sesiones de Google Drive)","Lleno para S02-S06; S01 no tiene anexos de casos. Las listas de procedentes muestran la desagregación limitada que publica SEGOB; el estándar de mayor desagregación es calificaciones_3a_sesion (solicitud de transparencia).")
 a(T,"folio_pnt_fuente","texto","","Folio PNT de origen del dato.","FUENTE","330026222000896 para sesiones 1-7.")
 a(T,"fuente_dato","texto","","Fuente(s) de la fila.","nueva")
 

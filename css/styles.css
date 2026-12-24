@@ -165,3 +165,36 @@ tr.flag td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
   .brand img{height:50px}
   .chart-box{height:320px}
 }
+
+/* Calificaciones: explicación jurídica, botones de categoría y modales */
+.cal-explica{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.4rem;margin:0 0 1.2rem}
+.cal-explica h3{margin-top:0}
+.cal-explica p{text-align:justify}
+.cal-cat-bar{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:.7rem;margin:1rem 0 1.1rem;align-items:stretch}
+.cal-cat-btn{font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--p2);background:#fff;color:var(--p1);border-radius:12px;padding:.85rem 1rem;text-align:center;transition:background .15s,color .15s,box-shadow .15s}
+.cal-cat-btn:hover{background:var(--p-soft)}
+.cal-cat-btn.active{background:var(--p1);color:#fff;box-shadow:0 4px 14px rgba(85,0,122,.25)}
+.cal-cat-btn .cal-cat-n{font-weight:700}
+.cal-cat-todas{border-color:var(--line);color:var(--muted);font-weight:500;font-size:.92rem;background:transparent}
+.cal-cat-todas.active{background:var(--p-soft);color:var(--p1);border-color:var(--p3);box-shadow:none}
+.cal-conceptos{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.cal-conceptos.una{grid-template-columns:1fr}
+.cal-concepto{border:1px solid var(--line);border-top:4px solid var(--p3);border-radius:10px;padding:.8rem 1rem;background:#fcfbfe}
+.cal-concepto.sin_materia{border-top-color:#8a8f98}
+.cal-concepto.no_calificada_de_legal{border-top-color:#b7791f}
+.cal-concepto.destacado{background:var(--p-soft);box-shadow:0 0 0 2px var(--p3) inset}
+.cal-concepto h4{margin:0 0 .4rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.cal-concepto p{margin:0;font-size:.94rem}
+.info-btn{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:50%;border:1.5px solid var(--p1);background:#fff;color:var(--p1);font:italic 700 .95rem "Source Serif 4",Georgia,serif;cursor:pointer;padding:0;line-height:1}
+.info-btn:hover,.info-btn:focus-visible{background:var(--p1);color:#fff;outline:none}
+.modal-fondo{position:fixed;inset:0;background:rgba(30,20,40,.55);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:1000}
+.modal-fondo[hidden]{display:none}
+.modal{background:#fff;border-radius:14px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:1.6rem 1.8rem 1.3rem;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal h3{margin-top:0;padding-right:2rem;color:var(--p1)}
+.modal li{margin:.35rem 0}
+.modal-cerrar{position:absolute;top:.6rem;right:.8rem;border:none;background:transparent;font-size:1.8rem;line-height:1;cursor:pointer;color:var(--muted)}
+.modal-cerrar:hover{color:var(--p1)}
+body.modal-abierto{overflow:hidden}
+.anexos-lista{list-style:none;margin:.25rem 0 0;padding:0;font-size:.82rem}
+.anexos-lista li{margin:.1rem 0}
+@media (max-width:860px){.cal-cat-bar{grid-template-columns:1fr}.cal-conceptos{grid-template-columns:1fr}}

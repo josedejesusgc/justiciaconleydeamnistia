@@ -82,7 +82,7 @@ def build_sesiones():
             "procedentes_casos","improcedentes_casos","total_determinadas_casos","concluidas_stca",
             "total_sesion_informe","personas_procedentes","personas_totales","desechadas_stca",
             "suma_verificada","inconsistencia_detectada","tipo_inconsistencia","observaciones_metodologicas",
-            "url_comunicado_prensa","url_minuta_drive_historico","archivo_acta_github","folio_pnt_fuente","fuente_dato"]
+            "url_comunicado_prensa","url_minuta_drive_historico","archivo_acta_github","anexos_actas_github","folio_pnt_fuente","fuente_dato"]
     rows = []
     for i, (tipo, num, nombre, fiso, ftxt, p, im, co, tot) in enumerate(INF, 1):
         sid = f"S{i:02d}"
@@ -147,12 +147,36 @@ def build_sesiones():
             row["suma_verificada"] = "si" if ok else "no"
             if not ok_inf: tipos.append("suma_informe_no_cuadra")
         if d and d["minuta"]:
-            obs.append("La minuta/acta está en Google Drive (enlace histórico); pendiente de subir a actas/ en GitHub.")
+            None if ((REPO / "actas" / f"{sid}_minuta.pdf").exists() or (REPO / "actas" / f"{sid}_acta.pdf").exists()) else obs.append("La minuta/acta está en Google Drive (enlace histórico); pendiente de subir a actas/ en GitHub.")
         row["inconsistencia_detectada"] = "si" if tipos else "no"
         row["tipo_inconsistencia"] = "; ".join(tipos)
         row["observaciones_metodologicas"] = " ".join(obs)
         rows.append(row)
-    # columnas auxiliares no pedidas se descartan
+
+    # --- Actas y anexos alojados en GitHub (carpeta actas/), sesiones S01-S06 descargadas de Google Drive
+    ACTAS_GH = {
+        "S01": ("actas/S01_minuta.pdf", []),
+        "S02": ("actas/S02_minuta.pdf", ["actas/S02_lista_improcedentes.pdf"]),
+        "S03": ("actas/S03_minuta.pdf", ["actas/S03_lista_procedentes.pdf", "actas/S03_lista_improcedentes.pdf"]),
+        "S04": ("actas/S04_minuta.pdf", ["actas/S04_lista_procedentes.pdf", "actas/S04_lista_improcedentes.pdf"]),
+        "S05": ("actas/S05_minuta.pdf", ["actas/S05_lista_procedentes.pdf", "actas/S05_lista_improcedentes.pdf", "actas/S05_lista_expedientes_concluidos.pdf", "actas/S05_lista_expedientes_reserva_inactividad.pdf", "actas/S05_acuerdo_modificacion_lineamientos.pdf"]),
+        "S06": ("actas/S06_acta.pdf", ["actas/S06_lista_procedentes.pdf", "actas/S06_lista_procedentes_retirados_5ta_reconsideracion.pdf", "actas/S06_lista_improcedentes.pdf", "actas/S06_lista_expedientes_concluidos.pdf", "actas/S06_lista_expedientes_reserva.pdf", "actas/S06_lista_solicitudes_desechadas.pdf"]),
+    }
+    OBS_ACTAS = {
+        "S01": "Acta alojada en GitHub: actas/S01_minuta.pdf (3 páginas, escaneada; sin anexos de casos).",
+        "S02": "Acta y anexo alojados en GitHub. El anexo de improcedentes (texto embebido) tiene las columnas NO., NO. EXPEDIENTE INTERNO, NOMBRE DE LA PERSONA y DELITO, y su último consecutivo es 181, igual a los 181 improcedentes (casos) de DGSILA. En esta sesión no hubo procedentes, por lo que no hay lista de procedentes.",
+        "S03": "Acta y anexos alojados en GitHub. La lista de procedentes (texto embebido) publica: número, persona interesada, condición de vulnerabilidad al cometer el delito, delito, modalidad, narcótico, gramaje y entidad federativa; llega al consecutivo 38 (casos), coherente con los 38 casos / 39 personas. La lista de improcedentes publica número, expediente interno, nombre, delito, motivo de improcedencia, valor económico del narcótico y gramaje, y llega al consecutivo 169. Frente al estándar de Calificaciones (solicitud de transparencia) faltan sexo, población LGBT, centro penitenciario, situación jurídica, sistema penal, supuesto de amnistía y el resultado de la calificación judicial.",
+        "S04": "Acta y anexos alojados en GitHub. La lista de procedentes (texto embebido) publica: número, nombre, delito, modalidad, narcótico, gramaje, entidad federativa, motivo de procedencia y valor económico del narcótico; llega al consecutivo 9, igual a las 9 procedentes. La lista de improcedentes llega al consecutivo 171. Frente al estándar de Calificaciones faltan sexo, población LGBT, adscripción indígena, centro penitenciario, situación jurídica, sistema penal, supuesto de amnistía y calificación judicial.",
+        "S05": "Minuta y anexos alojados en GitHub (escaneados). La lista de procedentes publica sólo: número, nombre (testado por datos personales), delito por el que solicita amnistía, motivo de procedencia, valor económico del narcótico y gramaje; llega al consecutivo 55, igual a las 55 procedentes. Ya no publica entidad federativa, modalidad ni narcótico por separado, y queda muy por debajo del estándar de Calificaciones (sexo, LGBT, adscripción indígena, entidad, centro penitenciario, situación jurídica, sistema penal, supuesto y calificación judicial). Observación: la lista de expedientes concluidos por desistimiento, fallecimiento o liberación llega al consecutivo 14, mientras DGSILA y el Informe 2026 registran 13 concluidas/desechadas en esta sesión (conteo visual del PDF escaneado, pendiente de confirmar fila por fila). La lista de reserva por inactividad llega al consecutivo 10.",
+        "S06": "Acta y anexos alojados en GitHub. La lista de procedentes (escaneada) publica sólo: número, nombre (testado), delito por el que solicita amnistía, motivo de procedencia, valor económico del narcótico y gramaje; llega al consecutivo 35. El anexo de 29 asuntos procedentes retirados de la Quinta Sesión y reconsiderados en la Sexta llega al 29; 35 + 29 = 64, igual a las 64 procedentes del Informe 2026. La lista de improcedentes llega al 239. Aclaración de la inconsistencia 13 vs. 17: la lista de solicitudes desechadas contiene 13 registros (3 por causal de exclusión del art. 2, 4 por delito posterior a la entrada en vigor de la ley, 2 por incumplimiento de prevención y 4 por no ubicarse en ningún supuesto), que coincide con las 13 desechadas de DGSILA; la lista de expedientes concluidos llega al consecutivo 17, que coincide con las 17 concluidas del Informe 2026. Son dos categorías distintas (desechadas y concluidas) que las fuentes registraron en la misma columna. La lista de reserva llega al consecutivo 6. El orden del día del acta (punto 3) habla de 35 proyectos procedentes, coherente con la lista de 35 más los 29 reconsiderados.",
+    }
+    for row in rows:
+        sid = row["id_sesion"]
+        row["anexos_actas_github"] = ""
+        if sid in ACTAS_GH and (REPO / ACTAS_GH[sid][0]).exists():
+            row["archivo_acta_github"] = ACTAS_GH[sid][0]
+            row["anexos_actas_github"] = "|".join(a for a in ACTAS_GH[sid][1] if (REPO / a).exists())
+            row["observaciones_metodologicas"] = (row["observaciones_metodologicas"] + " " + OBS_ACTAS[sid]).strip()
     write_csv(D / "dgsila/sesiones_ca.csv", cols, rows)
     return rows
 

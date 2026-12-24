@@ -116,17 +116,20 @@ function dibujarMapa(svg, geo, opts) {
     svg.appendChild(p);
     if (opts.etiqueta) {
       const t = opts.etiqueta(cve);
-      if (t) { const [x, y] = pr.centro(f.geometry); const tx = document.createElementNS(NS, "text"); tx.setAttribute("x", x.toFixed(1)); tx.setAttribute("y", (y + 3).toFixed(1)); tx.setAttribute("class", "lbl"); tx.textContent = t; svg.appendChild(tx); }
+      if (t) { const [x, y] = pr.centro(f.geometry); const tx = document.createElementNS(NS, "text"); tx.setAttribute("x", x.toFixed(1)); tx.setAttribute("y", (y + 3).toFixed(1)); tx.setAttribute("class", "lbl"); tx.setAttribute("data-cve", cve); tx.textContent = t; svg.appendChild(tx); }
     }
   });
 }
 function colorearMapa(svg, colorFn, sel) {
   $$("path.estado", svg).forEach((p) => { p.setAttribute("fill", colorFn(p.dataset.cve)); p.classList.toggle("sel", p.dataset.cve === sel); });
+  if (svg.id === "mapa-cal") $$("text.lbl", svg).forEach((t) => { const n = conteoCalMapa(t.dataset.cve); t.textContent = n ? String(n) : ""; });
 }
 const titulo = (s) => (s || "").toLowerCase().replace(/(^|\s)(\S)/g, (m) => m.toUpperCase()).replace(/\b(De|Del|La|Las)\b/g, (m) => m.toLowerCase());
 function nombreEnt(cve) { const e = DB.sil.find((x) => x.cve_ent === cve); return e ? e.entidad_federativa : cve; }
 
 /* ======================= 1. SEGUIMIENTO ======================= */
+const ANEXO_NOMBRES = { lista_procedentes_retirados_5ta_reconsideracion: "Procedentes retirados de la 5ª (reconsideración)", lista_procedentes: "Lista de procedentes", lista_improcedentes: "Lista de improcedentes", lista_expedientes_concluidos: "Expedientes concluidos", lista_expedientes_reserva_inactividad: "Expedientes en reserva por inactividad", lista_expedientes_reserva: "Expedientes en reserva", lista_solicitudes_desechadas: "Solicitudes desechadas", acuerdo_modificacion_lineamientos: "Acuerdo de modificación de lineamientos" };
+function nombreAnexo(ruta) { const k = ruta.replace(/^.*\/S\d\d_/, "").replace(/\.pdf$/, ""); return ANEXO_NOMBRES[k] || k.replace(/_/g, " "); }
 function renderSeguimiento() {
   const S = DB.sesiones, E = DB.estatus;
   const g = (c) => (E.find((r) => r.concepto === c && r.fecha_corte === "2026-08-31") || {}).valor_numerico;
@@ -147,7 +150,9 @@ function renderSeguimiento() {
     const tot = s.total_sesion_informe;
     const proc = s.personas_procedentes;
     const impr = tot === null ? null : tot - proc - s.concluidas_stca;
-    const acta = s.archivo_acta_github ? link(s.archivo_acta_github, "Acta") : '<span class="muted">Pendiente</span>';
+    const anexos = (s.anexos_actas_github || "").split("|").filter(Boolean);
+    const acta = (s.archivo_acta_github ? link(s.archivo_acta_github, s.id_sesion === "S06" || !/minuta/.test(s.archivo_acta_github) ? "Acta" : "Minuta") : '<span class="muted">Pendiente</span>') +
+      (anexos.length ? '<ul class="anexos-lista">' + anexos.map((a) => "<li>" + link(a, nombreAnexo(a)) + "</li>").join("") + "</ul>" : "");
     return '<tr class="' + (s.inconsistencia_detectada === "si" ? "flag" : "") + '">' +
       "<td><strong>" + s.id_sesion + "</strong></td><td>" + esc(s.nombre_sesion) + "</td><td>" + fecha(s.fecha_iso) + "</td>" +
       '<td class="num">' + fmt(proc) + '</td><td class="num">' + fmt(impr) + '</td><td class="num">' + fmt(s.concluidas_stca) + '</td><td class="num"><strong>' + fmt(tot) + "</strong></td>" +
@@ -191,7 +196,7 @@ function calFiltradas() {
 function renderDialogoCal(cve) {
   const d = $("#dialogo-cal");
   if (!cve) { d.innerHTML = '<p class="muted">Selecciona un estado en el mapa para ver cuántas personas —hombres y mujeres— se registraron en esa entidad, y para filtrar la tabla de abajo.</p>'; return; }
-  const rs = DB.cal.filter((r) => r.cve_ent === cve);
+  const rs = DB.cal.filter((r) => r.cve_ent === cve && (!F.cat || r.categoria_calificacion === F.cat));
   const h = rs.filter((r) => r.sexo === "Hombre").length, m = rs.filter((r) => r.sexo === "Mujer").length;
   const c = (k) => rs.filter((r) => r.categoria_calificacion === k).length;
   d.innerHTML = '<p class="eyebrow" style="margin-bottom:2px">Entidad ' + cve + "</p><h4>" + esc(titulo(nombreEnt(cve))) + "</h4>" +
@@ -237,11 +242,54 @@ function renderTablaCal() {
   colorearMapa($("#mapa-cal"), colorCal, F.cve);
 }
 let maxCal = 1;
+function conteoCalMapa(cve) {
+  if (!F.cat) return DB.porEnt[cve] ? DB.porEnt[cve].calificaciones.total : 0;
+  return DB.cal.filter((r) => r.cve_ent === cve && r.categoria_calificacion === F.cat).length;
+}
 function colorCal(cve) {
-  const n = DB.porEnt[cve] ? DB.porEnt[cve].calificaciones.total : 0;
+  const n = conteoCalMapa(cve);
   if (!n) return "#eceaf0";
   const i = Math.min(RAMPA.length - 1, Math.ceil((n / maxCal) * (RAMPA.length - 1)));
   return RAMPA[Math.max(1, i)];
+}
+
+/* Categorías de calificación: botones principales, tarjetas conceptuales y mapa */
+function sincronizarCategoria() {
+  document.querySelectorAll(".cal-cat-btn").forEach((b) => {
+    const on = b.dataset.calcat === F.cat;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  document.querySelectorAll(".cal-concepto").forEach((c) => {
+    const mostrar = !F.cat || c.dataset.concepto === F.cat;
+    c.hidden = !mostrar;
+    c.classList.toggle("destacado", !!F.cat && c.dataset.concepto === F.cat);
+  });
+  $("#cal-conceptos").classList.toggle("una", !!F.cat);
+  const lg = $("#leyenda-cal .legend-title");
+  if (lg) lg.textContent = F.cat ? "Personas por entidad · " + CAT[F.cat] + ":" : "Personas por entidad:";
+}
+let modalOrigen = null;
+function abrirModal(id, origen) {
+  const m = document.getElementById(id);
+  if (!m) return;
+  modalOrigen = origen || null;
+  m.hidden = false;
+  document.body.classList.add("modal-abierto");
+  const c = m.querySelector("[data-cerrar]");
+  if (c) c.focus();
+}
+function cerrarModal() {
+  document.querySelectorAll(".modal-fondo:not([hidden])").forEach((m) => { m.hidden = true; });
+  document.body.classList.remove("modal-abierto");
+  if (modalOrigen) { modalOrigen.focus(); modalOrigen = null; }
+}
+function initModalesInfo() {
+  document.querySelectorAll(".info-btn[data-modal]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); abrirModal(b.dataset.modal, b); }));
+  document.querySelectorAll(".modal-fondo").forEach((m) => {
+    m.addEventListener("click", (e) => { if (e.target === m || e.target.closest("[data-cerrar]")) cerrarModal(); });
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarModal(); });
 }
 function initCalificaciones() {
   const C = DB.cal;
@@ -255,8 +303,8 @@ function initCalificaciones() {
 
   dibujarMapa($("#mapa-cal"), DB.geo, {
     onClick: (cve) => seleccionarEstadoCal(F.cve === cve ? "" : cve),
-    tooltip: (cve) => { const e = DB.porEnt[cve]; return "<strong>" + esc(titulo(nombreEnt(cve))) + "</strong><br>" + (e ? e.calificaciones.total : 0) + " personas"; },
-    etiqueta: (cve) => { const e = DB.porEnt[cve]; return e && e.calificaciones.total ? String(e.calificaciones.total) : ""; },
+    tooltip: (cve) => "<strong>" + esc(titulo(nombreEnt(cve))) + "</strong><br>" + conteoCalMapa(cve) + " personas" + (F.cat ? " · " + CAT[F.cat] : ""),
+    etiqueta: (cve) => conteoCalMapa(cve) ? String(conteoCalMapa(cve)) : "",
   });
   $("#leyenda-cal").innerHTML = '<span class="legend-title">Personas por entidad:</span><span><i class="sw" style="background:#eceaf0"></i>0</span>' +
     RAMPA.slice(1).map((c) => '<i class="sw" style="background:' + c + '"></i>').join("") + "<span>1 → " + maxCal + "</span>";
@@ -267,7 +315,21 @@ function initCalificaciones() {
   [...new Set(C.map((r) => r.narcotico_categoria))].sort((a, b) => a.localeCompare(b, "es")).forEach((n) => selN.insertAdjacentHTML("beforeend", "<option>" + esc(n) + "</option>"));
 
   selE.addEventListener("change", () => seleccionarEstadoCal(selE.value));
-  $("#cal-categoria").addEventListener("change", (e) => { F.cat = e.target.value; renderTablaCal(); });
+  $("#cal-categoria").addEventListener("change", (e) => { F.cat = e.target.value; sincronizarCategoria(); renderTablaCal(); if (F.cve) renderDialogoCal(F.cve); });
+  document.querySelectorAll(".cal-cat-btn").forEach((b) => b.addEventListener("click", () => {
+    const cat = b.dataset.calcat;
+    if (!cat) {
+      Object.assign(F, { cve: "", cat: "", narc: "", sexo: "", q: "", ids: null });
+      ["#cal-categoria", "#cal-narcotico", "#cal-sexo", "#cal-buscar", "#cal-entidad"].forEach((x) => { $(x).value = ""; });
+      $("#cal-guatemala").classList.remove("active");
+      renderDialogoCal("");
+    } else {
+      F.cat = F.cat === cat ? "" : cat;
+      $("#cal-categoria").value = F.cat;
+    }
+    sincronizarCategoria(); renderTablaCal(); if (F.cve) renderDialogoCal(F.cve);
+  }));
+  initModalesInfo();
   selN.addEventListener("change", (e) => { F.narc = e.target.value; renderTablaCal(); });
   $("#cal-sexo").addEventListener("change", (e) => { F.sexo = e.target.value; renderTablaCal(); });
   $("#cal-buscar").addEventListener("input", (e) => { F.q = e.target.value; renderTablaCal(); });
@@ -275,6 +337,7 @@ function initCalificaciones() {
     Object.assign(F, { cve: "", cat: "", narc: "", sexo: "", q: "", ids: null });
     ["#cal-categoria", "#cal-narcotico", "#cal-sexo", "#cal-buscar", "#cal-entidad"].forEach((s) => { $(s).value = ""; });
     $("#cal-guatemala").classList.remove("active");
+    sincronizarCategoria();
     renderDialogoCal(""); renderTablaCal();
   });
   $("#cal-guatemala").addEventListener("click", () => {
@@ -287,6 +350,7 @@ function initCalificaciones() {
     const cols = ["id_caso", "categoria_calificacion", "sexo", "poblacion_lgbt", "adscripcion_indigena", "cve_ent", "entidad_federativa", "centro_penitenciario", "motivo_sin_materia", "situacion_juridica_previa", "estatus_proceso_penal", "sistema_penal", "supuesto_amnistia", "situacion_vulnerabilidad", "narcotico_original", "narcotico_categoria", "peso_original", "peso_total_gramos", "observaciones_consistencia"];
     descargarCSV("calificaciones_vista_filtrada.csv", cols, calFiltradas());
   });
+  sincronizarCategoria();
   renderDialogoCal(""); renderTablaCal();
 
   if (window.Chart) {
@@ -370,7 +434,7 @@ function initBlog() {
     (p.enlaces ? "<p>" + p.enlaces.map((e) => link(e.url, e.texto)).join(" · ") + "</p>" : "") + "</article>").join("");
 
   const grupos = [
-    ["Seguimiento Federal (DGSILA)", [
+    ["Seguimiento de casos de Amnistía (DGSILA)", [
       ["datos/dgsila/sesiones_ca.csv", "Sesiones de la Comisión de Amnistía (17)", "CSV"],
       ["datos/dgsila/estatus_expedientes.csv", "Estatus de expedientes", "CSV"],
       ["datos/dgsila/solicitudes_pnt.csv", "Solicitudes de información PNT", "CSV"],
@@ -393,6 +457,7 @@ function initBlog() {
     ["Documentos, actas y scripts", [
       ["documentos/informe_anual_amnistia_2026.pdf", "Informe Anual 2026 de la Comisión de Amnistía", "PDF"],
       [REPO + "/tree/main/actas", "Carpeta de actas de las sesiones (/actas/)", "GitHub"],
+      ...DB.sesiones.flatMap((s) => [s.archivo_acta_github, ...(s.anexos_actas_github || "").split("|")].filter(Boolean).map((a) => [a, s.id_sesion + " · " + (a === s.archivo_acta_github ? (/minuta/.test(a) ? "Minuta" : "Acta") + " de la " + s.nombre_sesion : nombreAnexo(a)), "PDF"])),
       [REPO + "/blob/main/scripts/validar_y_compilar.py", "Script de validación y compilación", "PY"],
       [REPO, "Repositorio completo", "GitHub"]]],
   ];

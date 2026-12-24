@@ -56,6 +56,9 @@ for r in ses:
                        "observaciones": r["observaciones_metodologicas"]})
     fa = r["archivo_acta_github"]
     if fa and not (REPO / fa).exists(): avisos.append(f"{r['id_sesion']}: acta {fa} aún no está en el repositorio")
+    if fa and not (REPO / fa).exists(): err(f"{r['id_sesion']}: acta {fa} no está en el repositorio")
+    for an in filter(None, r.get("anexos_actas_github", "").split("|")):
+        if not (REPO / an).exists(): err(f"{r['id_sesion']}: anexo {an} no está en el repositorio")
 if tt and tp + ti + tc != tt: err("sesiones_ca: totales del informe no cuadran")
 
 # --- SILALERM

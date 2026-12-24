@@ -26,7 +26,7 @@
   </div>
   <nav class="tabs" aria-label="Apartados principales">
     <div class="wrap tabs-in" role="tablist">
-      <button class="tab" role="tab" id="tab-seguimiento" aria-controls="seguimiento" aria-selected="true" data-tab="seguimiento"><span class="tab-n">1</span> Seguimiento Federal</button>
+      <button class="tab" role="tab" id="tab-seguimiento" aria-controls="seguimiento" aria-selected="true" data-tab="seguimiento"><span class="tab-n">1</span> Seguimiento de casos de Amnistía</button>
       <button class="tab" role="tab" id="tab-calificaciones" aria-controls="calificaciones" aria-selected="false" data-tab="calificaciones"><span class="tab-n">2</span> Calificaciones de Amnistía</button>
       <button class="tab" role="tab" id="tab-silalerm" aria-controls="silalerm" aria-selected="false" data-tab="silalerm"><span class="tab-n">3</span> Implementación Local</button>
       <button class="tab" role="tab" id="tab-blog" aria-controls="blog" aria-selected="false" data-tab="blog"><span class="tab-n">4</span> Blog y Datos Abiertos</button>
@@ -45,7 +45,7 @@
   <!-- ===================== 1. SEGUIMIENTO FEDERAL ===================== -->
   <section id="seguimiento" class="panel" role="tabpanel" aria-labelledby="tab-seguimiento">
     <div class="section-head">
-      <h2>Seguimiento Federal · Comisión de Amnistía</h2>
+      <h2>Seguimiento de casos de Amnistía · Comisión de Amnistía</h2>
       <p>Fuente principal: <a href="documentos/informe_anual_amnistia_2026.pdf" target="_blank">Informe Anual 2026 de la Comisión de Amnistía</a> (STCA/722/2026, corte al 31 de agosto de 2026), complementado con la base de seguimiento hasta la 7ª sesión (solicitud PNT 330026222000896).</p>
     </div>
 
@@ -62,12 +62,12 @@
       <div class="table-scroll">
         <table class="data" id="tabla-sesiones">
           <thead><tr>
-            <th>ID</th><th>Sesión</th><th>Fecha</th><th class="num">Procedentes</th><th class="num">Improcedentes</th><th class="num">Concluidas</th><th class="num">Total</th><th>Comunicado</th><th>Acta</th><th>Observaciones / inconsistencias</th>
+            <th>ID</th><th>Sesión</th><th>Fecha</th><th class="num">Procedentes</th><th class="num">Improcedentes</th><th class="num">Concluidas</th><th class="num">Total</th><th>Comunicado</th><th>Acta y anexos</th><th>Observaciones / inconsistencias</th>
           </tr></thead>
           <tbody></tbody>
         </table>
       </div>
-      <p class="muted small">Las cifras por sesión corresponden a la Tabla 1 del Informe Anual 2026. Para las sesiones 2ª a 7ª se conservan además las cifras en casos de la base de seguimiento 2022.</p>
+      <p class="muted small">Las cifras por sesión corresponden a la Tabla 1 del Informe Anual 2026. Para las sesiones 2ª a 7ª se conservan además las cifras en casos de la base de seguimiento 2022. Las actas y anexos de la 1ª a la 6ª sesión están alojados en este repositorio (carpeta <a href="https://github.com/josedejesusgc/justiciaconleydeamnistia/tree/main/actas" target="_blank" rel="noopener">/actas/</a>); las sesiones posteriores se irán subiendo conforme se hagan públicas.</p>
     </article>
 
     <article class="card audit">
@@ -112,6 +112,35 @@
       <p>Esta base se construyó a partir de información obtenida mediante una <strong>solicitud de transparencia</strong> y llega hasta la 3ª sesión de la Comisión de Amnistía. Es el <strong>ejemplo y estándar del máximo nivel de desagregación que se ha hecho público</strong>: sexo, población LGBT, adscripción indígena, entidad federativa, centro penitenciario, situación jurídica, sistema penal, supuesto de amnistía, situación de vulnerabilidad, <strong>narcótico y peso neto</strong>.</p>
       <p>En las actas públicas posteriores, SEGOB sólo permite desagregar una parte limitada de los casos procedentes. Por eso esta base sirve como referencia del nivel de desagregación que debería hacerse público en todas las sesiones.</p>
     </aside>
+
+
+    <section class="cal-explica" aria-labelledby="cal-explica-titulo">
+      <h3 id="cal-explica-titulo">¿Qué es la calificación de amnistía?</h3>
+      <p>En términos del Artículo 3 y 7 de la Ley de Amnistía, los efectos de esta Ley se producirán a partir de que el juez federal competente resuelva o califique sobre el otorgamiento de la amnistía que determine la Comisión de Amnistía. Tratándose de personas sujetas a proceso, o indiciadas pero prófugas, el juez federal ordenará a la Fiscalía General de la República el desistimiento de la acción penal, y tratándose de personas con sentencia firme, se realizarán las actuaciones conducentes para, en su caso, ordenar su liberación.</p>
+      <p>Al respecto, como ejercicio de rendición de cuentas, transparencia proactiva y de acceso a la información se muestran los siguientes conceptos y datos desagregados, los cuales fueron creados a raíz del proyecto de investigación: <em>La amnistía como proceso de pacificación. Análisis de su implementación en el ámbito federal y propuestas para el fortalecimiento y mejora institucional</em>, que se encuentra realizando José de Jesús González Cruz.</p>
+
+      <div class="cal-cat-bar" role="group" aria-label="Filtrar por resultado de la calificación">
+        <button type="button" class="cal-cat-btn sin_materia" data-calcat="sin_materia" aria-pressed="false"><span class="cal-cat-t">Solicitudes que se declararon sin materia</span> <span class="cal-cat-n">(5)</span></button>
+        <button type="button" class="cal-cat-btn calificada_de_legal" data-calcat="calificada_de_legal" aria-pressed="false"><span class="cal-cat-t">Solicitudes que se calificaron de legal</span> <span class="cal-cat-n">(125)</span></button>
+        <button type="button" class="cal-cat-btn no_calificada_de_legal" data-calcat="no_calificada_de_legal" aria-pressed="false"><span class="cal-cat-t">Solicitudes que no se calificaron de legal</span> <span class="cal-cat-n">(22)</span></button>
+        <button type="button" class="cal-cat-btn cal-cat-todas" data-calcat="" aria-pressed="true">Ver todas (152)</button>
+      </div>
+
+      <div class="cal-conceptos" id="cal-conceptos">
+        <article class="cal-concepto sin_materia" data-concepto="sin_materia">
+          <h4>Solicitudes que se declararon sin materia <button type="button" class="info-btn" data-modal="modal-sin-materia" aria-haspopup="dialog" aria-label="Más información: solicitudes que se declararon sin materia">i</button></h4>
+          <p>Se considera que se declara sin materia la calificación de amnistía, cuando la intervención jurisdiccional o del juzgado de ejecución ha culminado, en atención a que la situación jurídica de la persona interesada ha cambiado en ulterior incidente de ejecución, modificación o extinción de la pena, en la que se le otorgó a la persona interesada el beneficio de libertad anticipada quedando exánime la sanción penal.</p>
+        </article>
+        <article class="cal-concepto calificada_de_legal" data-concepto="calificada_de_legal">
+          <h4>Solicitudes que se calificaron de legal <button type="button" class="info-btn" data-modal="modal-de-legal" aria-haspopup="dialog" aria-label="Más información: solicitudes que se calificaron de legal">i</button></h4>
+          <p>Se considera que se califica de legal la determinación administrativa adoptada por la Comisión de Amnistía que otorgó el beneficio de amnistía a la persona interesada, cuando en la intervención jurisdiccional se confirma dicha determinación y se resuelve ordenar la libertad inmediata, así como la materialización de la extinción de la acción penal o la ejecución de la pena, también en la medida posible, los antecedentes penales que se registraron con motivo de la sanción penal.</p>
+        </article>
+        <article class="cal-concepto no_calificada_de_legal" data-concepto="no_calificada_de_legal">
+          <h4>Solicitudes que no se calificaron de legal <button type="button" class="info-btn" data-modal="modal-no-de-legal" aria-haspopup="dialog" aria-label="Más información: solicitudes que no se calificaron de legal">i</button></h4>
+          <p>Se considera que no se califica de legal la determinación administrativa adoptada por la Comisión de Amnistía, en virtud de que en la intervención jurisdiccional no se confirma dicha determinación, o bien, se califica de improcedente la determinación de la Comisión de Amnistía en el sentido de no conceder el beneficio y efectos de la amnistía.</p>
+        </article>
+      </div>
+    </section>
 
     <div class="kpis" id="kpis-cal"></div>
 
@@ -238,5 +267,48 @@
   </div>
 </footer>
 <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+<div class="modal-fondo" id="modal-sin-materia" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-sin-materia-t">
+    <button type="button" class="modal-cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <h3 id="modal-sin-materia-t">Solicitudes que se declararon sin materia</h3>
+    <p>También se declara sin materia cuando la persona interesada se desiste de la solicitud de amnistía durante el procedimiento de calificación de amnistía, o cuando ésta ha fallecido durante el mismo procedimiento, quedando agotada así la intervención jurisdiccional.</p>
+    <button type="button" class="btn" data-cerrar>Cerrar</button>
+  </div>
+</div>
+<div class="modal-fondo" id="modal-de-legal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-de-legal-t">
+    <button type="button" class="modal-cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <h3 id="modal-de-legal-t">Solicitudes que se calificaron de legal</h3>
+    <ol>
+      <li>La persona titular del juzgado confirma que se acreditan los supuestos del Artículo 1 de la Ley de Amnistía, y que no se actualizan las causales de exclusión del Artículo 2 de la Ley de Amnistía.</li>
+      <li>La persona titular del juzgado comparte los criterios adoptados por la Secretaría Técnica de la Comisión de Amnistía en la integración y dictaminación del expediente de la persona interesada, así como de la resolución adoptada por la misma Comisión de Amnistía.</li>
+      <li>La persona titular del juzgado confirma que la Secretaría Técnica de la Comisión de Amnistía sí solicitó información para que se acreditaran los supuestos de la Ley de Amnistía.</li>
+      <li>La persona titular del juzgado no advierte alguna deficiencia en la deliberación de la Comisión de Amnistía.</li>
+      <li>En audiencia de control se confirma el proyecto sujeto a control judicial.</li>
+      <li>En incidente de extinción de la sanción penal la persona titular del juzgado de ejecución confirma el proyecto sujeto a calificación judicial.</li>
+      <li>La persona titular del juzgado de procesos penales federales califica de legal la determinación de amnistía.</li>
+    </ol>
+    <p>Se involucra en la calificación a las autoridades ejecutoras que intervinieron en el procedimiento de ejecución penal para su estricto cumplimiento (Órgano Administrativo Desconcentrado Prevención y Readaptación Social, Registro Federal de Electores del Instituto Nacional Electoral, la Secretaría de Gobernación y la Secretaría Técnica de la Comisión de Amnistía).</p>
+    <p>Igualmente se informa el derecho de las partes involucradas en el proceso penal para ejercer los medios de impugnación correspondientes.</p>
+    <button type="button" class="btn" data-cerrar>Cerrar</button>
+  </div>
+</div>
+<div class="modal-fondo" id="modal-no-de-legal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-no-de-legal-t">
+    <button type="button" class="modal-cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <h3 id="modal-no-de-legal-t">Solicitudes que no se calificaron de legal</h3>
+    <ol>
+      <li>La persona titular del juzgado advierte que no se acreditan los supuestos del Artículo 1 de la Ley de Amnistía, o bien, se actualizan las causales de exclusión del Artículo 2 de la Ley de Amnistía.</li>
+      <li>La persona titular del juzgado no comparte los criterios adoptados por la Secretaría Técnica de la Comisión de Amnistía en la integración y dictaminación del expediente de la persona interesada, así como de la resolución adoptada por la misma Comisión de Amnistía.</li>
+      <li>La persona titular del juzgado advierte que la Secretaría Técnica de la Comisión de Amnistía no se allegó de mayor información para que se acreditaran los supuestos de la Ley de Amnistía.</li>
+      <li>La persona titular del juzgado advierte alguna deficiencia en la deliberación de la Comisión de Amnistía.</li>
+      <li>En audiencia de control no se confirma el proyecto sujeto a control judicial.</li>
+      <li>En incidente de extinción de la sanción penal la persona titular del juzgado de ejecución no confirma el proyecto sujeto a calificación judicial.</li>
+      <li>La persona titular del juzgado de procesos penales federales no califica de legal la determinación de amnistía.</li>
+    </ol>
+    <button type="button" class="btn" data-cerrar>Cerrar</button>
+  </div>
+</div>
 </body>
 </html>

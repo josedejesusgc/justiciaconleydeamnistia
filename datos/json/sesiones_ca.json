@@ -17,10 +17,11 @@
   "suma_verificada": "no_aplica",
   "inconsistencia_detectada": "no",
   "tipo_inconsistencia": null,
-  "observaciones_metodologicas": "Sesión de instalación de la Comisión; no se determinaron solicitudes. La minuta/acta está en Google Drive (enlace histórico); pendiente de subir a actas/ en GitHub.",
+  "observaciones_metodologicas": "Sesión de instalación de la Comisión; no se determinaron solicitudes. Acta alojada en GitHub: actas/S01_minuta.pdf (3 páginas, escaneada; sin anexos de casos).",
   "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/palabras-de-la-secretaria-de-gobernacion-olga-sanchez-cordero-en-la-instalacion-y-primera-sesion-de-la-comision-de-amnistia?idiom=es",
   "url_minuta_drive_historico": "https://drive.google.com/drive/folders/145aZ0gvN53_xjbAZhoioGzA5i6LU_wHX?usp=sharing",
-  "archivo_acta_github": null,
+  "archivo_acta_github": "actas/S01_minuta.pdf",
+  "anexos_actas_github": null,
   "folio_pnt_fuente": "330026222000896",
   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1; BASE_DE_DATOS_DGSILA.xlsx (hoja SESIONES CA)"
  },
@@ -42,10 +43,11 @@
   "suma_verificada": "si",
   "inconsistencia_detectada": "si",
   "tipo_inconsistencia": "casos_vs_personas",
-  "observaciones_metodologicas": "DGSILA registra 181 improcedentes (casos/proyectos); el Informe 2026 registra 184 improcedentes. Nota 2 del Informe: 181 proyectos corresponden a 184 personas (3 solicitudes incluidas en un proyecto y 2 en otro). No es contradicción de fondo, sino diferencia casos/personas. La minuta/acta está en Google Drive (enlace histórico); pendiente de subir a actas/ en GitHub.",
+  "observaciones_metodologicas": "DGSILA registra 181 improcedentes (casos/proyectos); el Informe 2026 registra 184 improcedentes. Nota 2 del Informe: 181 proyectos corresponden a 184 personas (3 solicitudes incluidas en un proyecto y 2 en otro). No es contradicción de fondo, sino diferencia casos/personas. Acta y anexo alojados en GitHub. El anexo de improcedentes (texto embebido) tiene las columnas NO., NO. EXPEDIENTE INTERNO, NOMBRE DE LA PERSONA y DELITO, y su último consecutivo es 181, igual a los 181 improcedentes (casos) de DGSILA. En esta sesión no hubo procedentes, por lo que no hay lista de procedentes.",
   "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/proceso-de-amnistia-beneficio-totalmente-gratuito-secretaria-olga-sanchez-cordero?idiom=es",
   "url_minuta_drive_historico": "https://drive.google.com/drive/folders/1p0HhRiGgItEdotNhjAAnxYpdi2cN-QJR?usp=sharing",
-  "archivo_acta_github": null,
+  "archivo_acta_github": "actas/S02_minuta.pdf",
+  "anexos_actas_github": "actas/S02_lista_improcedentes.pdf",
   "folio_pnt_fuente": "330026222000896",
   "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja SESIONES CA); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
@@ -67,10 +69,11 @@
   "suma_verificada": "si",
   "inconsistencia_detectada": "si",
   "tipo_inconsistencia": "casos_vs_personas",
-  "observaciones_metodologicas": "DGSILA registra 38 procedentes (casos); el Informe 2026 registra 39 procedentes. Nota 3 del Informe y nota de DGSILA: 38 proyectos corresponden a 39 personas (2 solicitudes en un proyecto). Nota DGSILA: * De 38 casos reportados por la Comisión de Amnistía, corresponden 39 personas interesadas. ** De 207 casos determinados en total por la Comisión de Amnistía, corresponden 208 personas interesadas. La minuta/acta está en Google Drive (enlace histórico); pendiente de subir a actas/ en GitHub.",
+  "observaciones_metodologicas": "DGSILA registra 38 procedentes (casos); el Informe 2026 registra 39 procedentes. Nota 3 del Informe y nota de DGSILA: 38 proyectos corresponden a 39 personas (2 solicitudes en un proyecto). Nota DGSILA: * De 38 casos reportados por la Comisión de Amnistía, corresponden 39 personas interesadas. ** De 207 casos determinados en total por la Comisión de Amnistía, corresponden 208 personas interesadas. Acta y anexos alojados en GitHub. La lista de procedentes (texto embebido) publica: número, persona interesada, condición de vulnerabilidad al cometer el delito, delito, modalidad, narcótico, gramaje y entidad federativa; llega al consecutivo 38 (casos), coherente con los 38 casos / 39 personas. La lista de improcedentes publica número, expediente interno, nombre, delito, motivo de improcedencia, valor económico del narcótico y gramaje, y llega al consecutivo 169. Frente al estándar de Calificaciones (solicitud de transparencia) faltan sexo, población LGBT, centro penitenciario, situación jurídica, sistema penal, supuesto de amnistía y el resultado de la calificación judicial.",
   "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/en-sesion-de-comision-de-amnistia-presidida-por-la-titular-de-gobernacion-se-informa-sobre-procedencia-de-38-solicitudes-en-la-materia?idiom=es",
   "url_minuta_drive_historico": "https://drive.google.com/drive/folders/15CMcw7lKa9zPU4oebtpet6f8kfvaBCJJ?usp=sharing",
-  "archivo_acta_github": null,
+  "archivo_acta_github": "actas/S03_minuta.pdf",
+  "anexos_actas_github": "actas/S03_lista_procedentes.pdf|actas/S03_lista_improcedentes.pdf",
   "folio_pnt_fuente": "330026222000896",
   "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja SESIONES CA); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
@@ -92,10 +95,11 @@
   "suma_verificada": "si",
   "inconsistencia_detectada": "no",
   "tipo_inconsistencia": null,
-  "observaciones_metodologicas": "La minuta/acta está en Google Drive (enlace histórico); pendiente de subir a actas/ en GitHub.",
+  "observaciones_metodologicas": "Acta y anexos alojados en GitHub. La lista de procedentes (texto embebido) publica: número, nombre, delito, modalidad, narcótico, gramaje, entidad federativa, motivo de procedencia y valor económico del narcótico; llega al consecutivo 9, igual a las 9 procedentes. La lista de improcedentes llega al consecutivo 171. Frente al estándar de Calificaciones faltan sexo, población LGBT, adscripción indígena, centro penitenciario, situación jurídica, sistema penal, supuesto de amnistía y calificación judicial.",
   "url_comunicado_prensa": null,
   "url_minuta_drive_historico": "https://drive.google.com/drive/folders/1YfDXqcJEdqLZoCAPnOAtFQr-om1PGmGs?usp=sharing",
-  "archivo_acta_github": null,
+  "archivo_acta_github": "actas/S04_minuta.pdf",
+  "anexos_actas_github": "actas/S04_lista_procedentes.pdf|actas/S04_lista_improcedentes.pdf",
   "folio_pnt_fuente": "330026222000896",
   "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja SESIONES CA); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
@@ -117,10 +121,11 @@
   "suma_verificada": "si",
   "inconsistencia_detectada": "no",
   "tipo_inconsistencia": null,
-  "observaciones_metodologicas": "La minuta/acta está en Google Drive (enlace histórico); pendiente de subir a actas/ en GitHub.",
+  "observaciones_metodologicas": "Minuta y anexos alojados en GitHub (escaneados). La lista de procedentes publica sólo: número, nombre (testado por datos personales), delito por el que solicita amnistía, motivo de procedencia, valor económico del narcótico y gramaje; llega al consecutivo 55, igual a las 55 procedentes. Ya no publica entidad federativa, modalidad ni narcótico por separado, y queda muy por debajo del estándar de Calificaciones (sexo, LGBT, adscripción indígena, entidad, centro penitenciario, situación jurídica, sistema penal, supuesto y calificación judicial). Observación: la lista de expedientes concluidos por desistimiento, fallecimiento o liberación llega al consecutivo 14, mientras DGSILA y el Informe 2026 registran 13 concluidas/desechadas en esta sesión (conteo visual del PDF escaneado, pendiente de confirmar fila por fila). La lista de reserva por inactividad llega al consecutivo 10.",
   "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/se-celebra-quinta-sesion-ordinaria-de-la-comision-de-amnistia?idiom=es",
   "url_minuta_drive_historico": "https://drive.google.com/drive/folders/1DMDjf4ZMvH-7vbUl7NAG_zrV7WLnjoFJ?usp=sharing",
-  "archivo_acta_github": null,
+  "archivo_acta_github": "actas/S05_minuta.pdf",
+  "anexos_actas_github": "actas/S05_lista_procedentes.pdf|actas/S05_lista_improcedentes.pdf|actas/S05_lista_expedientes_concluidos.pdf|actas/S05_lista_expedientes_reserva_inactividad.pdf|actas/S05_acuerdo_modificacion_lineamientos.pdf",
   "folio_pnt_fuente": "330026222000896",
   "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja SESIONES CA); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
@@ -142,10 +147,11 @@
   "suma_verificada": "si",
   "inconsistencia_detectada": "si",
   "tipo_inconsistencia": "desechadas_dgsila_vs_concluidas_informe",
-  "observaciones_metodologicas": "DGSILA registra 13 solicitudes desechadas por la STCA; el Informe 2026 registra 17 concluidas en esta sesión. La minuta/acta está en Google Drive (enlace histórico); pendiente de subir a actas/ en GitHub.",
+  "observaciones_metodologicas": "DGSILA registra 13 solicitudes desechadas por la STCA; el Informe 2026 registra 17 concluidas en esta sesión. Acta y anexos alojados en GitHub. La lista de procedentes (escaneada) publica sólo: número, nombre (testado), delito por el que solicita amnistía, motivo de procedencia, valor económico del narcótico y gramaje; llega al consecutivo 35. El anexo de 29 asuntos procedentes retirados de la Quinta Sesión y reconsiderados en la Sexta llega al 29; 35 + 29 = 64, igual a las 64 procedentes del Informe 2026. La lista de improcedentes llega al 239. Aclaración de la inconsistencia 13 vs. 17: la lista de solicitudes desechadas contiene 13 registros (3 por causal de exclusión del art. 2, 4 por delito posterior a la entrada en vigor de la ley, 2 por incumplimiento de prevención y 4 por no ubicarse en ningún supuesto), que coincide con las 13 desechadas de DGSILA; la lista de expedientes concluidos llega al consecutivo 17, que coincide con las 17 concluidas del Informe 2026. Son dos categorías distintas (desechadas y concluidas) que las fuentes registraron en la misma columna. La lista de reserva llega al consecutivo 6. El orden del día del acta (punto 3) habla de 35 proyectos procedentes, coherente con la lista de 35 más los 29 reconsiderados.",
   "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/beneficiadas-64-personas-privadas-de-su-libertad-en-sexta-sesion-de-la-comision-de-amnistia",
   "url_minuta_drive_historico": "https://drive.google.com/drive/folders/13KnHLNadtTk8HSR_5EL3hWIozIYNOWwi?usp=sharing",
-  "archivo_acta_github": null,
+  "archivo_acta_github": "actas/S06_acta.pdf",
+  "anexos_actas_github": "actas/S06_lista_procedentes.pdf|actas/S06_lista_procedentes_retirados_5ta_reconsideracion.pdf|actas/S06_lista_improcedentes.pdf|actas/S06_lista_expedientes_concluidos.pdf|actas/S06_lista_expedientes_reserva.pdf|actas/S06_lista_solicitudes_desechadas.pdf",
   "folio_pnt_fuente": "330026222000896",
   "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja SESIONES CA); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
@@ -171,6 +177,7 @@
   "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/a-la-fecha-209-personas-beneficiadas-por-la-comision-de-amnistia?idiom=es",
   "url_minuta_drive_historico": null,
   "archivo_acta_github": null,
+  "anexos_actas_github": null,
   "folio_pnt_fuente": "330026222000896",
   "fuente_dato": "BASE_DE_DATOS_DGSILA.xlsx (hoja SESIONES CA); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
@@ -196,6 +203,7 @@
   "url_comunicado_prensa": null,
   "url_minuta_drive_historico": null,
   "archivo_acta_github": null,
+  "anexos_actas_github": null,
   "folio_pnt_fuente": null,
   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
@@ -221,6 +229,7 @@
   "url_comunicado_prensa": null,
   "url_minuta_drive_historico": null,
   "archivo_acta_github": null,
+  "anexos_actas_github": null,
   "folio_pnt_fuente": null,
   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
@@ -246,6 +255,7 @@
   "url_comunicado_prensa": null,
   "url_minuta_drive_historico": null,
   "archivo_acta_github": null,
+  "anexos_actas_github": null,
   "folio_pnt_fuente": null,
   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
@@ -271,6 +281,7 @@
   "url_comunicado_prensa": null,
   "url_minuta_drive_historico": null,
   "archivo_acta_github": null,
+  "anexos_actas_github": null,
   "folio_pnt_fuente": null,
   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
@@ -296,6 +307,7 @@
   "url_comunicado_prensa": null,
   "url_minuta_drive_historico": null,
   "archivo_acta_github": null,
+  "anexos_actas_github": null,
   "folio_pnt_fuente": null,
   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
@@ -321,6 +333,7 @@
   "url_comunicado_prensa": null,
   "url_minuta_drive_historico": null,
   "archivo_acta_github": null,
+  "anexos_actas_github": null,
   "folio_pnt_fuente": null,
   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
@@ -346,6 +359,7 @@
   "url_comunicado_prensa": null,
   "url_minuta_drive_historico": null,
   "archivo_acta_github": null,
+  "anexos_actas_github": null,
   "folio_pnt_fuente": null,
   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
@@ -371,6 +385,7 @@
   "url_comunicado_prensa": null,
   "url_minuta_drive_historico": null,
   "archivo_acta_github": null,
+  "anexos_actas_github": null,
   "folio_pnt_fuente": null,
   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
@@ -396,6 +411,7 @@
   "url_comunicado_prensa": null,
   "url_minuta_drive_historico": null,
   "archivo_acta_github": null,
+  "anexos_actas_github": null,
   "folio_pnt_fuente": null,
   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  },
@@ -421,6 +437,7 @@
   "url_comunicado_prensa": null,
   "url_minuta_drive_historico": null,
   "archivo_acta_github": null,
+  "anexos_actas_github": null,
   "folio_pnt_fuente": null,
   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
  }
