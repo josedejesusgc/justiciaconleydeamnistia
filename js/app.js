@@ -476,7 +476,7 @@ function colorCal(cve) {
   return RAMPA[Math.max(1, i)];
 }
 
-/* Categorías de calificación: botones principales, tarjetas conceptuales y mapa */
+/* Categorías de Calificación: botones principales, tarjetas conceptuales y mapa */
 function sincronizarCategoria() {
   document.querySelectorAll(".cal-cat-btn").forEach((b) => {
     const on = b.dataset.calcat === F.cat;
@@ -1009,7 +1009,7 @@ function initBlog() {
       ["datos/json/mexico_estados.geojson", "Mapa de México (GeoJSON, claves INEGI)", "GEOJSON"]]],
     ["Documentos, actas y scripts", [
       ...[2021, 2022, 2023, 2024, 2025, 2026].map((y) => ["documentos/informe_anual_amnistia_" + y + ".pdf", "Informe Anual " + y + " de la Comisión de Amnistía", "PDF"]),
-      ["datos/json/contraste_desagregacion.json", "Contraste de desagregación de las calificaciones (matriz)", "JSON"],
+      ["datos/json/contraste_desagregacion.json", "Contraste de desagregación de las Calificaciones (matriz)", "JSON"],
       [REPO + "/tree/main/actas", "Carpeta de actas de las sesiones (/actas/)", "GitHub"],
       ...DB.sesiones.flatMap((s) => [s.archivo_acta_github, ...(s.anexos_actas_github || "").split("|")].filter(Boolean).map((a) => [a, s.id_sesion + " · " + (a === s.archivo_acta_github ? (/minuta/.test(a) ? "Minuta" : "Acta") + " de la " + s.nombre_sesion : nombreAnexo(a)), "PDF"])),
       [REPO + "/blob/main/scripts/validar_y_compilar.py", "Script de validación y compilación", "PY"],
