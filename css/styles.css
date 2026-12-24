@@ -967,14 +967,16 @@ button.kpi.kpi-filtro.activo{
   border-top:1px solid rgba(255,255,255,.16);
 }
 .footer-licencia p{
-  margin:0;color:rgba(243,233,250,.86);line-height:1.55;text-align:justify;
+  margin:0;color:rgba(243,233,250,.80);font-size:.73rem;line-height:1.5;text-align:justify;
 }
 .footer-licencia a{color:#f6ebff;text-decoration:underline;text-underline-offset:2px}
 .footer-licencia a:hover{color:#fff}
 .cc-badge{
-  display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;
-  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
-  font-weight:700;font-size:.76rem;letter-spacing:.03em;text-decoration:none!important;
-  vertical-align:baseline;
+  display:inline-flex;align-items:center;gap:5px;
+  margin-right:8px;padding:3px 9px;border-radius:999px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.34);
+  font-weight:700;font-size:.74rem;letter-spacing:.02em;text-decoration:none!important;
+  vertical-align:middle;line-height:1;
 }
+.cc-ico{display:inline-block;flex-shrink:0}
 .cc-badge:hover{background:rgba(255,255,255,.26)}
