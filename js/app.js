@@ -197,7 +197,6 @@ function renderSeguimiento() {
         datasets: [
           { label: "Procedentes", data: conDatos.map((s) => s.personas_procedentes), backgroundColor: "#55007a" },
           { label: "Improcedentes", data: conDatos.map((s) => s.total_sesion_informe - s.personas_procedentes - s.concluidas_stca), backgroundColor: "#b79ad1" },
-          { label: "Concluidas", data: conDatos.map((s) => s.concluidas_stca), backgroundColor: "#e0b93c" },
         ] },
       options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
         scales: { x: { stacked: true, ticks: { maxRotation: 60, minRotation: 45, font: { size: 10 } } }, y: { stacked: true, title: { display: true, text: "Solicitudes" } } },
