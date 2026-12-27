@@ -406,6 +406,7 @@
     { id: "mujer", t: "Mujer (análisis con perspectiva de género)", d: "Valoración conjunta de la pobreza, la pertenencia indígena y la condición de mujer (Bloque C.4)." },
     { id: "dependientes", t: "Persona con dependientes económicos", d: "Personas bajo su cuidado o sustento económico, dato que suele constar en el estudio socioeconómico." },
     { id: "genero", t: "Violencia familiar o relación asimétrica de poder", d: "Indicación de una persona cercana, dependencia económica o presión (Bloque C.4)." },
+    { id: "lgbt", t: "Población LGBT+", d: "Diversidad sexual y de género que puede concurrir como factor de exclusión o discriminación en el análisis de extrema vulnerabilidad (Bloque C.5)." },
     { id: "migrante", t: "Condición migrante", d: "Movilidad internacional, asistencia consular y defensa adecuada (Bloque C.6)." }
   ];
   function intersecTxt() { return E.ind.map(function (i) { var x = INTERSEC.filter(function (y) { return y.id === i; })[0]; return x ? x.t : i; }); }
@@ -1000,7 +1001,7 @@
   }
   /* Motor inteligente de alertas y preselecciones por correlación / cohorte */
   function computeAutoRecs() {
-    var recs = { sspc: [], fgr: [], shcp: [], nuevoEstudio: [], edu: [], mayor: [], ivAcceso: [] };
+    var recs = { sspc: [], fgr: [], shcp: [], nuevoEstudio: [], edu: [], mayor: [], ivAcceso: [], indigena: [] };
     var alertas = [];
     function add(clave, disparador, accion, razon) {
       if (recs[clave].indexOf(razon) < 0) recs[clave].push(razon);
@@ -1054,6 +1055,9 @@
       var dispIV = E.ivAuto === "si" ? "Fracción IV + autoadscripción indígena confirmada" : "Selección de Fracción IV (personas indígenas)";
       add("ivAcceso", dispIV, "Verificación obligatoria de intérprete/traductor y defensor con conocimiento de lengua y cultura", "Recomendación obligatoria en Fracción IV: verificar expresamente en autos si existió intérprete y persona defensora con conocimiento de lengua y cultura (constancia judicial pjf-3).");
     }
+    if (E.supuesto === "III" && E.hipIII.indexOf("etnico") >= 0) {
+      add("indigena", "Inciso b) Persona perteneciente a pueblo o comunidad indígena o afromexicana", "Factor interseccional: Pertenencia a pueblo o comunidad indígena o afromexicana", "Correlación automática: al marcar el inciso b) de la Fracción III se activa también el factor interseccional de pertenencia indígena o afromexicana y los criterios de autoadscripción (Bloque C.3).");
+    }
     return { recs: recs, alertas: alertas };
   }
 
@@ -1098,6 +1102,18 @@
         }
       }
       refrescarAutoAlertas();
+    }
+    if (recs.indigena && recs.indigena.length) {
+      if (E.ind.indexOf("indigena") < 0) E.ind.push("indigena");
+      var cbInd = panelFlujo.querySelector('input[name="ox-ind"][value="indigena"]');
+      if (cbInd) {
+        cbInd.checked = true;
+        var lbInd = cbInd.closest(".ox-check");
+        if (lbInd) lbInd.classList.add("ox-rec-item");
+      }
+    } else {
+      var cbInd0 = panelFlujo.querySelector('input[name="ox-ind"][value="indigena"]');
+      if (cbInd0 && cbInd0.closest(".ox-check")) cbInd0.closest(".ox-check").classList.remove("ox-rec-item");
     }
     return ar;
   }
@@ -1379,7 +1395,7 @@
     return '<div id="ox-hip"><p class="ox-sub">Desagregación de hipótesis de la Fracción III <span>(incisos a, b y c del artículo 1 · marca las que consten en el expediente)</span></p>' +
       grupos +
       pruebaHTML() + '<p class="ox-sub">Factores interseccionales <span>(opcionales; refuerzan la extrema vulnerabilidad y activan los criterios aplicables)</span></p><div class="ox-checks">' +
-      INTERSEC.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-ind" value="' + x.id + '"' + (E.ind.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>" +
+      INTERSEC.map(function (x) { var rI = x.id === "indigena" ? (computeAutoRecs().recs.indigena || []) : []; var bI = rI.length ? '<span class="ox-rec-inline"><strong>Preseleccionada por correlación:</strong> ' + esc(rI[0]) + "</span>" : ""; return '<label class="ox-check' + (rI.length ? " ox-rec-item" : "") + '"><input type="checkbox" name="ox-ind" value="' + x.id + '"' + (E.ind.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small>" + bI + "</span></label>"; }).join("") + "</div>" +
       "</div>" + hogarHTML() + (autoAplicaIII() ? autoHTML() : "");
   }
 
