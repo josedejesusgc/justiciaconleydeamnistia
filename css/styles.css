@@ -3404,3 +3404,7 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
 #fed-operatividad-explorador details.ox-crit-d .ox-crit-body{padding:0 12px 10px;border-top:1px dashed rgba(123,44,191,.16);padding-top:8px}
 #fed-operatividad-explorador details.ox-crit-d .ox-crit-body p{margin:0 0 6px}
 #fed-operatividad-explorador details.ox-crit-d .ox-crit-body p:last-child{margin-bottom:0}
+
+.ox-cot-g li.ox-cot-ok .ox-cot-ico{color:#1d6b34;font-weight:700;margin-right:6px}
+.ox-cot-g li.ox-cot-pend .ox-cot-ico{color:#8c7a9b;margin-right:6px}
+.ox-cot-g li.ox-cot-ok .ox-cot-est{color:#1d6b34;font-weight:600}

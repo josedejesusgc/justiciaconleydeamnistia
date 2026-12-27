@@ -316,7 +316,7 @@
     return '<h4 class="ox-paso-t">Paso 1 · Competencia y situación territorial/jurídica</h4>' +
       '<p>El artículo 1 de la Ley de Amnistía se refiere a personas en contra de quienes se haya ejercitado acción penal, hayan sido procesadas o se les haya dictado sentencia firme <strong>ante los tribunales del orden federal</strong>. ¿Ante qué autoridad se sigue o se siguió la causa penal del caso hipotético?</p>' +
       '<div class="ox-ops" role="radiogroup" aria-label="Competencia y situación territorial">' +
-      opcion("ox-comp", "federal", "a) Fuero federal en México", "La causa penal o la sentencia corresponde a tribunales del orden federal (competencia federal).", E.competencia === "federal") +
+      opcion("ox-comp", "federal", "a) Fuero federal en México", "Copia certificada de la causa penal o sentencia correspondiente de tribunales del orden federal (competencia federal).", E.competencia === "federal") +
       opcion("ox-comp", "comun", "b) Delito del fuero común / sentencia estatal", "La causa penal o la sentencia corresponde a tribunales de una entidad federativa.", E.competencia === "comun") +
       opcion("ox-comp", "extranjero", "c) Sentencia dictada en el extranjero (p. ej., Estados Unidos) ejecutada en México por traslado internacional", "Persona condenada por tribunales extranjeros y trasladada para compurgar la pena en territorio nacional.", E.competencia === "extranjero") +
       "</div>";
@@ -343,8 +343,8 @@
     return '<h4 class="ox-paso-t">Paso 3 · Reincidencia y causales de exclusión (artículo 2)</h4>' +
       '<p>El beneficio no se aplica a quien ha cometido en más de una ocasión el mismo delito por el que solicita la Amnistía. Conforme al artículo 20 del Código Penal Federal, hay reincidencia cuando el condenado por sentencia ejecutoria comete un nuevo delito sin que haya transcurrido, desde el cumplimiento de la condena o desde el indulto, un término igual al de la prescripción de la pena. Los antecedentes penales no bastan por sí solos: desde el derecho penal del acto (1a./J. 21/2014 (10a.), Registro digital 2005918), la persona se valora por los hechos concretos y los requisitos objetivos de la Ley, no por la etiqueta de «reincidente» en abstracto.</p>' +
       '<div class="ox-ops" role="radiogroup" aria-label="Reincidencia">' +
-      opcion("ox-reinc", "no", "No existe reincidencia respecto del delito", "No hay condena previa ejecutoriada por el mismo delito en las condiciones del artículo 20 del Código Penal Federal.", E.reinc === "no") +
-      opcion("ox-reinc", "si", "Existe reincidencia respecto del delito", "Hay condena previa por sentencia ejecutoria por el mismo delito, dentro del término legal.", E.reinc === "si") +
+      opcion("ox-reinc", "no", "No existe reincidencia respecto del delito", "No hay condena previa ejecutoriada por el mismo delito en las condiciones del artículo 20 del Código Penal Federal. Se constata con oficio de respuesta del OADPRS que confirma el dato.", E.reinc === "no") +
+      opcion("ox-reinc", "si", "Existe reincidencia respecto del delito", "Hay condena previa por sentencia ejecutoria por el mismo delito, dentro del término legal. Se constata con oficio de respuesta del OADPRS que confirma el dato.", E.reinc === "si") +
       "</div>" +
       '<p class="ox-sub">Causales de exclusión del artículo 2 <span>(marca las que se actualicen en el caso hipotético; si no se actualiza ninguna, deja las casillas sin marcar)</span></p>' +
       '<div class="ox-checks">' + ex + "</div>" +
@@ -1062,7 +1062,15 @@
   /* Variables de riesgo penal y financiero */
   function riesgoAplica() { return ["I", "II", "III", "IV", "V", "VI"].indexOf(E.supuesto) >= 0; }
   function riesgoIndicios() { return E.riesgo.filter(function (r) { return r !== "ninguno"; }); }
+  function riesgoTodosDescartados() {
+    var sel = infSeleccionados();
+    return riesgoIndicios().length > 0 && sel.length > 0 && sel.every(function (x) { return infResDe(x.id) === "descarta"; });
+  }
+  var TXT_RIESGO_DESCARTADO = "Se constató que no se identificaron nexos con la delincuencia organizada, grupos generadores de violencia ni operaciones con recursos de procedencia ilícita (ORPI).";
   function riesgoResHTML() {
+    if (riesgoTodosDescartados()) {
+      return '<p class="ox-res ox-estudio-linea"><span class="ox-estudio-badge ox-estudio-ok">Nexos descartados</span> ' + esc(TXT_RIESGO_DESCARTADO) + "</p>";
+    }
     if (riesgoIndicios().length) {
       var inf = E.informes.length ? " Informes marcados para corroboración: " + listaDe(INFORMES, E.informes).join("; ") + "." : " Todavía no se ha marcado ningún informe interinstitucional para corroboración.";
       return '<p class="ox-res ox-res-riesgo"><strong>Variables de riesgo detectadas: concatenar antes de resolver el fondo.</strong> Se detectaron en el expediente, en la causa penal o en fuentes de contexto: ' + esc(listaDe(RIESGOS, riesgoIndicios()).map(function (t) { return t.charAt(0).toLowerCase() + t.slice(1); }).join("; ")) + ". Estas variables deben concatenarse con los estudios socioeconómicos, con los informes que se soliciten a la SSPC / SSC y Fiscalía (FGR) o a la SHCP / UIF, y con las causales de exclusión del artículo 2 (en particular, delincuencia organizada) antes de resolver el fondo." + esc(inf) + "</p>" +
@@ -1122,7 +1130,7 @@
     }
     if (E.supuesto === "IV") {
       var dispIV = E.ivAuto === "si" ? "Fracción IV + autoadscripción indígena confirmada" : "Selección de Fracción IV (personas indígenas)";
-      add("ivAcceso", dispIV, "Verificación obligatoria de intérprete/traductor y defensor con conocimiento de lengua y cultura", "Recomendación obligatoria en Fracción IV: verificar expresamente en autos si existió intérprete y persona defensora con conocimiento de lengua y cultura (constancia judicial pjf-3).");
+      add("ivAcceso", dispIV, "Verificación obligatoria de intérprete/traductor y defensor con conocimiento de lengua y cultura", "Recomendación obligatoria en Fracción IV: verificar expresamente en autos si existió intérprete y persona defensora con conocimiento de lengua y cultura.");
     }
     if (E.supuesto === "III" && E.hipIII.indexOf("etnico") >= 0) {
       add("indigena", "Inciso b) Persona perteneciente a pueblo o comunidad indígena o afromexicana", "Factor interseccional: Pertenencia a pueblo o comunidad indígena o afromexicana", "Correlación automática: al marcar el inciso b) de la Fracción III se activa también el factor interseccional de pertenencia indígena o afromexicana y los criterios de autoadscripción (Bloque C.3).");
@@ -1219,6 +1227,7 @@
       '<div class="ox-guia-res" id="ox-riesgo-res" aria-live="polite">' + riesgoResHTML() + "</div></div>";
   }
   function riesgoTexto() {
+    if (riesgoTodosDescartados()) return TXT_RIESGO_DESCARTADO;
     var t;
     if (riesgoIndicios().length) t = "variables detectadas: " + listaDe(RIESGOS, riesgoIndicios()).map(function (x) { return x.charAt(0).toLowerCase() + x.slice(1); }).join("; ");
     else if (E.riesgo.indexOf("ninguno") >= 0) t = "sin variables de riesgo penal o financiero detectadas en el expediente";
@@ -1229,6 +1238,9 @@
   }
   function riesgoFichaHTML() {
     if (!riesgoAplica()) return "";
+    if (riesgoTodosDescartados()) {
+      return '<div class="ox-desag-ficha" id="ox-riesgo-ficha"><p><strong>Variables de riesgo penal y financiero:</strong> ' + esc(TXT_RIESGO_DESCARTADO) + "</p></div>";
+    }
     var rt = riesgoTexto();
     return '<div class="ox-desag-ficha" id="ox-riesgo-ficha"><p><strong>Variables de riesgo penal y financiero:</strong> ' + esc(rt) + (/\.$/.test(rt) ? "" : ".") + "</p>" + riesgoResHTML() + "</div>";
   }
@@ -1607,7 +1619,7 @@
       '<div class="ox-preg"><p class="ox-preg-t">1. Autoadscripción indígena acreditada o manifestada en el expediente o en la solicitud</p><div class="ox-seg" role="radiogroup" aria-label="Autoadscripción indígena">' +
         seg("ox-iv-auto", "si", "Sí", E.ivAuto === "si") + seg("ox-iv-auto", "no", "No", E.ivAuto === "no") + "</div><small>La autoadscripción no requiere documentos oficiales ni registro previo (1a./J. 57/2022 (11a.), Registro digital 2024732).</small></div>" +
       (autoAplicaIV() ? autoHTML() : "") +
-      '<p class="ox-rec-roja"><span class="ox-rec-badge">Recomendación obligatoria · Fracción IV</span> Al analizar el supuesto de persona indígena, es indispensable verificar expresamente en las actuaciones judiciales si existió <strong>intérprete o traductor</strong> y <strong>persona defensora con conocimiento de la lengua y la cultura</strong>, y confirmar esa constancia en la guía de cotejo (<code>pjf-3</code>).</p>' +
+      '<p class="ox-rec-roja"><span class="ox-rec-badge">Recomendación obligatoria · Fracción IV</span> Al analizar el supuesto de persona indígena, es indispensable verificar expresamente en las actuaciones judiciales si existió <strong>intérprete o traductor</strong> y <strong>persona defensora con conocimiento de la lengua y la cultura</strong>.</p>' +
       '<div class="ox-preg"><p class="ox-preg-t">2 y 3. Motivos de falta de acceso pleno a la jurisdicción del Estado</p><div class="ox-checks ox-checks-1">' +
         MOTIVOS_IV.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-iv-mot" value="' + x.id + '"' + (E.ivMotivos.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div></div>" +
       '<div class="ox-preg"><p class="ox-preg-t">¿La omisión afectó sustancialmente el derecho de defensa y el acceso pleno a la jurisdicción del Estado?</p><div class="ox-seg" role="radiogroup" aria-label="Afectación al derecho de defensa">' +
@@ -1967,16 +1979,18 @@
   }
 
 
-  /* Guía de cotejo documental por institución (Bloque 2 de la Ficha integral) */
+  /* Guía de cotejo documental integrada automáticamente durante el recorrido (Bloque 2 de la Ficha integral) */
   function cotejoGrupos() {
     var s = E.supuesto;
-    var pjf = ["Copia certificada de la sentencia ejecutoriada o del auto de vinculación a proceso o de formal prisión.", "Cómputo de la pena.", "Constancia de firmeza y de la situación procesal actual."];
+    var pjf = [
+      "Copia certificada de la causa penal o sentencia correspondiente de tribunales del orden federal.",
+      "Cómputo de la pena.",
+      "Constancia de firmeza y de la situación procesal actual."
+    ];
     if (s === "IV") pjf.push("Actas y constancias del proceso sobre la asistencia de intérprete o traductor y de persona defensora con conocimiento de la lengua y cultura, así como sobre los motivos de falta de acceso pleno a la jurisdicción del Estado.");
     if (s === "III") pjf.push("Se constata tipo y peso de narcótico.");
     if (s === "V") pjf.push("Constancias que precisen si el robo fue simple y sin violencia, y la pena privativa de libertad que amerita.");
     if (s === "VI") pjf.push("Constancias que permitan verificar que no se trató de terrorismo y que no hubo privación de la vida, lesiones graves ni uso de armas de fuego.");
-    var sol = ["Escrito de solicitud de Amnistía.", "Acreditación de la representación o del interés legítimo.", "Constancias complementarias (por ejemplo, actas, constancias comunitarias o comprobantes)."];
-    if (s === "IV") sol.push("Manifestación de autoadscripción indígena, si obra en la solicitud.");
     var ifdp = ["Ficha jurídica.", "Estudios socioeconómicos de trabajo social" + (s === "III" ? " (clave para acreditar los 9 indicadores del artículo 36 de la LGDS y la vulnerabilidad)." : ".")];
     var cereso = ["Ficha jurídica.", "Estudios socioeconómicos de trabajo social" + (s === "III" ? ", útiles para ubicar el ingreso, las seis carencias sociales y el contexto territorial." : ".")];
     var loc = ["Información complementaria, constancias de programas sociales o registros locales, cuando sea necesario."];
@@ -1991,9 +2005,8 @@
       else loc.push(nuevo);
     }
     var grupos = [
-      { id: "sol", t: "Persona solicitante", items: sol },
       { id: "pjf", t: "Poder Judicial Federal (juzgados penales o de ejecución)", items: pjf },
-      { id: "oadprs", t: "OADPRS", items: ["Informe de antecedentes penales (reincidencia).", "Estatus jurídico actualizado."] },
+      { id: "oadprs", t: "OADPRS", items: ["Se constata con oficio de respuesta del OADPRS que confirma el dato sobre reincidencia.", "Estatus jurídico actualizado."] },
       { id: "cereso", t: "CEFERESOs / CERESOs", items: cereso },
       { id: "ifdp", t: "IFDP (Instituto Federal de Defensoría Pública)", items: ifdp },
       { id: "local", t: "Dependencias estatales o locales", items: loc }
@@ -2005,20 +2018,58 @@
     }
     return grupos;
   }
+  function cotejoAutoSet() {
+    var m = {};
+    var s = E.supuesto;
+    var esFed = E.competencia === "federal" || E.adComp === "federal";
+    var tieneSit = !!E.situacion;
+    var tieneReinc = E.reinc === "no" || E.reinc === "si" || E.adReinc === "no" || E.adReinc === "si";
+    if (esFed) m["pjf-0"] = true;
+    if (tieneSit) { m["pjf-1"] = true; m["pjf-2"] = true; m["oadprs-1"] = true; }
+    if (s === "III") {
+      var d = calcularDosis();
+      if (!d.vacio || d.otro) m["pjf-3"] = true;
+    } else if (s === "IV") {
+      if (E.ivMotivos.length > 0 || !!E.ivAfectacion) m["pjf-3"] = true;
+    } else if (s === "V") {
+      if (!!E.vRobo && !!E.vPena) m["pjf-3"] = true;
+    } else if (s === "VI") {
+      if (E.viExcl.length > 0 || !!E.viConducta) m["pjf-3"] = true;
+    }
+    if (tieneReinc) m["oadprs-0"] = true;
+    var estCereso = E.estudios.indexOf("cereso") >= 0;
+    var estIfdp = E.estudios.indexOf("ifdp") >= 0;
+    var nuevoOk = E.metNuevo === "favorable" || E.metNuevo === "desfavorable" || (E.contrasteOn && !!E.nsClasif);
+    if (estCereso) { m["cereso-0"] = true; m["cereso-1"] = true; }
+    if (E.nuevoEstudio && E.nuevoEstudioA.indexOf("cereso") >= 0 && nuevoOk) m["cereso-2"] = true;
+    if (estIfdp) { m["ifdp-0"] = true; m["ifdp-1"] = true; }
+    if (E.nuevoEstudio && E.nuevoEstudioA.indexOf("ifdp") >= 0 && nuevoOk) m["ifdp-2"] = true;
+    var tieneLoc = E.estudios.indexOf("otro") >= 0 || E.territorial.length > 0 || (E.respaldoIng && E.respaldoIng.length > 0 && E.respaldoIng.indexOf("sin") < 0);
+    if (tieneLoc) { m["local-0"] = true; m["local-1"] = true; }
+    if (E.auto && E.auto.length) {
+      if (E.auto.indexOf("causa") >= 0) m["auto-0"] = true;
+      if (E.auto.indexOf("entidad") >= 0) m["auto-1"] = true;
+      if (E.auto.indexOf("comunidad") >= 0 || E.auto.indexOf("inpi") >= 0) m["auto-2"] = true;
+    }
+    if (infResDe("sspc") === "descarta" || infResDe("sspc") === "reporta") m["sspc-0"] = true;
+    if (infResDe("shcp") === "descarta" || infResDe("shcp") === "reporta") m["shcp-0"] = true;
+    return m;
+  }
   function cotejoHTML() {
     var grupos = cotejoGrupos();
+    var autoM = cotejoAutoSet();
     var total = 0, marc = 0;
-    var h = '<p>Para integrar el expediente se puede solicitar información tanto a la persona solicitante como a las autoridades competentes. Si el expediente no está completo, se amplía el plazo, hasta por dos meses. Marca cada constancia conforme la revises; las marcas sólo sirven para esta consulta y no se guardan datos personales.</p><div class="ox-cotejo" id="ox-cotejo">';
+    var h = '<p>Esta guía se integra automáticamente conforme capturas la información durante el recorrido. Si el expediente requiere constancias adicionales, el plazo de integración puede ampliarse hasta por dos meses.</p><div class="ox-cotejo" id="ox-cotejo">';
     grupos.forEach(function (g) {
       h += '<section class="ox-cot-g"><h6>' + esc(g.t) + "</h6><ul>";
       g.items.forEach(function (it, k) {
         var id = g.id + "-" + k; total++;
-        var on = E.cotejo.indexOf(id) >= 0; if (on) marc++;
-        h += '<li><label class="ox-cot"><input type="checkbox" name="ox-cot" value="' + id + '"' + (on ? " checked" : "") + '><span>' + esc(it) + '</span></label> <span class="ox-cot-est">' + (on ? "Revisada" : "Pendiente") + "</span></li>";
+        var on = !!autoM[id] || E.cotejo.indexOf(id) >= 0; if (on) marc++;
+        h += '<li class="' + (on ? "ox-cot-ok" : "ox-cot-pend") + '"><span class="ox-cot-ico" aria-hidden="true">' + (on ? "✓" : "○") + '</span><span class="ox-cot-txt">' + esc(it) + '</span> <span class="ox-cot-est">' + (on ? "Constatada" : "Pendiente") + "</span></li>";
       });
       h += "</ul></section>";
     });
-    h += '</div><p class="ox-cot-prog" id="ox-cot-prog" aria-live="polite">Constancias revisadas: ' + marc + " de " + total + ".</p>";
+    h += '</div><p class="ox-cot-prog" id="ox-cot-prog" aria-live="polite">Constancias integradas automáticamente durante el recorrido: ' + marc + " de " + total + ".</p>";
     return h;
   }
 
@@ -2167,7 +2218,7 @@
     else if (E.supuesto === "AD") F.push(filaChk("Documentos de la lista de cotejo institucional", EST.na, "La Amnistía Directa sigue su propio trámite de integración."));
     else {
       var grupos = cotejoGrupos(), tot = 0, marc = [];
-      grupos.forEach(function (g) { g.items.forEach(function (it, k) { tot++; if (E.cotejo.indexOf(g.id + "-" + k) >= 0) marc.push(g.t + ": " + it); }); });
+      grupos.forEach(function (g) { g.items.forEach(function (it, k) { tot++; if (metCot(g.id + "-" + k)) marc.push(g.t + ": " + it); }); });
       F.push(filaChk("Documentos de la lista de cotejo institucional", marc.length === tot ? EST.ok : EST.pend, marc.length ? "Revisadas " + marc.length + " de " + tot + " constancias: " + marc.join(" ") : "Ninguna constancia marcada como revisada (0 de " + tot + ")."));
     }
     F.push(metricaFilaChk());
@@ -2495,7 +2546,7 @@
     improcedente: "Tendencia favorable a Improcedencia"
   };
 
-  function metCot(id) { return E.cotejo.indexOf(id) >= 0; }
+  function metCot(id) { return !!cotejoAutoSet()[id] || E.cotejo.indexOf(id) >= 0; }
   function metCotIV() { return E.supuesto === "IV" && metCot("pjf-3"); }
   function metMinus(t) { return t ? t.charAt(0).toLowerCase() + t.slice(1) : ""; }
   function metNum(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n) + " %"; }
