@@ -2528,3 +2528,58 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
   .mf-inicio{border-radius:14px}
 }
 
+
+/* Manual: tabla de dosis con competencia federal y criterios de valoración */
+.man-tabla-dosis{min-width:720px}
+.man-tabla-dosis th[scope="row"]{font-weight:600;color:#2a0d3d;text-align:left}
+.man-tabla-dosis td:last-child, .man-tabla-dosis th:last-child{background:rgba(85,0,122,.07)}
+.man-tabla-dosis td:last-child{font-weight:600;color:var(--p1)}
+.man-th-ref{display:block;font-weight:500;font-size:.8em;color:#4a3a55;margin-top:2px}
+.man-tabla-nota{margin:.6em 0 0;font-size:.88rem;color:#3d2d49;text-align:justify;hyphens:auto}
+.man-tabla-hint{display:none;margin:.3em 0 0;font-size:.78rem;color:var(--p2);font-weight:600;text-align:left!important}
+.man-tabla-wrap:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+.man-crit{margin-top:22px;padding-top:16px;border-top:1px dashed rgba(123,44,191,.3)}
+.man-crit-tit{font-family:var(--serif);font-size:1.22rem;color:#2a0d3d;margin:0 0 .4em}
+.man-crit > p{text-align:justify;hyphens:auto}
+.man-crit-card{margin-top:14px;background:rgba(255,255,255,.6);border:1px solid rgba(123,44,191,.18);border-top:3px solid var(--p2);border-radius:12px;padding:14px 16px;min-width:0}
+.man-crit-card h6{display:flex;align-items:flex-start;gap:9px;font-family:var(--serif);font-size:1.1rem;font-weight:600;color:#2a0d3d;margin:0 0 .4em;line-height:1.3}
+.man-crit-card h6 span{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--p1);color:#fff;font-family:var(--sans);font-size:.82rem;font-weight:700}
+.man-crit-card p, .man-crit-card li{font-size:.93rem;text-align:justify;hyphens:auto}
+.man-crit-card p{margin:.45em 0 0}
+.man-crit-card ul, .man-crit-card ol{margin:.35em 0 0;padding-left:1.2em}
+.man-crit-card li{margin:.22em 0}
+.man-nota-hist{padding:9px 12px;border-left:3px solid var(--p3);background:rgba(241,232,248,.65);border-radius:0 8px 8px 0}
+.man-crit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.man-crit-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.man-crit-dim{background:rgba(123,44,191,.06);border:1px solid rgba(123,44,191,.16);border-radius:10px;padding:10px 12px;min-width:0}
+.man-crit-dim .man-etq{margin-top:0!important}
+.man-crit-dest{background:rgba(255,255,255,.7);border-top:3px solid var(--p3)}
+.man-crit-pasos{counter-reset:none}
+@media (max-width:900px){
+  .man-crit-grid{grid-template-columns:minmax(0,1fr)}
+  .man-crit-grid-2{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .man-tabla-hint{display:block}
+  .man-tabla-dosis{table-layout:auto;min-width:660px;font-size:.8rem}
+  .man-tabla-dosis th:first-child, .man-tabla-dosis td:first-child{width:24%}
+  .man-tabla-dosis th, .man-tabla-dosis td{padding:6px 7px;vertical-align:top}
+  .man-crit-card{padding:12px 12px}
+  .man-crit-tit{font-size:1.12rem}
+}
+
+/* Móvil: la tabla de dosis se presenta en fichas por narcótico, sin desplazamiento horizontal */
+@media (max-width: 760px){
+  .man-tabla-wrap:has(.man-tabla-dosis){overflow-x:visible}
+  .man-tabla-dosis{display:block;min-width:0;width:100%;table-layout:auto;font-size:.86rem}
+  .man-tabla-dosis caption{display:block;width:auto;max-width:none;position:static}
+  .man-tabla-dosis thead{display:none}
+  .man-tabla-dosis tbody{display:block;padding:0 8px 8px}
+  .man-tabla-dosis tbody tr{display:block;border:1px solid rgba(123,44,191,.18);border-radius:10px;margin-top:8px;overflow:hidden;background:#fff}
+  .man-tabla-dosis tbody tr:nth-child(even){background:#fff}
+  .man-tabla-dosis tbody th[scope="row"]{display:block;width:auto!important;padding:7px 10px;background:rgba(85,0,122,.08);font-weight:700;color:var(--p1);border-top:0}
+  .man-tabla-dosis tbody td{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:8px;padding:6px 10px;border-top:1px solid rgba(123,44,191,.10);overflow-wrap:break-word}
+  .man-tabla-dosis tbody td::before{content:attr(data-col);font-weight:600;color:#4a3a55;font-size:.78rem;line-height:1.3}
+  .man-tabla-dosis tbody td:last-child{background:rgba(85,0,122,.06)}
+  .man-tabla-hint{display:none!important}
+}
