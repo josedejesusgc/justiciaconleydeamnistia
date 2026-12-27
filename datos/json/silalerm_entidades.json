@@ -31,7 +31,11 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "02",
@@ -65,7 +69,11 @@
     "sintesis_catalogo": "Incorpora los cinco supuestos de la Ley Federal de Amnistía y añade expresamente el homicidio agravado por parentesco (incluida la tentativa) imputado a mujeres en casos vinculados con interrupción del embarazo, así como la defensa ambiental de pueblos indígenas.",
     "url_nota": "https://www.uniradioinforma.com/baja-california/aprueban-diputados-ley-amnistia-baja-california-n627522",
     "titulo_nota": "Aprueban diputados Ley de Amnistía para Baja California",
-    "fuente_nota": "Uniradio Informa"
+    "fuente_nota": "Uniradio Informa",
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "03",
@@ -99,7 +107,11 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "04",
@@ -133,7 +145,11 @@
     "sintesis_catalogo": "Contempla robo simple hasta 5 años (previa reparación del daño), pueblos indígenas y afromexicanos sin intérprete o defensor, y sustituye sedición por rebelión, sabotaje y uso indebido de sistemas de emergencia por motivos políticos.",
     "url_nota": "https://www.proceso.com.mx/nacional/2022/3/29/congreso-de-campeche-aprueba-ley-de-amnistia-promovida-por-morena-282931.html",
     "titulo_nota": "Congreso de Campeche aprueba Ley de Amnistía",
-    "fuente_nota": "Proceso"
+    "fuente_nota": "Proceso",
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "05",
@@ -167,7 +183,11 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "06",
@@ -201,7 +221,11 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "07",
@@ -235,7 +259,11 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "08",
@@ -269,7 +297,11 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "09",
@@ -303,7 +335,11 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "10",
@@ -337,7 +373,11 @@
     "sintesis_catalogo": "Homologada de forma acotada: únicamente procede por robo simple (art. 196 fracc. I CP local), sedición y delitos imputados a personas indígenas sin intérprete ni defensor, excluyendo expresamente aborto y delitos contra la salud.",
     "url_nota": "https://notigram.com/durango/local/aprueba-congreso-ley-de-amnistia-en-durango-20210527-512963",
     "titulo_nota": "Aprueba Congreso Ley de Amnistía en Durango",
-    "fuente_nota": "Notigram"
+    "fuente_nota": "Notigram",
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "11",
@@ -371,7 +411,11 @@
     "sintesis_catalogo": null,
     "url_nota": "https://periodicocorreo.com.mx/vida-publica/2021/mar/25/congreso-del-estado-desecha-iniciativa-de-ley-de-amnistia-16278.html",
     "titulo_nota": "Congreso del Estado desecha iniciativa de Ley de Amnistía",
-    "fuente_nota": "Periódico Correo"
+    "fuente_nota": "Periódico Correo",
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "12",
@@ -405,7 +449,11 @@
     "sintesis_catalogo": "Modelo ampliado inspirado en el Estado de México: abarca aborto, pueblos indígenas/afromexicanos y campesinos, robo simple y con violencia acotado, exceso de legítima defensa, personas mayores de 65 años, resistencia, invasión ambiental, delitos culposos y violaciones a derechos humanos.",
     "url_nota": "https://congresogro.gob.mx/63/inicio/2024/06/12/el-congreso-de-guerrero-aprobo-la-ley-de-amnistia/",
     "titulo_nota": "El Congreso de Guerrero aprobó la Ley de Amnistía",
-    "fuente_nota": "Congreso del Estado de Guerrero"
+    "fuente_nota": "Congreso del Estado de Guerrero",
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "13",
@@ -439,7 +487,11 @@
     "sintesis_catalogo": "Primera ley estatal expedida tras la Ley Federal de Amnistía (julio de 2020). Homologa íntegramente los cinco supuestos federales y cuenta con Reglamento publicado en el Periódico Oficial en marzo de 2021.",
     "url_nota": "https://www.newshidalgo.com.mx/aprueba-congreso-ley-de-amnistia-presentada-por-fayad/",
     "titulo_nota": "Aprueba Congreso de Hidalgo Ley de Amnistía",
-    "fuente_nota": "News Hidalgo"
+    "fuente_nota": "News Hidalgo",
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "14",
@@ -473,7 +525,11 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "15",
@@ -507,7 +563,11 @@
     "sintesis_catalogo": "El marco estatal más amplio del país (última reforma: 28/04/2026). Además de los cinco supuestos federales, abarca 14 fracciones que incluyen delitos culposos, abigeato, medio ambiente, legítima defensa y delitos de alto impacto mediante pronunciamiento de la CODHEM u organismos de derechos humanos.",
     "url_nota": "https://sintesis.yoporlajusticia.gob.mx/2026/08/29/publican-lineamientos-de-la-codhem-para-tramitar-solicitudes-de-amnistia-en-edomex/",
     "titulo_nota": "Publican lineamientos de la CODHEM para tramitar solicitudes de Amnistía en Edomex",
-    "fuente_nota": "Síntesis Informativa · Yo por la Justicia"
+    "fuente_nota": "Síntesis Informativa · Yo por la Justicia",
+    "url_micrositio_implementacion": "https://amnistia.codhem.org.mx/",
+    "titulo_micrositio_implementacion": "Micrositio de Amnistía · CODHEM (pronunciamientos y lineamientos)",
+    "url_informe_implementacion": "https://segundoinformesodi.pjedomex.gob.mx/lineasprioritarias/amnistia",
+    "titulo_informe_implementacion": "Sección de Ley de Amnistía · Poder Judicial del Estado de México"
   },
   {
     "cve_ent": "16",
@@ -541,7 +601,11 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "17",
@@ -575,7 +639,11 @@
     "sintesis_catalogo": "Ley ampliada (última reforma: 24/09/2025) con lineamientos procedimentales publicados. Suma supuestos de género (exceso de legítima defensa y homicidio con antecedentes documentados de violencia familiar), personas mayores de 65 años, resistencia, ambiente y recomendaciones de derechos humanos.",
     "url_nota": "https://www.launion.com.mx/morelos/politica/noticias/231534-en-vigor-la-ley-de-amnistia-estatal.html",
     "titulo_nota": "En vigor, la Ley de Amnistía estatal en Morelos",
-    "fuente_nota": "La Unión de Morelos"
+    "fuente_nota": "La Unión de Morelos",
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "18",
@@ -609,7 +677,11 @@
     "sintesis_catalogo": "Adopta el modelo ampliado: además de los cinco supuestos base, incluye a personas campesinas, robo calificado en cuantía menor sin violencia letal, mujeres en exceso de legítima defensa y personas mayores de 65 años.",
     "url_nota": "https://heraldodemexico.com.mx/nacional/2021/12/9/congreso-de-nayarit-aprueba-ley-de-amnistia-361170.html",
     "titulo_nota": "Congreso de Nayarit aprueba Ley de Amnistía",
-    "fuente_nota": "El Heraldo de México"
+    "fuente_nota": "El Heraldo de México",
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "19",
@@ -643,7 +715,11 @@
     "sintesis_catalogo": "Homologada en versión acotada (Decreto 203): comprende únicamente a personas indígenas sin acceso pleno a la jurisdicción, robo simple sin violencia hasta 4 años y sedición; deja fuera aborto y narcomenudeo.",
     "url_nota": "https://www.milenio.com/politica/congreso-de-nuevo-leon-aprueba-ley-de-amnistia",
     "titulo_nota": "Congreso de Nuevo León aprueba Ley de Amnistía",
-    "fuente_nota": "Milenio"
+    "fuente_nota": "Milenio",
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "20",
@@ -677,7 +753,11 @@
     "sintesis_catalogo": "Publicada tras aceptación de observaciones del Ejecutivo (Decretos 2903 y 4). Incorpora violencia familiar cometida por mujeres víctimas previas de violencia y refuerza la protección a mujeres cuidadoras y defensores comunitarios indígenas y afromexicanos.",
     "url_nota": "https://oaxaca.quadratin.com.mx/aprueba-congreso-de-oaxaca-ley-de-amnistia/",
     "titulo_nota": "Aprueba Congreso de Oaxaca Ley de Amnistía",
-    "fuente_nota": "Quadratín Oaxaca"
+    "fuente_nota": "Quadratín Oaxaca",
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "21",
@@ -711,7 +791,11 @@
     "sintesis_catalogo": "La ley estatal más reciente (octubre de 2024). Sigue el esquema federal de forma acotada con cuatro supuestos —sumando ajustes razonables para personas con discapacidad en narcomenudeo— y fija el tope de robo simple en 3 años.",
     "url_nota": "https://archivo.municipiospuebla.mx/nota/2024-09-02/puebla/congreso-de-puebla-aprueba-la-ley-de-amnist%C3%ADa",
     "titulo_nota": "Congreso de Puebla aprueba la Ley de Amnistía",
-    "fuente_nota": "Municipios Puebla"
+    "fuente_nota": "Municipios Puebla",
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "22",
@@ -745,7 +829,11 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "23",
@@ -779,7 +867,11 @@
     "sintesis_catalogo": "Combina los cinco supuestos federales (ampliando robo simple hasta 6 años) con hipótesis adicionales: homicidio en exceso de legítima defensa cometido por mujeres, personas mayores de 65 años, delitos culposos y recomendaciones de organismos de derechos humanos.",
     "url_nota": "https://www.proceso.com.mx/nacional/estados/2021/12/14/diputados-aprueban-ley-de-amnistia-en-quintana-roo-277184.html",
     "titulo_nota": "Diputados aprueban Ley de Amnistía en Quintana Roo",
-    "fuente_nota": "Proceso"
+    "fuente_nota": "Proceso",
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "24",
@@ -813,7 +905,11 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "25",
@@ -847,7 +943,11 @@
     "sintesis_catalogo": "Homologada al catálogo completo de la Ley Federal de Amnistía (Decreto 584), con un tope de hasta 5 años en robo simple y mención expresa a la defensa de tierra, agua, bosques y selvas en el supuesto indígena.",
     "url_nota": "https://www.congresosinaloa.gob.mx/comunicados/expide-congreso-ley-de-amnistia-del-estado-de-sinaloa/",
     "titulo_nota": "Expide Congreso Ley de Amnistía del Estado de Sinaloa",
-    "fuente_nota": "H. Congreso del Estado de Sinaloa"
+    "fuente_nota": "H. Congreso del Estado de Sinaloa",
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "26",
@@ -881,7 +981,11 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "27",
@@ -915,7 +1019,11 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "28",
@@ -949,7 +1057,11 @@
     "sintesis_catalogo": "Adopta las 12 fracciones del modelo ampliado: además de los supuestos federales, contempla personas campesinas, robo con violencia acotado, exceso de legítima defensa, personas mayores de 65 años, resistencia, delitos ambientales, abigeato, delitos culposos y violaciones a derechos humanos.",
     "url_nota": "https://www.congresotamaulipas.gob.mx/TrabajoLegislativo/Decretos/VerDictamen.asp?IdDecreto=24600",
     "titulo_nota": "Dictamen y Decreto 65-123 por el que se expide la Ley de Amnistía",
-    "fuente_nota": "H. Congreso del Estado de Tamaulipas"
+    "fuente_nota": "H. Congreso del Estado de Tamaulipas",
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "29",
@@ -983,7 +1095,11 @@
     "sintesis_catalogo": "Homologada de manera sumamente acotada (Decreto 306): restringe la Amnistía únicamente a robo simple (hasta 5 años con acuerdo reparatorio) y sedición, omitiendo aborto, delitos contra la salud y pueblos indígenas.",
     "url_nota": "https://intoleranciadiario.com/tlax/articles/2021/02/18/974748-aprueba-el-congreso-de-tlaxcala-la-nueva-ley-de-amnistia.html",
     "titulo_nota": "Aprueba el Congreso de Tlaxcala la nueva Ley de Amnistía",
-    "fuente_nota": "Intolerancia Diario"
+    "fuente_nota": "Intolerancia Diario",
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "30",
@@ -1017,7 +1133,11 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "31",
@@ -1051,7 +1171,11 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   },
   {
     "cve_ent": "32",
@@ -1085,6 +1209,10 @@
     "sintesis_catalogo": null,
     "url_nota": null,
     "titulo_nota": null,
-    "fuente_nota": null
+    "fuente_nota": null,
+    "url_micrositio_implementacion": null,
+    "titulo_micrositio_implementacion": null,
+    "url_informe_implementacion": null,
+    "titulo_informe_implementacion": null
   }
 ]

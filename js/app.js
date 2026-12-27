@@ -978,6 +978,22 @@ function renderDialogoSil(cve) {
       '</a>'
     );
   }
+  if (r.url_micrositio_implementacion) {
+    fuentes.push(
+      '<a class="sil-src-item" href="' + esc(r.url_micrositio_implementacion) + '" target="_blank" rel="noopener">' +
+        '<span class="sil-src-kind">Portal de implementación estatal</span>' +
+        '<span class="sil-src-title">' + esc(r.titulo_micrositio_implementacion || "Consultar micrositio estatal") + ' ↗</span>' +
+      '</a>'
+    );
+  }
+  if (r.url_informe_implementacion) {
+    fuentes.push(
+      '<a class="sil-src-item" href="' + esc(r.url_informe_implementacion) + '" target="_blank" rel="noopener">' +
+        '<span class="sil-src-kind">Seguimiento judicial estatal</span>' +
+        '<span class="sil-src-title">' + esc(r.titulo_informe_implementacion || "Consultar informe judicial") + ' ↗</span>' +
+      '</a>'
+    );
+  }
   if (r.url_nota) {
     fuentes.push(
       '<a class="sil-src-item" href="' + esc(r.url_nota) + '" target="_blank" rel="noopener">' +
@@ -1079,6 +1095,8 @@ function renderAnalisisSil() {
       : '<span class="muted small">Sin reglamento público localizado</span>';
     const fuentesHtml = '<div class="sil-tbl-links">' +
       (r.url_ley_local ? link(r.url_ley_local, "Ley (PDF)") : "—") +
+      (r.url_micrositio_implementacion ? " · " + link(r.url_micrositio_implementacion, "Micrositio CODHEM") : "") +
+      (r.url_informe_implementacion ? " · " + link(r.url_informe_implementacion, "PJEM") : "") +
       (r.url_nota ? " · " + link(r.url_nota, "Nota") : "") +
       '</div>';
     return '<tr>' +
