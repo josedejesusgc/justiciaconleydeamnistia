@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z50";
+const DATA_VER = "20261227z51";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -73,15 +73,53 @@ function animarConteo(raiz, duracion = 950) {
   });
 }
 
+/* Conteo progresivo del Acumulado de Calificaciones judiciales cuando entra en pantalla */
+function prepararConteoCalificaciones() {
+  const bloque = document.querySelector(".kpis-cal-2026");
+  if (!bloque) return;
+  observarConteoCalificaciones();
+  /* Si el bloque aún no está en pantalla, reinicia el conteo para que se anime al bajar hasta él. */
+  const r = bloque.getBoundingClientRect();
+  const visible = r.top < window.innerHeight && r.bottom > 0;
+  if (!visible && "IntersectionObserver" in window) {
+    bloque.querySelectorAll(".kpi .v[data-meta]").forEach((el) => { if (el._rafConteo) cancelAnimationFrame(el._rafConteo); el._rafConteo = 0; el.textContent = "0"; });
+  }
+}
+
+function observarConteoCalificaciones() {
+  const bloque = document.querySelector(".kpis-cal-2026");
+  if (!bloque || bloque._obsConteo || !("IntersectionObserver" in window)) return;
+  bloque._obsConteo = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        bloque._vistoConteo = true;
+        animarConteo(bloque, 950);
+      }
+    });
+  }, { threshold: 0.3 });
+  bloque._obsConteo.observe(bloque);
+}
+
 /* ---------------- Pestañas ---------------- */
-const TABS = ["amnistia", "seguimiento", "calificaciones", "silalerm", "blog", "acerca"];
+const TABS = ["amnistia", "seguimiento", "silalerm", "blog", "acerca"];
+/* Alias de rutas anteriores o alternativas: la antigua pestaña «Calificaciones de Amnistía» quedó fusionada en «Comisión de Amnistía (Federal)». */
+const TAB_ALIAS = { calificaciones: "seguimiento", comision: "seguimiento", "comision-federal": "seguimiento", "calificaciones-de-amnistia": "seguimiento" };
+const ANCLAS_FUSION = { calificaciones: "bloque-calificaciones", "calificaciones-de-amnistia": "bloque-calificaciones" };
 function activarTab(nombre, actualizarHash = true) {
+  nombre = String(nombre || "").trim();
+  const alias = Object.prototype.hasOwnProperty.call(TAB_ALIAS, nombre) ? nombre : null;
+  if (alias) nombre = TAB_ALIAS[alias];
   if (!TABS.includes(nombre)) nombre = "seguimiento";
   $$(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === nombre ? "true" : "false"));
   $$(".panel").forEach((p) => { p.hidden = p.id !== nombre; });
-  const pan = $("#" + nombre); if (pan) { animarConteo(pan, 900); if (window._refrescarRevelado) window._refrescarRevelado(pan); } if (window._actualizarBarraLectura) window._actualizarBarraLectura();
+  const pan = $("#" + nombre); if (pan) { animarConteo(pan, 900); if (nombre === "seguimiento") prepararConteoCalificaciones(); if (window._refrescarRevelado) window._refrescarRevelado(pan); } if (window._actualizarBarraLectura) window._actualizarBarraLectura();
   if (actualizarHash) history.replaceState(null, "", "#" + nombre);
+  else if (alias) history.replaceState(null, "", "#" + nombre);
   window.dispatchEvent(new Event("resize"));
+  if (alias && ANCLAS_FUSION[alias]) {
+    const destino = document.getElementById(ANCLAS_FUSION[alias]);
+    if (destino) requestAnimationFrame(() => destino.scrollIntoView({ block: "start" }));
+  }
 }
 $$(".tab").forEach((t) => t.addEventListener("click", () => { activarTab(t.dataset.tab); window.scrollTo({ top: 0 }); }));
 window.addEventListener("hashchange", () => activarTab(location.hash.replace("#", ""), false));
@@ -178,7 +216,7 @@ function renderSeguimiento() {
     [S.length, "Sesiones (" + S.filter((s) => s.tipo_sesion === "ordinaria").length + " ordinarias y " + S.filter((s) => s.tipo_sesion === "extraordinaria").length + " extraordinarias)"],
   ];
   $("#kpis-federal").innerHTML = kpis.map(([v, l]) => '<div class="' + claseKpi(l).trim() + '"><div class="v" data-meta="' + Number(v) + '">' + fmt(v) + '</div><div class="l">' + l + "</div></div>").join("") +
-    '<p class="muted small" style="grid-column:1/-1;margin:0">Cifras al 31/08/2026. Procedentes e improcedentes: Tabla 1 del Informe Anual 2026.</p>';
+    '<p class="muted small" style="grid-column:1/-1;margin:0">Corte al 31 de agosto de 2026, de conformidad con el Informe Anual 2026.</p>';
   animarConteo($("#kpis-federal"), 1050);
 
   const sesionPorId = new Map(S.map((s) => [s.id_sesion, s]));
@@ -666,12 +704,12 @@ function sincronizarCategoria() {
     b.classList.toggle("active", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
+  /* Los tres sentidos de la Calificación se explican siempre en el bloque «¿Qué es la Calificación de Amnistía?»; el filtro sólo los destaca. */
   document.querySelectorAll(".cal-concepto").forEach((c) => {
-    const mostrar = !F.cat || c.dataset.concepto === F.cat;
-    c.hidden = !mostrar;
+    c.hidden = false;
     c.classList.toggle("destacado", !!F.cat && c.dataset.concepto === F.cat);
   });
-  $("#cal-conceptos").classList.toggle("una", !!F.cat);
+  const conceptos = $("#cal-conceptos"); if (conceptos) conceptos.classList.remove("una");
   const lg = $("#leyenda-cal .legend-title");
   if (lg) lg.textContent = F.cat ? "Personas por entidad · " + CAT[F.cat] + ":" : "Personas por entidad:";
 }
@@ -1794,7 +1832,7 @@ function renderPnt() {
     window.addEventListener("resize", alDesplazar, { passive: true });
     if (subir) {
       subir.addEventListener("click", () => {
-        const panelCal = document.getElementById("calificaciones");
+        const panelCal = document.getElementById("seguimiento");
         const calCats = document.getElementById("cal-categorias");
         const behavior = reducido ? "auto" : "smooth";
         if (panelCal && !panelCal.hidden && calCats) {

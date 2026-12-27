@@ -2229,3 +2229,19 @@ img,svg{max-width:100%}
     font-size:16px;
   }
 }
+
+/* === Fusión: Comisión de Amnistía (Federal) === */
+#bloque-calificaciones{scroll-margin-top:84px}
+.cal-explica-federal{margin:1.2rem 0}
+.cal-explica-federal h3{margin-top:0}
+.cal-explica-federal>p{text-align:justify}
+.cal-sentidos{margin-top:.9rem}
+.cal-sentidos .cal-concepto p+p{margin-top:.55rem}
+.cal-sentidos .cal-concepto p{text-align:justify;line-height:1.6}
+.cal-sentido-alias{font-weight:500;font-size:.86em;color:var(--muted)}
+.ejercicio-desag{margin:1.6rem 0 1.2rem;padding:1.1rem 1.1rem .3rem;border:1px solid rgba(123,44,191,.22);border-radius:16px;background:rgba(255,255,255,.34)}
+.ejercicio-desag>.ejercicio-head{margin-top:0}
+.ejercicio-intro p{text-align:justify;margin:0}
+.ejercicio-desag .cal-categorias{margin:1rem 0}
+#hallazgos-calificaciones.audit-grupo{margin-top:.6rem}
+@media (max-width:760px){.ejercicio-desag{padding:.7rem .55rem .2rem;border-radius:12px}}
