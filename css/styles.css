@@ -1326,3 +1326,37 @@ details.audit-grupo-plegable>summary.audit-grupo-t:hover{background:rgba(124,95,
 @media (max-width:860px){
   .kpis.kpis-cal-2026{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Visual editorial en contorno lineal como filigrana a la derecha en hitos desplegados */
+.hito-con-visual .hito-d{position:relative;overflow:hidden}
+.hito-con-visual .hito-d[open]::after{
+  content:"";
+  position:absolute;
+  top:6px;right:8px;bottom:6px;
+  width:min(46%, 340px);
+  background-image:var(--hito-visual);
+  background-repeat:no-repeat;
+  background-position:right center;
+  background-size:contain;
+  opacity:.17;
+  pointer-events:none;
+  z-index:0;
+  -webkit-mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,.65) 26%, #000 62%);
+  mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,.65) 26%, #000 62%);
+}
+.hito-con-visual .hito-d>*{position:relative;z-index:1}
+.hito-con-visual .hito-d[open]>p,
+.hito-con-visual .hito-d[open]>.hito-links{
+  max-width:68%;
+}
+@media (max-width:720px){
+  .hito-con-visual .hito-d[open]::after{
+    width:58%;
+    opacity:.10;
+    background-position:right bottom;
+  }
+  .hito-con-visual .hito-d[open]>p,
+  .hito-con-visual .hito-d[open]>.hito-links{
+    max-width:100%;
+  }
+}
