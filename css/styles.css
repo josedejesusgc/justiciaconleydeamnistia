@@ -3100,3 +3100,17 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
 #fed-operatividad-explorador .ox-nuevo-est-sub{margin-top:6px;padding:4px 10px 8px;border-left:3px solid rgba(123,44,191,.3)}
 #fed-operatividad-explorador .ox-nuevo-est-sub .ox-desag-t{margin-left:0!important}
 #fed-operatividad-explorador [hidden]{display:none!important}
+/* 3.3 · Contexto material e infraestructura del hecho (Fracción III) */
+#fed-operatividad-explorador .ox-medios{margin-top:12px;padding:12px;border:1px solid rgba(123,44,191,.2);border-radius:10px;background:#fdfbff}
+#fed-operatividad-explorador .ox-medios .ox-sub{margin-top:0!important}
+#fed-operatividad-explorador .ox-medios-intro{margin:0 0 8px!important;font-size:.88rem!important}
+#fed-operatividad-explorador .ox-medios .ox-desag-t{margin-left:0!important;margin-right:0!important}
+#fed-operatividad-explorador .ox-medio-ninguno{grid-column:1 / -1}
+#fed-operatividad-explorador .ox-medios-tit{margin-top:8px}
+#fed-operatividad-explorador .ox-medios-res{margin-top:6px;display:grid;gap:6px}
+#fed-operatividad-explorador .ox-medios-badge-fila{display:flex;flex-wrap:wrap;gap:6px}
+#fed-operatividad-explorador .ox-medios-badge{display:inline-block;padding:4px 11px;border-radius:99px;font-weight:700;font-size:.82rem;background:rgba(31,122,77,.14);color:#1d6b45}
+#fed-operatividad-explorador .ox-medios-ficha{margin-top:8px;padding:8px 12px;border:1px solid rgba(123,44,191,.18);border-radius:10px;background:#fdfbff}
+#fed-operatividad-explorador .ox-medios-ficha .ox-sub{margin-top:0!important}
+#fed-operatividad-explorador .ox-medios-ficha p{margin:.3em 0}
+#fed-operatividad-explorador .ox-medios-ficha .ox-medios-badge-fila{margin:4px 0}

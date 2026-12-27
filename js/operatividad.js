@@ -171,7 +171,8 @@
       mayorAuto: false, mayorManualOff: false, eduAuto: false, eduManualOff: false,
       depsMen: [], depsMay: [],
       adReq: [], adRel: [],
-      nuevoEstudio: false, nuevoEstudioA: []
+      nuevoEstudio: false, nuevoEstudioA: [],
+      medios: [], titularidad: ""
     };
   }
   var E = estadoInicial();
@@ -1231,11 +1232,122 @@
       '<div class="ox-guia-res" id="ox-vi-res" aria-live="polite">' + viResultadoHTML() + "</div></div>";
   }
 
+
+  /* Contexto material e infraestructura del hecho (fracción III, posesión o transporte) */
+  var MEDIOS = [
+    { id: "vehiculo", t: "Vehículo automotor particular" },
+    { id: "trailer", t: "Tráiler o transporte de carga pesada" },
+    { id: "almacen", t: "Almacén, bodega o inmueble específico" },
+    { id: "lancha", t: "Lancha o embarcación (marítima o fluvial)" },
+    { id: "otro", t: "Otro medio de transporte o logística especializada" },
+    { id: "ninguno", t: "Sin medio de transporte ni infraestructura logística (posesión o traslado personal/peatonal)", d: "Excluyente con las opciones anteriores." }
+  ];
+  var TITULARIDAD = [
+    { id: "propia", t: "A nombre de la persona solicitante (propiedad acreditada en el expediente)" },
+    { id: "tercero", t: "Propiedad de un tercero, empresa, arrendado o prestado" },
+    { id: "sindato", t: "Sin titularidad acreditada o sin dato en la causa penal" }
+  ];
+  function mediosInfra() { return E.medios.filter(function (m) { return m !== "ninguno"; }); }
+  function mediosSinInfra() { return E.medios.indexOf("ninguno") >= 0; }
+  function mediosListaTxt() { return listaDe(MEDIOS, mediosInfra()).map(function (t) { return t.charAt(0).toLowerCase() + t.slice(1); }).join("; "); }
+  function titularidadTxt() { return E.titularidad ? txtDe(TITULARIDAD, E.titularidad) : "sin titularidad seleccionada"; }
+  /* Volumen: veces el umbral de competencia federal por cantidad (×1,000 la dosis máxima, art. 474 LGS) */
+  function volumenMedios() {
+    var d = calcularDosis();
+    if (d.otro || d.vacio) return { capturado: false, federal: false, multiple: false, veces: null, mg: null, tabletas: false };
+    var umbral = d.tabletas ? 200000 : (d.n.u === "g" ? d.n.dosis * 1000 : d.n.dosis) * 1000;
+    var veces = umbral > 0 ? d.mg / umbral : 0;
+    return { capturado: true, federal: veces >= 1, multiple: veces >= 3, veces: veces, mg: d.mg, tabletas: !!d.tabletas };
+  }
+  function vecesTxt(v) {
+    if (v == null) return "";
+    if (v >= 10) return Math.round(v).toLocaleString("es-MX");
+    return (Math.round(v * 10) / 10).toLocaleString("es-MX");
+  }
+  function volumenFrase(vol) {
+    if (!vol.capturado || !vol.federal) return "";
+    var t = "la cantidad capturada en el verificador de dosis (" + fmtMg(vol.mg) + (vol.tabletas ? " por unidad" : "") + ") es igual o superior al umbral de competencia federal por cantidad del artículo 474 de la Ley General de Salud";
+    if (vol.multiple) t += " (equivale a " + vecesTxt(vol.veces) + " veces ese umbral)";
+    return t;
+  }
+  function mediosNotas() {
+    var out = [];
+    var infra = mediosInfra();
+    var vol = volumenMedios();
+    var volTxt = volumenFrase(vol);
+    if (mediosSinInfra()) {
+      out.push({ tono: "ok", badge: "Sin infraestructura logística relevante registrada en la causa penal", t: "La causa penal registra posesión o traslado personal o peatonal, sin medio de transporte ni infraestructura logística identificada." + (volTxt ? " No obstante, " + volTxt + "; conviene contrastar ese volumen con los estudios socioeconómicos y con los indicadores de pobreza o extrema vulnerabilidad, sin prejuzgar el resultado del análisis." : "") });
+      return out;
+    }
+    if (!infra.length) {
+      if (volTxt) out.push({ tono: "info", t: "Nota técnica de profundización contextual: " + volTxt.charAt(0).toUpperCase() + volTxt.slice(1) + ". Conviene revisar en la causa penal si se identificó algún medio de transporte o inmueble y cuál es su titularidad, y contrastar el volumen con los estudios socioeconómicos y con los indicadores de pobreza o extrema vulnerabilidad, sin prejuzgar el resultado del análisis." });
+      return out;
+    }
+    var base = "Medios o inmuebles identificados: " + mediosListaTxt() + ".";
+    if (volTxt) base += " Además, " + volTxt + ".";
+    if (E.titularidad === "propia") {
+      out.push({ tono: "info", t: "Nota técnica de profundización contextual: " + base + " Como el bien consta a nombre de la persona solicitante, conviene contrastar la propiedad del bien" + (volTxt ? " y el volumen del narcótico" : "") + " con los estudios socioeconómicos y con los indicadores de pobreza o extrema vulnerabilidad, para verificar la coherencia material del expediente, sin prejuzgar el resultado del análisis." });
+    } else if (E.titularidad === "tercero" || E.titularidad === "sindato") {
+      out.push({ tono: "info", t: "Nota técnica de profundización contextual: " + base + " La titularidad registrada es: " + titularidadTxt().charAt(0).toLowerCase() + titularidadTxt().slice(1) + ". La existencia de infraestructura logística" + (volTxt ? " o de volúmenes elevados" : "") + " amerita revisar en la causa penal cuál fue el grado real de participación o subordinación de la persona solicitante (por ejemplo, si fungía como chofer, velador, custodio o persona en situación de vulnerabilidad o coacción, frente a quien ostentaba el control logístico o financiero), sin presumir ni descartar de antemano el supuesto." });
+    } else {
+      out.push({ tono: "info", t: "Nota técnica de profundización contextual: " + base + " Selecciona la titularidad jurídica del medio o inmueble para orientar la profundización: si consta a nombre de la persona solicitante, se contrasta con los estudios socioeconómicos; si es de un tercero o no hay dato, se revisa el grado real de participación o subordinación en la causa penal." });
+    }
+    return out;
+  }
+  function mediosResHTML() {
+    var notas = mediosNotas();
+    if (!notas.length) return '<p class="ox-res">Marca los medios o inmuebles identificados en la causa penal, o la opción de posesión o traslado personal, para obtener la valoración contextual.</p>';
+    return notas.map(function (n) {
+      if (n.badge) return '<div class="ox-medios-badge-fila"><span class="ox-medios-badge">' + esc(n.badge) + '</span></div><p class="ox-res ox-res-ok">' + esc(n.t) + "</p>";
+      return '<p class="ox-res ox-res-' + n.tono + '">' + esc(n.t) + "</p>";
+    }).join("");
+  }
+  function mediosTitHTML() {
+    var vis = mediosInfra().length > 0;
+    return '<div class="ox-medios-tit" id="ox-medios-tit"' + (vis ? "" : " hidden") + '><p class="ox-desag-t">2. Titularidad jurídica del medio o inmueble</p>' +
+      '<div class="ox-ops ox-medios-tit-ops" role="radiogroup" aria-label="Titularidad jurídica del medio o inmueble">' +
+      TITULARIDAD.map(function (x) { return opcion("ox-titular", x.id, esc(x.t), "", E.titularidad === x.id); }).join("") + "</div></div>";
+  }
+  function mediosHTML() {
+    return '<div class="ox-medios" id="ox-medios">' +
+      '<p class="ox-sub">Contexto material e infraestructura del hecho <span>(posesión o transporte)</span></p>' +
+      '<p class="ox-medios-intro">Estas variables son elementos objetivos de la causa penal que permiten profundizar en la coherencia contextual entre el modo de comisión, la titularidad de los bienes utilizados y las condiciones socioeconómicas o de vulnerabilidad alegadas, sin prejuzgar el resultado del análisis.</p>' +
+      '<p class="ox-desag-t">1. Medios o inmuebles identificados en la causa penal</p>' +
+      '<div class="ox-checks">' + MEDIOS.map(function (x) { return '<label class="ox-check' + (x.id === "ninguno" ? " ox-medio-ninguno" : "") + '"><input type="checkbox" name="ox-medio" value="' + x.id + '"' + (E.medios.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong>" + (x.d ? "<small>" + esc(x.d) + "</small>" : "") + "</span></label>"; }).join("") + "</div>" +
+      mediosTitHTML() +
+      '<p class="ox-desag-t">3. Valoración contextual</p>' +
+      '<div class="ox-medios-res" id="ox-medios-res" aria-live="polite">' + mediosResHTML() + "</div>" +
+      "</div>";
+  }
+  function actualizarMedios() {
+    var tit = document.getElementById("ox-medios-tit");
+    if (tit) {
+      tit.hidden = !mediosInfra().length;
+      tit.querySelectorAll('input[name="ox-titular"]').forEach(function (x) { x.checked = x.value === E.titularidad; x.closest(".ox-op").classList.toggle("ox-op-on", x.checked); });
+    }
+    var r = document.getElementById("ox-medios-res"); if (r) r.innerHTML = mediosResHTML();
+  }
+  function mediosRegistrado() { return E.medios.length > 0; }
+  function mediosTexto() {
+    var t;
+    if (mediosSinInfra()) t = "sin medio de transporte ni infraestructura logística (posesión o traslado personal/peatonal)";
+    else if (mediosInfra().length) t = "medios o inmuebles identificados: " + mediosListaTxt() + "; titularidad jurídica: " + titularidadTxt().charAt(0).toLowerCase() + titularidadTxt().slice(1);
+    else t = "sin registro de medios, inmuebles ni infraestructura en el recorrido";
+    var vol = volumenFrase(volumenMedios());
+    if (vol) t += "; " + vol;
+    return t;
+  }
+  function mediosFichaHTML() {
+    return '<div class="ox-medios-ficha" id="ox-medios-ficha"><p class="ox-sub">Contexto material e infraestructura del hecho (posesión o transporte)</p>' +
+      "<p><strong>Registro en la causa penal:</strong> " + esc(mediosTexto()) + ".</p>" +
+      (mediosRegistrado() || volumenFrase(volumenMedios()) ? mediosResHTML() : "") + "</div>";
+  }
+
   function paso4() {
     var ops = SUPUESTOS.map(function (s) { return opcion("ox-sup", s.id, esc(s.nombre), esc(s.desc), E.supuesto === s.id); }).join("");
     var extra = "";
     if (E.supuesto === "III") {
-      extra = dosisHTML() + hipIIIHTML() + lgdsHTML();
+      extra = dosisHTML() + mediosHTML() + hipIIIHTML() + lgdsHTML();
     } else if (E.supuesto === "IV") {
       extra = ivHTML();
     } else if (E.supuesto === "V") {
@@ -1467,6 +1579,14 @@
       if (E.supuesto === "AD") con += " Vía de Amnistía Directa, con trámite propio.";
       F.push(filaChk("Supuesto y elementos de fondo (artículo 1)", est, con));
     }
+    // contexto material e infraestructura (fracción III)
+    if (!corte && E.supuesto === "III") {
+      var estM = !mediosRegistrado() ? EST.pend : (mediosInfra().length && !E.titularidad) ? EST.pend : EST.ok;
+      var conM = mediosTexto().charAt(0).toUpperCase() + mediosTexto().slice(1) + ".";
+      mediosNotas().forEach(function (n) { conM += " " + (n.badge ? n.badge + ". " : "") + n.t; });
+      conM += " Constatación: constancias de aseguramiento, cadena de custodia y dictámenes de la causa penal" + (mediosInfra().length ? ", y registros de propiedad, posesión, arrendamiento o uso del medio o inmueble." : ".");
+      F.push(filaChk("Contexto material e infraestructura del hecho (Fracción III, posesión o transporte)", estM, conM));
+    }
     // LGDS e interseccional
     if (corte || E.supuesto !== "III") F.push(filaChk("Indicadores del artículo 36 de la LGDS y vulnerabilidad interseccional", EST.na, corte ? "No se analiza el fondo por notoria improcedencia." : "Se valora en la Fracción III · Delitos contra la salud."));
     else {
@@ -1570,6 +1690,7 @@
     else d = '<p class="ox-dictamen ox-dict-si"><strong>Procedente para análisis de fondo.</strong> El caso hipotético acredita la competencia federal, se refiere a hechos anteriores a la entrada en vigor de la Ley, no presenta reincidencia ni causales de exclusión del artículo 2, y se ubica en el supuesto: <strong>' + esc(sup.nombre) + "</strong>.</p><p>" + esc(sup.desc) + "</p>";
     if (!corte && E.supuesto === "III") {
       d += '<div class="ox-dosis-res">' + resultadoDosisHTML() + "</div>";
+      d += mediosFichaHTML();
       if (E.hipIII.length) d += "<p><strong>Hipótesis de la fracción III marcadas:</strong> " + E.hipIII.map(function (i) { var x = HIPIII.filter(function (y) { return y.id === i; })[0]; return esc(x.g + ") " + x.t); }).join("; ") + ".</p>";
       d += pruebaFichaHTML();
       var cl = clasificarLGDS();
@@ -1814,6 +1935,16 @@
     else if (el.name === "ox-estudio") { E.estudios = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-estudio"]:checked'), function (x) { return x.value; }); var er = document.getElementById("ox-estudios-res"); if (er) er.innerHTML = estudiosResHTML(); return; }
     else if (el.id === "ox-nuevo-estudio") { E.nuevoEstudio = el.checked; if (!el.checked) E.nuevoEstudioA = []; var ns = document.getElementById("ox-nuevo-est-sub"); if (ns) { ns.hidden = !el.checked; ns.querySelectorAll("input").forEach(function (x) { x.checked = false; }); } var er2 = document.getElementById("ox-estudios-res"); if (er2) er2.innerHTML = estudiosResHTML(); return; }
     else if (el.name === "ox-nuevo-est-a") { E.nuevoEstudioA = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-nuevo-est-a"]:checked'), function (x) { return x.value; }); var er3 = document.getElementById("ox-estudios-res"); if (er3) er3.innerHTML = estudiosResHTML(); return; }
+    else if (el.name === "ox-medio") {
+      var mm = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-medio"]:checked'), function (x) { return x.value; });
+      if (el.value === "ninguno" && el.checked) mm = ["ninguno"]; else if (el.checked) mm = mm.filter(function (v) { return v !== "ninguno"; });
+      E.medios = mm;
+      if (!mediosInfra().length) E.titularidad = "";
+      panelFlujo.querySelectorAll('input[name="ox-medio"]').forEach(function (x) { x.checked = mm.indexOf(x.value) >= 0; });
+      actualizarMedios();
+      return;
+    }
+    else if (el.name === "ox-titular") { E.titularidad = el.value; actualizarMedios(); return; }
     else if (el.name === "ox-hip") {
       E.hipIII = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-hip"]:checked'), function (x) { return x.value; });
       Object.keys(E.prueba).forEach(function (k) { if (E.hipIII.indexOf(k) < 0) delete E.prueba[k]; });
@@ -1851,7 +1982,7 @@
     else if (el.id === "ox-unidad") { E.unidad = el.value; }
     else if (el.id === "ox-mpf") { E.mpf = el.checked; }
     else if (el.id === "ox-cant") { E.cantidad = el.value; }
-    if (el.closest(".ox-dosis")) { var r = document.getElementById("ox-dosis-res"); if (r) r.innerHTML = resultadoDosisHTML(); }
+    if (el.closest(".ox-dosis")) { var r = document.getElementById("ox-dosis-res"); if (r) r.innerHTML = resultadoDosisHTML(); actualizarMedios(); }
     panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); });
     var c = panelFlujo.querySelector('[data-ox="continuar"]'); if (c) c.disabled = !puedeContinuar();
   });
@@ -1873,7 +2004,7 @@
     refrescarCoherencia(); actualizarLGDS(); actualizarHogar();
   }
   panelFlujo.addEventListener("input", function (ev) {
-    if (ev.target.id === "ox-cant") { E.cantidad = ev.target.value; var r = document.getElementById("ox-dosis-res"); if (r) r.innerHTML = resultadoDosisHTML(); }
+    if (ev.target.id === "ox-cant") { E.cantidad = ev.target.value; var r = document.getElementById("ox-dosis-res"); if (r) r.innerHTML = resultadoDosisHTML(); actualizarMedios(); }
     else if (ev.target.id === "ox-edad" || ev.target.id === "ox-anio") { aplicarEdad(ev.target); }
     else if (ev.target.classList && ev.target.classList.contains("ox-dep-monto-in")) { var dm = depDe(ev.target); if (dm) dm.monto = ev.target.value; refrescarDeps(false); actualizarLGDS(); }
   });
