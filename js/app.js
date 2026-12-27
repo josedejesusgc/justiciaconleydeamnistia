@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z47";
+const DATA_VER = "20261227z48";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -185,6 +185,7 @@ function renderSeguimiento() {
   // Sesiones que se grafican: las 17, incluida la Sesión de Instalación (S01), que no tuvo determinaciones de fondo.
   const sesionesGrafica = S.slice();
   const esInstalacion = (s) => s.id_sesion === "S01";
+  const esSinCifras = (s) => !esInstalacion(s) && (s.total_sesion_informe === null || s.total_sesion_informe === undefined);
   const cifrasSesion = (s) => {
     const tot = s.total_sesion_informe;
     if (tot === null || tot === undefined) return null;
@@ -209,6 +210,7 @@ function renderSeguimiento() {
     const dlg = $("#dialogo-sesion");
     if (!s || !dlg) return;
     const inst = esInstalacion(s);
+    const sinCifras = esSinCifras(s);
     const c = cifrasSesion(s);
     const anexos = (s.anexos_actas_github || "").split("|").filter(Boolean);
     const tipoTxt = inst ? "Instalación y Primera Sesión" : (s.tipo_sesion === "extraordinaria" ? "Sesión extraordinaria" : "Sesión ordinaria");
@@ -223,6 +225,9 @@ function renderSeguimiento() {
         '<div class="ses-ed-cifra proc"><div class="n">' + fmt(c.proc) + '</div><div class="t">Procedentes</div></div>' +
         '<div class="ses-ed-cifra impr"><div class="n">' + fmt(c.impr) + '</div><div class="t">Improcedentes</div></div>' +
         '<div class="ses-ed-cifra tot"><div class="n">' + fmt(c.total) + '</div><div class="t">Determinaciones</div></div></div>';
+    } else if (sinCifras) {
+      cifrasHtml = '<div class="ses-ed-instalacion"><span class="ses-ed-inst-badge">Sin cifras públicas de determinaciones</span>' +
+        '<p class="ses-ed-prose">' + esc(s.observaciones_metodologicas || "Sesión celebrada sin reporte público de casos ni determinaciones.") + '</p></div>';
     } else {
       cifrasHtml = "";
     }
@@ -239,7 +244,7 @@ function renderSeguimiento() {
       ? '<section class="ses-ed-block"><h5>Integrantes presentes</h5><ul class="ses-ed-integrantes">' + INTEGRANTES_INSTALACION.map(([n, cargo]) => "<li><span class=\"ses-ed-int-n\">" + esc(n) + "</span><span class=\"ses-ed-int-c\">" + esc(cargo) + "</span></li>").join("") + '</ul><p class="ses-ed-fuente">Según la minuta de Instalación y Primera Sesión de la Comisión de Amnistía.</p></section>'
       : "";
 
-    const obsHtml = (!inst && s.observaciones_metodologicas)
+    const obsHtml = (!inst && !sinCifras && s.observaciones_metodologicas)
       ? '<section class="ses-ed-block"><h5>Observaciones' + (s.inconsistencia_detectada === "si" ? " e inconsistencias" : "") + '</h5><p class="ses-ed-prose">' + (s.inconsistencia_detectada === "si" ? '<span class="badge warn">Inconsistencia</span> ' : "") + esc(s.observaciones_metodologicas) + "</p></section>"
       : "";
 
@@ -249,7 +254,8 @@ function renderSeguimiento() {
       docs.push(docTarjeta(s.archivo_acta_github, esActa ? "Acta" : "Minuta", inst ? "Minuta de Instalación y Primera Sesión" : (esActa ? "Acta de la sesión" : "Minuta de la sesión"), false));
     }
     anexos.forEach((an) => docs.push(docTarjeta(an, "Anexo", nombreAnexo(an), false)));
-    if (s.url_comunicado_prensa) docs.push(docTarjeta(s.url_comunicado_prensa, "Difusión pública", s.tipo_difusion_publica || "Comunicado oficial", true));
+    if (s.url_comunicado_prensa) docs.push(docTarjeta(s.url_comunicado_prensa, "Difusión pública", s.url_difusion_extra ? "Publicación oficial en X · @rosaicela_" : (s.tipo_difusion_publica || "Comunicado oficial"), true));
+    if (s.url_difusion_extra) docs.push(docTarjeta(s.url_difusion_extra, "Difusión pública", "Publicación oficial en X · @arturomedinap", true));
     const docsHtml = '<section class="ses-ed-block"><h5>' + (inst ? "Minuta y difusión pública" : "Acta, minuta, anexos y difusión pública") + "</h5>" +
       (docs.length ? '<div class="ses-ed-docs">' + docs.join("") + "</div>" : "") +
       (s.archivo_acta_github ? "" : '<p class="ses-ed-vacio">Sin acta ni minuta pública disponible.</p>') +
@@ -259,7 +265,7 @@ function renderSeguimiento() {
     $("#dialogo-sesion-body").innerHTML =
       '<header class="ses-ed-head"><p class="ses-ed-eyebrow">Comisión de Amnistía · ' + esc(s.id_sesion) + " · " + esc(fecha(s.fecha_iso)) + "</p>" +
       '<h3 id="dialogo-sesion-t">' + esc(tituloTxt) + "</h3>" +
-      '<div class="ses-ed-badges"><span class="ses-ed-pill' + (inst ? " inst" : "") + '">' + esc(tipoTxt) + "</span>" + (inst ? '<span class="ses-ed-pill inst">Sin determinaciones de fondo</span>' : "") + "</div></header>" +
+      '<div class="ses-ed-badges"><span class="ses-ed-pill' + (inst || sinCifras ? " inst" : "") + '">' + esc(tipoTxt) + "</span>" + (inst ? '<span class="ses-ed-pill inst">Sin determinaciones de fondo</span>' : (sinCifras ? '<span class="ses-ed-pill inst">Sin cifras públicas</span>' : "")) + "</div></header>" +
       cifrasHtml + metaHtml + integrantesHtml + obsHtml + docsHtml;
     dlg.classList.toggle("es-instalacion", inst);
     if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
@@ -352,79 +358,79 @@ function renderSeguimiento() {
     const wrap = $("#chart-sesiones-wrap");
     let arrastro = false;
     const etiquetaSesion = (s) => esInstalacion(s) ? "S01 · Instalación" : s.id_sesion + " · " + s.nombre_sesion.replace(" Sesión", "").replace(" Ordinaria", " Ord.").replace(" Extraordinaria", " Ext.");
-    const idxInst = sesionesGrafica.findIndex(esInstalacion);
-    // Marca visible y clicable de la Sesión de Instalación sobre el eje (no tuvo determinaciones, por lo que no hay barra)
+    const indicesMarca = sesionesGrafica
+      .map((s, idx) => (esInstalacion(s) ? { idx, texto: "Instalación", color: "#55007a" } : (esSinCifras(s) ? { idx, texto: "Sin cifras", color: "#7b2cbf" } : null)))
+      .filter(Boolean);
+    // Marcas visibles y clicables sobre el eje para sesiones sin barra (Instalación y sesiones sin cifras públicas)
     const marcaInstalacion = {
       id: "marcaInstalacion",
       afterDatasetsDraw(chart) {
-        chart.$marcaInst = null;
-        if (idxInst < 0) return;
+        chart.$marcas = [];
+        if (!indicesMarca.length) return;
         const meta = chart.getDatasetMeta(0);
-        const barra = meta && meta.data[idxInst];
         const { ctx, chartArea } = chart;
-        const cx = barra ? barra.x : chart.scales.x.getPixelForValue(idxInst);
         const base = chart.scales.y.getPixelForValue(0);
         const movil = ((wrap && wrap.clientWidth) || chart.width) < 640;
-        ctx.save();
-        // tallo punteado y rombo sobre la línea base
-        const altoTallo = movil ? 118 : 46;
-        ctx.beginPath();
-        ctx.setLineDash([3, 3]);
-        ctx.strokeStyle = "rgba(85, 0, 122, .55)";
-        ctx.lineWidth = 1.4;
-        ctx.moveTo(cx, base - 5);
-        ctx.lineTo(cx, base - altoTallo + 12);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        const r = 6.5;
-        ctx.beginPath();
-        ctx.moveTo(cx, base - r); ctx.lineTo(cx + r, base); ctx.lineTo(cx, base + r); ctx.lineTo(cx - r, base); ctx.closePath();
-        ctx.fillStyle = "#ffffff";
-        ctx.fill();
-        ctx.lineWidth = 2.2;
-        ctx.strokeStyle = "#55007a";
-        ctx.stroke();
-        // insignia «Instalación»
-        const texto = "Instalación";
-        ctx.font = "700 " + (movil ? 10 : 11) + "px Inter, system-ui, sans-serif";
-        const tw = ctx.measureText(texto).width;
-        const pw = tw + 16, ph = movil ? 18 : 20;
-        let px = cx - pw / 2;
-        px = Math.max(chartArea.left + 2, Math.min(px, chartArea.right - pw - 2));
-        const py = base - altoTallo - ph + 8;
-        const rad = ph / 2;
-        ctx.beginPath();
-        ctx.moveTo(px + rad, py);
-        ctx.arcTo(px + pw, py, px + pw, py + ph, rad);
-        ctx.arcTo(px + pw, py + ph, px, py + ph, rad);
-        ctx.arcTo(px, py + ph, px, py, rad);
-        ctx.arcTo(px, py, px + pw, py, rad);
-        ctx.closePath();
-        ctx.fillStyle = "#55007a";
-        ctx.shadowColor = "rgba(42, 16, 68, .22)";
-        ctx.shadowBlur = 6;
-        ctx.shadowOffsetY = 2;
-        ctx.fill();
-        ctx.shadowColor = "transparent";
-        ctx.fillStyle = "#ffffff";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(texto, px + pw / 2, py + ph / 2 + 0.5);
-        ctx.restore();
-        // zona sensible amplia (insignia + tallo + base) para escritorio y móvil
-        chart.$marcaInst = { x1: Math.min(px, cx - 16), x2: Math.max(px + pw, cx + 16), y1: py - 6, y2: base + 14 };
+        indicesMarca.forEach(({ idx, texto, color }) => {
+          const barra = meta && meta.data[idx];
+          const cx = barra ? barra.x : chart.scales.x.getPixelForValue(idx);
+          ctx.save();
+          const altoTallo = movil ? 118 : 46;
+          ctx.beginPath();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = "rgba(85, 0, 122, .55)";
+          ctx.lineWidth = 1.4;
+          ctx.moveTo(cx, base - 5);
+          ctx.lineTo(cx, base - altoTallo + 12);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          const r = 6.5;
+          ctx.beginPath();
+          ctx.moveTo(cx, base - r); ctx.lineTo(cx + r, base); ctx.lineTo(cx, base + r); ctx.lineTo(cx - r, base); ctx.closePath();
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = color;
+          ctx.stroke();
+          ctx.font = "700 " + (movil ? 10 : 11) + "px Inter, system-ui, sans-serif";
+          const tw = ctx.measureText(texto).width;
+          const pw = tw + 16, ph = movil ? 18 : 20;
+          let px = cx - pw / 2;
+          px = Math.max(chartArea.left + 2, Math.min(px, chartArea.right - pw - 2));
+          const py = base - altoTallo - ph + 8;
+          const rad = ph / 2;
+          ctx.beginPath();
+          ctx.moveTo(px + rad, py);
+          ctx.arcTo(px + pw, py, px + pw, py + ph, rad);
+          ctx.arcTo(px + pw, py + ph, px, py + ph, rad);
+          ctx.arcTo(px, py + ph, px, py, rad);
+          ctx.arcTo(px, py, px + pw, py, rad);
+          ctx.closePath();
+          ctx.fillStyle = color;
+          ctx.shadowColor = "rgba(42, 16, 68, .22)";
+          ctx.shadowBlur = 6;
+          ctx.shadowOffsetY = 2;
+          ctx.fill();
+          ctx.shadowColor = "transparent";
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(texto, px + pw / 2, py + ph / 2 + 0.5);
+          ctx.restore();
+          chart.$marcas.push({ idx, x1: Math.min(px, cx - 16), x2: Math.max(px + pw, cx + 16), y1: py - 6, y2: base + 14 });
+        });
       },
     };
-    const enMarcaInst = (chart, ev) => {
-      const m = chart.$marcaInst;
-      if (!m || !ev) return false;
-      return ev.x >= m.x1 && ev.x <= m.x2 && ev.y >= m.y1 && ev.y <= m.y2;
+    const marcaEnPunto = (chart, ev) => {
+      const ms = chart.$marcas || [];
+      if (!ev) return null;
+      return ms.find((m) => ev.x >= m.x1 && ev.x <= m.x2 && ev.y >= m.y1 && ev.y <= m.y2) || null;
     };
     const chartSes = new Chart($("#chart-sesiones"), {
       type: "bar",
       data: { labels: sesionesGrafica.map(etiquetaSesion),
         datasets: [
-          { label: "Procedentes", data: sesionesGrafica.map((s) => esInstalacion(s) ? 0 : s.personas_procedentes), backgroundColor: "#55007a", borderRadius: 3, maxBarThickness: 42 },
+          { label: "Procedentes", data: sesionesGrafica.map((s) => (esInstalacion(s) || esSinCifras(s)) ? 0 : s.personas_procedentes), backgroundColor: "#55007a", borderRadius: 3, maxBarThickness: 42 },
           { label: "Improcedentes", data: sesionesGrafica.map((s) => { const c = cifrasSesion(s); return c ? c.impr : 0; }), backgroundColor: "#b79ad1", borderRadius: 3, maxBarThickness: 42 },
         ] },
       options: {
@@ -434,18 +440,18 @@ function renderSeguimiento() {
         onHover: (ev, elems, chart) => {
           const canvas = ev.native && ev.native.target;
           if (!canvas || (wrap && wrap.classList.contains("arrastrando"))) return;
-          canvas.style.cursor = (elems.length || enMarcaInst(chart, ev)) ? "pointer" : "grab";
+          canvas.style.cursor = (elems.length || marcaEnPunto(chart, ev)) ? "pointer" : "grab";
         },
         onClick: (ev, elems, chart) => {
           if (arrastro) return;
-          if (idxInst >= 0 && enMarcaInst(chart, ev)) { abrirFichaSesion(sesionesGrafica[idxInst]); return; }
+          const hitMarca = marcaEnPunto(chart, ev); if (hitMarca) { abrirFichaSesion(sesionesGrafica[hitMarca.idx]); return; }
           if (!elems.length) return;
           const s = sesionesGrafica[elems[0].index];
           if (s) abrirFichaSesion(s);
         },
         scales: {
-          x: { stacked: true, ticks: { maxRotation: 35, minRotation: 25, color: (c) => (sesionesGrafica[c.index] && esInstalacion(sesionesGrafica[c.index])) ? "#55007a" : undefined,
-              font: (c) => ({ size: 11, weight: (sesionesGrafica[c.index] && esInstalacion(sesionesGrafica[c.index])) ? "700" : "400" }) }, afterFit(escala) { escala.height += 38; } },
+          x: { stacked: true, ticks: { maxRotation: 35, minRotation: 25, color: (c) => (sesionesGrafica[c.index] && (esInstalacion(sesionesGrafica[c.index]) || esSinCifras(sesionesGrafica[c.index]))) ? "#55007a" : undefined,
+              font: (c) => ({ size: 11, weight: (sesionesGrafica[c.index] && (esInstalacion(sesionesGrafica[c.index]) || esSinCifras(sesionesGrafica[c.index]))) ? "700" : "400" }) }, afterFit(escala) { escala.height += 38; } },
           y: { stacked: true, beginAtZero: true, title: { display: true, text: "Determinaciones" } }
         },
         plugins: {
@@ -464,6 +470,7 @@ function renderSeguimiento() {
               footer: (items) => {
                 const s = sesionesGrafica[items[0].dataIndex];
                 if (esInstalacion(s)) return "Sin determinaciones de fondo (clic para ver la ficha de instalación)";
+                if (esSinCifras(s)) return "Sin cifras públicas de determinaciones · " + fecha(s.fecha_iso) + " (clic para ver la ficha)";
                 const c = cifrasSesion(s);
                 return "Total de determinaciones: " + (c ? c.total : "—") + " · " + fecha(s.fecha_iso) + " (clic para ver la ficha)";
               }

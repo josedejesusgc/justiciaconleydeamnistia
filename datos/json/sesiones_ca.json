@@ -440,5 +440,32 @@
   "anexos_actas_github": null,
   "folio_pnt_fuente": null,
   "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1"
+ },
+ {
+  "id_sesion": "S18",
+  "numero_sesion": 15,
+  "tipo_sesion": "ordinaria",
+  "nombre_sesion": "Décima Quinta Sesión Ordinaria",
+  "fecha_texto": "16/12/2026",
+  "fecha_iso": "2026-12-16",
+  "procedentes_casos": null,
+  "improcedentes_casos": null,
+  "total_determinadas_casos": null,
+  "concluidas_stca": null,
+  "total_sesion_informe": null,
+  "personas_procedentes": null,
+  "personas_totales": null,
+  "desechadas_stca": null,
+  "suma_verificada": "no_aplica",
+  "inconsistencia_detectada": "no",
+  "tipo_inconsistencia": null,
+  "observaciones_metodologicas": "Celebrada el miércoles 16 de diciembre de 2026. No se reportaron públicamente cifras de determinaciones ni casos resueltos. En la difusión oficial se informó que se mantiene coordinación permanente con los gobiernos de los estados para identificar a personas privadas de la libertad adultas mayores, indígenas, con discapacidad, con enfermedades crónico-degenerativas o en condición de pobreza extrema susceptibles de acogerse a la Amnistía, y se reconoció la labor de la Unidad de Apoyo a la Justicia.",
+  "tipo_difusion_publica": "Publicaciones oficiales en X (@rosaicela_ y @arturomedinap)",
+  "url_comunicado_prensa": "https://x.com/rosaicela_/status/2133311727362101314",
+  "url_difusion_extra": "https://x.com/arturomedinap/status/2133353847716511807",
+  "archivo_acta_github": null,
+  "anexos_actas_github": null,
+  "folio_pnt_fuente": null,
+  "fuente_dato": "Publicaciones oficiales en X de Rosa Icela Rodríguez (@rosaicela_) y Arturo Medina (@arturomedinap), 16/12/2026"
  }
 ]
