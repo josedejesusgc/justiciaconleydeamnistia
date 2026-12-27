@@ -3307,3 +3307,9 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
   body.ox-imprimiendo #ox-ficha .ox-despeje-card{break-inside:avoid;border-color:#666;background:#fff!important}
   body.ox-imprimiendo #ox-ficha .ox-rec-roja{border-color:#666;background:#fff!important;color:#111!important}
 }
+
+/* 3.3 · Supuestos deshabilitados sin casos documentados en materia federal */
+#fed-operatividad-explorador .ox-op.ox-op-dis{background:#f1f0f4!important;border-color:#d5d1dc!important;color:#6f6879!important;cursor:not-allowed!important;opacity:.82}
+#fed-operatividad-explorador .ox-op.ox-op-dis:hover{border-color:#d5d1dc!important;box-shadow:none!important;transform:none!important}
+#fed-operatividad-explorador .ox-op.ox-op-dis strong,#fed-operatividad-explorador .ox-op.ox-op-dis small{color:#6f6879!important}
+#fed-operatividad-explorador .ox-op.ox-op-dis input{cursor:not-allowed!important}
