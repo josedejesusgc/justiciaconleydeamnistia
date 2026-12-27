@@ -1492,3 +1492,29 @@ function renderPnt() {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
   else iniciar();
 })();
+
+/* Ilustraciones: animación de 3.5 s «trazo en tinta → acuarela» al abrir cada hito o ejemplo internacional */
+(function () {
+  const SEL = 'details.hito-d, details.ped-sub.intl';
+  const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  document.addEventListener('toggle', function (e) {
+    const el = e.target;
+    if (!(el instanceof HTMLDetailsElement) || !el.matches(SEL)) return;
+    el.classList.remove('ilus-anima');
+    if (!el.open || (reduce && reduce.matches)) return;
+    const imgs = el.querySelectorAll('.hito-figura img, .hito-complemento img');
+    if (!imgs.length) return;
+    imgs.forEach(function (img) { img.loading = 'eager'; });
+    void el.offsetWidth;
+    el.classList.add('ilus-anima');
+  }, true);
+  document.addEventListener('animationend', function (e) {
+    if (e.animationName !== 'ilus-trazo-acuarela') return;
+    const d = e.target.closest('details');
+    if (!d) return;
+    const running = Array.from(d.querySelectorAll('.hito-figura img, .hito-complemento img')).some(function (img) {
+      return img.getAnimations && img.getAnimations().some(function (a) { return a.playState === 'running'; });
+    });
+    if (!running) d.classList.remove('ilus-anima');
+  }, true);
+})();
