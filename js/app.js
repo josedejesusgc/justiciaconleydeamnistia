@@ -1012,7 +1012,6 @@ function renderDialogoSil(cve) {
 
       '<dl class="sil-dossier-meta">' +
         '<div><dt>Informe Anual 2026</dt><dd>' + EST[r.estatus_legislativo] + '</dd></div>' +
-        '<div><dt>Evolución 2022 → 2026</dt><dd><span class="tag ' + esc(r.estatus_2022) + '">' + EST_CORTO[r.estatus_2022] + '</span> → <span class="tag ' + esc(r.estatus_legislativo) + '">' + EST_CORTO[r.estatus_legislativo] + '</span>' + (cambio ? "" : ' <span class="muted">(sin cambio)</span>') + '</dd></div>' +
         (r.fecha_publicacion_ley ? '<div><dt>Publicación de la ley</dt><dd>' + fecha(r.fecha_publicacion_ley) + '</dd></div>' : "") +
         (r.estatus_legislativo === "con_ley" ? '<div><dt>Reglamentación</dt><dd>' + esc(r.tiene_reglamento_lineamientos || "Sin reglamento/lineamientos públicos localizados") + '</dd></div>' : "") +
       '</dl>' +
@@ -1206,7 +1205,7 @@ function initBlog() {
       ["datos/dgsila/informes_colaboracion.csv", "Informes y colaboración", "CSV"]]],
     ["Calificaciones (caso testigo)", [["datos/calificaciones/calificaciones_3a_sesion.csv", "Calificaciones, corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria (152 personas)", "CSV"]]],
     ["Implementación local (SILALERM)", [
-      ["datos/silalerm/silalerm_entidades.csv", "32 entidades: estatus 2022 → 2026", "CSV"],
+      ["datos/silalerm/silalerm_entidades.csv", "32 entidades: estatus de Amnistía Local (Informe Anual 2026)", "CSV"],
       ["datos/silalerm/silalerm_solicitudes_pnt.csv", "Solicitudes PNT SILALERM (plantilla)", "CSV"],
       ["datos/diccionario_variables.csv", "Diccionario de variables", "CSV"]]],
     ["Licencia y cómo citar (dentro del repositorio)", [

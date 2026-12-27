@@ -1945,3 +1945,61 @@ a.sil-src-item:hover{border-color:var(--p2);background:#faf5ff}
 .sil-ed-filters{
   background:linear-gradient(180deg,rgba(252,250,255,.76),rgba(246,241,251,.66));
 }
+/* Estilo editorial para los hallazgos del Análisis comparado de Amnistía Local */
+.sil-hallazgos{
+  margin:14px 0 18px;
+}
+.sil-hallazgos-lead{
+  border-left:3px solid var(--p1);
+  padding:2px 0 2px 14px;
+  margin-bottom:14px;
+}
+.sil-hallazgos-lead p{
+  margin:0;
+  font-family:"Newsreader",var(--serif),Georgia,serif;
+  font-size:1.05rem;
+  line-height:1.58;
+  color:#2a163b;
+  text-align:justify;
+}
+.sil-hallazgos-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.sil-hallazgo{
+  background:linear-gradient(180deg,rgba(255,255,255,.84),rgba(249,245,253,.74));
+  border:1px solid rgba(123,44,191,.16);
+  border-top:2.5px solid var(--p2);
+  border-radius:10px;
+  padding:13px 15px 14px;
+  box-shadow:0 4px 14px rgba(42,16,68,.04);
+}
+.sil-hallazgo-num{
+  display:block;
+  font-family:var(--sans);
+  font-size:.69rem;
+  font-weight:700;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--p1);
+  margin-bottom:5px;
+}
+.sil-hallazgo h4{
+  font-family:"Newsreader",var(--serif),Georgia,serif;
+  font-size:1.02rem;
+  font-weight:700;
+  line-height:1.25;
+  color:#240e36;
+  margin:0 0 7px;
+}
+.sil-hallazgo p{
+  margin:0;
+  font-size:.86rem;
+  line-height:1.58;
+  color:#3b2d4a;
+  text-align:justify;
+}
+@media (max-width:960px){
+  .sil-hallazgos-grid{grid-template-columns:1fr}
+}
