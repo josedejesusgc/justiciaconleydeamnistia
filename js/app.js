@@ -867,74 +867,255 @@ function actualizarGraficasCal() {
 }
 
 /* ======================= 3. SILALERM ======================= */
-const FS = { cve: "", est: "", q: "" };
+const FS = { cve: "", est: "", mod: "", q: "" };
+const MODELO_LABEL = {
+  ampliada: "Ampliada",
+  homologada: "Homologada",
+  homologada_acotada: "Homologada (acotada)",
+};
 function silFiltradas() {
   const q = norm(FS.q);
-  return DB.sil.filter((r) => (!FS.cve || r.cve_ent === FS.cve) && (!FS.est || r.estatus_legislativo === FS.est) &&
-    (!q || norm([r.entidad_federativa, r.denominacion_ley_local, r.seguimiento_iniciativa, r.observaciones].join(" ")).includes(q)));
+  return DB.sil.filter((r) =>
+    (!FS.cve || r.cve_ent === FS.cve) &&
+    (!FS.est || r.estatus_legislativo === FS.est) &&
+    (!FS.mod || r.modelo_catalogo === FS.mod) &&
+    (!q || norm([
+      r.entidad_federativa,
+      r.denominacion_ley_local,
+      r.modelo_etiqueta,
+      r.delitos_adicionales,
+      r.sintesis_catalogo,
+      r.seguimiento_iniciativa,
+      r.observaciones
+    ].join(" ")).includes(q))
+  );
 }
-function renderTablaSil() {
-  const rs = silFiltradas();
-  $("#tabla-sil tbody").innerHTML = rs.map((r) => {
-    const cambio = r.estatus_2022 !== r.estatus_legislativo;
-    const reg = r.url_reglamento ? link(r.url_reglamento, "Reglamento") : (r.tiene_reglamento_lineamientos ? esc(r.tiene_reglamento_lineamientos) : "—");
-    return '<tr class="' + (cambio ? "flag" : "") + '"><td>' + r.cve_ent + "</td><td><strong>" + esc(titulo(r.entidad_federativa)) + "</strong></td>" +
-      '<td style="white-space:nowrap"><span class="tag ' + r.estatus_2022 + '">' + EST_CORTO[r.estatus_2022] + '</span> → <span class="tag ' + r.estatus_legislativo + '">' + EST_CORTO[r.estatus_legislativo] + "</span></td>" +
-      "<td>" + EST[r.estatus_legislativo] + "</td><td>" + (r.url_ley_local ? link(r.url_ley_local, "Ley local") : "—") + (r.denominacion_ley_local ? '<div class="small muted">' + esc(r.denominacion_ley_local) + (r.fecha_publicacion_ley ? " · " + fecha(r.fecha_publicacion_ley) : "") + "</div>" : "") + "</td>" +
-      "<td>" + reg + "</td><td>" + (r.url_iniciativa_local ? link(r.url_iniciativa_local, "Iniciativa") : "—") + '</td><td class="obs small">' + (esc(r.seguimiento_iniciativa) || "—") + '</td><td class="obs small">' + esc(r.observaciones) + "</td></tr>";
-  }).join("") || '<tr><td colspan="9" class="muted">No hay entidades con estos filtros.</td></tr>';
-  $("#sil-conteo").textContent = rs.length + " de 32 entidades";
+function silEscudoSrc(r) {
+  return r.escudo_local || ("assets/escudos/" + r.cve_ent + ".svg");
+}
+function syncMapaSil() {
+  const filtradas = silFiltradas();
+  const ids = new Set(filtradas.map((r) => r.cve_ent));
+  const hayFiltro = Boolean(FS.est || FS.mod || FS.q.trim()) && !FS.cve;
   colorearMapa($("#mapa-sil"), (cve) => {
     const r = DB.sil.find((x) => x.cve_ent === cve);
     return (r && COL_SIL[r.estatus_legislativo]) || "#eee";
   }, FS.cve);
   $$("#mapa-sil path[data-cve]").forEach((path) => {
-    const r = DB.sil.find((x) => x.cve_ent === path.dataset.cve);
-    const filtraEst = Boolean(FS.est) && !FS.cve;
-    const coincide = filtraEst && r && r.estatus_legislativo === FS.est;
+    const coincide = hayFiltro && ids.has(path.dataset.cve);
     path.classList.toggle("sil-hl", Boolean(coincide));
-    path.classList.toggle("sil-dim", Boolean(filtraEst && !coincide));
+    path.classList.toggle("sil-dim", Boolean(hayFiltro && !coincide));
   });
+  const total = FS.cve ? 1 : filtradas.length;
+  $("#sil-conteo").textContent = total === 1 ? "1 entidad" : total + " de 32 entidades";
 }
 function renderDialogoSil(cve) {
   const d = $("#dialogo-sil");
-  if (!cve && FS.est) {
-    const lista = DB.sil.filter((r) => r.estatus_legislativo === FS.est)
-      .sort((a, b) => a.entidad_federativa.localeCompare(b.entidad_federativa, "es"));
-    d.innerHTML = '<p class="eyebrow" style="margin-bottom:4px"><span class="tag ' + FS.est + '">' + EST[FS.est] + '</span></p>' +
-      '<h4>' + lista.length + (lista.length === 1 ? ' entidad federativa' : ' entidades federativas') + '</h4>' +
-      '<p class="small muted">Pulsa cualquier entidad para consultar su ficha y enlaces:</p>' +
-      '<ul class="sil-panel-lista">' + lista.map((r) =>
-        '<li><button type="button" class="sil-panel-ent" data-cve="' + esc(r.cve_ent) + '">' + esc(titulo(r.entidad_federativa)) + '</button></li>'
-      ).join("") + '</ul>' +
-      '<button class="btn" type="button" data-quitar-est>Ver todas las entidades</button>';
-    $$(".sil-panel-ent", d).forEach((b) => b.addEventListener("click", () => seleccionarEstadoSil(b.dataset.cve)));
-    $("[data-quitar-est]", d).addEventListener("click", () => {
-      FS.est = "";
-      $("#sil-estatus").value = "";
-      $$("#kpis-sil .kpi-filtro").forEach((btn) => { btn.classList.remove("activo"); btn.setAttribute("aria-pressed", "false"); });
-      renderDialogoSil("");
-      renderTablaSil();
-    });
+  if (!cve) {
+    const lista = silFiltradas().slice().sort((a, b) => a.entidad_federativa.localeCompare(b.entidad_federativa, "es"));
+    const hayFiltro = Boolean(FS.est || FS.mod || FS.q.trim());
+    if (!lista.length) {
+      d.innerHTML = '<div class="sil-ed-empty"><p class="muted">No se encontraron entidades federativas con los filtros actuales.</p>' +
+        '<button class="btn" type="button" data-limpiar-sil>Restablecer filtros</button></div>';
+      $("[data-limpiar-sil]", d).addEventListener("click", limpiarFiltrosSil);
+      return;
+    }
+    d.innerHTML =
+      '<div class="sil-ed-list-head">' +
+        '<p class="small muted">' + (hayFiltro ? "Entidades coincidentes · pulsa una para abrir su ficha editorial:" : "Pulsa una entidad en el mapa o en el índice para consultar su ficha editorial:") + '</p>' +
+        (hayFiltro ? '<button class="sil-ed-reset-link" type="button" data-limpiar-sil>Limpiar</button>' : "") +
+      '</div>' +
+      '<ul class="sil-ed-list">' + lista.map((r) => {
+        const nom = titulo(r.entidad_federativa);
+        const modPill = r.modelo_etiqueta ? '<span class="sil-mod-pill ' + esc(r.modelo_catalogo) + '">' + esc(r.modelo_etiqueta) + '</span>' : "";
+        return '<li><button type="button" class="sil-ed-row" data-cve="' + esc(r.cve_ent) + '">' +
+          '<img class="sil-escudo-mini" src="' + esc(silEscudoSrc(r)) + '" alt="" width="22" height="24" loading="lazy">' +
+          '<span class="sil-ed-row-name">' + esc(nom) + '</span>' +
+          '<span class="sil-ed-row-meta">' + modPill + '<span class="tag ' + esc(r.estatus_legislativo) + '">' + EST_CORTO[r.estatus_legislativo] + '</span></span>' +
+          '</button></li>';
+      }).join("") + '</ul>';
+    $$(".sil-ed-row", d).forEach((b) => b.addEventListener("click", () => seleccionarEstadoSil(b.dataset.cve)));
+    const btnClr = $("[data-limpiar-sil]", d);
+    if (btnClr) btnClr.addEventListener("click", limpiarFiltrosSil);
     return;
   }
-  if (!cve) { d.innerHTML = '<p class="muted">Selecciona un estado en el mapa o uno de los cuadros superiores para ver las entidades y filtrar la tabla.</p>'; return; }
+
   const r = DB.sil.find((x) => x.cve_ent === cve);
-  const enlaces = [r.url_ley_local && link(r.url_ley_local, "Ley local"), r.url_reglamento && link(r.url_reglamento, "Reglamento"), r.url_iniciativa_local && link(r.url_iniciativa_local, "Iniciativa")].filter(Boolean).join(" · ");
-  d.innerHTML = '<p class="eyebrow" style="margin-bottom:2px">Entidad ' + cve + "</p><h4>" + esc(titulo(r.entidad_federativa)) + "</h4>" +
-    '<p><span class="tag ' + r.estatus_legislativo + '">' + EST[r.estatus_legislativo] + '</span> <span class="muted small">(2026)</span></p>' +
-    '<p class="small">Estatus en 2022: <span class="tag ' + r.estatus_2022 + '">' + EST_CORTO[r.estatus_2022] + "</span>" + (r.estatus_2022 !== r.estatus_legislativo ? " · cambió entre 2022 y 2026" : " · sin cambio") + "</p>" +
-    (r.denominacion_ley_local ? '<p class="small">' + esc(r.denominacion_ley_local) + (r.fecha_publicacion_ley ? " (" + fecha(r.fecha_publicacion_ley) + ")" : "") + "</p>" : "") +
-    (enlaces ? '<div class="small">' + enlaces + "</div>" : "") +
-    (r.observaciones ? '<p class="small muted">' + esc(r.observaciones) + "</p>" : "") +
-    '<button class="btn" type="button" data-quitar>Quitar filtro de estado</button>';
-  $("[data-quitar]", d).addEventListener("click", () => seleccionarEstadoSil(""));
+  if (!r) return;
+  const nom = titulo(r.entidad_federativa);
+  const cambio = r.estatus_2022 !== r.estatus_legislativo;
+
+  const fuentes = [];
+  if (r.url_ley_local) {
+    fuentes.push(
+      '<a class="sil-src-item" href="' + esc(r.url_ley_local) + '" target="_blank" rel="noopener">' +
+        '<span class="sil-src-kind">Ley de Amnistía local</span>' +
+        '<span class="sil-src-title">' + esc(r.denominacion_ley_local || "Texto oficial (PDF)") + ' ↗</span>' +
+      '</a>'
+    );
+  }
+  if (r.url_reglamento) {
+    fuentes.push(
+      '<a class="sil-src-item" href="' + esc(r.url_reglamento) + '" target="_blank" rel="noopener">' +
+        '<span class="sil-src-kind">Reglamento / Lineamientos</span>' +
+        '<span class="sil-src-title">' + esc(r.denominacion_reglamento || "Documento oficial (PDF)") + ' ↗</span>' +
+      '</a>'
+    );
+  } else if (r.estatus_legislativo === "con_ley") {
+    fuentes.push(
+      '<div class="sil-src-item sil-src-muted">' +
+        '<span class="sil-src-kind">Reglamento / Lineamientos</span>' +
+        '<span class="sil-src-title">Sin reglamento o lineamientos públicos localizados</span>' +
+      '</div>'
+    );
+  }
+  if (r.url_reglamento_extra) {
+    fuentes.push(
+      '<a class="sil-src-item" href="' + esc(r.url_reglamento_extra) + '" target="_blank" rel="noopener">' +
+        '<span class="sil-src-kind">Lineamientos complementarios</span>' +
+        '<span class="sil-src-title">' + esc(r.denominacion_reglamento_extra || "Lineamientos (PDF)") + ' ↗</span>' +
+      '</a>'
+    );
+  }
+  if (r.url_nota) {
+    fuentes.push(
+      '<a class="sil-src-item" href="' + esc(r.url_nota) + '" target="_blank" rel="noopener">' +
+        '<span class="sil-src-kind">' + esc(r.fuente_nota ? "Nota · " + r.fuente_nota : "Nota del Congreso / prensa") + '</span>' +
+        '<span class="sil-src-title">' + esc(r.titulo_nota || "Consultar nota informativa") + ' ↗</span>' +
+      '</a>'
+    );
+  }
+  if (r.url_iniciativa_local) {
+    fuentes.push(
+      '<a class="sil-src-item" href="' + esc(r.url_iniciativa_local) + '" target="_blank" rel="noopener">' +
+        '<span class="sil-src-kind">' + (r.estatus_legislativo === "iniciativa_desechada" ? "Dictamen legislativo" : "Iniciativa local") + '</span>' +
+        '<span class="sil-src-title">Consultar documento legislativo ↗</span>' +
+      '</a>'
+    );
+  }
+
+  d.innerHTML =
+    '<div class="sil-dossier">' +
+      '<div class="sil-dossier-nav">' +
+        '<button type="button" class="sil-back-btn" data-volver>← Volver al listado</button>' +
+      '</div>' +
+      '<header class="sil-dossier-head">' +
+        '<div class="sil-escudo-box"><img class="sil-escudo" src="' + esc(silEscudoSrc(r)) + '" alt="Escudo oficial de ' + esc(nom) + '" width="54" height="60"></div>' +
+        '<div class="sil-dossier-title-wrap">' +
+          '<h4>' + esc(nom) + '</h4>' +
+          '<div class="sil-dossier-badges">' +
+            '<span class="tag ' + esc(r.estatus_legislativo) + '">' + EST[r.estatus_legislativo] + '</span>' +
+            (r.modelo_etiqueta ? '<span class="sil-mod-pill ' + esc(r.modelo_catalogo) + '">' + esc(r.modelo_etiqueta) + '</span>' : "") +
+          '</div>' +
+        '</div>' +
+      '</header>' +
+
+      '<dl class="sil-dossier-meta">' +
+        '<div><dt>Informe Anual 2026</dt><dd>' + EST[r.estatus_legislativo] + '</dd></div>' +
+        '<div><dt>Evolución 2022 → 2026</dt><dd><span class="tag ' + esc(r.estatus_2022) + '">' + EST_CORTO[r.estatus_2022] + '</span> → <span class="tag ' + esc(r.estatus_legislativo) + '">' + EST_CORTO[r.estatus_legislativo] + '</span>' + (cambio ? "" : ' <span class="muted">(sin cambio)</span>') + '</dd></div>' +
+        (r.fecha_publicacion_ley ? '<div><dt>Publicación de la ley</dt><dd>' + fecha(r.fecha_publicacion_ley) + '</dd></div>' : "") +
+        (r.estatus_legislativo === "con_ley" ? '<div><dt>Reglamentación</dt><dd>' + esc(r.tiene_reglamento_lineamientos || "Sin reglamento/lineamientos públicos localizados") + '</dd></div>' : "") +
+      '</dl>' +
+
+      (r.sintesis_catalogo ? (
+        '<div class="sil-dossier-block">' +
+          '<h5>Análisis frente a la Ley Federal</h5>' +
+          '<p class="sil-prose">' + esc(r.sintesis_catalogo) + '</p>' +
+          (r.delitos_adicionales ? '<p class="sil-prose sil-extra-note"><strong>Rasgos y supuestos:</strong> ' + esc(r.delitos_adicionales) + '</p>' : "") +
+        '</div>'
+      ) : (
+        '<div class="sil-dossier-block">' +
+          '<h5>Situación legislativa</h5>' +
+          '<p class="sil-prose">' + esc(r.seguimiento_iniciativa || r.observaciones || "Sin ley de Amnistía local publicada al corte del Informe Anual 2026 (31 de agosto de 2026).") + '</p>' +
+        '</div>'
+      )) +
+
+      (fuentes.length ? (
+        '<div class="sil-dossier-block">' +
+          '<h5>Fuentes de acceso y consulta</h5>' +
+          '<div class="sil-src-list">' + fuentes.join("") + '</div>' +
+        '</div>'
+      ) : "") +
+    '</div>';
+
+  $("[data-volver]", d).addEventListener("click", () => seleccionarEstadoSil(""));
 }
-function seleccionarEstadoSil(cve) { FS.cve = cve; renderDialogoSil(cve); renderTablaSil(); }
+function renderAnalisisSil() {
+  const leyes = DB.sil
+    .filter((r) => r.estatus_legislativo === "con_ley")
+    .sort((a, b) => (a.fecha_publicacion_ley || "9999").localeCompare(b.fecha_publicacion_ley || "9999"));
+
+  const nAmpliadas = leyes.filter((r) => r.modelo_catalogo === "ampliada").length;
+  const nHomo = leyes.filter((r) => r.modelo_catalogo === "homologada").length;
+  const nHomoAc = leyes.filter((r) => r.modelo_catalogo === "homologada_acotada").length;
+  const nReg = leyes.filter((r) => Boolean(r.url_reglamento)).length;
+
+  $("#sil-analisis-kpis").innerHTML = [
+    [leyes.length, "Leyes locales expedidas desde 2020"],
+    [nAmpliadas, "Modelo ampliado (supuestos adicionales)"],
+    [nHomo + nHomoAc, "Modelo homologado (" + nHomo + " completas · " + nHomoAc + " acotadas)"],
+    [nReg + " / " + leyes.length, "Con reglamento o lineamientos públicos"],
+  ].map(([v, l]) =>
+    '<div class="sil-akpi"><div class="sil-akpi-v">' + esc(String(v)) + '</div><div class="sil-akpi-l">' + esc(l) + '</div></div>'
+  ).join("");
+
+  $("#tabla-sil-analisis tbody").innerHTML = leyes.map((r) => {
+    const nom = titulo(r.entidad_federativa);
+    const regHtml = r.url_reglamento
+      ? '<div class="sil-tbl-links">' +
+          link(r.url_reglamento, r.cve_ent === "15" ? "Lineamientos PJEM (2021)" : (r.cve_ent === "13" ? "Reglamento (2021)" : "Lineamientos (2024)")) +
+          (r.url_reglamento_extra ? " · " + link(r.url_reglamento_extra, "Lineamientos CODHEM (2026)") : "") +
+        '</div>'
+      : '<span class="muted small">Sin reglamento público localizado</span>';
+    const fuentesHtml = '<div class="sil-tbl-links">' +
+      (r.url_ley_local ? link(r.url_ley_local, "Ley (PDF)") : "—") +
+      (r.url_nota ? " · " + link(r.url_nota, "Nota") : "") +
+      '</div>';
+    return '<tr>' +
+      '<td><button type="button" class="sil-tbl-ent" data-cve="' + esc(r.cve_ent) + '">' +
+        '<img class="sil-escudo-mini" src="' + esc(silEscudoSrc(r)) + '" alt="" width="20" height="22" loading="lazy">' +
+        '<span>' + esc(nom) + '</span>' +
+      '</button></td>' +
+      '<td style="white-space:nowrap">' + (r.fecha_publicacion_ley ? fecha(r.fecha_publicacion_ley) : "—") + '</td>' +
+      '<td><span class="sil-mod-pill ' + esc(r.modelo_catalogo || "") + '">' + esc(r.modelo_etiqueta || "—") + '</span></td>' +
+      '<td class="obs small sil-tbl-desc">' + esc(r.delitos_adicionales || "—") + '</td>' +
+      '<td>' + regHtml + '</td>' +
+      '<td style="white-space:nowrap">' + fuentesHtml + '</td>' +
+    '</tr>';
+  }).join("");
+
+  $$("#tabla-sil-analisis .sil-tbl-ent").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      seleccionarEstadoSil(btn.dataset.cve);
+      const mapEl = $("#mapa-sil");
+      if (mapEl) mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+}
+function syncKpisSil() {
+  $$("#kpis-sil .kpi-filtro").forEach((btn) => {
+    const activo = FS.est === btn.dataset.silEst;
+    btn.classList.toggle("activo", activo);
+    btn.setAttribute("aria-pressed", activo ? "true" : "false");
+  });
+}
+function limpiarFiltrosSil() {
+  Object.assign(FS, { cve: "", est: "", mod: "", q: "" });
+  $("#sil-buscar").value = "";
+  $("#sil-estatus").value = "";
+  $("#sil-modelo").value = "";
+  syncKpisSil();
+  renderDialogoSil("");
+  syncMapaSil();
+}
+function seleccionarEstadoSil(cve) {
+  FS.cve = cve;
+  renderDialogoSil(cve);
+  syncMapaSil();
+}
 function initSilalerm() {
   const S = DB.sil;
   const c = (v, col = "estatus_legislativo") => S.filter((r) => r[col] === v).length;
-  const avance = c("con_ley") - c("con_ley", "estatus_2022");
   const silKpis = [
     ["con_ley", c("con_ley"), "Entidades con ley publicada (2026)"],
     ["con_iniciativa", c("con_iniciativa"), "Iniciativas en proceso de dictamen"],
@@ -947,36 +1128,61 @@ function initSilalerm() {
   ).join("");
   animarConteo($("#kpis-sil"), 900);
 
-  const syncKpisSil = () => {
-    $$("#kpis-sil .kpi-filtro").forEach((btn) => {
-      const activo = FS.est === btn.dataset.silEst;
-      btn.classList.toggle("activo", activo);
-      btn.setAttribute("aria-pressed", activo ? "true" : "false");
-    });
-  };
-
   $$("#kpis-sil .kpi-filtro").forEach((btn) => {
     btn.addEventListener("click", () => {
       const est = btn.dataset.silEst;
       FS.est = (FS.est === est && !FS.cve) ? "" : est;
       FS.cve = "";
+      if (FS.est && FS.est !== "con_ley") { FS.mod = ""; $("#sil-modelo").value = ""; }
       $("#sil-estatus").value = FS.est;
       syncKpisSil();
       renderDialogoSil("");
-      renderTablaSil();
+      syncMapaSil();
     });
   });
 
   dibujarMapa($("#mapa-sil"), DB.geo, {
     onClick: (cve) => seleccionarEstadoSil(FS.cve === cve ? "" : cve),
-    tooltip: (cve) => { const r = S.find((x) => x.cve_ent === cve); return "<strong>" + esc(titulo(r.entidad_federativa)) + "</strong><br>" + EST[r.estatus_legislativo]; },
+    tooltip: (cve) => {
+      const r = S.find((x) => x.cve_ent === cve);
+      return "<strong>" + esc(titulo(r.entidad_federativa)) + "</strong><br>" + EST[r.estatus_legislativo] + (r.modelo_etiqueta ? " · " + esc(r.modelo_etiqueta) : "");
+    },
   });
   $("#leyenda-sil").innerHTML = Object.keys(EST).map((k) => '<span><i class="sw" style="background:' + COL_SIL[k] + '"></i>' + EST[k] + "</span>").join("");
-  $("#sil-buscar").addEventListener("input", (e) => { FS.q = e.target.value; renderTablaSil(); });
-  $("#sil-estatus").addEventListener("change", (e) => { FS.est = e.target.value; FS.cve = ""; syncKpisSil(); renderDialogoSil(""); renderTablaSil(); });
-  $("#sil-todos").addEventListener("click", () => { Object.assign(FS, { cve: "", est: "", q: "" }); $("#sil-buscar").value = ""; $("#sil-estatus").value = ""; syncKpisSil(); renderDialogoSil(""); renderTablaSil(); });
-  $("#sil-descargar").addEventListener("click", () => descargarCSV("silalerm_vista_filtrada.csv", Object.keys(DB.sil[0]), silFiltradas()));
-  renderDialogoSil(""); renderTablaSil();
+
+  $("#sil-buscar").addEventListener("input", (e) => {
+    FS.q = e.target.value;
+    FS.cve = "";
+    renderDialogoSil("");
+    syncMapaSil();
+  });
+  $("#sil-estatus").addEventListener("change", (e) => {
+    FS.est = e.target.value;
+    FS.cve = "";
+    if (FS.est && FS.est !== "con_ley") { FS.mod = ""; $("#sil-modelo").value = ""; }
+    syncKpisSil();
+    renderDialogoSil("");
+    syncMapaSil();
+  });
+  $("#sil-modelo").addEventListener("change", (e) => {
+    FS.mod = e.target.value;
+    FS.cve = "";
+    if (FS.mod) { FS.est = "con_ley"; $("#sil-estatus").value = "con_ley"; }
+    syncKpisSil();
+    renderDialogoSil("");
+    syncMapaSil();
+  });
+  $("#sil-descargar").addEventListener("click", () => {
+    const leyes = DB.sil
+      .filter((r) => r.estatus_legislativo === "con_ley")
+      .sort((a, b) => (a.fecha_publicacion_ley || "9999").localeCompare(b.fecha_publicacion_ley || "9999"));
+    const cols = ["entidad_federativa", "fecha_publicacion_ley", "denominacion_ley_local", "modelo_etiqueta", "delitos_adicionales", "tiene_reglamento_lineamientos", "url_ley_local", "url_reglamento", "url_nota"];
+    descargarCSV("analisis_leyes_amnistia_local.csv", cols, leyes);
+  });
+
+  renderDialogoSil("");
+  syncMapaSil();
+  renderAnalisisSil();
 }
 
 /* ======================= 4. BLOG Y DESCARGAS ======================= */

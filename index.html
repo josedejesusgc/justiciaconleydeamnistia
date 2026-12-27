@@ -6,16 +6,16 @@
 <title>Justicia con Ley de Amnistía · Estados Unidos Mexicanos</title>
 <meta name="description" content="Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en los Estados Unidos Mexicanos: sesiones de la Comisión de Amnistía, Calificaciones judiciales y leyes locales.">
 <meta name="author" content="José de Jesús González Cruz">
-<link rel="icon" href="assets/favicon.svg?v=20261227z37" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png?v=20261227z37" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261227z37">
-<link rel="preload" href="assets/logo-dark.svg?v=20261227z37" as="image" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=20261227z38" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png?v=20261227z38" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261227z38">
+<link rel="preload" href="assets/logo-dark.svg?v=20261227z38" as="image" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261227z37">
+<link rel="stylesheet" href="css/styles.css?v=20261227z38">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261227z37" defer></script>
+<script src="js/app.js?v=20261227z38" defer></script>
 </head>
 <body>
 <div id="barra-lectura" aria-hidden="true"></div>
@@ -185,7 +185,7 @@ fill="#000000" stroke="none">
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio" aria-label="Justicia con Ley de Amnistía, inicio">
-      <img src="assets/logo-dark.svg?v=20261227z37" alt="Justicia con Ley de Amnistía" width="1864" height="657">
+      <img src="assets/logo-dark.svg?v=20261227z38" alt="Justicia con Ley de Amnistía" width="1864" height="657">
     </a>
     <p class="brand-sub">Observatorio de datos abiertos sobre la aplicación de la Ley de Amnistía</p>
   </div>
@@ -709,7 +709,7 @@ fill="#000000" stroke="none">
   <section id="silalerm" class="panel" role="tabpanel" aria-labelledby="tab-silalerm" hidden>
     <div class="section-head">
       <h2>Implementación Local · Leyes de Amnistía en las entidades federativas de los Estados Unidos Mexicanos</h2>
-      <p>Estatus vigente según la Tabla 5 del Informe Anual 2026 (corte al 31 de agosto de 2026), comparado con el seguimiento legislativo local sistematizado con corte 2022. Los enlaces a leyes, reglamentos e iniciativas provienen de ese seguimiento.</p>
+      <p>Estatus legislativo vigente según la Tabla 5 del Informe Anual 2026 (corte al 31 de agosto de 2026), en contraste con el seguimiento local de 2022, acompañado de las leyes locales, reglamentos o lineamientos y notas verificadas de congresos estatales y prensa.</p>
     </div>
 
     <div class="kpis" id="kpis-sil"></div>
@@ -719,13 +719,16 @@ fill="#000000" stroke="none">
     </div>
 
     <details class="card plegable" open>
-      <summary><h3>Mapa de los Estados Unidos Mexicanos</h3></summary>
-      <p class="mapa-subtitulo">Amnistía Local</p>
-      <p class="muted">Haz clic en un estado para filtrar la tabla de las 32 entidades.</p>
-      <div class="map-layout">
+      <summary><h3>Mapa interactivo y consulta editorial por entidad federativa</h3></summary>
+      <p class="muted sil-map-hint">Selecciona cualquier entidad en el mapa o utiliza los filtros del panel lateral para consultar su ficha jurídica, escudo oficial y fuentes de acceso verificadas.</p>
+      <div class="map-layout sil-map-layout">
         <div class="map-wrap">
-          <div class="map-canvas-box">
-            <div class="map-zoom-ctrl" data-zoom-for="mapa-sil" role="group" aria-label="Controles de acercamiento del mapa"><button type="button" class="map-zoom-btn" data-zoom="in" aria-label="Acercar mapa" title="Acercar">+</button><button type="button" class="map-zoom-btn" data-zoom="out" aria-label="Alejar mapa" title="Alejar" disabled>−</button><button type="button" class="map-zoom-btn map-zoom-reset" data-zoom="reset" aria-label="Restablecer vista completa" title="Restablecer vista" disabled>⟲</button></div>
+          <div class="map-canvas-box sil-map-box">
+            <div class="map-box-head">
+              <div class="map-box-title">Estados Unidos Mexicanos</div>
+              <div class="map-box-sub">Amnistía Local</div>
+            </div>
+            <div class="map-zoom-ctrl sil-zoom-ctrl" data-zoom-for="mapa-sil" role="group" aria-label="Controles de acercamiento del mapa"><button type="button" class="map-zoom-btn" data-zoom="in" aria-label="Acercar mapa" title="Acercar">+</button><button type="button" class="map-zoom-btn" data-zoom="out" aria-label="Alejar mapa" title="Alejar" disabled>−</button><button type="button" class="map-zoom-btn map-zoom-reset" data-zoom="reset" aria-label="Restablecer vista completa" title="Restablecer vista" disabled>⟲</button></div>
             <svg id="mapa-sil" class="mapa" viewBox="0 0 960 600" role="group" aria-label="Mapa de los Estados Unidos Mexicanos: Amnistía Local"></svg>
             <div class="map-overlays">
               <div class="legend map-legend-in" id="leyenda-sil"></div>
@@ -733,26 +736,71 @@ fill="#000000" stroke="none">
             </div>
           </div>
         </div>
-        <div class="state-dialog" id="dialogo-sil" aria-live="polite"><p class="muted">Selecciona un estado en el mapa.</p></div>
+        <aside class="state-dialog sil-editorial" id="panel-sil" aria-label="Consulta editorial de Amnistía Local">
+          <div class="sil-ed-filters">
+            <div class="sil-ed-filter-top">
+              <span class="sil-ed-kicker">Consulta editorial</span>
+              <span class="count-pill" id="sil-conteo">32 entidades</span>
+            </div>
+            <div class="sil-ed-controls">
+              <label class="sil-ed-field">
+                <span>Buscar entidad o supuesto</span>
+                <input type="search" id="sil-buscar" placeholder="Ej. Estado de México, legítima defensa…">
+              </label>
+              <div class="sil-ed-selects">
+                <label class="sil-ed-field">
+                  <span>Estatus 2026</span>
+                  <select id="sil-estatus">
+                    <option value="">Todos (32)</option>
+                    <option value="con_ley">Con ley publicada (15)</option>
+                    <option value="con_iniciativa">Iniciativa en proceso (12)</option>
+                    <option value="sin_proyecto">Sin iniciativa (4)</option>
+                    <option value="iniciativa_desechada">Iniciativa desechada (1)</option>
+                  </select>
+                </label>
+                <label class="sil-ed-field">
+                  <span>Modelo de ley</span>
+                  <select id="sil-modelo">
+                    <option value="">Todos los modelos</option>
+                    <option value="ampliada">Ampliada (9)</option>
+                    <option value="homologada">Homologada (2)</option>
+                    <option value="homologada_acotada">Homologada acotada (4)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div id="dialogo-sil" class="sil-ed-body" aria-live="polite"></div>
+        </aside>
       </div>
     </details>
 
-    <article class="card">
-      <div class="table-head">
-        <h3>Las 32 entidades federativas</h3>
-        <span class="count-pill" id="sil-conteo">32 entidades</span>
-      </div>
-      <div class="controls">
-        <label class="ctrl"><span>Buscar</span><input type="search" id="sil-buscar" placeholder="Entidad, ley, seguimiento…"></label>
-        <label class="ctrl"><span>Estatus 2026</span><select id="sil-estatus"><option value="">Todos</option><option value="con_ley">Con ley publicada</option><option value="con_iniciativa">Iniciativa en proceso</option><option value="sin_proyecto">Sin iniciativa</option><option value="iniciativa_desechada">Iniciativa desechada</option></select></label>
-        <div class="ctrl-buttons">
-          <button class="btn" id="sil-todos" type="button">Ver todas (32)</button>
-          <button class="btn btn-primary" id="sil-descargar" type="button">Descargar vista filtrada (CSV)</button>
+    <article class="card sil-analisis-card" id="sil-analisis">
+      <div class="sil-analisis-head">
+        <div>
+          <p class="eyebrow">Estudio normativo comparado · 2020–2026</p>
+          <h3>Análisis comparado de la implementación de las leyes de Amnistía local</h3>
         </div>
+        <button class="btn btn-primary" id="sil-descargar" type="button">Descargar análisis (CSV)</button>
       </div>
-      <div class="table-scroll tall">
-        <table class="data compact" id="tabla-sil">
-          <thead><tr><th>Clave</th><th>Entidad</th><th>2022 → 2026</th><th>Estatus 2026</th><th>Ley local</th><th>Reglamento / lineamientos</th><th>Iniciativa</th><th>Seguimiento (corte 2022)</th><th>Observaciones</th></tr></thead>
+      <div class="sil-analisis-prosa">
+        <p>Desde la expedición de la Ley Federal de Amnistía (publicada en el Diario Oficial de la Federación el 22 de abril de 2020), cuyo Transitorio Segundo encomendó al Ejecutivo Federal promover leyes análogas en las entidades federativas, únicamente <strong>15 de las 32 entidades</strong> han publicado su propia Ley de Amnistía local (1 en 2020, 6 en 2021, 4 en 2022, 2 en 2023 y 2 en 2024). Al corte del Informe Anual 2026 (31 de agosto de 2026), las <strong>17 entidades restantes</strong> carecen de ley vigente: 12 mantienen iniciativas en proceso de dictamen, 4 no registran proyecto legislativo (Chiapas, Jalisco, Tabasco y Veracruz de Ignacio de la Llave) y 1 desechó su iniciativa (Guanajuato).</p>
+        <p>El examen directo de los 15 ordenamientos estatales revela dos vertientes claras frente al catálogo base de la Ley Federal (aborto, delitos contra la salud en situación de vulnerabilidad, pueblos indígenas sin intérprete o defensor, robo simple sin violencia y sedición). Por un lado, <strong>9 entidades adoptaron un modelo ampliado</strong> que agrega delitos o supuestos propios —encabezado por el paradigma del Estado de México y replicado en distintos grados por Nayarit, Quintana Roo, Tamaulipas, Morelos y Guerrero, junto con ampliaciones específicas en Oaxaca (violencia familiar), Baja California (homicidio por parentesco en casos de aborto) y Campeche (rebelión y sabotaje)—. Por el otro, <strong>6 entidades optaron por un modelo homologado</strong>: Hidalgo y Sinaloa reprodujeron los cinco supuestos federales, mientras que Tlaxcala, Durango, Nuevo León y Puebla los acotaron a entre dos y cuatro supuestos.</p>
+        <p>Finalmente, la revisión documental evidencia una profunda <strong>brecha entre expedición normativa e implementación operativa</strong>: de las 15 entidades con ley publicada, solo <strong>3 cuentan con reglamento o lineamientos públicos verificados</strong> (Hidalgo, Estado de México —con lineamientos judiciales de 2021 y de la CODHEM de 2026— y Morelos), mientras que en las 12 entidades restantes no se localizaron disposiciones reglamentarias vigentes en fuentes oficiales.</p>
+      </div>
+      <div class="sil-analisis-kpis" id="sil-analisis-kpis"></div>
+      <div class="table-scroll">
+        <table class="data compact sil-analisis-table" id="tabla-sil-analisis">
+          <thead>
+            <tr>
+              <th>Entidad federativa</th>
+              <th>Publicación</th>
+              <th>Modelo frente a la Ley Federal</th>
+              <th>Delitos o supuestos adicionales detectados</th>
+              <th>Reglamento / Lineamientos</th>
+              <th>Fuentes</th>
+            </tr>
+          </thead>
           <tbody></tbody>
         </table>
       </div>
@@ -900,7 +948,7 @@ fill="#000000" stroke="none">
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-brand">
-      <img src="assets/logo-dark.svg?v=20261227z37" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
+      <img src="assets/logo-dark.svg?v=20261227z38" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
       <p class="small">Datos abiertos para la investigación jurídica sobre la Ley de Amnistía en los Estados Unidos Mexicanos.</p>
     </div>
     <div class="footer-credit">
