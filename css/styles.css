@@ -3313,3 +3313,8 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
 #fed-operatividad-explorador .ox-op.ox-op-dis:hover{border-color:#d5d1dc!important;box-shadow:none!important;transform:none!important}
 #fed-operatividad-explorador .ox-op.ox-op-dis strong,#fed-operatividad-explorador .ox-op.ox-op-dis small{color:#6f6879!important}
 #fed-operatividad-explorador .ox-op.ox-op-dis input{cursor:not-allowed!important}
+
+/* 3.3 · Desagregación por incisos a), b) y c) de la Fracción III */
+#fed-operatividad-explorador .ox-hip-grupo{margin:10px 0 12px;padding:11px 13px;border:1px solid rgba(123,44,191,.22);border-left:4px solid #7b2cbf;border-radius:10px;background:rgba(255,255,255,.78)}
+#fed-operatividad-explorador .ox-hip-legal{margin:0 0 10px!important;font-size:.86rem!important;line-height:1.5;color:#2a0d3d;text-align:justify}
+#fed-operatividad-explorador .ox-hip-legal strong{color:#55007a}

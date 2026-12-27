@@ -1351,9 +1351,33 @@
     return '<div class="ox-desag-ficha" id="ox-ad-ficha"><p><strong>Variables de análisis de Amnistía Directa (artículo 9):</strong> ' + esc(adTexto().charAt(0).toUpperCase() + adTexto().slice(1)) + ".</p>" + adResHTML() + '<p class="ox-ref">' + esc(AD_EJEMPLOS) + "</p></div>";
   }
 
+  var HIPIII_INCISOS = [
+    {
+      g: "a",
+      titulo: "Inciso a)",
+      legal: "Quien los haya cometido se encuentre en situación de pobreza, o de extrema vulnerabilidad por su condición de exclusión y discriminación, por tener una discapacidad permanente, o cuando el delito se haya cometido por indicación de su cónyuge, concubinario o concubina, pareja sentimental, pariente consanguíneo o por afinidad sin limitación de grado, o por temor fundado, así como quien haya sido obligado por grupos de la delincuencia organizada a cometer el delito;"
+    },
+    {
+      g: "b",
+      titulo: "Inciso b)",
+      legal: "Quien pertenezca a un pueblo o comunidad indígena o afromexicana, en términos del artículo 2 de la Constitución Política de los Estados Unidos Mexicanos, y se encuentre en alguna de las hipótesis mencionadas en el inciso anterior;"
+    },
+    {
+      g: "c",
+      titulo: "Inciso c)",
+      legal: "Las personas consumidoras que hayan poseído narcóticos en cantidades superiores hasta en dos tantos a la dosis máxima de consumo personal e inmediato, a que se refiere el artículo 479 de la Ley General de Salud, siempre que no haya sido con fines de distribución o venta;"
+    }
+  ];
+
   function hipIIIHTML() {
-    return '<div id="ox-hip"><p class="ox-sub">Hipótesis específicas de la fracción III <span>(marca las que consten en el expediente)</span></p><div class="ox-checks">' +
-      HIPIII.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-hip" value="' + x.id + '"' + (E.hipIII.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong><i class="ox-lgds-n">' + x.g + ")</i>" + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>" +
+    var grupos = HIPIII_INCISOS.map(function (inc) {
+      var items = HIPIII.filter(function (x) { return x.g === inc.g; }).map(function (x) {
+        return '<label class="ox-check"><input type="checkbox" name="ox-hip" value="' + x.id + '"' + (E.hipIII.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong><i class="ox-lgds-n">' + x.g + ")</i>" + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>";
+      }).join("");
+      return '<div class="ox-hip-grupo" data-inciso="' + inc.g + '"><p class="ox-hip-legal"><strong>' + inc.titulo + "</strong> " + esc(inc.legal) + '</p><div class="ox-checks">' + items + "</div></div>";
+    }).join("");
+    return '<div id="ox-hip"><p class="ox-sub">Desagregación de hipótesis de la Fracción III <span>(incisos a, b y c del artículo 1 · marca las que consten en el expediente)</span></p>' +
+      grupos +
       pruebaHTML() + '<p class="ox-sub">Factores interseccionales <span>(opcionales; refuerzan la extrema vulnerabilidad y activan los criterios aplicables)</span></p><div class="ox-checks">' +
       INTERSEC.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-ind" value="' + x.id + '"' + (E.ind.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>" +
       "</div>" + hogarHTML() + (autoAplicaIII() ? autoHTML() : "");
@@ -1712,7 +1736,7 @@
     } else if (E.supuesto === "II") {
       extra = iiHTML();
     } else if (E.supuesto === "III") {
-      extra = dosisHTML() + mediosHTML() + hipIIIHTML() + lgdsHTML() + contrasteZonaHTML();
+      extra = hipIIIHTML() + dosisHTML() + mediosHTML() + lgdsHTML() + contrasteZonaHTML();
     } else if (E.supuesto === "IV") {
       extra = ivHTML();
     } else if (E.supuesto === "V") {
