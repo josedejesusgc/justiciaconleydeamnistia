@@ -2912,3 +2912,113 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
   body.ox-imprimiendo details{display:block}
 }
 
+
+/* 3.3 · guías de determinación (calculadora LGDS, catálogo Fracción IV, cotejo documental) */
+#fed-operatividad-explorador .ox-lgds,#fed-operatividad-explorador .ox-guia{margin-top:12px;padding:12px;border:1px solid rgba(123,44,191,.2);border-radius:10px;background:#fdfbff}
+#fed-operatividad-explorador .ox-lgds .ox-sub:first-child,#fed-operatividad-explorador .ox-guia .ox-sub:first-child{margin-top:0!important}
+#fed-operatividad-explorador .ox-lgds-intro{font-size:.86rem!important;color:#4d4158}
+#fed-operatividad-explorador .ox-lgds-grupo{margin:10px 0 0;padding:10px;border:1px solid rgba(123,44,191,.12);border-radius:9px;background:#fff}
+#fed-operatividad-explorador .ox-lgds-gt{margin:0 0 8px!important;font-weight:700;font-size:.88rem!important;color:#2a0d3d;text-align:left!important}
+#fed-operatividad-explorador .ox-lgds-gt span{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:99px;background:rgba(123,44,191,.12);color:var(--p1);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+#fed-operatividad-explorador .ox-lgds-gt em{font-style:normal;font-weight:600;color:#5a4a66;font-size:.8rem}
+#fed-operatividad-explorador .ox-lgds-n{display:inline-block;min-width:20px;margin-right:6px;padding:0 5px;border-radius:6px;background:rgba(123,44,191,.12);color:var(--p1);font-style:normal;font-size:.74rem;font-weight:700;text-align:center}
+#fed-operatividad-explorador .ox-lgds-res,#fed-operatividad-explorador .ox-guia-res{margin-top:10px;display:grid;gap:6px}
+#fed-operatividad-explorador .ox-lgds-badge-fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#fed-operatividad-explorador .ox-lgds-badge{display:inline-block;padding:5px 12px;border-radius:99px;font-weight:700;font-size:.9rem;color:#fff;background:#5a4a66}
+#fed-operatividad-explorador .ox-lgds-extrema{background:#8c2f1b}
+#fed-operatividad-explorador .ox-lgds-moderada{background:#b7791f}
+#fed-operatividad-explorador .ox-lgds-warn{background:#6b3fa0}
+#fed-operatividad-explorador .ox-lgds-neutro{background:#6d6475}
+#fed-operatividad-explorador .ox-lgds-cont{display:inline-block;padding:3px 10px;border-radius:99px;border:1px solid rgba(123,44,191,.3);background:#fff;color:var(--p1);font-weight:700;font-size:.82rem}
+#fed-operatividad-explorador .ox-lgds-ficha{margin-top:8px;padding:10px 12px;border:1px solid rgba(123,44,191,.18);border-radius:10px;background:#fdfbff}
+#fed-operatividad-explorador .ox-lgds-ficha .ox-sub{margin-top:0!important}
+#fed-operatividad-explorador .ox-res-alerta{background:#fff1f0;border-left:4px solid var(--alert);color:#5a1510}
+#fed-operatividad-explorador .ox-res-alerta strong{color:var(--alert)}
+#fed-operatividad-explorador .ox-checks-1{grid-template-columns:minmax(0,1fr)}
+#fed-operatividad-explorador .ox-preg{margin:8px 0;padding:9px 11px;border:1px solid rgba(123,44,191,.14);border-radius:9px;background:#fff}
+#fed-operatividad-explorador .ox-preg-t{margin:0 0 6px!important;font-weight:700;font-size:.9rem!important;color:#2a0d3d}
+#fed-operatividad-explorador .ox-preg small{display:block;margin-top:5px;font-size:.8rem;color:#5a4a66;text-align:justify}
+#fed-operatividad-explorador .ox-seg{display:flex;flex-wrap:wrap;gap:6px}
+#fed-operatividad-explorador .ox-seg-op{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid rgba(123,44,191,.25);border-radius:99px;background:#fff;cursor:pointer;font-size:.86rem;color:#2a0d3d}
+#fed-operatividad-explorador .ox-seg-op input{accent-color:var(--p1);margin:0}
+#fed-operatividad-explorador .ox-seg-on{border-color:var(--p2);background:rgba(241,232,248,.85);font-weight:600}
+#fed-operatividad-explorador .ox-leyenda{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:4px 0;font-size:.82rem;color:#4d4158}
+#fed-operatividad-explorador .ox-leyenda>span:last-child{flex:1 1 220px;min-width:0;text-align:justify}
+#fed-operatividad-explorador .ox-ley{flex:none;display:inline-block;padding:2px 9px;border-radius:99px;font-size:.74rem;font-weight:700;white-space:nowrap}
+#fed-operatividad-explorador .ox-ley-ex{background:#f3d6cf;color:#7a2418;border:1px solid #d9a093}
+#fed-operatividad-explorador .ox-ley-ok{background:#dff0e6;color:#1b5e3b;border:1px solid #a9d3ba}
+#fed-operatividad-explorador .ox-delitos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 4px}
+#fed-operatividad-explorador .ox-del{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 8px;align-items:start;padding:8px 10px;border-radius:9px;cursor:pointer;border:1px solid transparent}
+#fed-operatividad-explorador .ox-del input{margin:3px 0 0;accent-color:var(--p1)}
+#fed-operatividad-explorador .ox-del-t{font-size:.86rem;font-weight:600;line-height:1.35;min-width:0}
+#fed-operatividad-explorador .ox-del small{grid-column:2 / -1;font-size:.76rem;line-height:1.35;text-align:justify}
+#fed-operatividad-explorador .ox-del .ox-del-tag{font-size:.68rem;font-weight:700;padding:1px 7px;border-radius:99px;white-space:nowrap}
+#fed-operatividad-explorador .ox-del-ex{background:#f8e3de;border-color:#e2b3a8;color:#5e1d13}
+#fed-operatividad-explorador .ox-del-ex small{color:#6e3327}
+#fed-operatividad-explorador .ox-del-ex .ox-del-tag{background:#b5503c;color:#fff}
+#fed-operatividad-explorador .ox-del-ok{background:#f1f8f3;border-color:#bcdcc8;color:#1d3f2c}
+#fed-operatividad-explorador .ox-del-ok small{color:#3d5c49}
+#fed-operatividad-explorador .ox-del-ok .ox-del-tag{background:#1f7a4d;color:#fff}
+#fed-operatividad-explorador .ox-del-on{box-shadow:0 0 0 3px rgba(123,44,191,.45)}
+#fed-operatividad-explorador .ox-del:focus-within{outline:3px solid var(--p3);outline-offset:1px}
+#fed-operatividad-explorador .ox-cotejo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+#fed-operatividad-explorador .ox-cot-g{padding:9px 11px;border:1px solid rgba(123,44,191,.14);border-top:3px solid var(--p3);border-radius:9px;background:#fdfbff;min-width:0}
+#fed-operatividad-explorador .ox-cot-g h6{margin:0 0 5px;font-size:.86rem;color:var(--p1)}
+#fed-operatividad-explorador .ox-cot-g ul{list-style:none;margin:0;padding:0}
+#fed-operatividad-explorador .ox-cot-g li{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;margin:4px 0}
+#fed-operatividad-explorador .ox-cot{display:flex;gap:7px;align-items:flex-start;cursor:pointer;min-width:0}
+#fed-operatividad-explorador .ox-cot input{flex:none;margin:3px 0 0;accent-color:var(--p1)}
+#fed-operatividad-explorador .ox-cot span{font-size:.84rem}
+#fed-operatividad-explorador .ox-cot-est{flex:none;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:99px;background:rgba(90,74,102,.1);color:#5a4a66}
+#fed-operatividad-explorador .ox-cot:has(input:checked)+.ox-cot-est{background:rgba(31,122,77,.14);color:var(--ok)}
+#fed-operatividad-explorador .ox-cot-prog{font-weight:600;color:var(--p1)}
+@media (max-width:760px){
+  #fed-operatividad-explorador .ox-delitos,#fed-operatividad-explorador .ox-cotejo{grid-template-columns:minmax(0,1fr)}
+  #fed-operatividad-explorador .ox-lgds,#fed-operatividad-explorador .ox-guia{padding:9px}
+  #fed-operatividad-explorador .ox-del{grid-template-columns:auto minmax(0,1fr)}
+  #fed-operatividad-explorador .ox-del .ox-del-tag{grid-column:2;justify-self:start}
+  #fed-operatividad-explorador .ox-del small{grid-column:2}
+}
+@media print{
+  body.ox-imprimiendo #ox-ficha .ox-cot input{visibility:visible!important}
+}
+
+#fed-operatividad-explorador .ox-prueba{margin-top:10px;padding:10px 12px;border:1px dashed rgba(123,44,191,.35);border-radius:10px;background:#fff}
+#fed-operatividad-explorador .ox-prueba .ox-sub{margin-top:0!important}
+#fed-operatividad-explorador .ox-prueba-ficha{margin-top:6px}
+
+#fed-operatividad-explorador .ox-estudios{margin-top:10px}
+#fed-operatividad-explorador .ox-estudio-badge{display:inline-block;padding:4px 11px;border-radius:99px;font-weight:700;font-size:.86rem;border:1px solid transparent}
+#fed-operatividad-explorador .ox-estudio-ok{background:rgba(31,122,77,.12);color:#1b5e3b;border-color:#a9d3ba}
+#fed-operatividad-explorador .ox-estudio-warn{background:#fff6e6;color:#7a4f0c;border-color:#e2c38a}
+#fed-operatividad-explorador .ox-estudio-neutro{background:rgba(90,74,102,.1);color:#4d4158;border-color:rgba(90,74,102,.3)}
+#fed-operatividad-explorador .ox-estudios-ficha{margin-top:8px}
+
+/* 3.3 · checklist de verificación del caso hipotético */
+#fed-operatividad-explorador .ox-chk{margin:12px 18px 0;border:1px solid rgba(123,44,191,.22);border-radius:10px;background:#fff}
+#fed-operatividad-explorador .ox-chk>summary{cursor:pointer;padding:9px 12px;font-weight:700;color:var(--p1);font-size:.92rem}
+#fed-operatividad-explorador .ox-chk-wrap{overflow-x:auto;padding:0 10px 10px}
+#fed-operatividad-explorador .ox-chk-tabla{width:100%;border-collapse:collapse;font-size:.84rem}
+#fed-operatividad-explorador .ox-chk-tabla th,#fed-operatividad-explorador .ox-chk-tabla td{border:1px solid rgba(123,44,191,.22);padding:6px 8px;vertical-align:top;text-align:left}
+#fed-operatividad-explorador .ox-chk-tabla thead th{background:linear-gradient(180deg,#f3e9fb,#faf5fe);color:#2a0d3d}
+#fed-operatividad-explorador .ox-chk-tabla tbody th{width:26%;font-weight:600;color:#2a0d3d;background:#fbf8fe}
+#fed-operatividad-explorador .ox-chk-tabla td:nth-child(2){width:20%;font-weight:700;white-space:nowrap}
+#fed-operatividad-explorador .ox-chk-tabla td:nth-child(3){text-align:justify;hyphens:auto}
+#fed-operatividad-explorador .ox-chk-ok{color:var(--ok)}
+#fed-operatividad-explorador .ox-chk-no{color:var(--alert)}
+#fed-operatividad-explorador .ox-chk-pend{color:#7a4f0c}
+#fed-operatividad-explorador .ox-chk-na{color:#5a4a66;font-weight:600!important}
+@media (max-width:760px){
+  #fed-operatividad-explorador .ox-chk{margin:10px 8px 0}
+  #fed-operatividad-explorador .ox-chk-tabla td:nth-child(2){white-space:normal}
+}
+@media print{
+  body.ox-imprimiendo #ox-ficha .ox-chk{margin:8px 0 12px;border-color:#666;break-inside:auto}
+  body.ox-imprimiendo #ox-ficha .ox-chk>summary{display:none!important}
+  body.ox-imprimiendo #ox-ficha .ox-chk .ox-chk-wrap{display:block!important;overflow:visible;padding:0}
+  body.ox-imprimiendo #ox-ficha .ox-chk-tabla{font-size:9.5pt;color:#000}
+  body.ox-imprimiendo #ox-ficha .ox-chk-tabla th,body.ox-imprimiendo #ox-ficha .ox-chk-tabla td{border:1px solid #444;color:#000;background:#fff!important}
+  body.ox-imprimiendo #ox-ficha .ox-chk-tabla thead th{background:#e8e8e8!important}
+  body.ox-imprimiendo #ox-ficha .ox-chk-tabla tr{break-inside:avoid}
+  body.ox-imprimiendo #ox-ficha .ox-chk-tabla td:nth-child(2){white-space:normal}
+}

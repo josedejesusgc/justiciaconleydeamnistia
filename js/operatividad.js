@@ -158,7 +158,11 @@
       reinc: null, excl: [],
       supuesto: null,
       narc: "cannabis", forma: "polvo", cantidad: "", unidad: "g", mpf: false, ind: [],
-      situacion: null
+      situacion: null,
+      lgdsIngreso: "", carencias: [], territorial: [], hipIII: [], prueba: {}, estudios: [],
+      ivDelito: null, ivAuto: null, ivMotivos: [], ivAfectacion: null,
+      vViolencia: null, vPena: null, viNeg: [], viNinguno: false,
+      cotejo: []
     };
   }
   var E = estadoInicial();
@@ -324,14 +328,302 @@
     { id: "migrante", t: "Condición migrante", d: "Movilidad internacional, asistencia consular y defensa adecuada." },
     { id: "indigena", t: "Pueblo o comunidad indígena o afromexicana (inciso b)", d: "Identidad étnica y concurrencia de alguna hipótesis del inciso a)." }
   ];
+
+  /* ------------------------------------------------------------------ */
+  /* Paso 4 · Guías de determinación por supuesto                        */
+  /* ------------------------------------------------------------------ */
+  var CARENCIAS = [
+    { id: "edu", n: "II", t: "Rezago educativo", d: "Rezago educativo promedio en el hogar." },
+    { id: "salud", n: "III", t: "Acceso a los servicios de salud", d: "Sin adscripción ni derecho a recibir servicios médicos." },
+    { id: "segsoc", n: "IV", t: "Acceso a la seguridad social", d: "Trabajo informal, sin prestaciones ni protección ante enfermedad, vejez o desempleo." },
+    { id: "calidad", n: "V", t: "Calidad y espacios de la vivienda", d: "Materiales precarios de la vivienda o hacinamiento." },
+    { id: "servicios", n: "VI", t: "Servicios básicos en la vivienda", d: "Falta de agua, drenaje, electricidad o combustible adecuado para cocinar." },
+    { id: "alim", n: "VII", t: "Acceso a la alimentación nutritiva y de calidad", d: "Inseguridad alimentaria moderada o severa en el hogar." }
+  ];
+  var TERRITORIALES = [
+    { id: "cohesion", n: "VIII", t: "Grado de cohesión social", d: "Contexto de baja cohesión social o marginación comunitaria." },
+    { id: "carretera", n: "IX", t: "Grado de accesibilidad a carretera pavimentada", d: "Aislamiento o difícil acceso a servicios, escuelas, centros de salud y fuentes de ingreso." }
+  ];
+  var INGRESOS = [
+    { id: "lpei", t: "Inferior a la Línea de Pobreza Extrema por Ingresos (LPEI, valor de la canasta alimentaria)" },
+    { id: "lpi", t: "Inferior a la Línea de Pobreza por Ingresos (LPI, canasta alimentaria y no alimentaria), sin ubicarse por debajo de la LPEI" },
+    { id: "sobre", t: "Superior a la LPI (no insuficiente por ingreso)" },
+    { id: "sindato", t: "Sin dato de ingreso acreditado en el expediente" }
+  ];
+  var HIPIII = [
+    { id: "pobreza", g: "a", t: "Pobreza o extrema vulnerabilidad", d: "Situación de pobreza, o de extrema vulnerabilidad por condición de exclusión y discriminación o por discapacidad permanente (se valora con la calculadora del artículo 36 de la LGDS)." },
+    { id: "indicacion", g: "a", t: "Indicación de una persona cercana", d: "El delito se cometió por indicación del cónyuge, concubinario o concubina, pareja sentimental, o pariente consanguíneo o por afinidad sin limitación de grado." },
+    { id: "temor", g: "a", t: "Temor fundado", d: "Amenaza concreta e inminente contra la vida o la integridad de la persona o de sus seres queridos, que influyó directamente en la comisión del delito." },
+    { id: "do", g: "a", t: "Obligación por grupos de la delincuencia organizada", d: "La persona fue obligada por grupos de la delincuencia organizada a cometer el delito." },
+    { id: "etnico", g: "b", t: "Persona perteneciente a pueblo o comunidad indígena o afromexicana", d: "En términos del artículo 2o. constitucional, siempre que concurra alguna hipótesis del inciso a)." },
+    { id: "consumidor", g: "c", t: "Persona consumidora (hasta dos tantos de la dosis del artículo 479 de la Ley General de Salud)", d: "Posesión superior a la dosis máxima hasta en dos tantos, con calidad de persona consumidora y sin fines de distribución o venta." }
+  ];
+  var INTERSEC = [
+    { id: "indigena", t: "Pertenencia a pueblo o comunidad indígena o afromexicana", d: "Identidad étnica reconocida a partir de la autoadscripción (Bloque C.3)." },
+    { id: "mayor", t: "Persona adulta mayor (tercera edad)", d: "La edad es uno de los factores de vulnerabilidad que concurren en la persona (Bloque C.5)." },
+    { id: "mujer", t: "Mujer (análisis con perspectiva de género)", d: "Valoración conjunta de la pobreza, la pertenencia indígena y la condición de mujer (Bloque C.4)." },
+    { id: "dependientes", t: "Persona con dependientes económicos", d: "Personas bajo su cuidado o sustento económico, dato que suele constar en el estudio socioeconómico." },
+    { id: "genero", t: "Violencia familiar o relación asimétrica de poder", d: "Indicación de una persona cercana, dependencia económica o presión (Bloque C.4)." },
+    { id: "migrante", t: "Condición migrante", d: "Movilidad internacional, asistencia consular y defensa adecuada (Bloque C.6)." }
+  ];
+  function intersecTxt() { return E.ind.map(function (i) { var x = INTERSEC.filter(function (y) { return y.id === i; })[0]; return x ? x.t : i; }); }
+  function ingresoTxt(id) { var x = INGRESOS.filter(function (y) { return y.id === id; })[0]; return x ? x.t : "Sin selección"; }
+
+  function clasificarLGDS() {
+    var ing = E.lgdsIngreso, n = E.carencias.length;
+    var bajo = ing === "lpei" || ing === "lpi";
+    var r = { n: n, ing: ing };
+    if (!ing && n === 0) {
+      r.clave = "sin"; r.etiqueta = "Sin pobreza ni carencias marcadas"; r.tono = "neutro";
+      r.texto = "Todavía no se ha marcado ningún indicador del artículo 36 de la LGDS. Recuerda que el inciso a) de la fracción III también puede acreditarse por otras hipótesis: indicación del cónyuge, concubinario o concubina, pareja sentimental o pariente, temor fundado u obligación por grupos de la delincuencia organizada; y que también pueden valorarse los incisos b) y c).";
+    } else if (ing === "lpei" && n >= 3) {
+      r.clave = "extrema"; r.etiqueta = "Pobreza extrema"; r.tono = "extrema";
+      r.texto = "El ingreso es inferior a la LPEI y se acreditan " + n + " de 6 carencias sociales (3 o más). Conforme a la metodología multidimensional derivada del artículo 36 de la LGDS, la persona está en situación de pobreza extrema: aun si destinara todo su ingreso a alimentos, no podría adquirir los nutrientes necesarios para una vida sana. Ello respalda la situación de pobreza del inciso a) de la fracción III.";
+    } else if (bajo && n >= 1) {
+      r.clave = "moderada"; r.etiqueta = "Pobreza multidimensional (moderada)"; r.tono = "moderada";
+      r.texto = "Se acredita al menos una carencia social (" + n + " de 6) y un ingreso inferior a la LPI" + (ing === "lpei" ? ", incluso inferior a la LPEI, pero con menos de 3 carencias" : n >= 3 ? ", con " + n + " carencias, aunque sin ubicarse por debajo de la LPEI" : "") + ". La persona está en situación de pobreza y, al no reunir a la vez ingreso inferior a la LPEI y 3 o más carencias, se trata de pobreza moderada. Ello respalda la situación de pobreza del inciso a) de la fracción III.";
+    } else if (bajo && n === 0) {
+      r.clave = "ingresos"; r.etiqueta = "Vulnerable por ingresos"; r.tono = "warn";
+      r.texto = "El ingreso es inferior a la LPI" + (ing === "lpei" ? " y a la LPEI" : "") + ", pero no se ha marcado ninguna carencia social, por lo que la medición multidimensional no la ubica todavía en pobreza. Nota práctica: conviene solicitar la ampliación del estudio socioeconómico (IFDP o trabajo social de los centros penitenciarios) para documentar carencias sociales o factores de vulnerabilidad, y valorar el derecho al mínimo vital.";
+    } else if (n >= 1) {
+      r.clave = "carencias"; r.etiqueta = "Vulnerable por carencias sociales"; r.tono = "warn";
+      r.texto = (ing === "sobre" ? "El ingreso es superior a la LPI" : ing === "sindato" ? "No hay dato de ingreso acreditado en el expediente" : "No se ha seleccionado el indicador de ingreso") + " y se acreditan " + n + " de 6 carencias sociales. " + (n >= 3 ? "Con 3 o más carencias sociales, " : "La concurrencia de estas carencias con factores interseccionales ") + "respalda la extrema vulnerabilidad por exclusión y discriminación del inciso a), aun sin acreditar insuficiencia de ingresos, a la luz de las jurisprudencias P./J. 85/2009 (Registro digital 166608) y P./J. 86/2009 (Registro digital 166607), y de los criterios sobre el derecho al mínimo vital (Registros digitales 172545 y 159820)." + (ing === "sindato" || !ing ? " Conviene requerir el dato de ingreso para completar la medición." : "");
+    } else {
+      r.clave = "nopobre"; r.etiqueta = "Sin situación de pobreza identificada por ingreso o carencias"; r.tono = "neutro";
+      r.texto = (ing === "sobre" ? "El ingreso es superior a la LPI" : "No hay dato de ingreso acreditado en el expediente") + " y no se ha marcado ninguna carencia social. Valora las demás hipótesis del inciso a) (indicación de una persona cercana, temor fundado u obligación por grupos de la delincuencia organizada), así como los incisos b) y c).";
+    }
+    return r;
+  }
+  function refuerzosLGDS() {
+    var out = [];
+    if (E.territorial.length) out.push("Contexto territorial: " + E.territorial.map(function (i) { return TERRITORIALES.filter(function (x) { return x.id === i; })[0].t.toLowerCase(); }).join(" y ") + ". Los indicadores VIII y IX no se suman a las seis carencias, pero describen el entorno de desigualdad, exclusión o aislamiento en que vivía la persona y refuerzan el análisis de extrema vulnerabilidad, en especial tratándose de comunidades rurales, indígenas o afromexicanas.");
+    if (E.ind.length) out.push("Factores interseccionales: " + E.ind.map(function (i) { return INTERSEC.filter(function (x) { return x.id === i; })[0].t.toLowerCase(); }).join("; ") + ". Su concurrencia con la pobreza o las carencias refuerza la extrema vulnerabilidad por exclusión y discriminación.");
+    return out;
+  }
+  function lgdsResumenTexto() {
+    var c = clasificarLGDS();
+    var t = "Indicador 1 · Ingreso corriente per cápita: " + ingresoTxt(c.ing) + ". Carencias sociales acreditadas: " + c.n + " de 6" + (c.n ? " (" + E.carencias.map(function (i) { return CARENCIAS.filter(function (x) { return x.id === i; })[0].t.toLowerCase(); }).join("; ") + ")" : "") + ". Clasificación: " + c.etiqueta + ".";
+    return t;
+  }
+  function lgdsResultadoHTML() {
+    var c = clasificarLGDS();
+    var ref = refuerzosLGDS();
+    return '<div class="ox-lgds-badge-fila"><span class="ox-lgds-badge ox-lgds-' + c.tono + '">' + esc(c.etiqueta) + '</span><span class="ox-lgds-cont" id="ox-car-cont">' + c.n + ' de 6 carencias</span></div>' +
+      '<p class="ox-res">' + esc(c.texto) + "</p>" +
+      ref.map(function (x) { return '<p class="ox-res ox-res-info">' + esc(x) + "</p>"; }).join("") +
+      '<p class="ox-ref">Clasificación orientadora conforme a la metodología multidimensional derivada del artículo 36 de la LGDS (Bloque C.1). Estos indicadores son una guía técnica de valoración y no un requisito formal que la Ley de Amnistía imponga.</p>';
+  }
+  function lgdsHTML() {
+    var ops = INGRESOS.map(function (x) { return '<option value="' + x.id + '"' + (E.lgdsIngreso === x.id ? " selected" : "") + ">" + esc(x.t) + "</option>"; }).join("");
+    return '<div class="ox-lgds" id="ox-lgds">' +
+      '<p class="ox-sub">Calculadora de pobreza y extrema vulnerabilidad <span>(9 indicadores del artículo 36 de la LGDS, según obren en el expediente)</span></p>' +
+      '<p class="ox-lgds-intro">Registra los indicadores tal como consten en los estudios socioeconómicos de trabajo social del IFDP o de los centros penitenciarios, en constancias de programas sociales o en certificados de pobreza.</p>' +
+      '<div class="ox-lgds-grupo"><p class="ox-lgds-gt"><span>Bienestar económico</span> Indicador 1 · Ingreso corriente per cápita</p>' +
+        '<div class="ox-ops ox-lgds-ing" role="radiogroup" aria-label="Indicador 1 · Ingreso corriente per cápita">' + INGRESOS.map(function (x) { return opcion("ox-lgds-ing", x.id, esc(x.t), "", E.lgdsIngreso === x.id); }).join("") + "</div></div>" +
+      '<div class="ox-lgds-grupo"><p class="ox-lgds-gt"><span>Derechos sociales</span> Indicadores 2 a 7 · Seis carencias sociales <em class="ox-lgds-cont" id="ox-car-cont2">' + E.carencias.length + ' de 6 carencias</em></p>' +
+        '<div class="ox-checks">' + CARENCIAS.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-car" value="' + x.id + '"' + (E.carencias.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong><i class="ox-lgds-n">' + x.n + "</i>" + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div></div>" +
+      '<div class="ox-lgds-grupo"><p class="ox-lgds-gt"><span>Contexto territorial</span> Indicadores 8 y 9 <em>(no se suman a las seis carencias)</em></p>' +
+        '<div class="ox-checks">' + TERRITORIALES.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-terr" value="' + x.id + '"' + (E.territorial.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong><i class="ox-lgds-n">' + x.n + "</i>" + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div></div>" +
+      '<div class="ox-lgds-res" id="ox-lgds-res" aria-live="polite">' + lgdsResultadoHTML() + "</div>" +
+      estudiosHTML() +
+      "</div>";
+  }
+  function hipIIIHTML() {
+    return '<p class="ox-sub">Hipótesis específicas de la fracción III <span>(marca las que consten en el expediente)</span></p><div class="ox-checks">' +
+      HIPIII.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-hip" value="' + x.id + '"' + (E.hipIII.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong><i class="ox-lgds-n">' + x.g + ")</i>" + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>" +
+      pruebaHTML() + '<p class="ox-sub">Factores interseccionales <span>(opcionales; refuerzan la extrema vulnerabilidad y activan los criterios aplicables)</span></p><div class="ox-checks">' +
+      INTERSEC.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-ind" value="' + x.id + '"' + (E.ind.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>";
+  }
+
+
+  /* Estatus probatorio de las hipótesis de indicación, temor fundado u obligación (fracción III, inciso a) */
+  var HIP_PRUEBA = [
+    { id: "indicacion", t: "Indicación de una persona cercana (cónyuge, concubinario o concubina, pareja sentimental o pariente)" },
+    { id: "temor", t: "Temor fundado" },
+    { id: "do", t: "Obligación por grupos de la delincuencia organizada" }
+  ];
+  var PRUEBA_OPS = [
+    { id: "acreditado", t: "Acreditado sin discrepancia ni ambigüedad en el expediente", d: "Constancias consistentes y comprobables." },
+    { id: "discrepancia", t: "Con discrepancia, ambigüedad o sin elementos comprobables suficientes", d: "Las constancias no son consistentes o no bastan para tener por acreditada la hipótesis." }
+  ];
+  function pruebaEstadoTxt(v) { return v === "acreditado" ? "acreditado sin discrepancia ni ambigüedad en el expediente (constancias consistentes y comprobables)" : v === "discrepancia" ? "con discrepancia, ambigüedad o sin elementos comprobables suficientes" : "sin estatus probatorio seleccionado"; }
+  function pruebaHTML() {
+    var sel = HIP_PRUEBA.filter(function (h) { return E.hipIII.indexOf(h.id) >= 0; });
+    if (!sel.length) return "";
+    return '<div class="ox-prueba" id="ox-prueba"><p class="ox-sub">Estatus probatorio de las hipótesis del inciso a) <span>(indicación de una persona cercana, temor fundado u obligación por grupos de la delincuencia organizada)</span></p>' +
+      sel.map(function (h) {
+        var v = E.prueba[h.id];
+        return '<div class="ox-preg"><p class="ox-preg-t">' + esc(h.t) + '</p><div class="ox-ops" role="radiogroup" aria-label="Estatus probatorio: ' + esc(h.t) + '">' +
+          PRUEBA_OPS.map(function (o) { return opcion("ox-prueba-" + h.id, o.id, esc(o.t), esc(o.d), v === o.id); }).join("") + "</div>" +
+          '<div class="ox-guia-res" id="ox-prueba-res-' + h.id + '" aria-live="polite">' + pruebaResHTML(h.id) + "</div></div>";
+      }).join("") + "</div>";
+  }
+  function pruebaResHTML(id) {
+    var v = E.prueba[id];
+    if (v === "acreditado") return '<p class="ox-res ox-res-ok"><strong>Acreditada sin discrepancia ni ambigüedad:</strong> las constancias del expediente son consistentes y comprobables, por lo que la hipótesis puede tenerse por acreditada en el análisis de fondo, sin perjuicio de la valoración integral del caso.</p>';
+    if (v === "discrepancia") return '<p class="ox-res ox-res-warn"><strong>Advertencia práctica:</strong> con discrepancia, ambigüedad o sin elementos comprobables suficientes, esta hipótesis no puede darse por acreditada de forma automática. Conviene contrastar las actuaciones del expediente (declaraciones, constancias ministeriales y judiciales) o requerir información complementaria antes de pronunciarse sobre ella.</p>';
+    return '<p class="ox-res">Selecciona el estatus probatorio de esta hipótesis.</p>';
+  }
+  function pruebaFichaHTML() {
+    var sel = HIP_PRUEBA.filter(function (h) { return E.hipIII.indexOf(h.id) >= 0; });
+    if (!sel.length) return "";
+    return '<div class="ox-prueba-ficha" id="ox-prueba-ficha"><p><strong>Estatus probatorio de las hipótesis del inciso a):</strong></p>' + sel.map(function (h) {
+      return "<p>" + esc(h.t) + ": " + esc(pruebaEstadoTxt(E.prueba[h.id])) + ".</p>" + (E.prueba[h.id] ? pruebaResHTML(h.id) : "");
+    }).join("") + "</div>";
+  }
+
+
+  /* Checklist de constatación del estudio socioeconómico */
+  var ESTUDIOS = [
+    { id: "cereso", t: "Estudio socioeconómico emitido por el centro de readaptación / reinserción social (CEFERESO / CERESO)" },
+    { id: "ifdp", t: "Estudio socioeconómico elaborado por el Instituto Federal de Defensoría Pública (IFDP)" },
+    { id: "particular", t: "Estudio socioeconómico elaborado por particular", d: "Aportado por la persona solicitante o por la defensa privada." }
+  ];
+  function estudiosEstatus() {
+    var n = E.estudios.length;
+    if (n >= 2) return { etq: "Corroboración cruzada entre fuentes del expediente", tono: "ok", txt: "Los indicadores de pobreza y vulnerabilidad se acreditan y contrastan con " + n + " estudios socioeconómicos de fuentes distintas, lo que permite corroborarlos entre sí." };
+    if (n === 1) return { etq: "Acreditado por una fuente — puede complementarse", tono: "warn", txt: "Los indicadores constan en un solo estudio socioeconómico; puede complementarse con otro estudio o con constancias de programas sociales o certificados de pobreza." };
+    return { etq: "Pendiente de recabar estudio socioeconómico en la integración del expediente", tono: "neutro", txt: "Todavía no se ha marcado ningún estudio socioeconómico que acredite o contraste los indicadores de pobreza y vulnerabilidad." };
+  }
+  function estudiosResHTML() {
+    var e = estudiosEstatus();
+    return '<p class="ox-res ox-estudio-linea"><span class="ox-estudio-badge ox-estudio-' + e.tono + '">' + esc(e.etq) + "</span> " + esc(e.txt) + "</p>";
+  }
+  function estudiosHTML() {
+    return '<div class="ox-lgds-grupo ox-estudios" id="ox-estudios"><p class="ox-lgds-gt"><span>Constatación</span> Checklist de constatación del estudio socioeconómico en el expediente</p>' +
+      '<p class="ox-lgds-intro">Indica con qué estudio o estudios se acreditan y contrastan los indicadores de pobreza y vulnerabilidad.</p>' +
+      '<div class="ox-checks ox-checks-1">' + ESTUDIOS.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-estudio" value="' + x.id + '"' + (E.estudios.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong>" + (x.d ? "<small>" + esc(x.d) + "</small>" : "") + "</span></label>"; }).join("") + "</div>" +
+      '<div class="ox-guia-res" id="ox-estudios-res" aria-live="polite">' + estudiosResHTML() + "</div></div>";
+  }
+  function estudiosFichaHTML() {
+    return '<div class="ox-estudios-ficha" id="ox-estudios-ficha"><p><strong>Constatación del estudio socioeconómico en el expediente:</strong> ' + (E.estudios.length ? esc(E.estudios.map(function (i) { return ESTUDIOS.filter(function (x) { return x.id === i; })[0].t; }).join("; ")) + "." : "ningún estudio marcado.") + "</p>" + estudiosResHTML() + "</div>";
+  }
+
+  /* Fracción IV · catálogo de delitos federales y motivos de falta de acceso pleno */
+  var DELITOS_IV = [
+    { id: "vida", ex: true, t: "Homicidio y otros delitos contra la vida o la integridad corporal", d: "Causal de exclusión del artículo 2, salvo lo establecido en el artículo 1, fracciones I y II." },
+    { id: "secuestro", ex: true, t: "Secuestro", d: "Excluido de manera expresa por el artículo 2." },
+    { id: "armasfuego", ex: true, t: "Delitos cometidos con uso de armas de fuego", d: "Excluidos cuando se utilizaron armas de fuego en la comisión del delito." },
+    { id: "do", ex: true, t: "Delincuencia organizada", d: "Delito señalado en el artículo 19 constitucional, segundo párrafo." },
+    { id: "feminicidio", ex: true, t: "Feminicidio", d: "Delito señalado en el artículo 19 constitucional, segundo párrafo." },
+    { id: "violacion", ex: true, t: "Violación", d: "Delito señalado en el artículo 19 constitucional, segundo párrafo." },
+    { id: "menores", ex: true, t: "Abuso o violencia sexual contra menores", d: "Delito señalado en el artículo 19 constitucional, segundo párrafo." },
+    { id: "trata", ex: true, t: "Trata de personas", d: "Delito señalado en el artículo 19 constitucional, segundo párrafo." },
+    { id: "desaparicion", ex: true, t: "Desaparición forzada de personas y desaparición cometida por particulares", d: "Delitos señalados en el artículo 19 constitucional, segundo párrafo." },
+    { id: "hidrocarburos", ex: true, t: "Delitos en materia de hidrocarburos, petrolíferos o petroquímicos", d: "Delitos señalados en el artículo 19 constitucional, segundo párrafo." },
+    { id: "extorsion", ex: true, t: "Extorsión", d: "Delito señalado en el artículo 19 constitucional, segundo párrafo." },
+    { id: "robocasa", ex: true, t: "Robo de casa habitación", d: "Delito señalado en el artículo 19 constitucional, segundo párrafo." },
+    { id: "robotransporte", ex: true, t: "Robo al transporte de carga", d: "Delito señalado en el artículo 19 constitucional, segundo párrafo." },
+    { id: "terrorismo", ex: true, t: "Terrorismo", d: "Delito señalado en el artículo 19 constitucional, segundo párrafo." },
+    { id: "armasuso", ex: true, t: "Delitos en materia de armas de fuego y explosivos de uso exclusivo del Ejército, la Armada y la Fuerza Aérea", d: "Delitos señalados en el artículo 19 constitucional, segundo párrafo." },
+    { id: "precursores", ex: true, t: "Delitos relacionados con precursores químicos, drogas sintéticas, fentanilo y derivados", d: "Delitos señalados en el artículo 19 constitucional, segundo párrafo." },
+    { id: "corrupcion", ex: true, t: "Corrupción: enriquecimiento ilícito y ejercicio abusivo de funciones", d: "Delitos señalados en el artículo 19 constitucional, segundo párrafo." },
+    { id: "programas", ex: true, t: "Uso de programas sociales con fines electorales", d: "Delito señalado en el artículo 19 constitucional, segundo párrafo." },
+    { id: "graves", ex: true, t: "Otros delitos graves del orden federal", d: "Categoría propia del sistema penal tradicional, referida por el artículo 2." },
+    { id: "ambiental", ex: false, t: "Delitos ambientales o forestales federales", d: "Susceptible de análisis de fondo si no concurre una causal del artículo 2." },
+    { id: "patrimonial", ex: false, t: "Delitos patrimoniales federales sin violencia", d: "Susceptible de análisis de fondo si no concurre una causal del artículo 2." },
+    { id: "salud", ex: false, t: "Delitos contra la salud no excluidos", d: "La exclusión no se aplica a los casos que la propia fracción III comprende; valora también ese supuesto." },
+    { id: "otro", ex: false, t: "Otro delito federal no comprendido en el artículo 2 ni en el artículo 19 constitucional", d: "Susceptible de análisis de fondo, previa verificación del delito concreto." }
+  ];
+  var MOTIVOS_IV = [
+    { id: "defensor", t: "Falta de persona defensora con conocimiento de su lengua y cultura", d: "O defensa técnica deficiente durante el procedimiento." },
+    { id: "interprete", t: "Falta de intérprete o traductor en su lengua y variante lingüística", d: "En alguna o en todas las etapas del procedimiento." },
+    { id: "debido", t: "Violaciones al debido proceso constatables en el expediente", d: "Por ejemplo, falta de consideración de sus usos, costumbres y especificidades culturales; declaraciones rendidas sin intérprete ni defensa adecuada; falta de información comprensible de sus derechos; omisión de peritaje antropológico o cultural cuando resultaba necesario; o irregularidades procesales que afectaron su defensa." }
+  ];
+  function delitoIV() { return DELITOS_IV.filter(function (x) { return x.id === E.ivDelito; })[0] || null; }
+  function ivResultadoHTML() {
+    var d = delitoIV();
+    var h = "";
+    if (!d) h += '<p class="ox-res">Selecciona el delito federal del caso hipotético para revisar si encuadra en una causal de exclusión del artículo 2.</p>';
+    else if (d.ex) h += '<p class="ox-res ox-res-alerta"><strong>Notoria improcedencia por causal de exclusión del artículo 2.</strong> El delito seleccionado («' + esc(d.t) + '») está comprendido en las causales de exclusión del artículo 2 de la Ley de Amnistía. La expresión «cualquier delito» de la fracción IV no es absoluta: la solicitud resulta improcedente aunque se trate de una persona indígena que no contó con intérprete o defensor con conocimiento de su lengua y cultura. Como referencia comparativa, el Registro digital 2025793 (II.3o.P.42 P (11a.)), que interpreta la Ley de Amnistía del Estado de México, sostiene que es improcedente conceder la Amnistía por delitos que atenten contra la vida, la libertad o la integridad personal, no obstante la calidad indígena y la falta de intérprete o de defensa especializada.</p>';
+    else h += '<p class="ox-res ox-res-ok"><strong>Susceptible de análisis de fondo.</strong> El delito seleccionado («' + esc(d.t) + '») no aparece sombreado como excluido. Verifica en las constancias que no concurra otra causal del artículo 2 (por ejemplo, uso de armas de fuego en la comisión) y revisa los elementos de la fracción IV.</p>';
+    var m = E.ivMotivos.length;
+    if (E.ivAuto === "no") h += '<p class="ox-res ox-res-warn"><strong>Autoadscripción no identificada:</strong> primero debe reconocerse la pertenencia a un pueblo o comunidad indígena, a partir de la autoadscripción o de la sospecha fundada que obliga a verificarla de oficio (Registro digital 2005032).</p>';
+    if (m) h += '<p class="ox-res ox-res-info"><strong>Motivos de falta de acceso pleno marcados: ' + m + " de 3.</strong> Comprueba en las constancias que la omisión afectó sustancialmente el derecho de defensa y el acceso pleno a la jurisdicción del Estado.</p>";
+    else h += '<p class="ox-res">Marca los motivos por los que la persona no accedió plenamente a la jurisdicción del Estado.</p>';
+    if (E.ivAfectacion === "no") h += '<p class="ox-res ox-res-warn"><strong>Afectación no acreditada:</strong> la fracción IV exige que la falta de intérprete o defensor haya impedido el acceso pleno a la jurisdicción del Estado; si la omisión no afectó la defensa, el supuesto no se actualiza.</p>';
+    return h;
+  }
+  function ivHTML() {
+    function tarjeta(x) {
+      return '<label class="ox-del' + (x.ex ? " ox-del-ex" : " ox-del-ok") + (E.ivDelito === x.id ? " ox-del-on" : "") + '"><input type="radio" name="ox-iv-del" value="' + x.id + '"' + (E.ivDelito === x.id ? " checked" : "") + '><span class="ox-del-t">' + esc(x.t) + '</span><span class="ox-del-tag">' + (x.ex ? "Excluido · art. 2" : "Análisis de fondo") + '</span><small>' + esc(x.d) + "</small></label>";
+    }
+    var ex = DELITOS_IV.filter(function (x) { return x.ex; }).map(tarjeta).join("");
+    var ok = DELITOS_IV.filter(function (x) { return !x.ex; }).map(tarjeta).join("");
+    return '<div class="ox-guia" id="ox-iv">' +
+      '<p class="ox-sub">Catálogo de delitos federales <span>(Fracción IV · tomando en consideración las causales de exclusión del artículo 2)</span></p>' +
+      '<div class="ox-leyenda"><span class="ox-ley ox-ley-ex">Excluido · art. 2</span><span>Delitos comprendidos en las causales de exclusión del artículo 2: delitos contra la vida o la integridad corporal, secuestro, uso de armas de fuego, y delitos del artículo 19 constitucional, segundo párrafo, u otros delitos graves del orden federal.</span></div>' +
+      '<div class="ox-leyenda"><span class="ox-ley ox-ley-ok">Análisis de fondo</span><span>Delitos federales no comprendidos en el artículo 2 ni en el artículo 19 constitucional, susceptibles de análisis de fondo.</span></div>' +
+      '<div class="ox-delitos" role="radiogroup" aria-label="Catálogo de delitos federales">' + ex + ok + "</div>" +
+      '<p class="ox-ref">Catálogo orientador elaborado con las causales del artículo 2 de la Ley de Amnistía y el listado del artículo 19 constitucional, segundo párrafo. El delito concreto debe verificarse en las constancias de la causa penal.</p>' +
+      '<p class="ox-sub">Guía de determinación de la fracción IV <span>(4 puntos del expediente)</span></p>' +
+      '<div class="ox-preg"><p class="ox-preg-t">1. Autoadscripción indígena acreditada o manifestada en el expediente o en la solicitud</p><div class="ox-seg" role="radiogroup" aria-label="Autoadscripción indígena">' +
+        seg("ox-iv-auto", "si", "Sí", E.ivAuto === "si") + seg("ox-iv-auto", "no", "No", E.ivAuto === "no") + "</div><small>La autoadscripción no requiere documentos oficiales ni registro previo (1a./J. 57/2022 (11a.), Registro digital 2024732).</small></div>" +
+      '<div class="ox-preg"><p class="ox-preg-t">2 y 3. Motivos de falta de acceso pleno a la jurisdicción del Estado</p><div class="ox-checks ox-checks-1">' +
+        MOTIVOS_IV.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-iv-mot" value="' + x.id + '"' + (E.ivMotivos.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div></div>" +
+      '<div class="ox-preg"><p class="ox-preg-t">¿La omisión afectó sustancialmente el derecho de defensa y el acceso pleno a la jurisdicción del Estado?</p><div class="ox-seg" role="radiogroup" aria-label="Afectación al derecho de defensa">' +
+        seg("ox-iv-afec", "si", "Sí", E.ivAfectacion === "si") + seg("ox-iv-afec", "no", "No", E.ivAfectacion === "no") + "</div></div>" +
+      '<div class="ox-preg"><p class="ox-preg-t">4. Verificación expresa de que el delito no encuadra en las causales de exclusión del artículo 2</p><small>Se verifica con el delito seleccionado en el catálogo. Si el delito está excluido, la calidad indígena y la falta de intérprete o de defensa no tornan procedente la Amnistía (Registro digital 2025793, criterio orientador y comparativo).</small></div>' +
+      '<div class="ox-guia-res" id="ox-iv-res" aria-live="polite">' + ivResultadoHTML() + "</div>" +
+      "</div>";
+  }
+  function seg(nombre, valor, txt, marcado) {
+    return '<label class="ox-seg-op' + (marcado ? " ox-seg-on" : "") + '"><input type="radio" name="' + nombre + '" value="' + valor + '"' + (marcado ? " checked" : "") + "><span>" + txt + "</span></label>";
+  }
+
+  /* Fracción V */
+  function vAlertas() {
+    var a = [];
+    if (E.vViolencia === "si") a.push("el robo no fue simple y sin violencia, pues se cometió con violencia");
+    if (E.vViolencia === "agravado") a.push("no se trata de robo simple, sino de una modalidad agravada o calificada");
+    if (E.vPena === "excede") a.push("la pena privativa de libertad que amerita excede de cuatro años");
+    return a;
+  }
+  function vResultadoHTML() {
+    var a = vAlertas();
+    if (a.length) return '<p class="ox-res ox-res-alerta"><strong>Improcedencia en el análisis de fondo.</strong> El supuesto de la fracción V no se actualiza porque ' + esc(a.join(", y porque ")) + '. El artículo 1, fracción V, exige robo simple y sin violencia que no amerite pena privativa de la libertad de más de cuatro años. Puedes corregir la selección o continuar para revisar el resto de la ruta.</p>';
+    if (E.vViolencia === "si-simple" && E.vPena === "noexcede") return '<p class="ox-res ox-res-ok"><strong>Requisitos de fondo satisfechos.</strong> Se trata de robo simple y sin violencia, y la pena privativa de libertad no excede de cuatro años.</p>';
+    return '<p class="ox-res">Responde los dos requisitos de fondo de la fracción V.</p>';
+  }
+  function vHTML() {
+    return '<div class="ox-guia" id="ox-v"><p class="ox-sub">Guía de determinación de la fracción V <span>(robo simple sin violencia)</span></p>' +
+      '<div class="ox-preg"><p class="ox-preg-t">¿Fue robo simple sin violencia?</p><div class="ox-seg" role="radiogroup" aria-label="Robo simple sin violencia">' +
+        seg("ox-v-viol", "si-simple", "Sí, robo simple sin violencia", E.vViolencia === "si-simple") + seg("ox-v-viol", "si", "No, hubo violencia", E.vViolencia === "si") + seg("ox-v-viol", "agravado", "No, modalidad agravada", E.vViolencia === "agravado") + "</div></div>" +
+      '<div class="ox-preg"><p class="ox-preg-t">¿La pena privativa de libertad no excede de 4 años?</p><div class="ox-seg" role="radiogroup" aria-label="Pena privativa de libertad">' +
+        seg("ox-v-pena", "noexcede", "Sí, no excede de 4 años", E.vPena === "noexcede") + seg("ox-v-pena", "excede", "No, excede de 4 años", E.vPena === "excede") + "</div></div>" +
+      '<div class="ox-guia-res" id="ox-v-res" aria-live="polite">' + vResultadoHTML() + "</div></div>";
+  }
+
+  /* Fracción VI */
+  var NEG_VI = [
+    { id: "terrorismo", t: "Se trata de terrorismo" },
+    { id: "vida", t: "En los hechos se produjo la privación de la vida" },
+    { id: "lesiones", t: "En los hechos se produjeron lesiones graves a otra persona" },
+    { id: "armas", t: "Se emplearon o utilizaron armas de fuego" }
+  ];
+  function viResultadoHTML() {
+    if (E.viNeg.length) return '<p class="ox-res ox-res-alerta"><strong>Improcedencia o exclusión en el análisis de fondo.</strong> El supuesto de la fracción VI no se actualiza porque ' + esc(E.viNeg.map(function (i) { return NEG_VI.filter(function (x) { return x.id === i; })[0].t.toLowerCase(); }).join("; ")) + '. El artículo 1, fracción VI, exige que no se trate de terrorismo y que en los hechos no se haya producido la privación de la vida, lesiones graves a otra persona o se hayan empleado o utilizado armas de fuego; además, el artículo 2 excluye los delitos contra la vida o la integridad corporal y los cometidos con uso de armas de fuego. Puedes corregir la selección o continuar.</p>';
+    if (E.viNinguno) return '<p class="ox-res ox-res-ok"><strong>Requisitos negativos satisfechos.</strong> No se trata de terrorismo y en los hechos no se produjo la privación de la vida ni lesiones graves, ni se emplearon armas de fuego.</p>';
+    return '<p class="ox-res">Marca las circunstancias que concurran o confirma que no concurre ninguna.</p>';
+  }
+  function viHTML() {
+    return '<div class="ox-guia" id="ox-vi"><p class="ox-sub">Guía de determinación de la fracción VI <span>(sedición · requisitos negativos de fondo)</span></p>' +
+      '<div class="ox-checks ox-checks-1">' + NEG_VI.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-vi" value="' + x.id + '"' + (E.viNeg.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong></span></label>"; }).join("") +
+      '<label class="ox-check"><input type="checkbox" id="ox-vi-ninguno"' + (E.viNinguno ? " checked" : "") + '><span><strong>No concurre ninguna de las circunstancias anteriores</strong></span></label></div>' +
+      '<div class="ox-guia-res" id="ox-vi-res" aria-live="polite">' + viResultadoHTML() + "</div></div>";
+  }
+
   function paso4() {
     var ops = SUPUESTOS.map(function (s) { return opcion("ox-sup", s.id, esc(s.nombre), esc(s.desc), E.supuesto === s.id); }).join("");
     var extra = "";
     if (E.supuesto === "III") {
-      extra = dosisHTML() + '<p class="ox-sub">Indicadores de vulnerabilidad <span>(opcionales; orientan los criterios aplicables)</span></p><div class="ox-checks">' +
-        INDICADORES.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-ind" value="' + x.id + '"' + (E.ind.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>";
+      extra = dosisHTML() + hipIIIHTML() + lgdsHTML();
     } else if (E.supuesto === "IV") {
-      extra = '<div class="ox-nota"><p><strong>Autoadscripción.</strong> La calidad de persona indígena se determina, ante todo, por la autoadscripción, sin necesidad de documentos oficiales ni de un registro o reconocimiento previo de las autoridades (1a./J. 57/2022 (11a.), Registro digital 2024732).</p><p><strong>Intérprete y defensor especializado.</strong> Debe comprobarse que no se garantizó intérprete o defensor que conociera la lengua y la cultura durante el proceso penal, y que esa omisión afectó sustancialmente el derecho de defensa y el acceso pleno a la jurisdicción del Estado (artículo 2o., apartado A, fracción VIII, constitucional).</p><p><strong>Criterio comparativo.</strong> El Registro digital 2025793 (II.3o.P.42 P (11a.)), que interpreta la Ley de Amnistía del Estado de México, sostiene que la calidad indígena y la falta de intérprete o de defensa especializada no superan la exclusión por delitos contra la vida, la libertad o la integridad personal; sirve como referencia orientadora para la Ley federal, porque la expresión «cualquier delito» de la fracción IV no es absoluta frente a las causales de exclusión del artículo 2.</p></div>';
+      extra = ivHTML();
+    } else if (E.supuesto === "V") {
+      extra = vHTML();
+    } else if (E.supuesto === "VI") {
+      extra = viHTML();
     } else if (E.supuesto === "AD") {
       extra = '<p class="ox-nota"><strong>Trámite propio.</strong> La Amnistía Directa sigue el procedimiento previsto en la Ley de Amnistía con su reforma del 14 de junio de 2024 y en los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa, publicados el 4 de junio de 2024. La determinación favorable no sigue la ruta de Calificación judicial de las solicitudes ordinarias: se remite a la Consejería Jurídica y es suscrita por la persona titular del Ejecutivo Federal.</p>';
     }
@@ -396,9 +688,12 @@
     if (s === "I" || s === "II") k = k.concat(["c2011430", "c2008545", "c2009998", "c2015678", "c2024635", "interBelem"]);
     if (s === "III") {
       k = k.concat(["c172545", "c159820", "c166608", "c166607"]);
-      if (E.ind.indexOf("genero") >= 0) k = k.concat(["c2011430", "c2008545", "c2024635", "interBelem"]);
+      if (E.ind.indexOf("genero") >= 0 || E.ind.indexOf("mujer") >= 0) k = k.concat(["c2011430", "c2008545", "c2009998", "c2024635", "interBelem"]);
+      if (E.ind.indexOf("mayor") >= 0 || E.ind.indexOf("dependientes") >= 0) k = k.concat(["interBrasilia"]);
       if (E.ind.indexOf("migrante") >= 0) k = k.concat(["c2024801", "c2015593", "c2007979", "c2030786", "interOC16", "interOC18"]);
-      if (E.ind.indexOf("indigena") >= 0) k = k.concat(["c2024732", "c2005032", "interOIT", "interFernandez"]);
+      if (E.ind.indexOf("indigena") >= 0 || E.hipIII.indexOf("etnico") >= 0) k = k.concat(["c2024732", "c2005032", "interOIT", "interFernandez"]);
+      if (E.hipIII.indexOf("indicacion") >= 0 || E.hipIII.indexOf("temor") >= 0) k = k.concat(["c2011430", "c2008545", "c2024635", "interBelem"]);
+      if (E.territorial.length) k = k.concat(["interFernandez", "interBrasilia"]);
       k.push("ar637");
     }
     if (s === "IV") k = k.concat(["c2024732", "c2010506", "c2005030", "c2005031", "c2005028", "c2005029", "c2005032", "c2025793", "interOIT", "interRosendo", "interFernandez", "interCADH"]);
@@ -441,6 +736,154 @@
     return '<section class="ox-ficha-bl"><h5><span aria-hidden="true">' + n + "</span>" + titulo + "</h5>" + html + "</section>";
   }
 
+
+  /* Guía de cotejo documental por institución (Bloque 2 de la Ficha integral) */
+  function cotejoGrupos() {
+    var s = E.supuesto;
+    var pjf = ["Copia certificada de la sentencia ejecutoriada o del auto de vinculación a proceso o de formal prisión.", "Cómputo de la pena.", "Constancia de firmeza y de la situación procesal actual."];
+    if (s === "IV") pjf.push("Actas y constancias del proceso sobre la asistencia de intérprete o traductor y de persona defensora con conocimiento de la lengua y cultura, así como sobre los motivos de falta de acceso pleno a la jurisdicción del Estado.");
+    if (s === "III") pjf.push("Dictamen pericial de cantidad y tipo de narcótico (artículos 474 y 479 de la Ley General de Salud).");
+    if (s === "V") pjf.push("Constancias que precisen si el robo fue simple y sin violencia, y la pena privativa de libertad que amerita.");
+    if (s === "VI") pjf.push("Constancias que permitan verificar que no se trató de terrorismo y que no hubo privación de la vida, lesiones graves ni uso de armas de fuego.");
+    var sol = ["Escrito de solicitud de Amnistía.", "Acreditación de la representación o del interés legítimo.", "Constancias complementarias (por ejemplo, actas, constancias comunitarias o comprobantes)."];
+    if (s === "IV") sol.push("Manifestación de autoadscripción indígena, si obra en la solicitud.");
+    var ifdp = ["Ficha jurídica.", "Estudios socioeconómicos de trabajo social" + (s === "III" ? " (clave para acreditar los 9 indicadores del artículo 36 de la LGDS y la vulnerabilidad)." : ".")];
+    var cereso = ["Ficha jurídica.", "Estudios socioeconómicos de trabajo social" + (s === "III" ? ", útiles para ubicar el ingreso, las seis carencias sociales y el contexto territorial." : ".")];
+    var loc = ["Información complementaria, constancias de programas sociales o registros locales, cuando sea necesario."];
+    if (s === "III") loc.push("Certificados de pobreza emitidos por autoridades municipales o estatales.");
+    return [
+      { id: "sol", t: "Persona solicitante", items: sol },
+      { id: "pjf", t: "Poder Judicial Federal (juzgados penales o de ejecución)", items: pjf },
+      { id: "oadprs", t: "OADPRS", items: ["Informe de antecedentes penales (reincidencia).", "Estatus jurídico actualizado."] },
+      { id: "cereso", t: "CEFERESOs / CERESOs", items: cereso },
+      { id: "ifdp", t: "IFDP (Instituto Federal de Defensoría Pública)", items: ifdp },
+      { id: "local", t: "Dependencias estatales o locales", items: loc }
+    ];
+  }
+  function cotejoHTML() {
+    var grupos = cotejoGrupos();
+    var total = 0, marc = 0;
+    var h = '<p>Para integrar el expediente se puede solicitar información tanto a la persona solicitante como a las autoridades competentes. Si el expediente no está completo, se amplía el plazo, hasta por dos meses. Marca cada constancia conforme la revises; las marcas sólo sirven para esta consulta y no se guardan datos personales.</p><div class="ox-cotejo" id="ox-cotejo">';
+    grupos.forEach(function (g) {
+      h += '<section class="ox-cot-g"><h6>' + esc(g.t) + "</h6><ul>";
+      g.items.forEach(function (it, k) {
+        var id = g.id + "-" + k; total++;
+        var on = E.cotejo.indexOf(id) >= 0; if (on) marc++;
+        h += '<li><label class="ox-cot"><input type="checkbox" name="ox-cot" value="' + id + '"' + (on ? " checked" : "") + '><span>' + esc(it) + '</span></label> <span class="ox-cot-est">' + (on ? "Revisada" : "Pendiente") + "</span></li>";
+      });
+      h += "</ul></section>";
+    });
+    h += '</div><p class="ox-cot-prog" id="ox-cot-prog" aria-live="polite">Constancias revisadas: ' + marc + " de " + total + ".</p>";
+    return h;
+  }
+
+
+  /* Checklist de verificación del caso hipotético (visible en pantalla y en la impresión) */
+  var EST = { ok: "[✓] Cumplido", no: "[✗] No cumplido / Exclusión", pend: "[ ] Pendiente", na: "No aplica" };
+  function filaChk(req, est, con) { return { req: req, est: est, con: con }; }
+  function checklistFilas() {
+    var corte = E.corte ? E.corte.tipo : null;
+    var pasoCorte = E.corte ? E.corte.paso : 99;
+    var F = [];
+    // competencia
+    if (corte === "comun") F.push(filaChk("Competencia federal (artículo 1)", EST.no, "Causa o sentencia de tribunales de una entidad federativa (fuero común)."));
+    else if (corte === "extranjero") F.push(filaChk("Competencia federal (artículo 1)", EST.no, "Sentencia dictada en el extranjero y ejecutada en México por traslado internacional."));
+    else F.push(filaChk("Competencia federal (artículo 1)", E.competencia === "federal" ? EST.ok : EST.pend, E.competencia === "federal" ? "Causa seguida ante tribunales del orden federal, según las constancias de la causa penal." : "Sin respuesta."));
+    // temporalidad
+    if (pasoCorte < 2) F.push(filaChk("Temporalidad de los hechos (hasta el 22 de abril de 2020)", EST.na, "El recorrido se detuvo antes de revisar la temporalidad."));
+    else if (corte === "temporalidad") F.push(filaChk("Temporalidad de los hechos (hasta el 22 de abril de 2020)", EST.no, "Hechos posteriores a la entrada en vigor de la Ley de Amnistía (Registro digital 313614)."));
+    else F.push(filaChk("Temporalidad de los hechos (hasta el 22 de abril de 2020)", E.temporalidad === "antes" ? EST.ok : EST.pend, E.temporalidad === "antes" ? "Apartados de la imputación o de los hechos materia de la acusación donde se refieren las circunstancias de tiempo y lugar." : "Sin respuesta."));
+    // reincidencia y exclusiones
+    if (pasoCorte < 3) F.push(filaChk("Reincidencia y causales de exclusión (artículo 2)", EST.na, "El recorrido se detuvo antes de revisar la reincidencia y las exclusiones."));
+    else if (corte === "exclusion") {
+      var mot = [];
+      if (E.reinc === "si") mot.push("reincidencia respecto del delito (informe de antecedentes penales del OADPRS y sentencias ejecutorias)");
+      E.excl.forEach(function (id) { var x = EXCLUSIONES.filter(function (y) { return y.id === id; })[0]; if (x) mot.push(x.t.toLowerCase()); });
+      F.push(filaChk("Reincidencia y causales de exclusión (artículo 2)", EST.no, "Se actualiza: " + mot.join("; ") + "."));
+    } else F.push(filaChk("Reincidencia y causales de exclusión (artículo 2)", E.reinc === "no" ? EST.ok : EST.pend, E.reinc === "no" ? "Informe de antecedentes penales del OADPRS y constancias de la causa penal: sin reincidencia ni causal de exclusión marcada." : "Sin respuesta."));
+    // supuesto y fondo
+    var sup = SUPUESTOS.filter(function (s) { return s.id === E.supuesto; })[0];
+    if (corte) F.push(filaChk("Supuesto y elementos de fondo (artículo 1)", EST.na, "La notoria improcedencia impide entrar al análisis de fondo."));
+    else if (!sup) F.push(filaChk("Supuesto y elementos de fondo (artículo 1)", EST.pend, "Sin supuesto seleccionado."));
+    else {
+      var est = EST.ok, con = sup.nombre + ".";
+      if (E.supuesto === "III") {
+        var d = calcularDosis();
+        con += d.otro ? " Narcótico no contemplado en la tabla del artículo 479 de la Ley General de Salud (competencia federal, artículo 474)." : d.vacio ? " Sin cantidad capturada en el verificador de dosis." : " Verificador de dosis (artículos 474 y 479 de la Ley General de Salud): cantidad capturada " + fmtMg(d.mg) + (d.tabletas ? " por unidad" : "") + ".";
+        if (E.hipIII.length) con += " Hipótesis marcadas: " + E.hipIII.map(function (i) { var x = HIPIII.filter(function (y) { return y.id === i; })[0]; return x.g + ") " + x.t.toLowerCase(); }).join("; ") + ".";
+      }
+      if (E.supuesto === "IV") {
+        var dv = delitoIV();
+        if (dv && dv.ex) { est = EST.no; con += " Delito del catálogo: " + dv.t + " (Excluido · art. 2; referencia comparativa Registro digital 2025793)."; }
+        else if (dv) con += " Delito del catálogo: " + dv.t + " (susceptible de análisis de fondo).";
+        else { est = EST.pend; con += " Sin delito seleccionado en el catálogo."; }
+      }
+      if (E.supuesto === "V") {
+        var va = vAlertas();
+        con += " Robo simple sin violencia: " + (E.vViolencia === "si-simple" ? "sí" : E.vViolencia === "si" ? "no, hubo violencia" : E.vViolencia === "agravado" ? "no, modalidad agravada" : "sin respuesta") + "; pena no mayor de cuatro años: " + (E.vPena === "noexcede" ? "sí" : E.vPena === "excede" ? "no, excede de 4 años" : "sin respuesta") + ".";
+        if (va.length) est = EST.no; else if (!(E.vViolencia && E.vPena)) est = EST.pend;
+      }
+      if (E.supuesto === "VI") {
+        if (E.viNeg.length) { est = EST.no; con += " Circunstancias concurrentes: " + E.viNeg.map(function (i) { return NEG_VI.filter(function (y) { return y.id === i; })[0].t.toLowerCase(); }).join("; ") + "."; }
+        else if (E.viNinguno) con += " No concurre terrorismo, privación de la vida, lesiones graves ni uso de armas de fuego.";
+        else { est = EST.pend; con += " Requisitos negativos sin respuesta."; }
+      }
+      if (E.supuesto === "AD") con += " Vía de Amnistía Directa, con trámite propio.";
+      F.push(filaChk("Supuesto y elementos de fondo (artículo 1)", est, con));
+    }
+    // LGDS e interseccional
+    if (corte || E.supuesto !== "III") F.push(filaChk("Indicadores del artículo 36 de la LGDS y vulnerabilidad interseccional", EST.na, corte ? "No se analiza el fondo por notoria improcedencia." : "Se valora en la Fracción III · Delitos contra la salud."));
+    else {
+      var cl = clasificarLGDS();
+      var e1 = (cl.clave === "extrema" || cl.clave === "moderada") ? EST.ok : EST.pend;
+      var c1 = lgdsResumenTexto();
+      if (E.estudios.length) c1 += " Estudios socioeconómicos: " + E.estudios.map(function (i) { return ESTUDIOS.filter(function (x) { return x.id === i; })[0].t.replace("Estudio socioeconómico ", "estudio socioeconómico "); }).join("; ") + " (" + estudiosEstatus().etq + ").";
+      else c1 += " " + estudiosEstatus().etq + ".";
+      if (E.ind.length) c1 += " Factores interseccionales: " + intersecTxt().join("; ") + ".";
+      if (E.territorial.length) c1 += " Contexto territorial: " + E.territorial.length + " de 2 indicadores.";
+      F.push(filaChk("Indicadores del artículo 36 de la LGDS y vulnerabilidad interseccional", e1, c1));
+    }
+    // control probatorio
+    var hp = HIP_PRUEBA.filter(function (h) { return E.hipIII.indexOf(h.id) >= 0; });
+    if (corte || E.supuesto !== "III" || !hp.length) F.push(filaChk("Control probatorio en indicación, temor fundado u obligación (fracción III, inciso a)", EST.na, corte ? "No se analiza el fondo por notoria improcedencia." : "No se marcó alguna de esas hipótesis del inciso a)."));
+    else {
+      var alguno = hp.some(function (h) { return E.prueba[h.id] === "discrepancia"; });
+      var todos = hp.every(function (h) { return E.prueba[h.id] === "acreditado"; });
+      F.push(filaChk("Control probatorio en indicación, temor fundado u obligación (fracción III, inciso a)", todos ? EST.ok : alguno ? EST.pend : EST.pend, hp.map(function (h) { return h.t + ": " + pruebaEstadoTxt(E.prueba[h.id]) + (E.prueba[h.id] === "discrepancia" ? " (requiere contrastar actuaciones o requerir información complementaria)" : ""); }).join(". ") + "."));
+    }
+    // acceso pleno IV
+    if (corte || E.supuesto !== "IV") F.push(filaChk("Acceso pleno a la jurisdicción del Estado y violaciones procesales (Fracción IV)", EST.na, corte ? "No se analiza el fondo por notoria improcedencia." : "Corresponde a la Fracción IV · Personas indígenas."));
+    else {
+      var dv2 = delitoIV();
+      var e4 = EST.pend;
+      if (dv2 && dv2.ex) e4 = EST.no;
+      else if (E.ivAuto === "si" && E.ivMotivos.length && E.ivAfectacion === "si") e4 = EST.ok;
+      else if (E.ivAuto === "no" || E.ivAfectacion === "no") e4 = EST.no;
+      var c4 = "Autoadscripción indígena: " + (E.ivAuto === "si" ? "acreditada o manifestada" : E.ivAuto === "no" ? "no identificada" : "sin respuesta") + ". Motivos: " + (E.ivMotivos.length ? E.ivMotivos.map(function (i) { return MOTIVOS_IV.filter(function (y) { return y.id === i; })[0].t.toLowerCase(); }).join("; ") : "ninguno marcado") + ". Afectación sustancial a la defensa: " + (E.ivAfectacion === "si" ? "sí" : E.ivAfectacion === "no" ? "no acreditada" : "sin respuesta") + ". Constatación: actas y constancias del juzgado sobre intérprete o traductor y persona defensora.";
+      if (dv2 && dv2.ex) c4 += " Delito excluido por el artículo 2.";
+      F.push(filaChk("Acceso pleno a la jurisdicción del Estado y violaciones procesales (Fracción IV)", e4, c4));
+    }
+    // situación procesal
+    if (corte) F.push(filaChk("Situación procesal actual", EST.na, "El recorrido se detuvo por notoria improcedencia."));
+    else F.push(filaChk("Situación procesal actual", E.situacion ? EST.ok : EST.pend, E.situacion === "privada" ? "Persona privada de la libertad: debe recobrar su inmediata libertad y aplicarse todos los efectos de la Amnistía." : E.situacion === "profuga" ? "Persona sujeta a proceso o indiciada, pero prófuga (artículo 3, fracción I)." : E.situacion === "anticipada" ? "Libertad anticipada ya obtenida: la Calificación no debe omitir la cancelación de los antecedentes penales (Amparo en Revisión 637/2023, Registro digital 34038)." : "Sin respuesta."));
+    // cotejo
+    if (corte) F.push(filaChk("Documentos de la lista de cotejo institucional", EST.na, "La integración se limita a constatar el filtro de entrada."));
+    else if (E.supuesto === "AD") F.push(filaChk("Documentos de la lista de cotejo institucional", EST.na, "La Amnistía Directa sigue su propio trámite de integración."));
+    else {
+      var grupos = cotejoGrupos(), tot = 0, marc = [];
+      grupos.forEach(function (g) { g.items.forEach(function (it, k) { tot++; if (E.cotejo.indexOf(g.id + "-" + k) >= 0) marc.push(g.t + ": " + it); }); });
+      F.push(filaChk("Documentos de la lista de cotejo institucional", marc.length === tot ? EST.ok : EST.pend, marc.length ? "Revisadas " + marc.length + " de " + tot + " constancias: " + marc.join(" ") : "Ninguna constancia marcada como revisada (0 de " + tot + ")."));
+    }
+    return F;
+  }
+  function checklistHTML() {
+    var filas = checklistFilas();
+    return '<details class="ox-chk" id="ox-chk" open><summary>Checklist de verificación del caso hipotético</summary>' +
+      '<div class="ox-chk-wrap"><table class="ox-chk-tabla"><thead><tr><th scope="col">Requisito / Criterio analizado</th><th scope="col">Estatus</th><th scope="col">Con qué se constató</th></tr></thead><tbody>' +
+      filas.map(function (f) { var cls = f.est === EST.ok ? "ok" : f.est === EST.no ? "no" : f.est === EST.pend ? "pend" : "na"; return '<tr><th scope="row">' + esc(f.req) + '</th><td class="ox-chk-' + cls + '">' + esc(f.est) + "</td><td>" + esc(f.con) + "</td></tr>"; }).join("") +
+      "</tbody></table></div></details>";
+  }
+
   function fichaHTML() {
     var corte = !!E.corte;
     var info = corte ? corteInfo() : null;
@@ -448,19 +891,40 @@
     var ad = !corte && E.supuesto === "AD";
     var h = '<div class="ox-ficha" id="ox-ficha">';
     h += '<div class="ox-ficha-cab"><p class="ox-ficha-kicker">Ficha integral del recorrido</p><h4>' + (corte ? "Caso hipotético detenido en el paso " + E.corte.paso : "Caso hipotético completo") + "</h4></div>";
+    h += checklistHTML();
 
     // 1 dictamen
     var d;
     if (corte) d = '<p class="ox-dictamen ox-dict-no"><strong>Notoriamente improcedente.</strong> ' + esc(info.titulo) + ".</p><p>" + esc(info.texto) + "</p>" + lista(info.fund.map(esc));
     else if (ad) d = '<p class="ox-dictamen ox-dict-ad"><strong>Amnistía Directa (artículo 9).</strong> El caso hipotético superó los filtros de entrada y se plantea por la vía de la Amnistía Directa, facultad exclusiva del titular del Poder Ejecutivo Federal para personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano. Su análisis de fondo se realiza conforme a los criterios para el análisis de fondo de esa vía.</p>';
     else d = '<p class="ox-dictamen ox-dict-si"><strong>Procedente para análisis de fondo.</strong> El caso hipotético acredita la competencia federal, se refiere a hechos anteriores a la entrada en vigor de la Ley, no presenta reincidencia ni causales de exclusión del artículo 2, y se ubica en el supuesto: <strong>' + esc(sup.nombre) + "</strong>.</p><p>" + esc(sup.desc) + "</p>";
-    if (!corte && E.supuesto === "III") d += '<div class="ox-dosis-res">' + resultadoDosisHTML() + "</div>" + (E.ind.length ? "<p><strong>Indicadores marcados:</strong> " + E.ind.map(function (i) { return esc(INDICADORES.filter(function (x) { return x.id === i; })[0].t); }).join("; ") + ".</p>" : "");
+    if (!corte && E.supuesto === "III") {
+      d += '<div class="ox-dosis-res">' + resultadoDosisHTML() + "</div>";
+      if (E.hipIII.length) d += "<p><strong>Hipótesis de la fracción III marcadas:</strong> " + E.hipIII.map(function (i) { var x = HIPIII.filter(function (y) { return y.id === i; })[0]; return esc(x.g + ") " + x.t); }).join("; ") + ".</p>";
+      d += pruebaFichaHTML();
+      var cl = clasificarLGDS();
+      d += '<div class="ox-lgds-ficha" id="ox-lgds-ficha"><p class="ox-sub">Pobreza y vulnerabilidad · 9 indicadores del artículo 36 de la LGDS</p><div class="ox-lgds-badge-fila"><span class="ox-lgds-badge ox-lgds-' + cl.tono + '">' + esc(cl.etiqueta) + '</span><span class="ox-lgds-cont">' + cl.n + ' de 6 carencias</span></div><p>' + esc(lgdsResumenTexto()) + "</p><p>" + esc(cl.texto) + "</p>" +
+        (E.carencias.length ? lista(E.carencias.map(function (i) { var x = CARENCIAS.filter(function (y) { return y.id === i; })[0]; return "Carencia · fracción " + x.n + ": " + esc(x.t); })) : "") +
+        (E.territorial.length ? lista(E.territorial.map(function (i) { var x = TERRITORIALES.filter(function (y) { return y.id === i; })[0]; return "Contexto territorial · fracción " + x.n + ": " + esc(x.t); })) : "") +
+        refuerzosLGDS().map(function (x) { return '<p class="ox-res ox-res-info">' + esc(x) + "</p>"; }).join("") + "</div>";
+      d += estudiosFichaHTML();
+      if (E.ind.length) d += "<p><strong>Factores de vulnerabilidad interseccional marcados:</strong> " + intersecTxt().map(esc).join("; ") + ". Estos factores se suman al análisis de extrema vulnerabilidad por exclusión y discriminación y activan los criterios del bloque siguiente.</p>";
+    }
+    if (!corte && E.supuesto === "IV") {
+      var dv = delitoIV();
+      d += '<div class="ox-guia-res" id="ox-iv-ficha"><p><strong>Delito federal seleccionado en el catálogo:</strong> ' + (dv ? esc(dv.t) + (dv.ex ? ' <span class="ox-ley ox-ley-ex">Excluido · art. 2</span>' : ' <span class="ox-ley ox-ley-ok">Análisis de fondo</span>') : "sin selección") + ".</p>" +
+        "<p><strong>Autoadscripción indígena:</strong> " + (E.ivAuto === "si" ? "acreditada o manifestada en el expediente o en la solicitud." : E.ivAuto === "no" ? "no identificada." : "sin respuesta.") + "</p>" +
+        "<p><strong>Motivos de falta de acceso pleno a la jurisdicción del Estado:</strong> " + (E.ivMotivos.length ? "" : "ninguno marcado.") + "</p>" + (E.ivMotivos.length ? lista(E.ivMotivos.map(function (i) { return esc(MOTIVOS_IV.filter(function (y) { return y.id === i; })[0].t); })) : "") +
+        "<p><strong>Afectación sustancial al derecho de defensa:</strong> " + (E.ivAfectacion === "si" ? "sí." : E.ivAfectacion === "no" ? "no acreditada." : "sin respuesta.") + "</p>" + ivResultadoHTML() + "</div>";
+    }
+    if (!corte && E.supuesto === "V") d += '<div class="ox-guia-res" id="ox-v-ficha"><p><strong>Guía de determinación de la fracción V:</strong> robo simple sin violencia: ' + esc(E.vViolencia === "si-simple" ? "sí" : E.vViolencia === "si" ? "no, hubo violencia" : E.vViolencia === "agravado" ? "no, modalidad agravada" : "sin respuesta") + "; pena privativa de libertad no mayor de cuatro años: " + esc(E.vPena === "noexcede" ? "sí" : E.vPena === "excede" ? "no, excede de 4 años" : "sin respuesta") + ".</p>" + vResultadoHTML() + "</div>";
+    if (!corte && E.supuesto === "VI") d += '<div class="ox-guia-res" id="ox-vi-ficha"><p><strong>Guía de determinación de la fracción VI (sedición):</strong> ' + (E.viNeg.length ? "circunstancias concurrentes: " + esc(E.viNeg.map(function (i) { return NEG_VI.filter(function (y) { return y.id === i; })[0].t.toLowerCase(); }).join("; ")) + "." : E.viNinguno ? "no concurre ninguna circunstancia negativa." : "sin respuesta.") + "</p>" + viResultadoHTML() + "</div>";
     h += bloque(1, "Dictamen orientador", d);
 
     // 2 expediente
     if (corte) h += bloque(2, "Integración del expediente (fuentes a requerir)", "<p>Como el impedimento cierra la procedencia de plano, la integración se limita a constatar el filtro de entrada con las constancias correspondientes.</p>" + lista((E.corte.tipo === "comun" || E.corte.tipo === "extranjero" ? ["Copia certificada del último testimonio procesal de la causa penal o de la sentencia, para constatar la autoridad que la dictó.", "Poder Judicial de la Federación y juzgados que conozcan de la causa o del expediente de ejecución penal."] : E.corte.tipo === "temporalidad" ? ["Testimonios o constancias certificadas del expediente penal, en los apartados de la imputación o de los hechos materia de la acusación donde se refieren las circunstancias de tiempo y lugar."] : ["Informe o documental pública de Prevención y Readaptación Social (OADPRS) sobre antecedentes penales y situación jurídica actual.", "Copias autorizadas de las sentencias condenatorias y de los autos que las declaran ejecutoriadas, si hay antecedentes por el mismo delito.", "Constancias de la causa penal para identificar el delito y las circunstancias de su comisión."]).map(esc)));
     else if (ad) h += bloque(2, "Integración del expediente (trámite de Amnistía Directa)", lista(EXPEDIENTE_AD.map(esc)));
-    else h += bloque(2, "Integración del expediente (fuentes a requerir)", "<p>Para integrar el expediente se puede solicitar información tanto a la persona solicitante como a las autoridades competentes. Si el expediente no está completo, se amplía el plazo, hasta por dos meses.</p>" + lista(EXPEDIENTE.map(esc)));
+    else h += bloque(2, "Guía de cotejo documental por institución", cotejoHTML());
 
     // 3 criterios
     var ck = corte ? info.crit : criteriosSupuesto();
@@ -503,10 +967,11 @@
     var lineas = ["FICHA INTEGRAL DEL RECORRIDO · 3.3 Explorador interactivo de operatividad", "JUSTICIACONLEYDEAMNISTÍA · carácter pedagógico y orientador; no sustituye un dictamen oficial ni una resolución de la Comisión de Amnistía o del Poder Judicial Federal.", ""];
     Array.prototype.forEach.call(f.children, function (el) {
       if (el.classList.contains("ox-ficha-cab")) { lineas.push(el.querySelector("h4").textContent.trim(), ""); return; }
-      Array.prototype.forEach.call(el.querySelectorAll("h5, p, li"), function (n) {
+      Array.prototype.forEach.call(el.querySelectorAll("h5, h6, p, li"), function (n) {
         var t = n.textContent.replace(/\s+/g, " ").trim();
         if (!t) return;
         if (n.tagName === "H5") lineas.push("", t.replace(/^(\d)\s*/, "$1. "));
+        else if (n.tagName === "H6") lineas.push("  " + t + ":");
         else if (n.tagName === "LI") lineas.push("  • " + t);
         else lineas.push(t);
       });
@@ -527,6 +992,7 @@
   }
 
   function imprimir() {
+    var chk = document.getElementById("ox-chk"); if (chk) chk.open = true;
     document.body.classList.add("ox-imprimiendo");
     var limpiar = function () { document.body.classList.remove("ox-imprimiendo"); window.removeEventListener("afterprint", limpiar); };
     window.addEventListener("afterprint", limpiar);
@@ -552,6 +1018,15 @@
     if (foco) { var t = panelFlujo.querySelector(".ox-paso-t, .ox-corte-t, .ox-ficha-cab h4"); if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); } }
   }
 
+
+  function actualizarLGDS() {
+    var r = document.getElementById("ox-lgds-res"); if (r) r.innerHTML = lgdsResultadoHTML();
+    var c2 = document.getElementById("ox-car-cont2"); if (c2) c2.textContent = E.carencias.length + " de 6 carencias";
+  }
+  function actualizarIV() { var r = document.getElementById("ox-iv-res"); if (r) r.innerHTML = ivResultadoHTML(); panelFlujo.querySelectorAll(".ox-seg-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-seg-on", i && i.checked); }); }
+  function actualizarV() { var r = document.getElementById("ox-v-res"); if (r) r.innerHTML = vResultadoHTML(); panelFlujo.querySelectorAll(".ox-seg-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-seg-on", i && i.checked); }); }
+  function actualizarVI() { var r = document.getElementById("ox-vi-res"); if (r) r.innerHTML = viResultadoHTML(); }
+
   panelFlujo.addEventListener("change", function (ev) {
     var el = ev.target;
     if (el.name === "ox-comp") E.competencia = el.value;
@@ -559,7 +1034,41 @@
     else if (el.name === "ox-reinc") E.reinc = el.value;
     else if (el.name === "ox-excl") { E.excl = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-excl"]:checked'), function (x) { return x.value; }); }
     else if (el.name === "ox-sup") { E.supuesto = el.value; renderFlujo(false); var s = panelFlujo.querySelector('input[name="ox-sup"][value="' + el.value + '"]'); if (s) s.focus({ preventScroll: true }); return; }
-    else if (el.name === "ox-ind") { E.ind = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-ind"]:checked'), function (x) { return x.value; }); el.closest(".ox-check").classList.toggle("ox-check-on", el.checked); return; }
+    else if (el.name === "ox-ind") { E.ind = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-ind"]:checked'), function (x) { return x.value; }); actualizarLGDS(); return; }
+    else if (el.name === "ox-car") { E.carencias = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-car"]:checked'), function (x) { return x.value; }); actualizarLGDS(); return; }
+    else if (el.name === "ox-terr") { E.territorial = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-terr"]:checked'), function (x) { return x.value; }); actualizarLGDS(); return; }
+    else if (el.name === "ox-lgds-ing") { E.lgdsIngreso = el.value; panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); }); actualizarLGDS(); return; }
+    else if (el.name === "ox-estudio") { E.estudios = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-estudio"]:checked'), function (x) { return x.value; }); var er = document.getElementById("ox-estudios-res"); if (er) er.innerHTML = estudiosResHTML(); return; }
+    else if (el.name === "ox-hip") {
+      E.hipIII = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-hip"]:checked'), function (x) { return x.value; });
+      Object.keys(E.prueba).forEach(function (k) { if (E.hipIII.indexOf(k) < 0) delete E.prueba[k]; });
+      var cont = document.getElementById("ox-prueba");
+      var nuevo = pruebaHTML();
+      if (cont) { if (nuevo) cont.outerHTML = nuevo; else cont.remove(); }
+      else if (nuevo) { var anc = panelFlujo.querySelector('input[name="ox-hip"]').closest(".ox-checks"); anc.insertAdjacentHTML("afterend", nuevo); }
+      return;
+    }
+    else if (el.name && el.name.indexOf("ox-prueba-") === 0) {
+      var hid = el.name.slice(10); E.prueba[hid] = el.value;
+      var pr = document.getElementById("ox-prueba-res-" + hid); if (pr) pr.innerHTML = pruebaResHTML(hid);
+      panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); });
+      return;
+    }
+    else if (el.name === "ox-iv-del") { E.ivDelito = el.value; panelFlujo.querySelectorAll(".ox-del").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-del-on", i && i.checked); }); actualizarIV(); return; }
+    else if (el.name === "ox-iv-auto") { E.ivAuto = el.value; actualizarIV(); }
+    else if (el.name === "ox-iv-afec") { E.ivAfectacion = el.value; actualizarIV(); }
+    else if (el.name === "ox-iv-mot") { E.ivMotivos = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-iv-mot"]:checked'), function (x) { return x.value; }); actualizarIV(); return; }
+    else if (el.name === "ox-v-viol") { E.vViolencia = el.value; actualizarV(); }
+    else if (el.name === "ox-v-pena") { E.vPena = el.value; actualizarV(); }
+    else if (el.name === "ox-vi") { E.viNeg = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-vi"]:checked'), function (x) { return x.value; }); if (E.viNeg.length) E.viNinguno = false; var nn = document.getElementById("ox-vi-ninguno"); if (nn) nn.checked = E.viNinguno; actualizarVI(); return; }
+    else if (el.id === "ox-vi-ninguno") { E.viNinguno = el.checked; if (el.checked) { E.viNeg = []; panelFlujo.querySelectorAll('input[name="ox-vi"]').forEach(function (x) { x.checked = false; }); } actualizarVI(); return; }
+    else if (el.name === "ox-cot") {
+      E.cotejo = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-cot"]:checked'), function (x) { return x.value; });
+      panelFlujo.querySelectorAll('input[name="ox-cot"]').forEach(function (x) { var st = x.closest("li").querySelector(".ox-cot-est"); if (st) st.textContent = x.checked ? "Revisada" : "Pendiente"; });
+      var pg = document.getElementById("ox-cot-prog"); if (pg) pg.textContent = "Constancias revisadas: " + E.cotejo.length + " de " + panelFlujo.querySelectorAll('input[name="ox-cot"]').length + ".";
+      var chkEl = document.getElementById("ox-chk"); if (chkEl) { var abierto = chkEl.open; chkEl.outerHTML = checklistHTML(); document.getElementById("ox-chk").open = abierto; }
+      return;
+    }
     else if (el.name === "ox-sit") E.situacion = el.value;
     else if (el.id === "ox-narc") { E.narc = el.value; E.forma = "polvo"; renderFlujo(false); var n = document.getElementById("ox-narc"); if (n) n.focus({ preventScroll: true }); return; }
     else if (el.id === "ox-forma") { E.forma = el.value; }
@@ -607,8 +1116,8 @@
     },
     III: {
       f1: { q: "Verificar la competencia federal, también respecto de la cantidad del narcótico (artículo 474 de la Ley General de Salud), la temporalidad y la no reincidencia. La exclusión del artículo 2 no se aplica a los casos que la propia fracción III comprende.", a: ["Constancias de la causa penal con la cantidad y el tipo de narcótico.", "OADPRS, para antecedentes penales."], f: ["Artículos 1 y 2 de la Ley de Amnistía.", "Artículos 474 y 479 de la Ley General de Salud.", "Registro digital 313614 (temporalidad)."], s: "Si falla un filtro, notoria improcedencia; si se superan, se identifican la conducta y el inciso aplicable." },
-      f2: { q: "Identificar la conducta (producir, transportar, traficar, comerciar, suministrar, poseer, entre otras) y el inciso: a) pobreza o extrema vulnerabilidad, indicación de una persona cercana, temor fundado u obligación por la delincuencia organizada; b) pueblo o comunidad indígena o afromexicana; c) personas consumidoras, con cantidades superiores a la dosis del artículo 479 hasta en dos tantos. Valorar la pobreza con los indicadores del artículo 36 de la LGDS y el mínimo vital.", a: ["Constancias de programas sociales y certificados de pobreza.", "Peritajes socioeconómicos de trabajo social de los centros de reinserción social o de la Defensoría Pública.", "Dictamen de cantidad y tipo de narcótico."], f: ["Artículo 1, fracción III, de la Ley de Amnistía.", "Artículo 36 de la LGDS.", "Mínimo vital: Registros digitales 172545 y 159820.", "P./J. 85/2009 y P./J. 86/2009 (Registros digitales 166608 y 166607)."], s: "Si se acredita alguno de los incisos, se elabora un proyecto de procedencia; si no, de improcedencia." },
-      f3: { q: "Integrar las constancias procesales, los antecedentes y los estudios socioeconómicos que acrediten la pobreza, la vulnerabilidad o la calidad de persona consumidora.", a: EXPEDIENTE, f: ["Fase 4 del manual: integración del expediente."], s: "Si el expediente no está completo, se amplía el plazo, hasta por dos meses." },
+      f2: { q: "Identificar la conducta (producir, transportar, traficar, comerciar, suministrar, poseer, entre otras) y el inciso: a) pobreza o extrema vulnerabilidad, indicación de una persona cercana, temor fundado u obligación por la delincuencia organizada; b) pueblo o comunidad indígena o afromexicana; c) personas consumidoras, con cantidades superiores a la dosis del artículo 479 hasta en dos tantos. Valorar la pobreza con los 9 indicadores del artículo 36 de la LGDS: ingreso corriente per cápita frente a la LPI y la LPEI, seis carencias sociales y dos indicadores de contexto territorial. Hay pobreza cuando el ingreso es inferior a la LPI y existe al menos una carencia social, y pobreza extrema cuando el ingreso es inferior a la LPEI y existen 3 o más carencias. Considerar además los factores interseccionales (pertenencia indígena o afromexicana, persona adulta mayor, mujer, dependientes económicos, violencia familiar o relación asimétrica de poder y condición migrante) y el mínimo vital.", a: ["Constancias de programas sociales y certificados de pobreza.", "Peritajes socioeconómicos de trabajo social de los centros de reinserción social o de la Defensoría Pública.", "Dictamen de cantidad y tipo de narcótico."], f: ["Artículo 1, fracción III, de la Ley de Amnistía.", "Artículo 36 de la LGDS (9 indicadores).", "Mínimo vital: Registros digitales 172545 y 159820.", "P./J. 85/2009 y P./J. 86/2009 (Registros digitales 166608 y 166607)."], s: "Si se acredita alguno de los incisos, se elabora un proyecto de procedencia; si no, de improcedencia." },
+      f3: { q: "Integrar las constancias procesales, los antecedentes y los estudios socioeconómicos que acrediten la pobreza, la vulnerabilidad o la calidad de persona consumidora. Ordenar los datos del estudio socioeconómico del IFDP o de los centros penitenciarios conforme a los 9 indicadores del artículo 36 de la LGDS, para distinguir pobreza (ingreso inferior a la LPI y al menos 1 carencia social) de pobreza extrema (ingreso inferior a la LPEI y 3 o más carencias sociales).", a: EXPEDIENTE, f: ["Fase 4 del manual: integración del expediente."], s: "Si el expediente no está completo, se amplía el plazo, hasta por dos meses." },
       f4: { q: "Identificar el órgano jurisdiccional federal competente y seguir el macroproceso para las Calificaciones de Amnistía (prevención de 72 h en el auto inicial).", a: ["Secretaría Técnica y Comisión de Amnistía.", "Juzgado de Ejecución de Sentencias u órgano competente."], f: ["Acuerdo General 21/2020 del CJF, artículos 37 y 38.", "Artículos 3 y 7 de la Ley de Amnistía."], s: "La Calificación confirma o no la determinación de la Comisión de Amnistía." },
       f5: { q: "Revisar las vías de impugnación y los efectos plenos, en especial la eliminación de los antecedentes penales, que cobra relevancia en delitos contra la salud.", a: ["Persona solicitante.", "Juez de ejecución penal o Juzgado de Distrito de Amparo en Materia Penal."], f: IMPUG.concat(["c330276", "ar637"]), s: "Si hubo libertad anticipada, la Calificación no debe omitir pronunciarse sobre la cancelación de antecedentes, ante el precedente del Amparo en Revisión 637/2023 (Registro digital 34038)." },
       f6: { q: "Ubicar a la persona beneficiaria en las siete etapas del proceso de reinserción social.", a: ["Secretaría de Gobernación (UASJ).", "STPS, SEP, IMSS, SS, INEA, entre otras."], f: ["Artículo 8 de la Ley de Amnistía.", "Artículos 4 y 207 de la LNEP."], s: "Vinculación con trabajo, capacitación, educación, salud y deporte." }
