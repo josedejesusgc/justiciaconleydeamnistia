@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z57";
+const DATA_VER = "20261227z58";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -1674,6 +1674,19 @@ document.addEventListener("toggle", (e) => {
   const d = e.target;
   if (d instanceof HTMLDetailsElement && d.open) refrescarAlAbrir(d);
 }, true);
+
+/* Manual pedagógico: el mapa de ruta abre el bloque elegido y lo desplaza a la vista */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-man-abrir]");
+  if (!b) return;
+  const det = document.getElementById(b.dataset.manAbrir);
+  if (!det) return;
+  for (let padre = det.parentElement; padre; padre = padre.parentElement) {
+    if (padre instanceof HTMLDetailsElement) padre.open = true;
+  }
+  det.open = true;
+  requestAnimationFrame(() => det.scrollIntoView({ behavior: "smooth", block: "start" }));
+});
 
 /* ---------------- Desplegar / contraer todo ---------------- */
 function initPlegado() {

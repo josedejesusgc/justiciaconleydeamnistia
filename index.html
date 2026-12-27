@@ -6,16 +6,16 @@
 <title>Justicia con Ley de Amnistía · Estados Unidos Mexicanos</title>
 <meta name="description" content="Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en los Estados Unidos Mexicanos: sesiones de la Comisión de Amnistía, Calificaciones judiciales y leyes locales.">
 <meta name="author" content="José de Jesús González Cruz">
-<link rel="icon" href="assets/favicon.svg?v=20261227z57" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png?v=20261227z57" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261227z57">
-<link rel="preload" href="assets/logo-dark.svg?v=20261227z57" as="image" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=20261227z58" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png?v=20261227z58" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261227z58">
+<link rel="preload" href="assets/logo-dark.svg?v=20261227z58" as="image" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261227z57">
+<link rel="stylesheet" href="css/styles.css?v=20261227z58">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261227z57" defer></script>
+<script src="js/app.js?v=20261227z58" defer></script>
 </head>
 <body>
 <div id="barra-lectura" aria-hidden="true"></div>
@@ -185,7 +185,7 @@ fill="#000000" stroke="none">
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio" aria-label="Justicia con Ley de Amnistía, inicio">
-      <img src="assets/logo-dark.svg?v=20261227z57" alt="Justicia con Ley de Amnistía" width="1864" height="657">
+      <img src="assets/logo-dark.svg?v=20261227z58" alt="Justicia con Ley de Amnistía" width="1864" height="657">
     </a>
     <p class="brand-sub">Observatorio de datos abiertos sobre la aplicación de la Ley de Amnistía</p>
   </div>
@@ -362,14 +362,26 @@ fill="#000000" stroke="none">
           <summary><span class="det-sub-t">2.1 Manual pedagógico: ¿Cómo se analizan los casos de Amnistía?</span></summary>
           <div class="det-sub-body">
             <p>Analizar un caso de Amnistía consiste en verificar, con documentos y en un orden determinado, si la persona solicitante reúne los elementos que exige el artículo 1 de la Ley de Amnistía, si no se actualiza alguna de las causales de exclusión del artículo 2 y si su situación encuadra en alguno de los supuestos que la propia Ley prevé. Ese análisis de fondo se realiza dentro de un procedimiento que inicia con la presentación de la solicitud y concluye con la determinación de la Comisión de Amnistía y, cuando ésta es favorable, con la Calificación de la autoridad jurisdiccional federal.</p>
-            <ol class="man-ruta" aria-label="Ruta del análisis">
-              <li><span>1</span>Elementos previos del artículo 1</li>
-              <li><span>2</span>Causales de exclusión del artículo 2</li>
-              <li><span>3</span>Supuesto de Amnistía aplicable</li>
-              <li><span>4</span>Integración del expediente y proyecto</li>
-              <li><span>5</span>Determinación y Calificación</li>
-            </ol>
+            <nav class="man-indice" aria-label="Mapa de ruta del manual">
+              <p class="man-indice-tit">Mapa de ruta del manual <span>· elige un bloque para desplegarlo</span></p>
+              <ol class="man-ruta man-ruta-bloques">
+                <li><button type="button" data-man-abrir="man-bloque-a"><span class="man-ruta-l">A</span><span class="man-ruta-txt"><strong>Filtros iniciales</strong><small>Fases 1 y 2 · artículos 1 y 2</small></span></button></li>
+                <li><button type="button" data-man-abrir="man-bloque-b"><span class="man-ruta-l">B</span><span class="man-ruta-txt"><strong>Supuestos y tabla de dosis</strong><small>Fase 3 · fracciones I a VI</small></span></button></li>
+                <li><button type="button" data-man-abrir="man-bloque-c"><span class="man-ruta-l">C</span><span class="man-ruta-txt"><strong>Criterios de valoración</strong><small>LGDS, mínimo vital y autoadscripción</small></span></button></li>
+                <li><button type="button" data-man-abrir="man-bloque-d"><span class="man-ruta-l">D</span><span class="man-ruta-txt"><strong>Trámite y desenlace</strong><small>Fases 4 y 5 · determinación y Calificación</small></span></button></li>
+              </ol>
+              <ol class="man-ruta man-ruta-fases" aria-label="Ruta del análisis">
+                <li><span>1</span>Elementos previos del artículo 1</li>
+                <li><span>2</span>Causales de exclusión del artículo 2</li>
+                <li><span>3</span>Supuesto de Amnistía aplicable</li>
+                <li><span>4</span>Integración del expediente y proyecto</li>
+                <li><span>5</span>Determinación y Calificación</li>
+              </ol>
+            </nav>
 
+            <details class="ped-sub man-bloque" id="man-bloque-a">
+              <summary><span class="man-bl-l" aria-hidden="true">A</span><span class="man-bl-txt"><span class="man-bl-t">Bloque A · Filtros iniciales: elementos previos y exclusiones (Fases 1 y 2)</span><span class="man-bl-d">Los tres elementos previos del artículo 1 y las causales de exclusión del artículo 2, con su excepción para delitos contra la salud.</span></span></summary>
+              <div class="man-bl-body">
             <section class="man-fase">
               <h4><span class="man-num">1</span>Verificar los tres elementos previos del artículo 1</h4>
               <p>El artículo 1 de la Ley de Amnistía decreta el beneficio en favor de las personas en contra de quienes se haya ejercitado acción penal, hayan sido procesadas o se les haya dictado sentencia firme, ante los tribunales del orden federal, siempre que no sean reincidentes respecto del delito por el que están indiciadas o sentenciadas, por los delitos cometidos antes de la fecha de entrada en vigor de la Ley, en los supuestos que el propio artículo enumera. De ese texto se desprenden cuatro elementos de estudio; los tres primeros deben actualizarse antes de examinar el supuesto concreto.</p>
@@ -409,7 +421,11 @@ fill="#000000" stroke="none">
               </div>
               <p>Aunque el artículo 2 remite a delitos del artículo 19 constitucional y a los delitos graves, entre los que figuran delitos contra la salud, la Ley sí prevé la Amnistía para ciertos supuestos de delitos contra la salud en su artículo 1, fracción III. Una lectura que dejara fuera esos supuestos haría inoperante la Ley en esa parte, por lo que la exclusión no se aplica a los casos que la propia fracción III comprende.</p>
             </section>
-
+              </div>
+            </details>
+            <details class="ped-sub man-bloque" id="man-bloque-b">
+              <summary><span class="man-bl-l" aria-hidden="true">B</span><span class="man-bl-txt"><span class="man-bl-t">Bloque B · Supuestos de procedencia y tabla de dosis (Fase 3)</span><span class="man-bl-d">Las fracciones I a VI del artículo 1 y la tabla de dosis del artículo 479 de la Ley General de Salud, con el umbral de competencia federal.</span></span></summary>
+              <div class="man-bl-body">
             <section class="man-fase">
               <h4><span class="man-num">3</span>Identificar el supuesto de Amnistía aplicable</h4>
               <p>El cuarto elemento de estudio son los supuestos del artículo 1. Conviene analizarlos de manera individual, porque de cada uno se desprenden variables distintas para su determinación.</p>
@@ -505,92 +521,198 @@ fill="#000000" stroke="none">
                   <p>Procede por el delito de sedición, o porque la persona haya invitado, instigado o incitado a cometerlo formando parte de grupos impulsados por razones políticas con el propósito de alterar la vida institucional, siempre que no se trate de terrorismo y que en los hechos no se haya producido la privación de la vida, lesiones graves a otra persona o se hayan empleado o utilizado armas de fuego.</p>
                 </article>
               </div>
-
+            </section>
+              </div>
+            </details>
+            <details class="ped-sub man-bloque" id="man-bloque-c">
+              <summary><span class="man-bl-l" aria-hidden="true">C</span><span class="man-bl-txt"><span class="man-bl-t">Bloque C · Criterios técnicos y jurisprudenciales de valoración</span><span class="man-bl-d">Indicadores de pobreza del artículo 36 de la LGDS, derecho al mínimo vital y autoadscripción indígena.</span></span></summary>
+              <div class="man-bl-body">
               <div class="man-crit" id="man-criterios">
                 <h5 class="man-crit-tit">Criterios técnicos y jurisprudenciales de valoración</h5>
                 <p>Algunos supuestos de la Ley de Amnistía dependen de conceptos que la propia Ley no define, como la situación de pobreza o la pertenencia a un pueblo o comunidad indígena. Para valorarlos con objetividad y de manera uniforme, el análisis puede apoyarse en tres herramientas: los indicadores multidimensionales de pobreza que utilizó el CONEVAL, el derecho al mínimo vital reconocido por la Suprema Corte de Justicia de la Nación y el criterio de autoadscripción indígena. Las tres permiten mirar la situación real de la persona más allá de un dato aislado o de una formalidad.</p>
-
-                <article class="man-crit-card" id="crit-coneval">
-                  <h6><span>1</span>Indicadores multidimensionales de pobreza (metodología del CONEVAL)</h6>
-                  <p>El artículo 1, fracción III, inciso a), de la Ley de Amnistía comprende a quien cometió un delito contra la salud y se encuentra en situación de pobreza. Para dar contenido a esa expresión, la memoria de trabajo profesional que sirve de base a este manual toma como referente la Ley General de Desarrollo Social, publicada en el Diario Oficial de la Federación el 20 de enero de 2004, cuyo artículo 36 enumera los indicadores mínimos para definir, identificar y medir la pobreza. Con base en ellos, el Consejo Nacional de Evaluación de la Política de Desarrollo Social (CONEVAL) emitió los Lineamientos y criterios generales para la definición, identificación y medición de la pobreza (2010, actualizados en 2018) y construyó la medición multidimensional.</p>
-                  <p class="man-nota-hist"><strong>Precisión histórica.</strong> Estos son los indicadores que utilizaba el CONEVAL. Tras la reforma constitucional en materia de simplificación orgánica publicada en el Diario Oficial de la Federación el 20 de diciembre de 2024, y con la entrada en vigor de las reformas legales del 16 de julio de 2025, las funciones de medición de la pobreza se transfirieron al Instituto Nacional de Estadística y Geografía (INEGI). El texto vigente del artículo 36 de la Ley General de Desarrollo Social atribuye al Instituto los lineamientos y criterios técnicos para la definición, identificación y medición de la pobreza, y conserva los mismos indicadores.</p>
+                <details class="ped-sub man-sub" id="man-crit-lgds">
+                  <summary><span class="man-sub-l" aria-hidden="true">C.1</span><span class="man-sub-txt"><span class="man-sub-t">Indicadores de pobreza del artículo 36 de la LGDS (metodología CONEVAL / INEGI)</span><span class="man-sub-d">Los nueve indicadores vigentes, qué mide cada uno y su utilidad en el expediente; pobreza moderada y extrema.</span></span></summary>
+                  <div class="man-sub-body">
+                  <article class="man-crit-card" id="crit-coneval">
+                    <h6><span>1</span>Indicadores de pobreza del artículo 36 de la LGDS (metodología CONEVAL / INEGI)</h6>
+                    <p>El artículo 1, fracción III, inciso a), de la Ley de Amnistía comprende a quien cometió un delito contra la salud y se encuentra en situación de pobreza. Para dar contenido a esa expresión, la memoria de trabajo profesional que sirve de base a este manual toma como referente la Ley General de Desarrollo Social, publicada en el Diario Oficial de la Federación el 20 de enero de 2004, cuyo artículo 36 enumera los indicadores mínimos para definir, identificar y medir la pobreza. Con base en ellos, el Consejo Nacional de Evaluación de la Política de Desarrollo Social (CONEVAL) emitió los Lineamientos y criterios generales para la definición, identificación y medición de la pobreza (2010, actualizados en 2018) y construyó la medición multidimensional.</p>
+                    <p class="man-nota-hist"><strong>Precisión histórica.</strong> Estos son los indicadores que utilizaba el CONEVAL. Tras la reforma constitucional en materia de simplificación orgánica publicada en el Diario Oficial de la Federación el 20 de diciembre de 2024, y con la entrada en vigor de las reformas legales del 16 de julio de 2025, las funciones de medición de la pobreza se transfirieron al Instituto Nacional de Estadística y Geografía (INEGI). El texto vigente del artículo 36 de la Ley General de Desarrollo Social atribuye al Instituto los lineamientos y criterios técnicos para la definición, identificación y medición de la pobreza, y conserva los mismos indicadores.</p>
+                    <div class="lgds" id="lgds-indicadores">
+                    <div class="lgds-cab">
+                      <p class="man-etq">Artículo 36 de la Ley General de Desarrollo Social · texto vigente</p>
+                      <p class="lgds-cita">«Los lineamientos y criterios técnicos que establezca el Instituto para la definición, identificación y medición de la pobreza son de aplicación obligatoria para las entidades y dependencias públicas que participen en la ejecución de los programas de desarrollo social. Asimismo, el Instituto debe procurar la generación de información de al menos los siguientes indicadores:»</p>
+                      <p class="lgds-fuente">El «Instituto» es el Instituto Nacional de Estadística y Geografía (artículo 5, fracción VI Bis). El párrafo fue reformado el 16 de julio de 2025; el texto vigente de la Ley registra como última reforma la publicada en el Diario Oficial de la Federación el 15 de enero de 2026. Las nueve fracciones vigentes son las siguientes.</p>
+                    </div>
+                    <div class="lgds-grupo">
+                      <p class="lgds-grupo-t"><span>Bienestar económico · Fracción I</span></p>
+                      <div class="lgds-grid">
+                        <article class="lgds-card">
+                          <h6><span class="lgds-fr">I</span>Ingreso corriente per cápita</h6>
+                          <p class="man-etq">Qué mide</p>
+                          <p>El ingreso mensual total por persona, que suma los ingresos monetarios (remuneraciones al trabajo, trabajo independiente, autoconsumo, renta de la propiedad y transferencias) y los no monetarios (pagos, transferencias y regalos en especie), ajustado por economías de escala y adulto equivalente. Se contrasta con dos umbrales: la Línea de Pobreza por Ingresos, valor de la canasta alimentaria más la no alimentaria, y la Línea de Pobreza Extrema por Ingresos, valor de la canasta alimentaria.</p>
+                          <p class="man-etq">En el expediente de Amnistía</p>
+                          <p>Permite ubicar si los ingresos de la persona y de su hogar alcanzaban para cubrir sus necesidades. Se contrasta con el peritaje socioeconómico, las constancias de programas sociales y los datos sobre ocupación, remuneración y dependientes económicos.</p>
+                        </article>
+                      </div>
+                    </div>
+                    <div class="lgds-grupo">
+                      <p class="lgds-grupo-t"><span>Derechos sociales · seis carencias · Fracciones II a VII</span></p>
+                      <div class="lgds-grid">
+                        <article class="lgds-card">
+                          <h6><span class="lgds-fr">II</span>Rezago educativo promedio en el hogar</h6>
+                          <p class="man-etq">Qué mide</p>
+                          <p>Parte de la carencia por rezago educativo de cada integrante, conforme a la norma de escolaridad obligatoria: personas de 3 a 15 años que no cuentan con la educación básica obligatoria y no asisten a la escuela; personas nacidas antes de 1982 sin primaria completa; y personas nacidas a partir de 1982 sin secundaria completa. Después promedia esa situación entre los integrantes del hogar.</p>
+                          <p class="man-etq">En el expediente de Amnistía</p>
+                          <p>La escolaridad de la persona y de su hogar, que suele constar en la ficha de ingreso al centro penitenciario o en el estudio socioeconómico, muestra una desventaja estructural que ayuda a explicar su situación de pobreza o vulnerabilidad.</p>
+                        </article>
+                        <article class="lgds-card">
+                          <h6><span class="lgds-fr">III</span>Acceso a los servicios de salud</h6>
+                          <p class="man-etq">Qué mide</p>
+                          <p>Si la persona cuenta con adscripción o derecho a recibir servicios médicos de alguna institución pública o privada, como el IMSS, el ISSSTE o los servicios estatales, Pemex, las fuerzas armadas u otra. Quien no tiene esa adscripción ni ese derecho presenta la carencia.</p>
+                          <p class="man-etq">En el expediente de Amnistía</p>
+                          <p>La falta de servicios de salud, o una enfermedad o discapacidad sin atención, acredita una carencia social y puede vincularse con la extrema vulnerabilidad por discapacidad permanente del inciso a) de la fracción III.</p>
+                        </article>
+                        <article class="lgds-card">
+                          <h6><span class="lgds-fr">IV</span>Acceso a la seguridad social</h6>
+                          <p class="man-etq">Qué mide</p>
+                          <p>Depende de la edad y la condición laboral: la persona asalariada debe contar con servicio médico, ahorro para el retiro e incapacidad laboral con goce de sueldo; la trabajadora independiente, con servicio médico y ahorro para el retiro. También se considera a quien recibe jubilación o pensión, a las personas de 65 años y más beneficiarias de programas de adultos mayores y a quienes acceden a servicios médicos como familiares de una persona asegurada.</p>
+                          <p class="man-etq">En el expediente de Amnistía</p>
+                          <p>El trabajo informal, sin prestaciones ni protección ante enfermedad, vejez o desempleo, es un indicio relevante de precariedad económica y de exclusión, útil para valorar la pobreza y la extrema vulnerabilidad.</p>
+                        </article>
+                        <article class="lgds-card">
+                          <h6><span class="lgds-fr">V</span>Calidad y espacios de la vivienda digna y decorosa</h6>
+                          <p class="man-etq">Qué mide</p>
+                          <p>Dos subdimensiones: el material de construcción y los espacios. Hay carencia si la vivienda tiene piso de tierra; techo de lámina de cartón o desechos; muros de embarro o bajareque, carrizo, bambú o palma, lámina de cartón, metálica o asbesto, o material de desecho; o hacinamiento, es decir, más de 2.5 personas por cuarto.</p>
+                          <p class="man-etq">En el expediente de Amnistía</p>
+                          <p>Las condiciones de la vivienda descritas en la visita o el estudio de trabajo social son datos objetivos y verificables de carencia, que refuerzan la acreditación de la pobreza.</p>
+                        </article>
+                        <article class="lgds-card">
+                          <h6><span class="lgds-fr">VI</span>Acceso a los servicios básicos en la vivienda digna y decorosa</h6>
+                          <p class="man-etq">Qué mide</p>
+                          <p>Hay carencia si falta al menos uno de estos servicios: agua entubada dentro de la vivienda o del terreno; drenaje conectado a la red pública o a una fosa séptica; electricidad; o combustible adecuado para cocinar, pues usar leña o carbón sin chimenea cuenta como carencia.</p>
+                          <p class="man-etq">En el expediente de Amnistía</p>
+                          <p>La carencia de agua, drenaje, electricidad o de un combustible adecuado para cocinar refleja privaciones materiales del hogar y complementa la valoración de la situación de pobreza.</p>
+                        </article>
+                        <article class="lgds-card">
+                          <h6><span class="lgds-fr">VII</span>Acceso a la alimentación nutritiva y de calidad</h6>
+                          <p class="man-etq">Qué mide</p>
+                          <p>Se construye con la Escala Mexicana de Seguridad Alimentaria, que pregunta si en los últimos tres meses, por falta de dinero o recursos, algún integrante tuvo una alimentación poco variada, dejó de comer, comió menos, se quedó sin comida, sintió hambre o comió una sola vez al día. Hay carencia cuando el hogar presenta inseguridad alimentaria moderada o severa.</p>
+                          <p class="man-etq">En el expediente de Amnistía</p>
+                          <p>Que el ingreso no alcanzara para alimentar al hogar es uno de los signos más directos de pobreza extrema y se relaciona con el derecho al mínimo vital.</p>
+                        </article>
+                      </div>
+                    </div>
+                    <div class="lgds-grupo">
+                      <p class="lgds-grupo-t"><span>Contexto territorial · Fracciones VIII y IX</span></p>
+                      <div class="lgds-grid">
+                        <article class="lgds-card">
+                          <h6><span class="lgds-fr">VIII</span>Grado de cohesión social</h6>
+                          <p class="man-etq">Qué mide</p>
+                          <p>Describe, a nivel municipal y estatal, la desigualdad y las redes de apoyo del entorno mediante cuatro indicadores: el coeficiente de Gini, que mide la desigualdad en la distribución del ingreso; la razón de ingreso entre la población en pobreza extrema y la no pobre y no vulnerable; el grado de polarización social; y el índice de percepción de redes sociales, que mide qué tan fácil es contar con apoyo para cuidados, dinero, trabajo o mejoras en la comunidad.</p>
+                          <p class="man-etq">En el expediente de Amnistía</p>
+                          <p>No se suma a las seis carencias, pero ayuda a entender si la persona vivía en un entorno desigual o polarizado y si contaba con redes que amortiguaran su vulnerabilidad o, por el contrario, con exclusión y discriminación.</p>
+                        </article>
+                        <article class="lgds-card">
+                          <h6><span class="lgds-fr">IX</span>Grado de accesibilidad a carretera pavimentada</h6>
+                          <p class="man-etq">Qué mide</p>
+                          <p>El aislamiento geográfico de las localidades respecto de las vías pavimentadas y de los centros de población con servicios. Considera la existencia de carretera pavimentada, la ubicación y la pendiente del terreno, la vegetación, el uso de suelo, los cuerpos de agua, el transporte público disponible y el tiempo de desplazamiento a localidades de más de 15 mil habitantes. Clasifica cada localidad en cinco grados, de muy bajo a muy alto.</p>
+                          <p class="man-etq">En el expediente de Amnistía</p>
+                          <p>Un grado bajo o muy bajo indica aislamiento y dificultad para acceder a servicios básicos, escuelas, centros de salud y fuentes de ingreso. Es útil para valorar la vulnerabilidad territorial y estructural, en especial de personas de comunidades rurales, indígenas o afromexicanas.</p>
+                        </article>
+                      </div>
+                    </div>
+                    <p class="lgds-cierre">En conjunto, las fracciones I a VII permiten identificar la pobreza y distinguir la pobreza moderada de la extrema, mientras que las fracciones VIII y IX describen el contexto territorial en que vive la persona. Para el análisis de un expediente de Amnistía, cada indicador funciona como una pregunta de revisión sobre las constancias disponibles.</p>
+                  </div>
                   <p>La medición multidimensional combina dos espacios: el bienestar económico, medido por el ingreso, y los derechos sociales, medidos por seis carencias. A ellos se suma el contexto territorial.</p>
-                  <div class="man-crit-grid">
-                    <div class="man-crit-dim">
-                      <p class="man-etq">Bienestar económico</p>
-                      <p>Se compara el ingreso corriente per cápita con dos umbrales:</p>
-                      <ul>
-                        <li><strong>Línea de Pobreza por Ingresos (LPI):</strong> valor monetario de la canasta alimentaria más la canasta no alimentaria por persona al mes.</li>
-                        <li><strong>Línea de Pobreza Extrema por Ingresos (LPEI):</strong> valor monetario de la canasta alimentaria por persona al mes.</li>
-                      </ul>
+                    <div class="man-crit-grid">
+                      <div class="man-crit-dim">
+                        <p class="man-etq">Bienestar económico</p>
+                        <p>Se compara el ingreso corriente per cápita con dos umbrales:</p>
+                        <ul>
+                          <li><strong>Línea de Pobreza por Ingresos (LPI):</strong> valor monetario de la canasta alimentaria más la canasta no alimentaria por persona al mes.</li>
+                          <li><strong>Línea de Pobreza Extrema por Ingresos (LPEI):</strong> valor monetario de la canasta alimentaria por persona al mes.</li>
+                        </ul>
+                      </div>
+                      <div class="man-crit-dim">
+                        <p class="man-etq">Seis carencias sociales</p>
+                        <ol>
+                          <li>Rezago educativo.</li>
+                          <li>Acceso a los servicios de salud.</li>
+                          <li>Acceso a la seguridad social.</li>
+                          <li>Calidad y espacios de la vivienda.</li>
+                          <li>Acceso a los servicios básicos en la vivienda.</li>
+                          <li>Acceso a la alimentación nutritiva y de calidad.</li>
+                        </ol>
+                      </div>
+                      <div class="man-crit-dim">
+                        <p class="man-etq">Contexto territorial</p>
+                        <p>El grado de cohesión social describe las redes de apoyo, la participación y la confianza en la comunidad donde vive la persona. No se suma a las seis carencias, pero ayuda a entender si la persona contaba con un entorno que amortiguara su vulnerabilidad. El artículo 36 incluye, además, el grado de accesibilidad a carretera pavimentada como indicador del contexto territorial.</p>
+                      </div>
                     </div>
-                    <div class="man-crit-dim">
-                      <p class="man-etq">Seis carencias sociales</p>
-                      <ol>
-                        <li>Rezago educativo.</li>
-                        <li>Acceso a los servicios de salud.</li>
-                        <li>Acceso a la seguridad social.</li>
-                        <li>Calidad y espacios de la vivienda.</li>
-                        <li>Acceso a los servicios básicos en la vivienda.</li>
-                        <li>Acceso a la alimentación nutritiva y de calidad.</li>
-                      </ol>
+                    <div class="man-crit-grid man-crit-grid-2">
+                      <div class="man-crit-dim man-crit-dest">
+                        <p class="man-etq">Pobreza moderada</p>
+                        <p>Una persona está en situación de pobreza cuando tiene al menos una carencia social y su ingreso es insuficiente para adquirir los bienes y servicios que requiere para satisfacer sus necesidades alimentarias y no alimentarias, es decir, cuando está por debajo de la LPI. Es pobreza moderada cuando, siendo pobre, no se encuentra en pobreza extrema.</p>
+                      </div>
+                      <div class="man-crit-dim man-crit-dest">
+                        <p class="man-etq">Pobreza extrema</p>
+                        <p>Una persona está en situación de pobreza extrema cuando tiene tres o más carencias, de las seis posibles, y además su ingreso es inferior a la LPEI. En esa situación, aun si destinara todo su ingreso a alimentos, no podría adquirir los nutrientes necesarios para una vida sana.</p>
+                      </div>
                     </div>
-                    <div class="man-crit-dim">
-                      <p class="man-etq">Contexto territorial</p>
-                      <p>El grado de cohesión social describe las redes de apoyo, la participación y la confianza en la comunidad donde vive la persona. No se suma a las seis carencias, pero ayuda a entender si la persona contaba con un entorno que amortiguara su vulnerabilidad. El artículo 36 incluye, además, el grado de accesibilidad a carretera pavimentada como indicador del contexto territorial.</p>
-                    </div>
+                    <p class="man-etq">¿Cómo orienta el análisis de un expediente de Amnistía?</p>
+                    <ol class="man-crit-pasos">
+                      <li><strong>Reunir la información.</strong> Constancias de programas sociales, certificados de pobreza emitidos por autoridades municipales o estatales, y peritajes socioeconómicos de trabajo social de los centros de reinserción social o de la Defensoría Pública.</li>
+                      <li><strong>Ordenarla por indicador.</strong> Ubicar cada dato en el ingreso y en cada una de las seis carencias, en lugar de valorar sólo un documento aislado.</li>
+                      <li><strong>Distinguir el grado.</strong> Identificar si los elementos apuntan a pobreza moderada o a pobreza extrema, y describir el contexto territorial.</li>
+                      <li><strong>Motivar la conclusión.</strong> Explicar en el proyecto qué indicadores se acreditaron y por qué permiten tener por actualizada la situación de pobreza del inciso a).</li>
+                    </ol>
+                    <p>Estos indicadores son una guía técnica de valoración y no un requisito formal que la Ley de Amnistía imponga: sirven para que la conclusión sobre la pobreza sea verificable, congruente y esté fundada en las constancias del expediente.</p>
+                  </article>
                   </div>
-                  <div class="man-crit-grid man-crit-grid-2">
-                    <div class="man-crit-dim man-crit-dest">
-                      <p class="man-etq">Pobreza moderada</p>
-                      <p>Una persona está en situación de pobreza cuando tiene al menos una carencia social y su ingreso es insuficiente para adquirir los bienes y servicios que requiere para satisfacer sus necesidades alimentarias y no alimentarias, es decir, cuando está por debajo de la LPI. Es pobreza moderada cuando, siendo pobre, no se encuentra en pobreza extrema.</p>
-                    </div>
-                    <div class="man-crit-dim man-crit-dest">
-                      <p class="man-etq">Pobreza extrema</p>
-                      <p>Una persona está en situación de pobreza extrema cuando tiene tres o más carencias, de las seis posibles, y además su ingreso es inferior a la LPEI. En esa situación, aun si destinara todo su ingreso a alimentos, no podría adquirir los nutrientes necesarios para una vida sana.</p>
-                    </div>
+                </details>
+                <details class="ped-sub man-sub" id="man-crit-minimo">
+                  <summary><span class="man-sub-l" aria-hidden="true">C.2</span><span class="man-sub-txt"><span class="man-sub-t">Derecho al mínimo vital (SCJN)</span><span class="man-sub-d">Tesis 1a. XCVII/2007 (reg. 172545) y P. VII/2013 (9a.) (reg. 159820) como parámetro de dignidad.</span></span></summary>
+                  <div class="man-sub-body">
+                  <article class="man-crit-card" id="crit-minimo-vital">
+                    <h6><span>2</span>Derecho al mínimo vital (criterio de la SCJN)</h6>
+                    <p>El derecho al mínimo vital, también llamado mínimo existencial, es el derecho a contar con las condiciones materiales indispensables para una subsistencia digna y autónoma. La Primera Sala de la Suprema Corte de Justicia de la Nación sostuvo que cobra plena vigencia a partir de la interpretación sistemática de los derechos fundamentales consagrados en la Constitución y, particularmente, de los artículos 1o., 3o., 4o., 6o., 13, 25, 27, 31, fracción IV, y 123. Su contenido coincide con las condiciones básicas y prestaciones sociales necesarias para que la persona pueda llevar una vida libre del temor y de las cargas de la miseria, y abarca las medidas imprescindibles para evitar que se vea reducida en su valor intrínseco como ser humano por no contar con las condiciones materiales que le permitan llevar una existencia digna (tesis aislada 1a. XCVII/2007, registro digital 172545, de rubro «DERECHO AL MÍNIMO VITAL EN EL ORDEN CONSTITUCIONAL MEXICANO»).</p>
+                    <p>El Pleno precisó que este derecho trasciende las materias fiscal y laboral, y se proyecta sobre la necesidad de que el Estado garantice ciertas prestaciones de procura existencial o asistencia vital, pues no se refiere sólo a un mínimo para la supervivencia económica, sino también para la existencia libre y digna (tesis aislada P. VII/2013 (9a.), registro digital 159820, de rubro «DERECHO AL MÍNIMO VITAL. SU CONTENIDO TRASCIENDE A TODOS LOS ÁMBITOS QUE PREVEAN MEDIDAS ESTATALES QUE PERMITAN RESPETAR LA DIGNIDAD HUMANA»).</p>
+                    <p class="man-etq">¿Cómo sirve en el análisis de casos de Amnistía?</p>
+                    <ul>
+                      <li>Aporta un parámetro jurídico de dignidad: la pobreza no se reduce a una cifra de ingreso, sino a la falta de condiciones materiales para una vida digna.</li>
+                      <li>Permite valorar la vulnerabilidad económica real de la persona, atendiendo a su alimentación, salud, vivienda, educación y seguridad social, aunque no exista un documento que la califique formalmente como pobre.</li>
+                      <li>Complementa los indicadores multidimensionales: mientras éstos ordenan la información del expediente, el mínimo vital explica por qué esa carencia es jurídicamente relevante para los supuestos de pobreza o de extrema vulnerabilidad por exclusión y discriminación del artículo 1, fracción III, inciso a).</li>
+                    </ul>
+                  </article>
                   </div>
-                  <p class="man-etq">¿Cómo orienta el análisis de un expediente de Amnistía?</p>
-                  <ol class="man-crit-pasos">
-                    <li><strong>Reunir la información.</strong> Constancias de programas sociales, certificados de pobreza emitidos por autoridades municipales o estatales, y peritajes socioeconómicos de trabajo social de los centros de reinserción social o de la Defensoría Pública.</li>
-                    <li><strong>Ordenarla por indicador.</strong> Ubicar cada dato en el ingreso y en cada una de las seis carencias, en lugar de valorar sólo un documento aislado.</li>
-                    <li><strong>Distinguir el grado.</strong> Identificar si los elementos apuntan a pobreza moderada o a pobreza extrema, y describir el contexto territorial.</li>
-                    <li><strong>Motivar la conclusión.</strong> Explicar en el proyecto qué indicadores se acreditaron y por qué permiten tener por actualizada la situación de pobreza del inciso a).</li>
-                  </ol>
-                  <p>Estos indicadores son una guía técnica de valoración y no un requisito formal que la Ley de Amnistía imponga: sirven para que la conclusión sobre la pobreza sea verificable, congruente y esté fundada en las constancias del expediente.</p>
-                </article>
-
-                <article class="man-crit-card" id="crit-minimo-vital">
-                  <h6><span>2</span>Derecho al mínimo vital (criterio de la SCJN)</h6>
-                  <p>El derecho al mínimo vital, también llamado mínimo existencial, es el derecho a contar con las condiciones materiales indispensables para una subsistencia digna y autónoma. La Primera Sala de la Suprema Corte de Justicia de la Nación sostuvo que cobra plena vigencia a partir de la interpretación sistemática de los derechos fundamentales consagrados en la Constitución y, particularmente, de los artículos 1o., 3o., 4o., 6o., 13, 25, 27, 31, fracción IV, y 123. Su contenido coincide con las condiciones básicas y prestaciones sociales necesarias para que la persona pueda llevar una vida libre del temor y de las cargas de la miseria, y abarca las medidas imprescindibles para evitar que se vea reducida en su valor intrínseco como ser humano por no contar con las condiciones materiales que le permitan llevar una existencia digna (tesis aislada 1a. XCVII/2007, registro digital 172545, de rubro «DERECHO AL MÍNIMO VITAL EN EL ORDEN CONSTITUCIONAL MEXICANO»).</p>
-                  <p>El Pleno precisó que este derecho trasciende las materias fiscal y laboral, y se proyecta sobre la necesidad de que el Estado garantice ciertas prestaciones de procura existencial o asistencia vital, pues no se refiere sólo a un mínimo para la supervivencia económica, sino también para la existencia libre y digna (tesis aislada P. VII/2013 (9a.), registro digital 159820, de rubro «DERECHO AL MÍNIMO VITAL. SU CONTENIDO TRASCIENDE A TODOS LOS ÁMBITOS QUE PREVEAN MEDIDAS ESTATALES QUE PERMITAN RESPETAR LA DIGNIDAD HUMANA»).</p>
-                  <p class="man-etq">¿Cómo sirve en el análisis de casos de Amnistía?</p>
-                  <ul>
-                    <li>Aporta un parámetro jurídico de dignidad: la pobreza no se reduce a una cifra de ingreso, sino a la falta de condiciones materiales para una vida digna.</li>
-                    <li>Permite valorar la vulnerabilidad económica real de la persona, atendiendo a su alimentación, salud, vivienda, educación y seguridad social, aunque no exista un documento que la califique formalmente como pobre.</li>
-                    <li>Complementa los indicadores multidimensionales: mientras éstos ordenan la información del expediente, el mínimo vital explica por qué esa carencia es jurídicamente relevante para los supuestos de pobreza o de extrema vulnerabilidad por exclusión y discriminación del artículo 1, fracción III, inciso a).</li>
-                  </ul>
-                </article>
-
-                <article class="man-crit-card" id="crit-autoadscripcion">
-                  <h6><span>3</span>Criterio de autoadscripción indígena (artículo 2o. constitucional, Convenio 169 de la OIT y SCJN)</h6>
-                  <p>El artículo 2o. de la Constitución establece que la conciencia de su identidad indígena es el criterio fundamental para determinar a quiénes se aplican las disposiciones sobre pueblos indígenas. En el mismo sentido, el artículo 1, párrafo 2, del Convenio 169 de la Organización Internacional del Trabajo sobre pueblos indígenas y tribales dispone que la conciencia de su identidad indígena o tribal deberá considerarse un criterio fundamental. Por ello, la calidad de persona indígena se determina, ante todo, por la autoadscripción: el reconocimiento que la propia persona hace de su pertenencia a un pueblo o comunidad indígena.</p>
-                  <p>La Primera Sala ha sostenido que la autoadscripción indígena se basa en la conciencia de identidad, por lo que no es necesario demostrarla mediante documentos oficiales ni que exista un registro o reconocimiento previo de las autoridades; sujetarla a esas formalidades constituiría una violación a la libre determinación reconocida en el artículo 2o. constitucional (jurisprudencia 1a./J. 57/2022 (11a.), registro digital 2024732, de rubro «AUTOADSCRIPCIÓN INDÍGENA. NO ES NECESARIO DEMOSTRARLA A TRAVÉS DE DOCUMENTOS OFICIALES O QUE EXISTA UN REGISTRO O RECONOCIMIENTO PREVIO DE LAS AUTORIDADES PARA SU IDENTIFICACIÓN»).</p>
-                  <p class="man-etq">La autoadscripción en el proceso penal</p>
-                  <ul>
-                    <li><strong>Momento procesal.</strong> La jurisprudencia 1a./J. 58/2013 (10a.), registro digital 2005027, consideró que la autoadscripción debía realizarse durante la averiguación previa o la preinstrucción para que procediera la reposición del procedimiento. Posteriormente, la Primera Sala aclaró que una autoadscripción posterior no implica la pérdida de los derechos del artículo 2o. constitucional, pues el derecho a contar con intérpretes y defensores que conozcan la lengua y la cultura no está restringido a un momento procesal; en ese caso, corresponde valorar el grado y el momento de la afectación al derecho de defensa adecuada (tesis aislada 1a. CCCLXVII/2015 (10a.), registro digital 2010506, de rubro «PERSONAS INDÍGENAS. LAS PRERROGATIVAS PREVISTAS EN EL ARTÍCULO 2o. CONSTITUCIONAL TIENEN VIGENCIA DURANTE TODO EL PROCESO PENAL, SIN QUE OBSTE EL MOMENTO EN EL QUE SE REALICE LA AUTOADSCRIPCIÓN»).</li>
-                    <li><strong>Sin pruebas rígidas.</strong> No procede negar la calidad indígena porque la persona no presente documentos oficiales, constancias o un reconocimiento previo, ni por estereotipos sobre su apariencia, la lengua que habla o el lugar donde vive.</li>
-                    <li><strong>Buena fe.</strong> La manifestación de identidad se valora de buena fe y en favor de la persona, conforme al principio pro persona, sin convertirla en una carga procesal que ella deba probar.</li>
-                  </ul>
-                  <p class="man-etq">Vínculo con la Ley de Amnistía</p>
-                  <ul>
-                    <li><strong>Fracción III, inciso b).</strong> Comprende a quien pertenece a un pueblo o comunidad indígena o afromexicana, en términos del artículo 2o. constitucional, y se encuentra en alguna hipótesis del inciso a). La autoadscripción permite reconocer la identidad étnica sin exigir pruebas periciales rígidas; las constancias de la comunidad o los datos del INPI, del INEGI o de autoridades locales pueden reforzarla, pero su ausencia no basta para descartarla. Después se verifica que concurra alguna hipótesis del inciso a).</li>
-                    <li><strong>Fracción IV.</strong> Procede por cualquier delito cuando, durante su proceso, la persona indígena no accedió plenamente a la jurisdicción del Estado porque no se le garantizó intérprete o defensor con conocimiento de su lengua y cultura. Primero se reconoce la calidad indígena a partir de la autoadscripción, cualquiera que haya sido el momento en que se manifestó; después se revisa en las constancias del proceso si se garantizó de manera efectiva esa asistencia, y no sólo de manera formal, y si la omisión afectó el derecho de defensa.</li>
-                  </ul>
-                </article>
+                </details>
+                <details class="ped-sub man-sub" id="man-crit-auto">
+                  <summary><span class="man-sub-l" aria-hidden="true">C.3</span><span class="man-sub-txt"><span class="man-sub-t">Criterio de autoadscripción indígena (SCJN / art. 2o. constitucional / Convenio 169 OIT)</span><span class="man-sub-d">Conciencia de identidad, momento procesal y vínculo con las fracciones III, inciso b), y IV de la Ley de Amnistía.</span></span></summary>
+                  <div class="man-sub-body">
+                  <article class="man-crit-card" id="crit-autoadscripcion">
+                    <h6><span>3</span>Criterio de autoadscripción indígena (artículo 2o. constitucional, Convenio 169 de la OIT y SCJN)</h6>
+                    <p>El artículo 2o. de la Constitución establece que la conciencia de su identidad indígena es el criterio fundamental para determinar a quiénes se aplican las disposiciones sobre pueblos indígenas. En el mismo sentido, el artículo 1, párrafo 2, del Convenio 169 de la Organización Internacional del Trabajo sobre pueblos indígenas y tribales dispone que la conciencia de su identidad indígena o tribal deberá considerarse un criterio fundamental. Por ello, la calidad de persona indígena se determina, ante todo, por la autoadscripción: el reconocimiento que la propia persona hace de su pertenencia a un pueblo o comunidad indígena.</p>
+                    <p>La Primera Sala ha sostenido que la autoadscripción indígena se basa en la conciencia de identidad, por lo que no es necesario demostrarla mediante documentos oficiales ni que exista un registro o reconocimiento previo de las autoridades; sujetarla a esas formalidades constituiría una violación a la libre determinación reconocida en el artículo 2o. constitucional (jurisprudencia 1a./J. 57/2022 (11a.), registro digital 2024732, de rubro «AUTOADSCRIPCIÓN INDÍGENA. NO ES NECESARIO DEMOSTRARLA A TRAVÉS DE DOCUMENTOS OFICIALES O QUE EXISTA UN REGISTRO O RECONOCIMIENTO PREVIO DE LAS AUTORIDADES PARA SU IDENTIFICACIÓN»).</p>
+                    <p class="man-etq">La autoadscripción en el proceso penal</p>
+                    <ul>
+                      <li><strong>Momento procesal.</strong> La jurisprudencia 1a./J. 58/2013 (10a.), registro digital 2005027, consideró que la autoadscripción debía realizarse durante la averiguación previa o la preinstrucción para que procediera la reposición del procedimiento. Posteriormente, la Primera Sala aclaró que una autoadscripción posterior no implica la pérdida de los derechos del artículo 2o. constitucional, pues el derecho a contar con intérpretes y defensores que conozcan la lengua y la cultura no está restringido a un momento procesal; en ese caso, corresponde valorar el grado y el momento de la afectación al derecho de defensa adecuada (tesis aislada 1a. CCCLXVII/2015 (10a.), registro digital 2010506, de rubro «PERSONAS INDÍGENAS. LAS PRERROGATIVAS PREVISTAS EN EL ARTÍCULO 2o. CONSTITUCIONAL TIENEN VIGENCIA DURANTE TODO EL PROCESO PENAL, SIN QUE OBSTE EL MOMENTO EN EL QUE SE REALICE LA AUTOADSCRIPCIÓN»).</li>
+                      <li><strong>Sin pruebas rígidas.</strong> No procede negar la calidad indígena porque la persona no presente documentos oficiales, constancias o un reconocimiento previo, ni por estereotipos sobre su apariencia, la lengua que habla o el lugar donde vive.</li>
+                      <li><strong>Buena fe.</strong> La manifestación de identidad se valora de buena fe y en favor de la persona, conforme al principio pro persona, sin convertirla en una carga procesal que ella deba probar.</li>
+                    </ul>
+                    <p class="man-etq">Vínculo con la Ley de Amnistía</p>
+                    <ul>
+                      <li><strong>Fracción III, inciso b).</strong> Comprende a quien pertenece a un pueblo o comunidad indígena o afromexicana, en términos del artículo 2o. constitucional, y se encuentra en alguna hipótesis del inciso a). La autoadscripción permite reconocer la identidad étnica sin exigir pruebas periciales rígidas; las constancias de la comunidad o los datos del INPI, del INEGI o de autoridades locales pueden reforzarla, pero su ausencia no basta para descartarla. Después se verifica que concurra alguna hipótesis del inciso a).</li>
+                      <li><strong>Fracción IV.</strong> Procede por cualquier delito cuando, durante su proceso, la persona indígena no accedió plenamente a la jurisdicción del Estado porque no se le garantizó intérprete o defensor con conocimiento de su lengua y cultura. Primero se reconoce la calidad indígena a partir de la autoadscripción, cualquiera que haya sido el momento en que se manifestó; después se revisa en las constancias del proceso si se garantizó de manera efectiva esa asistencia, y no sólo de manera formal, y si la omisión afectó el derecho de defensa.</li>
+                    </ul>
+                  </article>
+                  </div>
+                </details>
+</div>
               </div>
-            </section>
-
+            </details>
+            <details class="ped-sub man-bloque" id="man-bloque-d">
+              <summary><span class="man-bl-l" aria-hidden="true">D</span><span class="man-bl-txt"><span class="man-bl-t">Bloque D · Trámite, dictaminación y desenlace (Fases 4 y 5)</span><span class="man-bl-d">De la presentación de la solicitud a la sesión de la Comisión de Amnistía, la Calificación judicial y la ejecución.</span></span></summary>
+              <div class="man-bl-body">
             <section class="man-fase">
               <h4><span class="man-num">4</span>Seguir el procedimiento de la solicitud ante la Comisión de Amnistía</h4>
               <p>El análisis anterior se desarrolla dentro del procedimiento de atención de las solicitudes, a cargo de la Secretaría Técnica, que integra los expedientes y elabora el proyecto de resolución de cada caso para someterlo a la Comisión de Amnistía.</p>
@@ -616,6 +738,8 @@ fill="#000000" stroke="none">
               </ol>
               <p class="man-cierre">En síntesis, un caso de Amnistía se analiza comprobando primero la competencia federal y la situación jurídica, la ausencia de reincidencia y la fecha de comisión del delito; después, que no se actualice una causal de exclusión; y, finalmente, que los hechos encuadren en alguno de los supuestos del artículo 1. Con ese resultado, la Secretaría Técnica propone el sentido del proyecto, la Comisión de Amnistía lo determina y, si es procedente, la autoridad jurisdiccional federal lo somete a Calificación.</p>
             </section>
+              </div>
+            </details>
           </div>
         </details>
 
@@ -1353,7 +1477,7 @@ fill="#000000" stroke="none">
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-brand">
-      <img src="assets/logo-dark.svg?v=20261227z57" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
+      <img src="assets/logo-dark.svg?v=20261227z58" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
       <p class="small">Datos abiertos para la investigación jurídica sobre la Ley de Amnistía en los Estados Unidos Mexicanos.</p>
     </div>
     <div class="footer-credit">
