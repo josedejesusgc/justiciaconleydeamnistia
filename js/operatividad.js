@@ -364,7 +364,6 @@
         '<label class="ox-campo ox-campo-ancho"><span>Narcótico</span><select id="ox-narc">' + opts + "</select></label>" + forma +
         ('<label class="ox-campo"><span>Cantidad</span><input type="number" id="ox-cant" min="0" step="any" inputmode="decimal" value="' + esc(E.cantidad) + '" placeholder="Ej. 7"></label><label class="ox-campo"><span>Unidad</span><select id="ox-unidad">' + unis + "</select></label>") +
       "</div>" +
-      '<label class="ox-check ox-check-mpf"><input type="checkbox" id="ox-mpf"' + (E.mpf ? " checked" : "") + '><span><strong>El Ministerio Público de la Federación previno o atrajo el asunto</strong><small>Independientemente de la cantidad, también conocen las autoridades federales cuando el Ministerio Público de la Federación previene o solicita la remisión de la investigación.</small></span></label>' +
       '<div class="ox-dosis-res" id="ox-dosis-res" aria-live="polite">' + resultadoDosisHTML() + "</div>" +
       "</div>";
   }
@@ -383,11 +382,12 @@
     var tabletas = n.tabletas && E.forma === "tabletas";
     var r = { n: n, mg: mg, tabletas: tabletas };
     if (tabletas) {
-      r.federal = mg >= 200000 || E.mpf;
+      r.federal = mg >= 200000;
       r.consumo = mg <= 200;
-      r.doble = mg <= 400;
+      r.doble = mg > 200 && mg <= 400;
+      r.sobreDoble = mg > 400;
     } else {
-      r.federal = mg >= dmg * 1000 || E.mpf;
+      r.federal = mg >= dmg * 1000;
       r.consumo = mg <= dmg;
       r.doble = mg > dmg && mg <= dmg * 2;
       r.sobreDoble = mg > dmg * 2;
@@ -399,20 +399,40 @@
     if (r.otro) {
       var nomO = r.n.id === "otro" ? "El narcótico o psicotrópico seleccionado" : "«" + r.n.nombre.replace(/ \(.*$/, "") + "»";
       return (r.vacio ? "" : '<p class="ox-res"><strong>Cantidad capturada:</strong> ' + esc(cantidadCapturadaTxt()) + ".</p>") +
-        '<p class="ox-res ox-res-info"><strong>Narcótico no contemplado en la tabla del artículo 479.</strong> ' + esc(nomO) + ' no figura en la Tabla de Orientación de Dosis Máximas de Consumo Personal e Inmediato del artículo 479 de la Ley General de Salud. Por ello, el conocimiento del delito corresponde a las autoridades federales cualquiera que sea la cantidad, conforme al artículo 474, fracción III, de la Ley General de Salud' + (E.mpf ? ", y también porque el Ministerio Público de la Federación previno o atrajo el asunto (artículo 474, fracción IV)" : "") + '.</p>' +
-        '<p class="ox-res">Al no existir dosis máxima de referencia en la tabla, no aplica el cálculo de hasta dos tantos del inciso c) de la fracción III del artículo 1 de la Ley de Amnistía, relativo a personas consumidoras. En su caso, deben valorarse las hipótesis de los incisos a) o b) de esa fracción y las variables de contexto y riesgo.</p>';
+        '<p class="ox-res ox-res-ok"><strong>Competencia federal automática (artículo 474, fracción III, LGS).</strong> ' + esc(nomO) + ' no figura en la Tabla de Orientación de Dosis Máximas de Consumo Personal e Inmediato del artículo 479 de la Ley General de Salud, por lo que corresponde a las autoridades federales cualquiera que sea la cantidad.</p>' +
+        '<p class="ox-res">Al no existir dosis máxima de referencia en la tabla, no aplica el supuesto de consumo personal (hasta dos tantos) del inciso c) de la fracción III del artículo 1 de la Ley de Amnistía; deben valorarse los incisos a) o b) y las variables de contexto y riesgo.</p>';
     }
-    var ref = '<p class="ox-ref">Referencia de la tabla: consumo personal máximo ' + esc(r.tabletas ? "una unidad con peso no mayor a 200 mg" : r.n.dosisTxt) + " · límite de la Ley de Amnistía (hasta ×2, art. 1, fr. III, inc. c) " + esc(r.tabletas ? "una unidad con peso no mayor a 400 mg" : r.n.dobleTxt) + " · competencia federal (≥ ×1,000, art. 474) " + esc(r.tabletas ? "una unidad con peso no mayor a 200 g" : r.n.fedTxt) + ".</p>";
-    if (r.vacio) return '<p class="ox-res">Captura la cantidad asegurada para comparar con la tabla.</p>' + ref;
+    var ref1 = r.tabletas ? "≤ 200 mg (por unidad)" : r.n.dosisTxt;
+    var ref2 = r.tabletas ? "> 200 mg y ≤ 400 mg (hasta ×2)" : r.n.dobleTxt;
+    var ref3 = r.tabletas ? "≥ 200 g (×1,000)" : r.n.fedTxt;
+    function filaTabla(tramo, umbral, estado, cls) {
+      return '<tr class="' + cls + '"><td>' + esc(tramo) + "</td><td>" + esc(umbral) + '</td><td><strong>' + esc(estado) + "</strong></td></tr>";
+    }
+    var est1 = r.vacio ? "Pendiente de captura" : r.consumo ? "Se ubica en consumo personal (≤ ×1)" : "Supera consumo personal (> ×1)";
+    var cls1 = r.vacio ? "" : r.consumo ? "ox-dt-on" : "";
+    var est2 = r.vacio ? "Pendiente de captura" : r.doble ? "Encuadra en supuesto de Amnistía · inciso c) (hasta ×2)" : r.consumo ? "No excede la dosis del art. 479" : "Supera el supuesto del inciso c) (> ×2)";
+    var cls2 = r.vacio ? "" : r.doble ? "ox-dt-ok" : r.sobreDoble ? "ox-dt-warn" : "";
+    var est3 = r.vacio ? "Pendiente de captura" : r.federal ? "Competencia federal por cantidad (≥ ×1,000)" : "No es competencia federal por cantidad (< ×1,000)";
+    var cls3 = r.vacio ? "" : r.federal ? "ox-dt-ok" : "ox-dt-no";
+    var tabla = '<table class="ox-dosis-tbl" aria-label="Comparación automática con la tabla del artículo 479 y umbral federal del artículo 474 LGS"><thead><tr><th>Tramo normativo</th><th>Referencia</th><th>Resultado</th></tr></thead><tbody>' +
+      filaTabla("Consumo personal máximo (art. 479 LGS)", ref1, est1, cls1) +
+      filaTabla("Supuesto de Amnistía · consumo personal (art. 1, fr. III, inc. c)", ref2, est2, cls2) +
+      filaTabla("Umbral de competencia federal (art. 474 LGS, ×1,000)", ref3, est3, cls3) +
+      "</tbody></table>";
+    if (r.vacio) return '<p class="ox-res">Captura la cantidad asegurada para actualizar la clasificación de consumo personal, supuesto de Amnistía y competencia federal.</p>' + tabla;
     var out = '<p class="ox-res"><strong>Cantidad capturada:</strong> ' + esc(cantidadCapturadaTxt() || fmtMg(r.mg)) + (r.tabletas ? " por unidad" : "") + ".</p>";
-    if (r.federal) out += '<p class="ox-res ox-res-ok"><strong>Competencia federal:</strong> ' + (r.mg >= (r.tabletas ? 200000 : r.n.dosis * 1000) ? "la cantidad es igual o superior al umbral de mil veces la dosis máxima de consumo personal e inmediato (artículo 474 de la Ley General de Salud)." : "se actualiza porque el Ministerio Público de la Federación previno o atrajo el asunto (artículo 474 de la Ley General de Salud).") + "</p>";
-    else out += '<p class="ox-res ox-res-warn"><strong>Competencia federal no confirmada por cantidad:</strong> la cantidad es inferior al umbral de mil veces la dosis (artículo 474 de la Ley General de Salud). Revisa si el Ministerio Público de la Federación previno o atrajo el asunto; de lo contrario, el caso podría corresponder al fuero común.</p>';
-    if (r.tabletas) {
-      out += r.consumo ? '<p class="ox-res">La unidad no excede el peso de 200 mg previsto para el consumo personal.</p>' : r.doble ? '<p class="ox-res ox-res-ok"><strong>Inciso c):</strong> la unidad supera 200 mg sin exceder 400 mg, dentro del límite de hasta dos tantos, siempre que se acredite la calidad de persona consumidora y que no haya fines de distribución o venta.</p>' : '<p class="ox-res">La unidad excede 400 mg, fuera del límite del inciso c) para personas consumidoras; valora los incisos a) o b) de la fracción III.</p>';
-    } else if (r.consumo) out += '<p class="ox-res">La cantidad no supera la dosis máxima de consumo personal e inmediato del artículo 479.</p>';
-    else if (r.doble) out += '<p class="ox-res ox-res-ok"><strong>Inciso c) · personas consumidoras:</strong> la cantidad es superior a la dosis del artículo 479 y no mayor a dos veces esa dosis, siempre que se acredite la calidad de persona consumidora, que la sustancia estaba destinada al uso personal e inmediato y que no exista evidencia de fines de distribución, suministro o venta.</p>';
-    else out += '<p class="ox-res">La cantidad supera el doble de la dosis del artículo 479, por lo que no encuadra en el inciso c) para personas consumidoras; valora los incisos a) o b) de la fracción III.</p>';
-    return out + ref;
+    if (r.federal) {
+      out += '<p class="ox-res ox-res-ok"><strong>Competencia federal acreditada por cantidad:</strong> la cantidad es igual o superior al umbral de mil veces la dosis máxima (artículo 474 de la Ley General de Salud). Supera los dos tantos del inciso c), por lo que deben valorarse las hipótesis de los incisos a) o b) de la fracción III.</p>';
+    } else if (r.consumo) {
+      out += '<p class="ox-res ox-res-no"><strong>No es competencia federal por cantidad:</strong> la cantidad se ubica dentro de la dosis máxima de consumo personal e inmediato del artículo 479 de la Ley General de Salud y queda por debajo del umbral de competencia federal (×1,000, artículo 474).</p>';
+    } else if (r.doble) {
+      out += '<p class="ox-res ox-res-ok"><strong>Consumo personal · supuesto de Amnistía (inciso c):</strong> la cantidad supera la dosis del artículo 479 sin exceder dos tantos, siempre que se acredite la calidad de persona consumidora y que no haya fines de distribución o venta.</p>' +
+        '<p class="ox-res ox-res-no"><strong>No es competencia federal por cantidad:</strong> queda por debajo del umbral de mil veces la dosis del artículo 474 de la Ley General de Salud; verifica que la causa penal se tramite efectivamente ante un tribunal federal.</p>';
+    } else {
+      out += '<p class="ox-res ox-res-warn"><strong>Supera el supuesto de consumo personal de la Amnistía (inciso c):</strong> la cantidad excede dos tantos de la dosis del artículo 479, por lo que no encuadra en el inciso c) (valora los incisos a) o b)).</p>' +
+        '<p class="ox-res ox-res-no"><strong>No es competencia federal por cantidad:</strong> la cantidad es inferior al umbral de mil veces la dosis del artículo 474 de la Ley General de Salud (correspondería por cantidad al fuero común; verifica la competencia federal de la causa).</p>';
+    }
+    return out + tabla;
   }
   var INDICADORES = [
     { id: "pobreza", t: "Pobreza o extrema vulnerabilidad", d: "Indicadores del artículo 36 de la LGDS y derecho al mínimo vital." },
@@ -3804,7 +3824,6 @@
     else if (el.id === "ox-narc") { E.narc = el.value; E.forma = "polvo"; renderFlujo(false); var n = document.getElementById("ox-narc"); if (n) n.focus({ preventScroll: true }); return; }
     else if (el.id === "ox-forma") { E.forma = el.value; }
     else if (el.id === "ox-unidad") { E.unidad = el.value; normalizarCapturaCantidad(); }
-    else if (el.id === "ox-mpf") { E.mpf = el.checked; }
     else if (el.id === "ox-cant") { E.cantidad = el.value; normalizarCapturaCantidad(); }
     if (el.closest(".ox-dosis")) { var r = document.getElementById("ox-dosis-res"); if (r) r.innerHTML = resultadoDosisHTML(); actualizarMedios(); applyAutoRecommendations(); }
     panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); });

@@ -3318,3 +3318,13 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
 #fed-operatividad-explorador .ox-hip-grupo{margin:10px 0 12px;padding:11px 13px;border:1px solid rgba(123,44,191,.22);border-left:4px solid #7b2cbf;border-radius:10px;background:rgba(255,255,255,.78)}
 #fed-operatividad-explorador .ox-hip-legal{margin:0 0 10px!important;font-size:.86rem!important;line-height:1.5;color:#2a0d3d;text-align:justify}
 #fed-operatividad-explorador .ox-hip-legal strong{color:#55007a}
+
+/* 3.3 · Tabla dinámica de clasificación de dosis y alerta de no competencia federal */
+#fed-operatividad-explorador .ox-dosis-tbl{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:.82rem;background:#fff;border:1px solid rgba(123,44,191,.2);border-radius:8px;overflow:hidden}
+#fed-operatividad-explorador .ox-dosis-tbl th,#fed-operatividad-explorador .ox-dosis-tbl td{padding:7px 9px;border-bottom:1px solid rgba(123,44,191,.12);text-align:left;vertical-align:top}
+#fed-operatividad-explorador .ox-dosis-tbl thead th{background:#f5effa;color:#3d0058;font-weight:700}
+#fed-operatividad-explorador .ox-dosis-tbl tr.ox-dt-ok{background:#ecfdf3;color:#065f46}
+#fed-operatividad-explorador .ox-dosis-tbl tr.ox-dt-on{background:#f4effa;color:#3d0058}
+#fed-operatividad-explorador .ox-dosis-tbl tr.ox-dt-warn{background:#fff7ed;color:#9a3412}
+#fed-operatividad-explorador .ox-dosis-tbl tr.ox-dt-no{background:#fef3f2;color:#b42318}
+#fed-operatividad-explorador .ox-res.ox-res-no{background:#fef3f2;border:1px solid #fecdca;border-left:4px solid #b42318;color:#7a271a;padding:8px 10px;border-radius:8px}
