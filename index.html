@@ -6,16 +6,16 @@
 <title>Justicia con Ley de Amnistía · Estados Unidos Mexicanos</title>
 <meta name="description" content="Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en los Estados Unidos Mexicanos: sesiones de la Comisión de Amnistía, Calificaciones judiciales y leyes locales.">
 <meta name="author" content="José de Jesús González Cruz">
-<link rel="icon" href="assets/favicon.svg?v=20261227z45" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png?v=20261227z45" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261227z45">
-<link rel="preload" href="assets/logo-dark.svg?v=20261227z45" as="image" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=20261227z46" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png?v=20261227z46" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261227z46">
+<link rel="preload" href="assets/logo-dark.svg?v=20261227z46" as="image" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261227z45">
+<link rel="stylesheet" href="css/styles.css?v=20261227z46">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261227z45" defer></script>
+<script src="js/app.js?v=20261227z46" defer></script>
 </head>
 <body>
 <div id="barra-lectura" aria-hidden="true"></div>
@@ -185,7 +185,7 @@ fill="#000000" stroke="none">
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio" aria-label="Justicia con Ley de Amnistía, inicio">
-      <img src="assets/logo-dark.svg?v=20261227z45" alt="Justicia con Ley de Amnistía" width="1864" height="657">
+      <img src="assets/logo-dark.svg?v=20261227z46" alt="Justicia con Ley de Amnistía" width="1864" height="657">
     </a>
     <p class="brand-sub">Observatorio de datos abiertos sobre la aplicación de la Ley de Amnistía</p>
   </div>
@@ -335,9 +335,9 @@ fill="#000000" stroke="none">
 
     <article class="card">
       <h3>Determinaciones por sesión de la Comisión de Amnistía <button type="button" class="info-btn" data-dialogo="dialogo-comision" aria-haspopup="dialog" aria-label="Cómo está conformada la Comisión de Amnistía y su fundamento">i</button></h3>
-      <p class="muted">Procedentes e improcedentes en cada una de las 17 sesiones (14 ordinarias y 3 extraordinarias), según la Tabla 1 del Informe Anual 2026.</p>
+      <p class="muted">Determinaciones procedentes e improcedentes en cada una de las 17 sesiones (14 ordinarias y 3 extraordinarias), según la Tabla 1 del Informe Anual 2026. La gráfica inicia con la Sesión de Instalación (23 de junio de 2020), en la que no se emitieron determinaciones de fondo.</p>
       <div class="chart-nav-bar">
-        <span class="chart-hint"><span class="chart-hint-ico" aria-hidden="true">⇄</span> Arrastra o desliza la gráfica para recorrer las sesiones · Pulsa una barra para abrir sus documentos</span>
+        <span class="chart-hint"><span class="chart-hint-ico" aria-hidden="true">⇄</span> Arrastra o desliza la gráfica para recorrer las sesiones · Pulsa una barra o la marca de Instalación para abrir la ficha de la sesión</span>
         <div class="chart-nav-btns" role="group" aria-label="Desplazar gráfica horizontalmente">
           <button type="button" class="chart-nav-btn" id="chart-sesiones-izq" aria-label="Desplazar gráfica a la izquierda" title="Desplazar a la izquierda">‹</button>
           <button type="button" class="chart-nav-btn" id="chart-sesiones-der" aria-label="Desplazar gráfica a la derecha" title="Desplazar a la derecha">›</button>
@@ -346,25 +346,14 @@ fill="#000000" stroke="none">
       <div class="chart-scroll-wrap" id="chart-sesiones-wrap" tabindex="0" aria-label="Área desplazable de la gráfica de sesiones">
         <div class="chart-box chart-sesiones-track"><canvas id="chart-sesiones" aria-label="Gráfica de determinaciones por sesión" role="img"></canvas></div>
       </div>
+      <p class="chart-filtro-nota" id="chart-sesiones-filtro"><span class="chart-filtro-ico" aria-hidden="true">◉</span> <span><strong>Acotaciones interactivas:</strong> haz clic en <span class="chart-filtro-sw" style="--c:#55007a"></span>Procedentes o en <span class="chart-filtro-sw" style="--c:#b79ad1"></span>Improcedentes, debajo de la gráfica, para filtrar y mostrar sólo esa serie; vuelve a hacer clic para restaurarla.</span></p>
+      <p class="muted small chart-fuente-nota">Las cifras por sesión corresponden a las determinaciones procedentes e improcedentes de la Tabla 1 del Informe Anual 2026; el total es la suma de ambas. Las cifras de la 2.ª a la 7.ª sesión se contrastaron con las minutas y anexos obtenidos mediante la solicitud PNT 330026222000896. Las actas y anexos de la 1.ª a la 6.ª sesión están disponibles en la ficha de cada sesión; las sesiones posteriores se irán incorporando conforme se hagan públicas.</p>
     </article>
 
     <div class="plegar-bar" role="group" aria-label="Desplegar o contraer los bloques de este apartado">
       <button type="button" class="btn btn-plegar" data-plegar="abrir">⊞ Desplegar todo</button>
       <button type="button" class="btn btn-plegar" data-plegar="cerrar">⊟ Contraer todo</button>
     </div>
-    <details class="card plegable">
-      <summary><h3>Tabla de sesiones</h3></summary>
-      <p class="muted small" style="margin-top:-4px">Haz clic en cualquier sesión para abrir el cuadro con su acta, anexos y comunicado oficial.</p>
-      <div class="table-scroll">
-        <table class="data" id="tabla-sesiones">
-          <thead><tr>
-            <th>ID</th><th>Sesión</th><th>Fecha</th><th class="num">Procedentes</th><th class="num">Improcedentes</th><th class="num">Total</th><th>Observaciones / inconsistencias</th>
-          </tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p class="muted small">Las cifras por sesión corresponden a las determinaciones procedentes e improcedentes de la Tabla 1 del Informe Anual 2026; el total es la suma de ambas. Las cifras de la 2.ª a la 7.ª sesión se contrastaron con las minutas y anexos obtenidos mediante la solicitud PNT 330026222000896. Las actas y anexos de la 1ª a la 6ª sesión están alojados en este repositorio (carpeta <a href="https://github.com/josedejesusgc/justiciaconleydeamnistia/tree/main/actas" target="_blank" rel="noopener">/actas/</a>); las sesiones posteriores se irán subiendo conforme se hagan públicas.</p>
-    </details>
 
     <details class="card audit plegable">
       <summary><h3>Auditoría de inconsistencias y hallazgos relevantes</h3></summary>
@@ -970,7 +959,7 @@ fill="#000000" stroke="none">
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-brand">
-      <img src="assets/logo-dark.svg?v=20261227z45" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
+      <img src="assets/logo-dark.svg?v=20261227z46" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
       <p class="small">Datos abiertos para la investigación jurídica sobre la Ley de Amnistía en los Estados Unidos Mexicanos.</p>
     </div>
     <div class="footer-credit">
@@ -1046,10 +1035,8 @@ fill="#000000" stroke="none">
   <button type="button" class="btn" data-cerrar-dialogo>Cerrar</button>
 </dialog>
 
-<dialog id="dialogo-sesion" class="dialogo-cristal" aria-labelledby="dialogo-sesion-t">
+<dialog id="dialogo-sesion" class="dialogo-cristal dialogo-sesion-ed" aria-labelledby="dialogo-sesion-t">
   <button type="button" class="modal-cerrar" data-cerrar-dialogo aria-label="Cerrar">×</button>
-  <p class="eyebrow" id="dialogo-sesion-sub" style="margin-bottom:2px"></p>
-  <h3 id="dialogo-sesion-t"></h3>
   <div id="dialogo-sesion-body"></div>
   <button type="button" class="btn" data-cerrar-dialogo style="margin-top:12px">Cerrar</button>
 </dialog>

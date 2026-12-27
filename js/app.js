@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z45";
+const DATA_VER = "20261227z46";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -182,46 +182,90 @@ function renderSeguimiento() {
   animarConteo($("#kpis-federal"), 1050);
 
   const sesionPorId = new Map(S.map((s) => [s.id_sesion, s]));
-  $("#tabla-sesiones tbody").innerHTML = S.map((s) => {
+  // Sesiones que se grafican: las 17, incluida la Sesión de Instalación (S01), que no tuvo determinaciones de fondo.
+  const sesionesGrafica = S.slice();
+  const esInstalacion = (s) => s.id_sesion === "S01";
+  const cifrasSesion = (s) => {
     const tot = s.total_sesion_informe;
-    const proc = s.personas_procedentes;
-    const impr = tot === null ? null : tot - proc - (s.concluidas_stca || 0);
-    return '<tr class="' + (s.inconsistencia_detectada === "si" ? "flag" : "") + '">' +
-      "<td><strong>" + s.id_sesion + "</strong></td>" +
-      '<td><button type="button" class="btn-desag" data-sesion-id="' + esc(s.id_sesion) + '" aria-haspopup="dialog" style="margin:0;text-align:left">' + esc(s.nombre_sesion) + "</button></td>" +
-      "<td>" + fecha(s.fecha_iso) + "</td>" +
-      '<td class="num">' + fmt(proc) + '</td><td class="num">' + fmt(impr) + '</td><td class="num"><strong>' + fmt(tot === null ? null : proc + impr) + "</strong></td>" +
-      '<td class="obs">' + (s.inconsistencia_detectada === "si" ? '<span class="badge warn">Inconsistencia</span> ' : "") + esc(s.observaciones_metodologicas) + "</td></tr>";
-  }).join("");
+    if (tot === null || tot === undefined) return null;
+    const proc = s.personas_procedentes || 0;
+    const impr = tot - proc - (s.concluidas_stca || 0);
+    return { proc, impr, total: proc + impr };
+  };
+  const fechaLarga = (iso) => { if (!iso) return "—"; const [y, m, d] = iso.split("-").map(Number); return d + " de " + ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"][m - 1] + " de " + y; };
+  const docTarjeta = (href, tipo, titulo, externo) => '<a class="ses-doc" href="' + esc(href) + '" target="_blank" rel="noopener"><span class="ses-doc-kind">' + esc(tipo) + '</span><span class="ses-doc-title">' + esc(titulo) + '</span><span class="ses-doc-cta" aria-hidden="true">' + (externo ? "Consultar ↗" : "Abrir PDF ↗") + "</span></a>";
 
-  $("#tabla-sesiones tbody").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-sesion-id]");
-    if (!btn) return;
-    const s = sesionPorId.get(btn.dataset.sesionId);
+  // Integrantes que constan en la minuta de Instalación y Primera Sesión (23 de junio de 2020), alojada en actas/S01_minuta.pdf.
+  const INTEGRANTES_INSTALACION = [
+    ["Dra. Olga María del Carmen Sánchez Cordero Dávila", "Secretaria de Gobernación · Presidenta de la Comisión de Amnistía"],
+    ["Dr. Francisco Alfonso Durazo Montaño", "Secretario de Seguridad y Protección Ciudadana"],
+    ["Ing. María Luisa Albores González", "Secretaria del Bienestar"],
+    ["Dra. Nadine Flora Gasman Zylbermann", "Presidenta del Instituto Nacional de las Mujeres"],
+    ["Lic. Adelfo Regino Montes", "Director General del Instituto Nacional de los Pueblos Indígenas"],
+    ["Lic. Paulina Téllez Martínez", "Secretaría Técnica de la Comisión de Amnistía (con voz)"],
+  ];
+
+  function abrirFichaSesion(s) {
     const dlg = $("#dialogo-sesion");
     if (!s || !dlg) return;
+    const inst = esInstalacion(s);
+    const c = cifrasSesion(s);
     const anexos = (s.anexos_actas_github || "").split("|").filter(Boolean);
-    const actaHtml = s.archivo_acta_github
-      ? "<p>" + link(s.archivo_acta_github, s.id_sesion === "S06" || !/minuta/.test(s.archivo_acta_github) ? "Descargar acta (PDF)" : "Descargar minuta (PDF)") + "</p>"
-      : '<p class="muted">Sin acta ni minuta pública disponible.</p>';
-    const anexosHtml = anexos.length
-      ? "<ul>" + anexos.map((a) => "<li>" + link(a, nombreAnexo(a)) + "</li>").join("") + "</ul>"
+    const tipoTxt = inst ? "Instalación y Primera Sesión" : (s.tipo_sesion === "extraordinaria" ? "Sesión extraordinaria" : "Sesión ordinaria");
+    const tituloTxt = inst ? "Sesión de Instalación de la Comisión de Amnistía" : s.nombre_sesion;
+
+    let cifrasHtml;
+    if (inst) {
+      cifrasHtml = '<div class="ses-ed-instalacion"><span class="ses-ed-inst-badge">Sesión de Instalación · Sin determinaciones de fondo</span>' +
+        '<p class="ses-ed-prose">El 23 de junio de 2020, cinco días después de la publicación del Acuerdo por el que se crea la Comisión de Amnistía (18 de junio de 2020), se reunieron por medios remotos de comunicación audiovisual las personas titulares de las dependencias e instituciones que la integran para llevar a cabo la Instalación y Primera Sesión de la Comisión de Amnistía. En esta sesión se declaró el quórum legal y se instaló la Comisión; se designó a la persona titular de la Secretaría Técnica, se aprobaron los Lineamientos para el procedimiento de atención de las solicitudes de Amnistía, se nombraron suplentes y se aprobó invitar a la Comisión Nacional de los Derechos Humanos, al Instituto Federal de la Defensoría Pública y a la Fiscalía General de la República. La sesión se clausuró a las 17:40 horas y en ella no se determinaron solicitudes.</p></div>';
+    } else if (c) {
+      cifrasHtml = '<div class="ses-ed-cifras" role="group" aria-label="Determinaciones de la sesión">' +
+        '<div class="ses-ed-cifra proc"><div class="n">' + fmt(c.proc) + '</div><div class="t">Procedentes</div></div>' +
+        '<div class="ses-ed-cifra impr"><div class="n">' + fmt(c.impr) + '</div><div class="t">Improcedentes</div></div>' +
+        '<div class="ses-ed-cifra tot"><div class="n">' + fmt(c.total) + '</div><div class="t">Determinaciones</div></div></div>';
+    } else {
+      cifrasHtml = "";
+    }
+
+    const meta = [
+      ["Identificador", s.id_sesion],
+      ["Fecha", fechaLarga(s.fecha_iso)],
+      ["Tipo de sesión", tipoTxt],
+      ["Difusión pública", s.tipo_difusion_publica || "Sin comunicado oficial"],
+    ];
+    const metaHtml = '<dl class="ses-ed-meta">' + meta.map(([k, v]) => "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>").join("") + "</dl>";
+
+    const integrantesHtml = inst
+      ? '<section class="ses-ed-block"><h5>Integrantes presentes</h5><ul class="ses-ed-integrantes">' + INTEGRANTES_INSTALACION.map(([n, cargo]) => "<li><span class=\"ses-ed-int-n\">" + esc(n) + "</span><span class=\"ses-ed-int-c\">" + esc(cargo) + "</span></li>").join("") + '</ul><p class="ses-ed-fuente">Según la minuta de Instalación y Primera Sesión de la Comisión de Amnistía.</p></section>'
       : "";
-    const comHtml = s.url_comunicado_prensa
-      ? "<p>" + link(s.url_comunicado_prensa, s.tipo_difusion_publica || "Consultar comunicado oficial") + "</p>"
-      : '<p class="muted">' + esc(s.tipo_difusion_publica || "Sin comunicado oficial") + "</p>";
-    const obsHtml = s.observaciones_metodologicas
-      ? "<h4>Observaciones / inconsistencias</h4><p>" + (s.inconsistencia_detectada === "si" ? '<span class="badge warn">Inconsistencia</span> ' : "") + esc(s.observaciones_metodologicas) + "</p>"
+
+    const obsHtml = (!inst && s.observaciones_metodologicas)
+      ? '<section class="ses-ed-block"><h5>Observaciones' + (s.inconsistencia_detectada === "si" ? " e inconsistencias" : "") + '</h5><p class="ses-ed-prose">' + (s.inconsistencia_detectada === "si" ? '<span class="badge warn">Inconsistencia</span> ' : "") + esc(s.observaciones_metodologicas) + "</p></section>"
       : "";
-    $("#dialogo-sesion-sub").textContent = s.id_sesion + " · " + fecha(s.fecha_iso);
-    $("#dialogo-sesion-t").textContent = s.nombre_sesion;
+
+    const docs = [];
+    if (s.archivo_acta_github) {
+      const esActa = s.id_sesion === "S06" || !/minuta/.test(s.archivo_acta_github);
+      docs.push(docTarjeta(s.archivo_acta_github, esActa ? "Acta" : "Minuta", inst ? "Minuta de Instalación y Primera Sesión" : (esActa ? "Acta de la sesión" : "Minuta de la sesión"), false));
+    }
+    anexos.forEach((an) => docs.push(docTarjeta(an, "Anexo", nombreAnexo(an), false)));
+    if (s.url_comunicado_prensa) docs.push(docTarjeta(s.url_comunicado_prensa, "Difusión pública", s.tipo_difusion_publica || "Comunicado oficial", true));
+    const docsHtml = '<section class="ses-ed-block"><h5>' + (inst ? "Minuta y difusión pública" : "Acta, minuta, anexos y difusión pública") + "</h5>" +
+      (docs.length ? '<div class="ses-ed-docs">' + docs.join("") + "</div>" : "") +
+      (s.archivo_acta_github ? "" : '<p class="ses-ed-vacio">Sin acta ni minuta pública disponible.</p>') +
+      (s.url_comunicado_prensa ? "" : '<p class="ses-ed-vacio">' + esc(s.tipo_difusion_publica || "Sin comunicado oficial") + "</p>") +
+      "</section>";
+
     $("#dialogo-sesion-body").innerHTML =
-      "<h4>Difusión pública / comunicado</h4>" + comHtml +
-      "<h4>Acta, minuta y anexos</h4>" + actaHtml + anexosHtml +
-      obsHtml;
-    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+      '<header class="ses-ed-head"><p class="ses-ed-eyebrow">Comisión de Amnistía · ' + esc(s.id_sesion) + " · " + esc(fecha(s.fecha_iso)) + "</p>" +
+      '<h3 id="dialogo-sesion-t">' + esc(tituloTxt) + "</h3>" +
+      '<div class="ses-ed-badges"><span class="ses-ed-pill' + (inst ? " inst" : "") + '">' + esc(tipoTxt) + "</span>" + (inst ? '<span class="ses-ed-pill inst">Sin determinaciones de fondo</span>' : "") + "</div></header>" +
+      cifrasHtml + metaHtml + integrantesHtml + obsHtml + docsHtml;
+    dlg.classList.toggle("es-instalacion", inst);
+    if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
     document.body.classList.add("modal-abierto");
-  });
+    dlg.scrollTop = 0;
+  }
 
   if ($("#tabla-estatus tbody")) $("#tabla-estatus tbody").innerHTML = E.map((r) => "<tr><td>" + fecha(r.fecha_corte) + "</td><td>" + esc(r.concepto) + '</td><td class="num">' + (r.valor_numerico !== null ? fmt(r.valor_numerico) : (esc(r.valor_texto) || "—")) + "</td><td>" + esc(r.estatus_dato) + '</td><td class="small">' + esc(r.fuente_dato) + '</td><td class="obs small">' + esc(r.observaciones) + "</td></tr>").join("");
 
@@ -234,15 +278,15 @@ function renderSeguimiento() {
     id: "periodosAnuales",
     afterDraw(chart) {
       const x = chart.scales.x;
-      if (!x || !conDatos.length) return;
+      if (!x || !sesionesGrafica.length) return;
       const { ctx, chartArea } = chart;
       const grupos = [];
-      conDatos.forEach((s, i) => {
+      sesionesGrafica.forEach((s, i) => {
         const anio = String(s.fecha_iso || "").slice(0, 4);
         const g = grupos[grupos.length - 1];
         if (g && g.anio === anio) g.fin = i; else grupos.push({ anio, ini: i, fin: i });
       });
-      const paso = x.getPixelForValue(Math.min(1, conDatos.length - 1)) - x.getPixelForValue(0) || (chartArea.right - chartArea.left);
+      const paso = x.getPixelForValue(Math.min(1, sesionesGrafica.length - 1)) - x.getPixelForValue(0) || (chartArea.right - chartArea.left);
       const medio = Math.abs(paso) / 2;
       const yLinea = x.bottom - 31;
       ctx.save();
@@ -307,47 +351,129 @@ function renderSeguimiento() {
   if (window.Chart) {
     const wrap = $("#chart-sesiones-wrap");
     let arrastro = false;
-    new Chart($("#chart-sesiones"), {
+    const etiquetaSesion = (s) => esInstalacion(s) ? "S01 · Instalación" : s.id_sesion + " · " + s.nombre_sesion.replace(" Sesión", "").replace(" Ordinaria", " Ord.").replace(" Extraordinaria", " Ext.");
+    const idxInst = sesionesGrafica.findIndex(esInstalacion);
+    // Marca visible y clicable de la Sesión de Instalación sobre el eje (no tuvo determinaciones, por lo que no hay barra)
+    const marcaInstalacion = {
+      id: "marcaInstalacion",
+      afterDatasetsDraw(chart) {
+        chart.$marcaInst = null;
+        if (idxInst < 0) return;
+        const meta = chart.getDatasetMeta(0);
+        const barra = meta && meta.data[idxInst];
+        const { ctx, chartArea } = chart;
+        const cx = barra ? barra.x : chart.scales.x.getPixelForValue(idxInst);
+        const base = chart.scales.y.getPixelForValue(0);
+        const movil = ((wrap && wrap.clientWidth) || chart.width) < 640;
+        ctx.save();
+        // tallo punteado y rombo sobre la línea base
+        const altoTallo = movil ? 118 : 46;
+        ctx.beginPath();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = "rgba(85, 0, 122, .55)";
+        ctx.lineWidth = 1.4;
+        ctx.moveTo(cx, base - 5);
+        ctx.lineTo(cx, base - altoTallo + 12);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const r = 6.5;
+        ctx.beginPath();
+        ctx.moveTo(cx, base - r); ctx.lineTo(cx + r, base); ctx.lineTo(cx, base + r); ctx.lineTo(cx - r, base); ctx.closePath();
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = "#55007a";
+        ctx.stroke();
+        // insignia «Instalación»
+        const texto = "Instalación";
+        ctx.font = "700 " + (movil ? 10 : 11) + "px Inter, system-ui, sans-serif";
+        const tw = ctx.measureText(texto).width;
+        const pw = tw + 16, ph = movil ? 18 : 20;
+        let px = cx - pw / 2;
+        px = Math.max(chartArea.left + 2, Math.min(px, chartArea.right - pw - 2));
+        const py = base - altoTallo - ph + 8;
+        const rad = ph / 2;
+        ctx.beginPath();
+        ctx.moveTo(px + rad, py);
+        ctx.arcTo(px + pw, py, px + pw, py + ph, rad);
+        ctx.arcTo(px + pw, py + ph, px, py + ph, rad);
+        ctx.arcTo(px, py + ph, px, py, rad);
+        ctx.arcTo(px, py, px + pw, py, rad);
+        ctx.closePath();
+        ctx.fillStyle = "#55007a";
+        ctx.shadowColor = "rgba(42, 16, 68, .22)";
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 2;
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(texto, px + pw / 2, py + ph / 2 + 0.5);
+        ctx.restore();
+        // zona sensible amplia (insignia + tallo + base) para escritorio y móvil
+        chart.$marcaInst = { x1: Math.min(px, cx - 16), x2: Math.max(px + pw, cx + 16), y1: py - 6, y2: base + 14 };
+      },
+    };
+    const enMarcaInst = (chart, ev) => {
+      const m = chart.$marcaInst;
+      if (!m || !ev) return false;
+      return ev.x >= m.x1 && ev.x <= m.x2 && ev.y >= m.y1 && ev.y <= m.y2;
+    };
+    const chartSes = new Chart($("#chart-sesiones"), {
       type: "bar",
-      data: { labels: conDatos.map((s) => s.id_sesion + " · " + s.nombre_sesion.replace(" Sesión", "").replace(" Ordinaria", " Ord.").replace(" Extraordinaria", " Ext.")),
+      data: { labels: sesionesGrafica.map(etiquetaSesion),
         datasets: [
-          { label: "Procedentes", data: conDatos.map((s) => s.personas_procedentes), backgroundColor: "#55007a", borderRadius: 3, maxBarThickness: 42 },
-          { label: "Improcedentes", data: conDatos.map((s) => s.total_sesion_informe - s.personas_procedentes - (s.concluidas_stca || 0)), backgroundColor: "#b79ad1", borderRadius: 3, maxBarThickness: 42 },
+          { label: "Procedentes", data: sesionesGrafica.map((s) => esInstalacion(s) ? 0 : s.personas_procedentes), backgroundColor: "#55007a", borderRadius: 3, maxBarThickness: 42 },
+          { label: "Improcedentes", data: sesionesGrafica.map((s) => { const c = cifrasSesion(s); return c ? c.impr : 0; }), backgroundColor: "#b79ad1", borderRadius: 3, maxBarThickness: 42 },
         ] },
       options: {
         responsive: true, maintainAspectRatio: false,
         interaction: { mode: "index", intersect: false },
-        layout: { padding: { bottom: 26, right: 12 } },
-        onHover: (ev, elems) => {
+        layout: { padding: { bottom: 26, right: 12, top: 6 } },
+        onHover: (ev, elems, chart) => {
           const canvas = ev.native && ev.native.target;
           if (!canvas || (wrap && wrap.classList.contains("arrastrando"))) return;
-          canvas.style.cursor = elems.length ? "pointer" : "grab";
+          canvas.style.cursor = (elems.length || enMarcaInst(chart, ev)) ? "pointer" : "grab";
         },
-        onClick: (ev, elems) => {
-          if (arrastro || !elems.length) return;
-          const s = conDatos[elems[0].index];
-          if (!s) return;
-          const btn = $('#tabla-sesiones [data-sesion-id="' + s.id_sesion + '"]');
-          if (btn) btn.click();
+        onClick: (ev, elems, chart) => {
+          if (arrastro) return;
+          if (idxInst >= 0 && enMarcaInst(chart, ev)) { abrirFichaSesion(sesionesGrafica[idxInst]); return; }
+          if (!elems.length) return;
+          const s = sesionesGrafica[elems[0].index];
+          if (s) abrirFichaSesion(s);
         },
         scales: {
-          x: { stacked: true, ticks: { maxRotation: 35, minRotation: 25, font: { size: 11 } }, afterFit(escala) { escala.height += 38; } },
-          y: { stacked: true, title: { display: true, text: "Solicitudes" } }
+          x: { stacked: true, ticks: { maxRotation: 35, minRotation: 25, color: (c) => (sesionesGrafica[c.index] && esInstalacion(sesionesGrafica[c.index])) ? "#55007a" : undefined,
+              font: (c) => ({ size: 11, weight: (sesionesGrafica[c.index] && esInstalacion(sesionesGrafica[c.index])) ? "700" : "400" }) }, afterFit(escala) { escala.height += 38; } },
+          y: { stacked: true, beginAtZero: true, title: { display: true, text: "Determinaciones" } }
         },
         plugins: {
-          legend: { position: "bottom" },
+          legend: {
+            position: "bottom",
+            onHover: (e) => { if (e.native && e.native.target) e.native.target.style.cursor = "pointer"; },
+            onLeave: (e) => { if (e.native && e.native.target) e.native.target.style.cursor = ""; },
+            labels: { usePointStyle: true, pointStyle: "rectRounded", padding: 16 },
+          },
           tooltip: {
             callbacks: {
+              title: (items) => {
+                const s = sesionesGrafica[items[0].dataIndex];
+                return esInstalacion(s) ? "Sesión de Instalación · " + fecha(s.fecha_iso) : s.nombre_sesion;
+              },
               footer: (items) => {
-                const s = conDatos[items[0].dataIndex];
-                return "Total: " + (s.personas_procedentes + (s.total_sesion_informe - s.personas_procedentes - (s.concluidas_stca || 0))) + " · " + fecha(s.fecha_iso) + " (clic para ver documentos)";
+                const s = sesionesGrafica[items[0].dataIndex];
+                if (esInstalacion(s)) return "Sin determinaciones de fondo (clic para ver la ficha de instalación)";
+                const c = cifrasSesion(s);
+                return "Total de determinaciones: " + (c ? c.total : "—") + " · " + fecha(s.fecha_iso) + " (clic para ver la ficha)";
               }
             }
           }
         }
       },
-      plugins: [periodosAnuales],
+      plugins: [periodosAnuales, marcaInstalacion],
     });
+    window.__chartSesiones = chartSes;
 
     if (wrap) {
       let presionado = false, inicioX = 0, scrollInicio = 0;
