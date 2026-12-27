@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z48";
+const DATA_VER = "20261227z49";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -92,7 +92,7 @@ $$(".subtab").forEach((b) => b.addEventListener("click", () => {
 
 /* ---------------- Tooltip ---------------- */
 const tip = $("#tooltip");
-function tipShow(e, html) { tip.innerHTML = html; tip.hidden = false; tipMove(e); }
+function tipShow(e, html) { if (tip._html !== html) { tip.innerHTML = html; tip._html = html; } tip.hidden = false; tipMove(e); }
 function tipMove(e) { tip.style.left = Math.min(e.clientX + 14, window.innerWidth - 270) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
 function tipHide() { tip.hidden = true; }
 
@@ -481,6 +481,54 @@ function renderSeguimiento() {
       plugins: [periodosAnuales, marcaInstalacion],
     });
     window.__chartSesiones = chartSes;
+    (() => {
+      const nota = document.getElementById("chart-sesiones-filtro");
+      if (!nota || document.getElementById("chart-sesiones-filtros")) return;
+      const caja = document.createElement("div");
+      caja.className = "chart-filtros-movil";
+      caja.id = "chart-sesiones-filtros";
+      caja.setAttribute("role", "group");
+      caja.setAttribute("aria-label", "Filtrar series de la gráfica");
+      const series = [
+        { i: 0, nombre: "Procedentes", color: "#55007a" },
+        { i: 1, nombre: "Improcedentes", color: "#b79ad1" },
+      ];
+      const botones = series.map((serie) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chart-filtro-pill";
+        b.dataset.serie = String(serie.i);
+        b.innerHTML = '<span class="chart-filtro-sw" style="--c:' + serie.color + '" aria-hidden="true"></span>' + serie.nombre;
+        b.addEventListener("click", () => {
+          if (chartSes.isDatasetVisible(serie.i)) chartSes.hide(serie.i);
+          else chartSes.show(serie.i);
+          sincronizar();
+        });
+        caja.appendChild(b);
+        return b;
+      });
+      function sincronizar() {
+        botones.forEach((b, i) => {
+          const visible = chartSes.isDatasetVisible(i);
+          b.setAttribute("aria-pressed", visible ? "true" : "false");
+          b.classList.toggle("apagada", !visible);
+        });
+      }
+      nota.parentNode.insertBefore(caja, nota);
+      sincronizar();
+      const mq = window.matchMedia("(max-width: 760px)");
+      const ajustarLeyenda = () => {
+        const movil = mq.matches;
+        if (chartSes.options.plugins.legend.display === !movil) return;
+        chartSes.options.plugins.legend.display = !movil;
+        chartSes.update("none");
+        sincronizar();
+      };
+      ajustarLeyenda();
+      if (mq.addEventListener) mq.addEventListener("change", ajustarLeyenda);
+      else if (mq.addListener) mq.addListener(ajustarLeyenda);
+      chartSes.canvas.addEventListener("click", () => setTimeout(sincronizar, 0));
+    })();
 
     if (wrap) {
       let presionado = false, inicioX = 0, scrollInicio = 0;
@@ -502,7 +550,7 @@ function renderSeguimiento() {
         const dx = e.clientX - inicioX;
         if (Math.abs(dx) > 5) arrastro = true;
         wrap.scrollLeft = scrollInicio - dx;
-      });
+      }, { passive: true });
       window.addEventListener("pointerup", () => {
         if (!presionado) return;
         presionado = false;
@@ -1494,22 +1542,34 @@ function renderPnt() {
 (() => {
   const cv = document.getElementById("bg-constelacion");
   if (!cv) return;
-  const ctx = cv.getContext("2d");
+  const ctx = cv.getContext("2d", { alpha: false });
   if (!ctx) return;
   const reducir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const factor = 1.5;
   const maxDist = 152;
+  const maxDist2 = maxDist * maxDist;
   const cursorDist = 165;
+  const cursorDist2 = cursorDist * cursorDist;
+  const INTERVALO = 1000 / 30;
   let w = 0, h = 0, nodos = [];
+  let fondo = null;
+  let raf = 0;
+  let ultimo = 0;
+  let desplazando = false;
+  let tScroll = 0;
   const mouse = { x: -999, y: -999, activo: false };
 
   function init() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     w = window.innerWidth;
     h = window.innerHeight;
     cv.width = Math.round(w * dpr);
     cv.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fondo = ctx.createLinearGradient(0, 0, w, h);
+    fondo.addColorStop(0, "#fcfafe");
+    fondo.addColorStop(0.55, "#f7f2fb");
+    fondo.addColorStop(1, "#efe5f7");
     const n = Math.max(28, Math.min(68, Math.round((w * h) / 21000)));
     nodos = Array.from({ length: n }, (_, i) => {
       const esp = i % 6 === 0;
@@ -1525,14 +1585,9 @@ function renderPnt() {
     });
   }
 
-  function frame() {
-    if (document.hidden) { if (!reducir) requestAnimationFrame(frame); return; }
+  function dibujar() {
     ctx.clearRect(0, 0, w, h);
-    const bg = ctx.createLinearGradient(0, 0, w, h);
-    bg.addColorStop(0, "#fcfafe");
-    bg.addColorStop(0.55, "#f7f2fb");
-    bg.addColorStop(1, "#efe5f7");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = fondo;
     ctx.fillRect(0, 0, w, h);
 
     if (!reducir) {
@@ -1544,38 +1599,40 @@ function renderPnt() {
       }
     }
 
-    // Polígonos translúcidos (triángulos entre 3 nodos cercanos)
     for (let i = 0; i < nodos.length; i++) {
       const a = nodos[i];
       for (let j = i + 1; j < nodos.length; j++) {
         const b = nodos[j];
-        const dab = Math.hypot(a.x - b.x, a.y - b.y);
-        if (dab >= maxDist) continue;
+        const dxab = a.x - b.x, dyab = a.y - b.y;
+        const dab2 = dxab * dxab + dyab * dyab;
+        if (dab2 >= maxDist2) continue;
         for (let k = j + 1; k < nodos.length; k++) {
           const c = nodos[k];
-          const dac = Math.hypot(a.x - c.x, a.y - c.y);
-          const dbc = Math.hypot(b.x - c.x, b.y - c.y);
-          if (dac < maxDist && dbc < maxDist) {
-            const f = 1 - Math.max(dab, dac, dbc) / maxDist;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.lineTo(c.x, c.y);
-            ctx.closePath();
-            ctx.fillStyle = "rgba(123, 44, 191, " + (f * 0.115 * factor).toFixed(3) + ")";
-            ctx.fill();
-          }
+          const dxac = a.x - c.x, dyac = a.y - c.y;
+          const dac2 = dxac * dxac + dyac * dyac;
+          if (dac2 >= maxDist2) continue;
+          const dxbc = b.x - c.x, dybc = b.y - c.y;
+          const dbc2 = dxbc * dxbc + dybc * dybc;
+          if (dbc2 >= maxDist2) continue;
+          const f = 1 - Math.sqrt(Math.max(dab2, dac2, dbc2)) / maxDist;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.lineTo(c.x, c.y);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(123, 44, 191, " + (f * 0.115 * factor).toFixed(3) + ")";
+          ctx.fill();
         }
       }
     }
 
-    // Aristas entre nodos y conexión con el cursor
     for (let i = 0; i < nodos.length; i++) {
       const p = nodos[i];
       if (mouse.activo) {
-        const dm = Math.hypot(mouse.x - p.x, mouse.y - p.y);
-        if (dm < cursorDist) {
-          const f = 1 - dm / cursorDist;
+        const dmx = mouse.x - p.x, dmy = mouse.y - p.y;
+        const dm2 = dmx * dmx + dmy * dmy;
+        if (dm2 < cursorDist2) {
+          const f = 1 - Math.sqrt(dm2) / cursorDist;
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
@@ -1586,9 +1643,10 @@ function renderPnt() {
       }
       for (let j = i + 1; j < nodos.length; j++) {
         const q = nodos[j];
-        const d = Math.hypot(p.x - q.x, p.y - q.y);
-        if (d < maxDist) {
-          const f = 1 - d / maxDist;
+        const dx = p.x - q.x, dy = p.y - q.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < maxDist2) {
+          const f = 1 - Math.sqrt(d2) / maxDist;
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
@@ -1599,7 +1657,6 @@ function renderPnt() {
       }
     }
 
-    // Nodos
     for (let i = 0; i < nodos.length; i++) {
       const p = nodos[i];
       ctx.beginPath();
@@ -1609,16 +1666,74 @@ function renderPnt() {
       ctx.fill();
     }
     ctx.globalAlpha = 1;
+  }
 
-    if (!reducir) requestAnimationFrame(frame);
+  function puedeAnimar() {
+    return !reducir && !document.hidden && !desplazando;
+  }
+
+  function programar() {
+    if (!puedeAnimar() || raf) return;
+    raf = requestAnimationFrame(bucle);
+  }
+
+  function bucle(ahora) {
+    raf = 0;
+    if (!puedeAnimar()) return;
+    if (ahora - ultimo >= INTERVALO - 1) {
+      ultimo = ahora;
+      dibujar();
+    }
+    programar();
+  }
+
+  function pausarPorDesplazamiento() {
+    desplazando = true;
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    clearTimeout(tScroll);
+    tScroll = setTimeout(() => {
+      desplazando = false;
+      programar();
+    }, 140);
   }
 
   window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.activo = true; }, { passive: true });
   window.addEventListener("mouseleave", () => { mouse.activo = false; });
+  window.addEventListener("scroll", pausarPorDesplazamiento, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    } else {
+      programar();
+    }
+  });
   let tRes;
-  window.addEventListener("resize", () => { clearTimeout(tRes); tRes = setTimeout(init, 150); });
+  let anchoPrevio = window.innerWidth;
+  window.addEventListener("resize", () => {
+    clearTimeout(tRes);
+    tRes = setTimeout(() => {
+      // En móvil, mostrar/ocultar la barra del navegador cambia sólo la altura: no reiniciar la constelación.
+      if (window.innerWidth === anchoPrevio && Math.abs(window.innerHeight - h) < 140 && nodos.length) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        h = window.innerHeight;
+        cv.width = Math.round(w * dpr);
+        cv.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        fondo = ctx.createLinearGradient(0, 0, w, h);
+        fondo.addColorStop(0, "#fcfafe");
+        fondo.addColorStop(0.55, "#f7f2fb");
+        fondo.addColorStop(1, "#efe5f7");
+        dibujar();
+        return;
+      }
+      anchoPrevio = window.innerWidth;
+      init();
+      dibujar();
+    }, 150);
+  }, { passive: true });
   init();
-  frame();
+  dibujar();
+  programar();
 })();
 
 /* ---------------- Diálogo: variables de la máxima desagregación ---------------- */
@@ -1844,7 +1959,7 @@ function renderPnt() {
       vx = vx0 - (dx / rect.width) * vw;
       vy = vy0 - (dy / rect.height) * vh;
       clampView();
-    });
+    }, { passive: true });
     window.addEventListener("pointerup", () => {
       if (!arrastrando) return;
       arrastrando = false;

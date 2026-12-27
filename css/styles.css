@@ -2116,3 +2116,114 @@ dialog.dialogo-sesion-ed h3{
   .ses-ed-integrantes li{grid-template-columns:1fr;gap:1px}
   .chart-fuente-nota{text-align:left}
 }
+
+
+/* ===== Optimización de rendimiento y compatibilidad (Chrome, Edge y Safari) ===== */
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:clip;
+  scrollbar-gutter:stable;
+}
+body{overflow-x:clip}
+
+#bg-constelacion{
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  transform:translateZ(0);
+  will-change:transform;
+}
+
+/* El fondo animado ya no se re-desenfoca en cada fotograma: se conserva el cristal translúcido sin backdrop-filter. */
+.tabs,
+.topbar,
+.card,.kpi,details.ped,.note,.cal-explica,.contraste,.acerca-hero,.dl,.post,
+details.hito-d,.audit-item,.efecto,.etapa,details.ped-sub,.acotacion,
+.footer,
+dialog.dialogo-cristal,
+dialog.dialogo-cristal::backdrop,
+.btn-subir,
+.map-attr-pill,
+.map-zoom-ctrl,
+.lt-leyenda,
+.legend.map-legend-in,
+details.ped:has(.linea-tiempo),
+details.ped:has(.intl-grid),
+.linea-tiempo .hito details.hito-d,
+details.ped-sub.intl,
+.sil-editorial,
+.sil-ed-panel,
+.sil-analisis-card,
+#silalerm > details.card,
+.map-canvas-box,
+.map-canvas-box.sil-map-box,
+.map-canvas-box.sil-map-box .legend,
+.map-canvas-box.sil-map-box .map-attr-bar,
+.sil-hallazgo,
+.chart-filtro-nota,
+dialog.dialogo-sesion-ed{
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+
+.card,.kpi,.chart-box,.map-canvas-box,.sil-hallazgo,.sil-analisis-card,.sil-editorial{contain:layout style}
+
+dialog.dialogo-cristal{
+  max-height:90vh;
+  max-height:90dvh;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+}
+dialog.dialogo-cristal::backdrop{background:rgba(30,16,46,.62)}
+
+.chart-scroll-wrap,.table-scroll,.mini-tabla,.tabs-in{
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+}
+
+summary::-webkit-details-marker{display:none}
+
+select{
+  -webkit-appearance:none;
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%235b0a99' d='M1.2 1.3 6 6.1l4.8-4.8 1.1 1.1L6 8.3.1 2.4z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 10px center;
+  background-size:12px 8px;
+  padding-right:28px;
+}
+
+img,svg{max-width:100%}
+.sil-escudo,.sil-escudo-mini,.hito-figura img,.hito-complemento img{object-fit:contain;height:auto}
+
+.chart-filtros-movil{display:none}
+@media (max-width:760px){
+  .chart-filtros-movil{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+    margin:10px 0 4px;
+  }
+  .chart-filtro-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    min-height:40px;
+    padding:6px 14px;
+    border-radius:999px;
+    border:1px solid rgba(123,44,191,.28);
+    background:rgba(255,255,255,.82);
+    color:#3d2a4d;
+    font:600 .86rem var(--sans);
+    cursor:pointer;
+  }
+  .chart-filtro-pill.apagada{opacity:.48;text-decoration:line-through}
+  .chart-filtro-pill:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+  input,select,textarea,.ctrl input,.ctrl select,.sil-ed-field input,.sil-ed-field select,#pnt-buscar{
+    font-size:16px;
+  }
+}
