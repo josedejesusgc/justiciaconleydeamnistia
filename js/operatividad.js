@@ -171,6 +171,7 @@
       mayorAuto: false, mayorManualOff: false, eduAuto: false, eduManualOff: false,
       depsMen: [], depsMay: [],
       adReq: [], adRel: [],
+      adComp: null, adAccion: null, adFecha: null, adReinc: null, adAtrib: [], adRep: null,
       nuevoEstudio: false, nuevoEstudioA: [],
       medios: [], titularidad: "",
       metInf: "", metNuevo: "", metAdVerif: ""
@@ -228,14 +229,15 @@
   }
 
   var PASOS_AD = [
-    "Análisis de la solicitud de Amnistía Directa (artículo 9)",
-    "Situación procesal actual y salida integral"
+    "Filtros de entrada y notoria improcedencia",
+    "Análisis de fondo, relevancia e información aportada",
+    "Situación procesal actual y Ficha integral"
   ];
   function progresoHTML() {
     var via = E.via;
     var lista_ = via === "directa" ? PASOS_AD : PASOS;
     var total = lista_.length;
-    function idxDe(paso) { return via === "directa" ? (paso === 4 ? 1 : paso === 5 ? 2 : 0) : paso; }
+    function idxDe(paso) { return via === "directa" ? (paso === 6 ? 1 : paso === 4 ? 2 : paso === 5 ? 3 : 0) : paso; }
     var actualIdx = E.terminado || E.corte ? total + 1 : E.paso === 0 ? 0 : idxDe(E.paso);
     var items = '<li class="ox-prog-item' + (E.paso === 0 && !E.terminado ? " ox-prog-act" : " ox-prog-ok") + '"' + (E.paso === 0 ? ' aria-current="step"' : "") + '><span>0</span><em>Tipo de procedimiento</em></li>';
     items += lista_.map(function (p, i) {
@@ -250,7 +252,7 @@
     }).join("");
     var pct = E.terminado ? 100 : E.corte ? Math.round((idxDe(E.corte.paso) / total) * 100) : Math.round((Math.max(0, actualIdx - 1) / total) * 100);
     var viaTxt = via === "directa" ? "Amnistía Directa (artículo 9) · " : via === "ordinaria" ? "Amnistía ordinaria (artículos 1, 2 y 3) · " : "";
-    var etiqueta = E.paso === 0 ? "Paso previo · Tipo de procedimiento" : E.terminado ? viaTxt + "Recorrido completo · ficha integral" : E.corte ? viaTxt + "Recorrido detenido en el paso " + E.corte.paso + " · notoria improcedencia" : viaTxt + "Paso " + actualIdx + " de " + total + " · " + lista_[actualIdx - 1];
+    var etiqueta = E.paso === 0 ? "Paso previo · Tipo de procedimiento" : E.terminado ? viaTxt + "Recorrido completo · ficha integral" : E.corte ? viaTxt + "Recorrido detenido en el paso " + idxDe(E.corte.paso) + " · notoria improcedencia" : viaTxt + "Paso " + actualIdx + " de " + total + " · " + lista_[actualIdx - 1];
     return '<div class="ox-prog"><p class="ox-prog-lbl">' + esc(etiqueta) + '</p><div class="ox-prog-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Avance del recorrido"><span style="width:' + pct + '%"></span></div><ol class="ox-prog-lista ox-prog-n' + (total + 1) + '">' + items + "</ol></div>";
   }
 
@@ -1021,6 +1023,156 @@
     { id: "trascendente", t: "Caso cuyo esclarecimiento resulta trascendente conforme a los supuestos normativos", d: "Verdad de los hechos en asuntos de alto impacto institucional, violaciones graves a derechos humanos o cadenas de responsabilidad aún no esclarecidas." }
   ];
   var AD_EJEMPLOS = "Ejemplos orientadores de casos susceptibles de análisis: asuntos de grave trascendencia nacional con investigación abierta o comisión especial, y casos con cobertura recurrente en medios o planteados en conferencias oficiales en los que una persona procesada o sentenciada ofrezca información verificable para esclarecer la verdad de los hechos.";
+  /* ------------------------------------------------------------------ */
+  /* Art. 9 · Amnistía Directa: filtros de entrada y notoria improcedencia */
+  /* ------------------------------------------------------------------ */
+  var AD_COMP = [
+    { id: "federal", t: "Delito del orden federal (juzgado federal o causa federal)", d: "La causa penal está radicada ante un juzgado o tribunal del orden federal." },
+    { id: "comun", t: "Delito exclusivo del fuero común (juzgado local)", d: "La causa penal se sigue exclusivamente ante tribunales de una entidad federativa." },
+    { id: "pendiente", t: "Sin constancia aún / por verificar", d: "Todavía no obra en el expediente la constancia que permita identificar el fuero de la causa." }
+  ];
+  var AD_ACCION = [
+    { id: "si", t: "Sí (acción penal ejercida, proceso penal en curso o sentencia)", d: "Existe acción penal ejercida, proceso penal en curso o sentencia respecto de la persona interesada." },
+    { id: "no", t: "No existe acción penal, proceso ni sentencia", d: "No consta que se haya ejercido acción penal ni que la persona esté procesada o sentenciada." },
+    { id: "pendiente", t: "Sin constancia aún / por verificar", d: "Todavía no obra el informe de situación jurídica actualizada de la autoridad judicial, ministerial o penitenciaria." }
+  ];
+  var AD_FECHA = [
+    { id: "antes", t: "Antes del 23 de abril de 2020 (antes de la entrada en vigor de la Ley de Amnistía)", d: "Hechos cometidos hasta el 22 de abril de 2020." },
+    { id: "franja", t: "Entre el 23 de abril de 2020 (inclusive) y el 14 de junio de 2024 (franja intermedia entre la vigencia de la Ley y la del artículo 9)", d: "Hechos cometidos desde la entrada en vigor de la Ley de Amnistía y antes de la entrada en vigor del artículo 9." },
+    { id: "vigor", t: "El 15 de junio de 2024 (misma fecha de entrada en vigor del artículo 9) o con posterioridad", d: "Hechos cometidos el mismo día en que entró en vigor la adición del artículo 9 o después." },
+    { id: "pendiente", t: "Sin constancia de fecha de los hechos / por verificar", d: "Todavía no obran las constancias de la causa penal que precisen la fecha de comisión." }
+  ];
+  var AD_REINC = [
+    { id: "no", t: "No es reincidente respecto del delito", d: "No hay condena previa por sentencia ejecutoria por el mismo delito en las condiciones del artículo 20 del Código Penal Federal." },
+    { id: "si", t: "Sí es reincidente respecto del delito", d: "Hay condena previa por sentencia ejecutoria por el mismo delito, dentro del término legal." },
+    { id: "pendiente", t: "Sin constancia de antecedentes penales federales (OADPRS) / por verificar", d: "Todavía no obra el informe de antecedentes penales del Órgano Administrativo Desconcentrado Prevención y Readaptación Social." }
+  ];
+  var AD_ATRIB = [
+    { id: "idoneidad", t: "Idoneidad", d: "Que sea pertinente y adecuada para los fines de la investigación, garantizando que exista relación entre la información aportada y el hecho de relevancia nacional." },
+    { id: "trascendencia", t: "Trascendencia", d: "Que aporte datos, indicios o elementos relevantes que permitan lograr avances en la investigación y el esclarecimiento de los hechos." },
+    { id: "veracidad", t: "Veracidad", d: "Que los datos proporcionados coincidan con la realidad, fiel a la verdad, sin alteraciones, y basada en hechos reales y comprobados." },
+    { id: "verificabilidad", t: "Verificabilidad", d: "Que la información pueda ser sometida a comprobación y de la cual pueda corroborarse su autenticidad." },
+    { id: "oportunidad", t: "Oportunidad", d: "Que se presente en un momento en el que aún sea factible su uso para la investigación, el esclarecimiento de los hechos y, en su caso, la determinación de la probable responsabilidad." }
+  ];
+  var AD_REP = [
+    { id: "si", t: "Sí se contemplaron", d: "El expediente prevé medidas de reparación del daño, garantías de no repetición y el respeto a los derechos de la víctima u ofendido." },
+    { id: "parcial", t: "Se contemplaron parcialmente o están por definirse", d: "Hay medidas en estudio, pero aún no se precisan la reparación del daño o las garantías de no repetición." },
+    { id: "no", t: "No se contemplaron", d: "No consta que se hayan previsto medidas de reparación del daño ni garantías de no repetición." },
+    { id: "pendiente", t: "Sin constancia aún / por verificar", d: "Todavía no obra información suficiente sobre las víctimas u ofendidos y la reparación del daño." }
+  ];
+  var AD_NOTA_ART2 = "En Amnistía Directa no aplica el artículo 2 de la Ley de Amnistía por disposición expresa del artículo 9, pero por técnica jurídica y competencia constitucional sí deben verificarse los siguientes filtros previos.";
+  var AD_J = {
+    comun: "Por el artículo 73, fracción XXII, de la Constitución Política de los Estados Unidos Mexicanos, una ley federal de Amnistía solo abarca delitos de competencia de los tribunales de la Federación; además, el Lineamiento Décimo Segundo, fracción II, de los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa (DOF 04/06/2025) exige señalar la causa penal y el juzgado federal en que está radicada. Por ello, si el delito es exclusivo del fuero común, la solicitud de Amnistía Directa resulta notoriamente improcedente.",
+    accion: "El artículo 9, fracción II, de la Ley de Amnistía y el Lineamiento Décimo Sexto, fracción II, de los Lineamientos de Amnistía Directa (DOF 04/06/2025) exigen acreditar que se ha ejercido acción penal o que la persona se encuentra procesada o sentenciada. Si no existe acción penal, proceso ni sentencia, la solicitud de Amnistía Directa resulta notoriamente improcedente.",
+    vigor: "Los hechos cometidos el 15 de junio de 2024, misma fecha de entrada en vigor del artículo 9, o con posterioridad, son causal de notoria improcedencia. El artículo 1 de la Ley de Amnistía establece que solo comprende delitos cometidos antes de la fecha de entrada en vigor, por lo que el mismo día de inicio de vigencia y los posteriores quedan excluidos. La Suprema Corte de Justicia de la Nación ha sostenido que la Amnistía, por su naturaleza, no puede amparar delitos futuros ni operar como impunidad anticipada (tesis de Registro digital 313614, Primera Sala, 5a. Época). Además, el Lineamiento Décimo Noveno de los Lineamientos de Amnistía Directa (DOF 04/06/2025) prohíbe que la determinación sea incentivo para la impunidad.",
+    franja: "Franja intermedia (del 23 de abril de 2020, inclusive, al 14 de junio de 2024): existe una tensión interpretativa. Bajo la regla literal del artículo 1, que exige hechos anteriores al 23 de abril de 2020, incluso los cometidos el propio 23 de abril de 2020 quedarían fuera, por lo que habría causal de improcedencia. Bajo la vigencia de la adición del artículo 9 (15 de junio de 2024), se argumentaría que la Amnistía Directa abarca los hechos previos a esa reforma. Por tanto, esta franja no descarta automáticamente la solicitud, pero activa una alerta jurídica de motivación reforzada y riesgo de impugnación: la determinación debe explicar cuál de las dos lecturas adopta y por qué.",
+    reinc: "La reincidencia opera como causal de notoria improcedencia por técnica jurídica. El artículo 9 únicamente declaró inaplicable de forma expresa el artículo 2 de la Ley de Amnistía, sin excluir el artículo 1, cuyo párrafo primero exige «siempre que no sean reincidentes respecto del delito por el que están indiciadas o sentenciadas». Además, el Lineamiento Décimo Noveno (DOF 04/06/2025) prohíbe que la Amnistía Directa sea incentivo para la impunidad o genere un ambiente de inseguridad.",
+    reincDebate: "Nota técnica: como los Lineamientos de junio de 2025 (Décimo Sexto y Décimo Noveno) no enlistan literalmente la no reincidencia entre sus requisitos de procedencia, existe debate doctrinal y operativo sobre si, en casos excepcionales del artículo 9, la reincidencia debe operar como corte automático o como impedimento que exige motivación reforzada. En este explorador, marcar «Sí es reincidente respecto del delito» activa la improcedencia objetiva / notoria por lectura sistemática del artículo 1.",
+    pendComp: "Sin constancia del fuero: la competencia federal queda como variable clave pendiente; se recomienda diferir la determinación hasta contar con las constancias de la causa penal y del juzgado en que está radicada.",
+    pendAccion: "Sin constancia de la situación jurídica: la existencia de acción penal, proceso o sentencia queda como variable clave pendiente; se recomienda diferir la determinación hasta contar con el informe de situación jurídica actualizada.",
+    pendFecha: "Sin constancia de la fecha de los hechos: la temporalidad queda como variable clave pendiente; se recomienda diferir la determinación hasta contar con las constancias de la causa penal que precisen la fecha de comisión.",
+    pendReinc: "Sin constancia de antecedentes penales federales (OADPRS): la reincidencia queda como variable clave pendiente; se recomienda diferir la determinación hasta contar con la constancia del OADPRS."
+  };
+  function adEsDirecta() { return E.via === "directa" || E.supuesto === "AD"; }
+  function adDuras() {
+    var d = [];
+    if (E.adComp === "comun") d.push({ k: "comun", t: "Competencia federal", txt: "el delito es exclusivo del fuero común (juzgado local), fuera de la competencia de los tribunales de la Federación", j: AD_J.comun });
+    if (E.adAccion === "no") d.push({ k: "accion", t: "Acción penal, proceso o sentencia", txt: "no existe acción penal ejercida, proceso penal ni sentencia (artículo 9, fracción II)", j: AD_J.accion });
+    if (E.adFecha === "vigor") d.push({ k: "vigor", t: "Vigencia / entrada en vigor", txt: "los hechos se cometieron el 15 de junio de 2024, misma fecha de entrada en vigor del artículo 9, o con posterioridad", j: AD_J.vigor });
+    if (E.adReinc === "si") d.push({ k: "reinc", t: "Reincidencia respecto del delito", txt: "existe reincidencia respecto del delito (artículo 1, párrafo primero, aplicable por lectura sistemática, pues el artículo 9 solo inaplicó expresamente el artículo 2)", j: AD_J.reinc });
+    return d;
+  }
+  function adCallout(tono, titulo, parrafos) {
+    return '<div class="ox-ad-call ox-ad-call-' + tono + '" role="' + (tono === "no" ? "alert" : "note") + '"><p class="ox-ad-call-t">' + esc(titulo) + "</p>" + parrafos.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>";
+  }
+  function adJustCompHTML() {
+    if (E.adComp === "comun") return adCallout("no", "Notoria improcedencia · fuero común", [AD_J.comun]);
+    if (E.adComp === "pendiente") return adCallout("pend", "Variable clave pendiente · competencia federal", [AD_J.pendComp]);
+    if (E.adComp === "federal") return adCallout("ok", "Competencia federal verificada", ["La causa penal corresponde a un juzgado o tribunal del orden federal, conforme al artículo 73, fracción XXII, constitucional y al Lineamiento Décimo Segundo, fracción II (DOF 04/06/2025)."]);
+    return "";
+  }
+  function adJustAccionHTML() {
+    if (E.adAccion === "no") return adCallout("no", "Notoria improcedencia · sin acción penal, proceso ni sentencia", [AD_J.accion]);
+    if (E.adAccion === "pendiente") return adCallout("pend", "Variable clave pendiente · situación jurídica", [AD_J.pendAccion]);
+    if (E.adAccion === "si") return adCallout("ok", "Situación jurídica comprendida", ["Consta acción penal ejercida, proceso penal en curso o sentencia, conforme al artículo 9, fracción II, de la Ley de Amnistía y al Lineamiento Décimo Sexto, fracción II (DOF 04/06/2025)."]);
+    return "";
+  }
+  function adJustFechaHTML() {
+    if (E.adFecha === "vigor") return adCallout("no", "Notoria improcedencia · hechos cometidos en la misma fecha de entrada en vigor del artículo 9 o con posterioridad", [AD_J.vigor]);
+    if (E.adFecha === "franja") return adCallout("alerta", "Alerta jurídica · tensión interpretativa y motivación reforzada (no descarta automáticamente)", [AD_J.franja]);
+    if (E.adFecha === "pendiente") return adCallout("pend", "Variable clave pendiente · fecha de comisión de los hechos", [AD_J.pendFecha]);
+    if (E.adFecha === "antes") return adCallout("ok", "Temporalidad verificada", ["Los hechos son anteriores al 23 de abril de 2020, por lo que no se actualiza la causal de notoria improcedencia por vigencia ni la tensión interpretativa de la franja intermedia."]);
+    return "";
+  }
+  function adJustReincHTML() {
+    if (E.adReinc === "si") return adCallout("no", "Improcedencia objetiva / notoria · reincidencia respecto del delito", [AD_J.reinc, AD_J.reincDebate]);
+    if (E.adReinc === "pendiente") return adCallout("pend", "Variable clave pendiente · antecedentes penales federales (OADPRS)", [AD_J.pendReinc]);
+    if (E.adReinc === "no") return adCallout("ok", "Sin reincidencia respecto del delito", ["No se actualiza el requisito de no reincidencia del artículo 1, párrafo primero, de la Ley de Amnistía."]);
+    return "";
+  }
+  function adGrupoHTML(letra, titulo, nombre, arr, val, just) {
+    return '<fieldset class="ox-ad-filtro"><legend class="ox-sub">' + letra + ") " + esc(titulo) + "</legend>" +
+      '<div class="ox-ops" role="radiogroup" aria-label="' + esc(titulo) + '">' + arr.map(function (x) { return opcion(nombre, x.id, esc(x.t), esc(x.d), val === x.id); }).join("") + "</div>" +
+      '<div class="ox-ad-just" id="' + nombre + '-just" aria-live="polite">' + just() + "</div></fieldset>";
+  }
+  function pasoADFiltros() {
+    return '<h4 class="ox-paso-t">Paso 1 de 3 · Filtros de entrada y notoria improcedencia (Amnistía Directa, artículo 9)</h4>' +
+      '<p>Antes de pasar al análisis de fondo de la solicitud de Amnistía Directa, verifica los filtros previos de entrada. Registra lo que conste en el expediente; si alguna variable aún no tiene constancia, márcala como pendiente para que se refleje al cierre de la Ficha integral.</p>' +
+      '<p class="ox-nota ox-ad-nota-art2"><strong>Nota previa.</strong> ' + esc(AD_NOTA_ART2) + "</p>" +
+      adGrupoHTML("a", "Competencia federal (tribunales del orden federal)", "ox-ad-comp", AD_COMP, E.adComp, adJustCompHTML) +
+      adGrupoHTML("b", "Existencia de acción penal, proceso o sentencia (artículo 9, fracción II)", "ox-ad-accion", AD_ACCION, E.adAccion, adJustAccionHTML) +
+      adGrupoHTML("c", "Vigencia / entrada en vigor (fecha de comisión de los hechos)", "ox-ad-fecha", AD_FECHA, E.adFecha, adJustFechaHTML) +
+      adGrupoHTML("d", "Reincidencia respecto del delito", "ox-ad-reinc", AD_REINC, E.adReinc, adJustReincHTML) +
+      cambiarViaHTML("ordinaria");
+  }
+  function adFiltrosResumenHTML() {
+    var d = adDuras();
+    var filas = [
+      ["a) Competencia federal", txtDe(AD_COMP, E.adComp, "Sin respuesta")],
+      ["b) Acción penal, proceso o sentencia", txtDe(AD_ACCION, E.adAccion, "Sin respuesta")],
+      ["c) Vigencia / fecha de comisión de los hechos", txtDe(AD_FECHA, E.adFecha, "Sin respuesta")],
+      ["d) Reincidencia respecto del delito", txtDe(AD_REINC, E.adReinc, "Sin respuesta")]
+    ];
+    var h = '<div class="ox-ad-ficha" id="ox-ad-filtros-ficha"><p class="ox-sub">Filtros de entrada y notoria improcedencia aplicables a la Amnistía Directa <span>(artículo 9)</span></p>';
+    h += '<p class="ox-nota ox-ad-nota-art2">' + esc(AD_NOTA_ART2) + "</p>";
+    h += '<ul class="ox-lista">' + filas.map(function (f) { return "<li><strong>" + esc(f[0]) + ":</strong> " + esc(f[1]) + ".</li>"; }).join("") + "</ul>";
+    d.forEach(function (x) {
+      h += adCallout("no", "Notoria improcedencia · " + x.t, x.k === "reinc" ? [x.j, AD_J.reincDebate] : [x.j]);
+    });
+    if (E.adFecha === "franja") h += adCallout("alerta", "Alerta jurídica · tensión interpretativa y motivación reforzada (no descarta automáticamente)", [AD_J.franja]);
+    var pend = [];
+    if (E.adComp === "pendiente") pend.push(AD_J.pendComp);
+    if (E.adAccion === "pendiente") pend.push(AD_J.pendAccion);
+    if (E.adFecha === "pendiente") pend.push(AD_J.pendFecha);
+    if (E.adReinc === "pendiente") pend.push(AD_J.pendReinc);
+    if (pend.length) h += adCallout("pend", "Variables clave pendientes de los filtros de entrada", pend);
+    if (!d.length && E.adFecha !== "franja" && !pend.length && E.adComp === "federal" && E.adAccion === "si" && E.adFecha === "antes" && E.adReinc === "no") h += adCallout("ok", "Filtros de entrada superados", ["Competencia federal, acción penal, proceso o sentencia, hechos anteriores al 23 de abril de 2020 y ausencia de reincidencia respecto del delito."]);
+    return h + "</div>";
+  }
+  function adAtribTxt() { return E.adAtrib.length ? listaDe(AD_ATRIB, E.adAtrib).join(", ") + " (" + E.adAtrib.length + " de 5)" : "ninguno marcado (0 de 5)"; }
+  function adRepTxt() { return txtDe(AD_REP, E.adRep, "sin respuesta"); }
+  function adLineamientosHTML() {
+    return '<div class="ox-guia ox-ad ox-ad-lin" id="ox-ad-lin"><p class="ox-sub">Criterios oficiales de los Lineamientos de Amnistía Directa <span>(DOF 04/06/2025)</span></p>' +
+      '<p class="ox-desag-t ox-edad-t">Atributos de la información aportada <span>(Lineamiento Décimo Noveno, fracción II)</span></p>' +
+      '<div class="ox-checks ox-checks-1">' + AD_ATRIB.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-ad-atrib" value="' + x.id + '"' + (E.adAtrib.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>" +
+      '<p class="ox-desag-t ox-edad-t">Derechos de las víctimas, reparación del daño y garantías de no repetición <span>(Lineamientos Cuarto y Vigésimo, fracción V)</span></p>' +
+      '<p class="ox-lgds-intro">El procedimiento se rige por el respeto a los derechos de la víctima o del ofendido, y la resolución debe asegurar, en su caso, las medidas de reparación del daño, incluidas las garantías de no repetición. ¿Se contemplaron en el caso hipotético?</p>' +
+      '<div class="ox-ops" role="radiogroup" aria-label="Reparación del daño y garantías de no repetición">' + AD_REP.map(function (x) { return opcion("ox-ad-rep", x.id, esc(x.t), esc(x.d), E.adRep === x.id); }).join("") + "</div>" +
+      '<div class="ox-guia-res" id="ox-ad-lin-res" aria-live="polite">' + adLinResHTML() + "</div></div>";
+  }
+  function adLinResHTML() {
+    var n = E.adAtrib.length;
+    var tono = n === 5 && E.adRep === "si" ? "ok" : E.adRep === "no" ? "alerta" : "neutro";
+    var t = "Atributos de la información aportada verificados: " + adAtribTxt() + ".";
+    if (n < 5) { var falt = AD_ATRIB.filter(function (x) { return E.adAtrib.indexOf(x.id) < 0; }).map(function (x) { return x.t.toLowerCase(); }); t += " Pendiente de verificar: " + falt.join(", ") + "."; }
+    t += " Reparación del daño, garantías de no repetición y derechos de la víctima u ofendido: " + adRepTxt().charAt(0).toLowerCase() + adRepTxt().slice(1) + ".";
+    if (E.adRep === "no") t += " Conforme al Lineamiento Vigésimo, fracción V, la resolución debe asegurar, en su caso, esas medidas; su ausencia debe valorarse y motivarse antes de determinar.";
+    return '<p class="ox-res ox-estudio-linea"><span class="ox-estudio-badge ox-estudio-' + (tono === "alerta" ? "neutro" : tono) + '">' + esc(n + " de 5 atributos verificados") + "</span> " + esc(t) + "</p>";
+  }
+  function adLinFichaHTML() {
+    return '<div class="ox-desag-ficha" id="ox-ad-lin-ficha"><p><strong>Atributos de la información aportada (Lineamiento Décimo Noveno, fracción II, DOF 04/06/2025):</strong> ' + esc(adAtribTxt()) + ".</p><p><strong>Derechos de las víctimas, reparación del daño y garantías de no repetición (Lineamientos Cuarto y Vigésimo, fracción V):</strong> " + esc(adRepTxt()) + ".</p>" + adLinResHTML() + "</div>";
+  }
+
   function adResHTML() {
     var req = E.adReq, rel = E.adRel;
     var base = req.indexOf("elementos") >= 0 && req.indexOf("situacion") >= 0;
@@ -1383,20 +1535,20 @@
     } else if (E.supuesto === "VI") {
       extra = viHTML();
     } else if (E.supuesto === "AD") {
-      extra = adHTML() + '<p class="ox-nota"><strong>Trámite propio.</strong> La Amnistía Directa sigue el procedimiento previsto en la Ley de Amnistía con su reforma del 14 de junio de 2024 y en los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa, publicados el 4 de junio de 2024. La determinación favorable no sigue la ruta de Calificación judicial de las solicitudes ordinarias: se remite a la Consejería Jurídica y es suscrita por la persona titular del Ejecutivo Federal.</p>';
+      extra = adHTML() + '<p class="ox-nota"><strong>Trámite propio.</strong> La Amnistía Directa sigue el procedimiento previsto en la Ley de Amnistía con su reforma del 14 de junio de 2024 y en los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa, publicados en el Diario Oficial de la Federación el 4 de junio de 2025. La determinación favorable no sigue la ruta de Calificación judicial de las solicitudes ordinarias: se remite a la Consejería Jurídica y es suscrita por la persona titular del Ejecutivo Federal.</p>';
     }
     if (riesgoAplica()) extra += riesgoHTML();
     if (E.via === "directa") {
-      return '<h4 class="ox-paso-t">Paso 1 · Análisis de la solicitud de Amnistía Directa (artículo 9)</h4>' +
-        '<p>La Amnistía Directa es una facultad exclusiva de la persona titular del Poder Ejecutivo Federal. Por su naturaleza excepcional y su trámite propio, este análisis se realiza con las variables específicas del artículo 9 y no con la selección de las Fracciones I a VI del artículo 1 ni con los cortes ordinarios de temporalidad o de causales de exclusión del artículo 2, sin perjuicio de la revisión integral del expediente.</p>' +
-        extra + cambiarViaHTML("ordinaria");
+      return '<h4 class="ox-paso-t">Paso 2 de 3 · Análisis de fondo, relevancia e información aportada (Lineamientos DOF 04/06/2025)</h4>' +
+        '<p>La Amnistía Directa es una facultad exclusiva de la persona titular del Poder Ejecutivo Federal. Por su naturaleza excepcional y su trámite propio, este análisis de fondo se realiza con las variables específicas del artículo 9 y con los criterios de los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa (DOF 04/06/2025), y no con la selección de las Fracciones I a VI del artículo 1. Los filtros previos de entrada se revisaron en el paso anterior.</p>' +
+        extra.replace('<p class="ox-nota"><strong>Trámite propio.</strong>', adLineamientosHTML() + '<p class="ox-nota"><strong>Trámite propio.</strong>') + cambiarViaHTML("ordinaria");
     }
     return '<h4 class="ox-paso-t">Paso 4 · Selección de supuesto aplicable (artículo 1, fracciones I a VI)</h4>' +
       '<p>El cuarto elemento de estudio son los supuestos de la Ley. Conviene analizarlos de manera individual, porque de cada uno se desprenden variables distintas para su determinación.</p>' +
       '<div class="ox-ops" role="radiogroup" aria-label="Supuesto aplicable">' + ops + "</div>" + extra + cambiarViaHTML("directa");
   }
   function paso5() {
-    return '<h4 class="ox-paso-t">' + (E.via === "directa" ? "Paso 2" : "Paso 5") + ' · Situación procesal actual y salida integral</h4>' +
+    return '<h4 class="ox-paso-t">' + (E.via === "directa" ? "Paso 3 de 3 · Situación procesal actual y Ficha integral" : "Paso 5 · Situación procesal actual y salida integral") + '</h4>' +
       '<p>La situación jurídica de la persona orienta el órgano competente, la ejecución y los efectos que deben ordenarse. ¿Cuál es la situación procesal actual en el caso hipotético?</p>' +
       '<div class="ox-ops" role="radiogroup" aria-label="Situación procesal actual">' +
       opcion("ox-sit", "privada", "a) Persona privada de la libertad (sentenciada o procesada)", "La consecuencia inmediata de la Amnistía es que debe recobrar su inmediata libertad.", E.situacion === "privada") +
@@ -1419,6 +1571,7 @@
     if (E.paso === 1) return !!E.competencia;
     if (E.paso === 2) return !!E.temporalidad;
     if (E.paso === 3) return !!E.reinc;
+    if (E.paso === 6) return !!(E.adComp && E.adAccion && E.adFecha && E.adReinc);
     if (E.paso === 4) return !!E.supuesto;
     if (E.paso === 5) return !!E.situacion;
     return false;
@@ -1434,7 +1587,11 @@
 
   function avanzar() {
     if (!puedeContinuar()) return;
-    if (E.paso === 0) { E.paso = E.via === "directa" ? 4 : 1; if (E.via === "directa") E.supuesto = "AD"; renderFlujo(true); return; }
+    if (E.paso === 0) { E.paso = E.via === "directa" ? 6 : 1; if (E.via === "directa") E.supuesto = "AD"; renderFlujo(true); return; }
+    if (E.paso === 6) {
+      if (adDuras().length) { E.corte = { paso: 6, tipo: "ad" }; renderFlujo(true); return; }
+      E.paso = 4; renderFlujo(true); return;
+    }
     var c = evaluarCorte();
     if (c) { E.corte = c; renderFlujo(true); return; }
     if (E.paso === 5) { E.terminado = true; renderFlujo(true); return; }
@@ -1444,7 +1601,8 @@
   function atras() {
     if (E.corte) { E.paso = E.corte.paso; E.corte = null; renderFlujo(true); return; }
     if (E.terminado) { E.terminado = false; E.paso = 5; renderFlujo(true); return; }
-    if (E.via === "directa" && E.paso === 4) { E.paso = 0; renderFlujo(true); return; }
+    if (E.via === "directa" && E.paso === 4) { E.paso = 6; renderFlujo(true); return; }
+    if (E.paso === 6) { E.paso = 0; renderFlujo(true); return; }
     if (E.paso > 1) { E.paso -= 1; renderFlujo(true); return; }
     if (E.paso === 1) { E.paso = 0; renderFlujo(true); }
   }
@@ -1471,6 +1629,15 @@
 
   function corteInfo() {
     var c = E.corte;
+    if (c.tipo === "ad") {
+      var dd = adDuras();
+      return {
+        titulo: "Filtros de entrada de la Amnistía Directa: " + dd.map(function (x) { return x.t.charAt(0).toLowerCase() + x.t.slice(1); }).join("; "),
+        texto: "En el caso hipotético de Amnistía Directa se actualiza lo siguiente: " + dd.map(function (x) { return x.txt; }).join("; ") + ". Este filtro de entrada cierra la procedencia de plano, por lo que la solicitud se determina como notoriamente improcedente y no permite entrar al análisis de fondo del artículo 9.",
+        fund: dd.map(function (x) { return x.j; }).concat(dd.some(function (x) { return x.k === "reinc"; }) ? [AD_J.reincDebate] : []),
+        crit: dd.some(function (x) { return x.k === "vigor"; }) ? ["c313614"] : dd.some(function (x) { return x.k === "reinc"; }) ? ["c2005042", "c2003736"] : []
+      };
+    }
     if (c.tipo === "comun") return {
       titulo: "Falta de competencia federal: fuero común o sentencia estatal",
       texto: "Si la causa penal o la sentencia corresponde a tribunales de una entidad federativa (fuero común) y no a tribunales del orden federal, la solicitud ante la Comisión de Amnistía federal resulta notoriamente improcedente; en su caso, corresponde acudir al ámbito estatal si la entidad cuenta con Ley de Amnistía local.",
@@ -1570,6 +1737,7 @@
     var corte = E.corte ? E.corte.tipo : null;
     var pasoCorte = E.corte ? E.corte.paso : 99;
     var F = [];
+    if (adEsDirecta()) return checklistFilasAD(F);
     // competencia
     if (corte === "comun") F.push(filaChk("Competencia federal (artículo 1)", EST.no, "Causa o sentencia de tribunales de una entidad federativa (fuero común)."));
     else if (corte === "extranjero") F.push(filaChk("Competencia federal (artículo 1)", EST.no, "Sentencia dictada en el extranjero y ejecutada en México por traslado internacional."));
@@ -1704,6 +1872,41 @@
     F.push(metricaFilaChk());
     return F;
   }
+  function checklistFilasAD(F) {
+    var corte = !!E.corte;
+    function est3(v, malo, bueno) { return v === malo ? EST.no : v === bueno ? EST.ok : EST.pend; }
+    var c;
+    // a) competencia
+    c = E.adComp === "comun" ? "Delito exclusivo del fuero común (juzgado local). " + AD_J.comun : E.adComp === "federal" ? "Causa radicada ante juzgado o tribunal del orden federal. Constatación: constancias de la causa penal y del juzgado federal (Lineamiento Décimo Segundo, fracción II)." : E.adComp === "pendiente" ? AD_J.pendComp : "Sin respuesta.";
+    F.push(filaChk("Competencia federal en Amnistía Directa (artículo 73, fracción XXII, constitucional)", est3(E.adComp, "comun", "federal"), c));
+    // b) acción penal
+    c = E.adAccion === "no" ? "No existe acción penal, proceso ni sentencia. " + AD_J.accion : E.adAccion === "si" ? "Acción penal ejercida, proceso penal en curso o sentencia. Constatación: informe de situación jurídica actualizada de la autoridad penitenciaria o judicial competente." : E.adAccion === "pendiente" ? AD_J.pendAccion : "Sin respuesta.";
+    F.push(filaChk("Acción penal, proceso o sentencia (artículo 9, fracción II)", est3(E.adAccion, "no", "si"), c));
+    // c) vigencia
+    var ef = E.adFecha === "vigor" ? EST.no : E.adFecha === "antes" ? EST.ok : EST.pend;
+    c = E.adFecha === "vigor" ? "Hechos cometidos el 15 de junio de 2024 (misma fecha de entrada en vigor del artículo 9) o con posterioridad. " + AD_J.vigor : E.adFecha === "franja" ? "Hechos entre el 23 de abril de 2020 (inclusive) y el 14 de junio de 2024. " + AD_J.franja : E.adFecha === "antes" ? "Hechos anteriores al 23 de abril de 2020. Constatación: apartados de la imputación o de los hechos donde se refieren las circunstancias de tiempo." : E.adFecha === "pendiente" ? AD_J.pendFecha : "Sin respuesta.";
+    var ff = filaChk("Vigencia / entrada en vigor (fecha de comisión de los hechos)", ef, c);
+    if (E.adFecha === "franja") ff.estTxt = "Alerta · motivación reforzada";
+    F.push(ff);
+    // d) reincidencia
+    c = E.adReinc === "si" ? "Sí es reincidente respecto del delito. " + AD_J.reinc + " " + AD_J.reincDebate : E.adReinc === "no" ? "No es reincidente respecto del delito. Constatación: informe de antecedentes penales del OADPRS." : E.adReinc === "pendiente" ? AD_J.pendReinc : "Sin respuesta.";
+    F.push(filaChk("Reincidencia respecto del delito (artículo 1, párrafo primero; artículo 9 no lo excluyó)", est3(E.adReinc, "si", "no"), c));
+    // fondo
+    if (corte) F.push(filaChk("Análisis de fondo de la Amnistía Directa (artículo 9)", EST.na, "La notoria improcedencia impide entrar al análisis de fondo."));
+    else {
+      var adBase = E.adReq.indexOf("elementos") >= 0 && E.adReq.indexOf("situacion") >= 0;
+      F.push(filaChk("Variables de análisis de Amnistía Directa (artículo 9)", adBase ? EST.ok : EST.pend, adTexto().charAt(0).toUpperCase() + adTexto().slice(1) + "."));
+      var ea = E.adAtrib.length === 5 ? EST.ok : EST.pend;
+      F.push(filaChk("Atributos de la información aportada (Lineamiento Décimo Noveno, fracción II)", ea, "Atributos verificados: " + adAtribTxt() + ". Idoneidad, trascendencia, veracidad, verificabilidad y oportunidad."));
+      var er = E.adRep === "si" ? EST.ok : E.adRep === "no" ? EST.no : EST.pend;
+      F.push(filaChk("Derechos de las víctimas, reparación del daño y garantías de no repetición (Lineamientos Cuarto y Vigésimo, fracción V)", er, "Registro: " + adRepTxt() + ". Constatación: constancias sobre la víctima u ofendido y, en su caso, medidas de reparación del daño y garantías de no repetición previstas en la resolución."));
+      F.push(filaChk("Situación procesal actual", E.situacion ? EST.ok : EST.pend, E.situacion === "privada" ? "Persona privada de la libertad: debe recobrar su inmediata libertad y aplicarse todos los efectos de la Amnistía." : E.situacion === "profuga" ? "Persona sujeta a proceso o indiciada, pero prófuga." : E.situacion === "anticipada" ? "Libertad anticipada ya obtenida: no debe omitirse el pronunciamiento sobre los antecedentes penales." : "Sin respuesta."));
+    }
+    F.push(filaChk("Documentos de la lista de cotejo institucional", EST.na, corte ? "La integración se limita a constatar el filtro de entrada." : "La Amnistía Directa sigue su propio trámite de integración."));
+    F.push(metricaFilaChk());
+    return F;
+  }
+
   function checklistHTML() {
     var filas = checklistFilas();
     return '<details class="ox-chk" id="ox-chk" open><summary>Checklist de verificación del caso hipotético</summary>' +
@@ -1762,6 +1965,15 @@
     function imp(t, w) { if (w) F.push({ lado: "imp", t: t, w: Math.abs(w) }); }
     function crit(ok, critica) { C.push({ ok: !!ok, critica: critica !== false }); }
     function pend(o) { P.push(o); }
+
+    // ---- Filtros de entrada y notoria improcedencia (Amnistía Directa) ----
+    if (s === "AD") {
+      adDuras().forEach(function (x) {
+        duras.push(x.txt);
+        if (x.k === "comun") via.push("Si las constancias muestran que la causa está radicada ante un juzgado federal, puede corregirse la competencia registrada.");
+        if (x.k === "reinc") via.push("Si el informe de antecedentes penales del OADPRS muestra que no se reúnen las condiciones del artículo 20 del Código Penal Federal, puede revisarse la respuesta sobre reincidencia. " + AD_J.reincDebate);
+      });
+    }
 
     // ---- Filtros objetivos de entrada (vía ordinaria) ----
     if (s !== "AD" && E.competencia === "comun") { duras.push("la causa penal o la sentencia corresponde a tribunales de una entidad federativa (fuero común), fuera de la competencia federal del artículo 1"); via.push("Si las constancias muestran que la causa fue atraída o conocida por autoridades federales, puede corregirse la competencia registrada y rehacerse el recorrido."); }
@@ -1936,6 +2148,19 @@
       else { pend({ v: "Requisitos negativos de la fracción VI (terrorismo, privación de la vida, lesiones graves o armas de fuego)", c: "Constancias de la causa penal sobre las circunstancias de los hechos", fav: { t: "no concurre ninguna circunstancia negativa", ap: [["set", "viNinguno", true]] }, des: { t: "concurre alguna circunstancia negativa", ap: [["push", "viNeg", "armas"]] }, clave: true }); crit(false); }
     }
 
+    // ---- Amnistía Directa: filtros de entrada superados o pendientes ----
+    if (s === "AD") {
+      if (E.adComp === "federal") { pro("Competencia federal confirmada (juzgado federal; artículo 73, fracción XXII, constitucional)", 0.15); crit(true); }
+      else { pend({ v: "Competencia federal: constancia del juzgado federal en que está radicada la causa (Lineamiento Décimo Segundo, fracción II)", c: "Constancias de la causa penal y del juzgado federal", fav: { t: "causa radicada ante juzgado federal", ap: [["set", "adComp", "federal"]] }, des: { t: "delito exclusivo del fuero común", ap: [["set", "adComp", "comun"]] }, clave: true }); crit(false); }
+      if (E.adAccion === "si") { pro("Acción penal ejercida, proceso penal en curso o sentencia (artículo 9, fracción II)", 0.15); crit(true); }
+      else { pend({ v: "Existencia de acción penal, proceso o sentencia (artículo 9, fracción II)", c: "Informe de situación jurídica actualizada de la autoridad penitenciaria o judicial competente", fav: { t: "existe acción penal, proceso o sentencia", ap: [["set", "adAccion", "si"]] }, des: { t: "no existe acción penal, proceso ni sentencia", ap: [["set", "adAccion", "no"]] }, clave: true }); crit(false); }
+      if (E.adFecha === "antes") { pro("Hechos anteriores al 23 de abril de 2020 (sin tensión de vigencia)", 0.1); crit(true); }
+      else if (E.adFecha === "franja") { imp("Hechos en la franja intermedia (23 de abril de 2020 al 14 de junio de 2024): tensión interpretativa que exige motivación reforzada", 0.6); alertas.push("franja intermedia de vigencia (23/04/2020 al 14/06/2024): motivación reforzada y riesgo de impugnación"); crit(true); }
+      else { pend({ v: "Fecha de comisión de los hechos (vigencia / entrada en vigor)", c: "Constancias de la causa penal sobre las circunstancias de tiempo de los hechos", fav: { t: "hechos anteriores al 23 de abril de 2020", ap: [["set", "adFecha", "antes"]] }, des: { t: "hechos del 15 de junio de 2024 o posteriores", ap: [["set", "adFecha", "vigor"]] }, clave: true }); crit(false); }
+      if (E.adReinc === "no") { pro("Sin reincidencia respecto del delito (artículo 1, párrafo primero)", 0.15); crit(true); }
+      else { pend({ v: "Constancia de antecedentes penales federales (OADPRS) sobre reincidencia", c: "Informe de antecedentes penales del OADPRS y sentencias ejecutorias previas", fav: { t: "no es reincidente respecto del delito", ap: [["set", "adReinc", "no"]] }, des: { t: "sí es reincidente respecto del delito", ap: [["set", "adReinc", "si"]] }, clave: true }); crit(false); }
+    }
+
     // ---- Amnistía Directa ----
     if (s === "AD") {
       if (E.adReq.indexOf("elementos") >= 0) pro("Aportación de elementos comprobables útiles para conocer la verdad de los hechos (artículo 9, fracción I)", 0.7);
@@ -1947,6 +2172,17 @@
       if (E.adRel.length) pro("Indicadores de relevancia pública e interés para el Estado Mexicano (" + E.adRel.length + ")", Math.min(0.6, 0.25 * E.adRel.length));
       else { pend({ v: "Relevancia del caso para el Estado Mexicano", c: "Constancias de contexto: cobertura pública, referencias oficiales o carácter esclarecedor del caso", fav: { t: "se acredita la relevancia", ap: [["push", "adRel", "trascendente"]] }, des: { t: "no se acredita relevancia para el Estado Mexicano", ap: [["imp", "Relevancia no acreditada", 0.6]] } }); }
       crit(E.adRel.length > 0, false);
+      var nAt = E.adAtrib.length;
+      if (nAt === 5) pro("Información aportada con los cinco atributos del Lineamiento Décimo Noveno, fracción II (idoneidad, trascendencia, veracidad, verificabilidad y oportunidad)", 0.5);
+      else if (nAt > 0) {
+        pro("Atributos de la información aportada verificados (" + nAt + " de 5)", 0.1 * nAt);
+        pend({ v: "Atributos restantes de la información aportada (Lineamiento Décimo Noveno, fracción II)", c: "Verificación de la información aportada: " + AD_ATRIB.filter(function (x) { return E.adAtrib.indexOf(x.id) < 0; }).map(function (x) { return x.t.toLowerCase(); }).join(", "), fav: { t: "se verifican los cinco atributos", ap: [["set", "adAtrib", ["idoneidad", "trascendencia", "veracidad", "verificabilidad", "oportunidad"]]] }, des: { t: "la información no reúne los atributos", ap: [["set", "adAtrib", []], ["imp", "Información aportada que no reúne los atributos del Lineamiento Décimo Noveno", 0.8]] } });
+      } else { pend({ v: "Atributos de la información aportada (idoneidad, trascendencia, veracidad, verificabilidad y oportunidad)", c: "Verificación de la información aportada conforme al Lineamiento Décimo Noveno, fracción II", fav: { t: "se verifican los cinco atributos", ap: [["set", "adAtrib", ["idoneidad", "trascendencia", "veracidad", "verificabilidad", "oportunidad"]]] }, des: { t: "la información no reúne los atributos", ap: [["imp", "Información aportada que no reúne los atributos del Lineamiento Décimo Noveno", 0.8]] } }); }
+      crit(nAt === 5, false);
+      if (E.adRep === "si") { pro("Medidas de reparación del daño, garantías de no repetición y derechos de la víctima u ofendido contemplados", 0.3); crit(true, false); }
+      else if (E.adRep === "parcial") { imp("Reparación del daño y garantías de no repetición contempladas solo parcialmente o por definirse", 0.2); crit(false, false); }
+      else if (E.adRep === "no") { imp("Sin medidas contempladas de reparación del daño ni garantías de no repetición (Lineamiento Vigésimo, fracción V)", 0.6); alertas.push("reparación del daño y garantías de no repetición no contempladas"); crit(true, false); }
+      else { pend({ v: "Reparación del daño, garantías de no repetición y derechos de la víctima u ofendido", c: "Constancias sobre la víctima u ofendido y medidas previstas (Lineamientos Cuarto y Vigésimo, fracción V)", fav: { t: "se contemplaron las medidas", ap: [["set", "adRep", "si"]] }, des: { t: "no se contemplaron las medidas", ap: [["set", "adRep", "no"]] } }); crit(false, false); }
       if (E.adReq.indexOf("comisiones") >= 0 || E.adReq.indexOf("informacion") >= 0) {
         if (E.metAdVerif === "verificados") pro("Verificación concluida: elementos comprobables y útiles", 0.5);
         else if (E.metAdVerif === "no") { imp("Verificación concluida: elementos no comprobables o no útiles", 1.8); alertas.push("verificación de los elementos aportados"); }
@@ -2026,11 +2262,15 @@
         } else if (p < 50) {
           estado = "improcedente";
           recom = "Listo para determinación: con suficiencia documental suficiente, el peso desfavorable o las inconsistencias no despejadas orientan una tendencia favorable a la improcedencia (" + (100 - p) + " %)." + (an.alertas.length ? " Alertas abiertas: " + an.alertas.join("; ") + "." : "");
+        } else if (p >= 65 && an.alertas.length && !an.P.length) {
+          estado = "diferir";
+          recom = "Aunque el peso de los elementos registrados es favorable a la procedencia (" + p + " %), se recomienda diferir la determinación hasta motivar y despejar las alertas jurídicas abiertas: " + an.alertas.join("; ") + ".";
         } else {
           estado = "diferir";
           recom = "Hasta en tanto no se obtengan constancias o información que despejen " + (an.P.length ? an.P.length + " variable" + (an.P.length === 1 ? "" : "s") + " pendiente" + (an.P.length === 1 ? "" : "s") : "los elementos que mantienen el resultado en zona intermedia") + ", se recomienda diferir la determinación y profundizar el análisis (sentido preliminar actual: " + sentido + ", " + (sentido === "procedente" ? p : 100 - p) + " %).";
         }
       }
+      if (estado !== "objetiva" && an.alertas.indexOf("franja intermedia de vigencia (23/04/2020 al 14/06/2024): motivación reforzada y riesgo de impugnación") >= 0) recom += " Alerta jurídica: los hechos se ubican en la franja intermedia (del 23 de abril de 2020, inclusive, al 14 de junio de 2024), por lo que la determinación exige motivación reforzada sobre la fecha de corte aplicable y presenta riesgo de impugnación.";
       var whatIf = estado === "objetiva" ? [] : an.P.map(function (x) {
         var pf = metSimular(x.fav.ap), pd = metSimular(x.des.ap);
         return { variable: x.v, constancia: x.c, favTxt: x.fav.t, desTxt: x.des.t, fav: pf - p, des: p - pd, clave: !!x.clave };
@@ -2128,13 +2368,13 @@
     var sup = SUPUESTOS.filter(function (s) { return s.id === E.supuesto; })[0];
     var ad = !corte && E.supuesto === "AD";
     var h = '<div class="ox-ficha" id="ox-ficha">';
-    h += '<div class="ox-ficha-cab"><p class="ox-ficha-kicker">Ficha integral del recorrido</p><h4>' + (corte ? "Caso hipotético detenido en el paso " + E.corte.paso : "Caso hipotético completo") + '</h4><p class="ox-ficha-via"><strong>Tipo de procedimiento:</strong> ' + (E.via === "directa" || E.supuesto === "AD" ? "Amnistía Directa (artículo 9 de la Ley de Amnistía)" : "Amnistía ordinaria (artículos 1, 2 y 3 de la Ley de Amnistía)") + "</p></div>";
+    h += '<div class="ox-ficha-cab"><p class="ox-ficha-kicker">Ficha integral del recorrido</p><h4>' + (corte ? "Caso hipotético detenido en el paso " + (E.via === "directa" ? 1 : E.corte.paso) : "Caso hipotético completo") + '</h4><p class="ox-ficha-via"><strong>Tipo de procedimiento:</strong> ' + (E.via === "directa" || E.supuesto === "AD" ? "Amnistía Directa (artículo 9 de la Ley de Amnistía)" : "Amnistía ordinaria (artículos 1, 2 y 3 de la Ley de Amnistía)") + "</p></div>";
     h += checklistHTML();
 
     // 1 dictamen
     var d;
     if (corte) d = '<p class="ox-dictamen ox-dict-no"><strong>Notoriamente improcedente.</strong> ' + esc(info.titulo) + ".</p><p>" + esc(info.texto) + "</p>" + lista(info.fund.map(esc));
-    else if (ad) d = adFichaHTML() + '<p class="ox-dictamen ox-dict-ad"><strong>Amnistía Directa (artículo 9).</strong> El caso hipotético superó los filtros de entrada y se plantea por la vía de la Amnistía Directa, facultad exclusiva del titular del Poder Ejecutivo Federal para personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano. Su análisis de fondo se realiza conforme a los criterios para el análisis de fondo de esa vía.</p>';
+    else if (ad) d = adFiltrosResumenHTML() + adFichaHTML() + adLinFichaHTML() + '<p class="ox-dictamen ox-dict-ad"><strong>Amnistía Directa (artículo 9).</strong> El caso hipotético se plantea por la vía de la Amnistía Directa, facultad exclusiva del titular del Poder Ejecutivo Federal para personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano. Su análisis de fondo se realiza conforme a los criterios para el análisis de fondo de esa vía.</p>';
     else d = '<p class="ox-dictamen ox-dict-si"><strong>Procedente para análisis de fondo.</strong> El caso hipotético acredita la competencia federal, se refiere a hechos anteriores a la entrada en vigor de la Ley, no presenta reincidencia ni causales de exclusión del artículo 2, y se ubica en el supuesto: <strong>' + esc(sup.nombre) + "</strong>.</p><p>" + esc(sup.desc) + "</p>";
     if (!corte && E.supuesto === "III") {
       d += '<div class="ox-dosis-res">' + resultadoDosisHTML() + "</div>";
@@ -2164,7 +2404,8 @@
     h += bloque(1, "Dictamen orientador", d);
 
     // 2 expediente
-    if (corte) h += bloque(2, "Integración del expediente (fuentes a requerir)", "<p>Como el impedimento cierra la procedencia de plano, la integración se limita a constatar el filtro de entrada con las constancias correspondientes.</p>" + lista((E.corte.tipo === "comun" || E.corte.tipo === "extranjero" ? ["Copia certificada del último testimonio procesal de la causa penal o de la sentencia, para constatar la autoridad que la dictó.", "Poder Judicial de la Federación y juzgados que conozcan de la causa o del expediente de ejecución penal."] : E.corte.tipo === "temporalidad" ? ["Testimonios o constancias certificadas del expediente penal, en los apartados de la imputación o de los hechos materia de la acusación donde se refieren las circunstancias de tiempo y lugar."] : ["Informe o documental pública de Prevención y Readaptación Social (OADPRS) sobre antecedentes penales y situación jurídica actual.", "Copias autorizadas de las sentencias condenatorias y de los autos que las declaran ejecutoriadas, si hay antecedentes por el mismo delito.", "Constancias de la causa penal para identificar el delito y las circunstancias de su comisión."]).map(esc)));
+    if (corte && E.corte.tipo === "ad") h += bloque(2, "Integración del expediente (fuentes a requerir)", "<p>Como el filtro de entrada cierra la procedencia de plano, la integración se limita a constatar ese filtro con las constancias correspondientes.</p>" + lista(["Constancias de la causa penal y del juzgado federal en que está radicada (competencia y fecha de comisión de los hechos).", "Informe de la situación jurídica actualizada emitido por la autoridad penitenciaria o judicial competente (acción penal, proceso o sentencia).", "Informe de antecedentes penales del OADPRS (reincidencia respecto del delito)."].map(esc)));
+    else if (corte) h += bloque(2, "Integración del expediente (fuentes a requerir)", "<p>Como el impedimento cierra la procedencia de plano, la integración se limita a constatar el filtro de entrada con las constancias correspondientes.</p>" + lista((E.corte.tipo === "comun" || E.corte.tipo === "extranjero" ? ["Copia certificada del último testimonio procesal de la causa penal o de la sentencia, para constatar la autoridad que la dictó.", "Poder Judicial de la Federación y juzgados que conozcan de la causa o del expediente de ejecución penal."] : E.corte.tipo === "temporalidad" ? ["Testimonios o constancias certificadas del expediente penal, en los apartados de la imputación o de los hechos materia de la acusación donde se refieren las circunstancias de tiempo y lugar."] : ["Informe o documental pública de Prevención y Readaptación Social (OADPRS) sobre antecedentes penales y situación jurídica actual.", "Copias autorizadas de las sentencias condenatorias y de los autos que las declaran ejecutoriadas, si hay antecedentes por el mismo delito.", "Constancias de la causa penal para identificar el delito y las circunstancias de su comisión."]).map(esc)));
     else if (ad) h += bloque(2, "Integración del expediente (trámite de Amnistía Directa)", lista(EXPEDIENTE_AD.map(esc)));
     else h += bloque(2, "Guía de cotejo documental por institución", cotejoHTML());
 
@@ -2249,14 +2490,14 @@
     var html = progresoHTML();
     if (E.corte) {
       var info = corteInfo();
-      html += '<div class="ox-corte" role="alert"><p class="ox-corte-k">Corte del recorrido · Paso ' + E.corte.paso + '</p><p class="ox-corte-t">Notoriamente improcedente</p><p>' + esc(info.texto) + "</p></div>";
+      html += '<div class="ox-corte" role="alert"><p class="ox-corte-k">Corte del recorrido · Paso ' + (E.via === "directa" ? 1 : E.corte.paso) + '</p><p class="ox-corte-t">Notoriamente improcedente</p><p>' + esc(info.texto) + "</p></div>";
       html += fichaHTML();
       html += navHTML({ continuar: false });
     } else if (E.terminado) {
       html += fichaHTML();
       html += navHTML({ continuar: false });
     } else {
-      html += '<div class="ox-paso">' + (E.paso === 0 ? pasoVia() : [paso1, paso2, paso3, paso4, paso5][E.paso - 1]()) + "</div>";
+      html += '<div class="ox-paso">' + (E.paso === 0 ? pasoVia() : E.paso === 6 ? pasoADFiltros() : [paso1, paso2, paso3, paso4, paso5][E.paso - 1]()) + "</div>";
       html += navHTML({ atrasOff: E.paso === 0, continuar: true, contOff: !puedeContinuar(), contTxt: E.paso === 5 ? "Ver ficha integral →" : "Continuar →" });
     }
     panelFlujo.innerHTML = html;
@@ -2362,6 +2603,16 @@
       var foco = panelFlujo.querySelector('.ox-dep-monto-in[data-tipo="' + partes[0] + '"][data-k="' + partes[1] + '"]'); if (foco) foco.focus({ preventScroll: true });
       return;
     }
+    else if (el.name === "ox-ad-comp" || el.name === "ox-ad-accion" || el.name === "ox-ad-fecha" || el.name === "ox-ad-reinc") {
+      var mapaAD = { "ox-ad-comp": ["adComp", adJustCompHTML], "ox-ad-accion": ["adAccion", adJustAccionHTML], "ox-ad-fecha": ["adFecha", adJustFechaHTML], "ox-ad-reinc": ["adReinc", adJustReincHTML] };
+      E[mapaAD[el.name][0]] = el.value;
+      panelFlujo.querySelectorAll('input[name="' + el.name + '"]').forEach(function (x) { var l = x.closest(".ox-op"); if (l) l.classList.toggle("ox-op-on", x.checked); });
+      var jAD = document.getElementById(el.name + "-just"); if (jAD) jAD.innerHTML = mapaAD[el.name][1]();
+      var cAD = panelFlujo.querySelector('[data-ox="continuar"]'); if (cAD) cAD.disabled = !puedeContinuar();
+      return;
+    }
+    else if (el.name === "ox-ad-atrib") { E.adAtrib = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-ad-atrib"]:checked'), function (x) { return x.value; }); var alr = document.getElementById("ox-ad-lin-res"); if (alr) alr.innerHTML = adLinResHTML(); return; }
+    else if (el.name === "ox-ad-rep") { E.adRep = el.value; panelFlujo.querySelectorAll('input[name="ox-ad-rep"]').forEach(function (x) { var l = x.closest(".ox-op"); if (l) l.classList.toggle("ox-op-on", x.checked); }); var alr2 = document.getElementById("ox-ad-lin-res"); if (alr2) alr2.innerHTML = adLinResHTML(); return; }
     else if (el.name === "ox-ad-req") { E.adReq = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-ad-req"]:checked'), function (x) { return x.value; }); var adr = document.getElementById("ox-ad-res"); if (adr) adr.innerHTML = adResHTML(); return; }
     else if (el.name === "ox-ad-rel") { E.adRel = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-ad-rel"]:checked'), function (x) { return x.value; }); var adl = document.getElementById("ox-ad-res"); if (adl) adl.innerHTML = adResHTML(); return; }
     else if (el.name && el.name.indexOf("ox-sub-") === 0) {
@@ -2467,7 +2718,7 @@
     var b = ev.target.closest("[data-ox]"); if (!b) return;
     var a = b.getAttribute("data-ox");
     if (a === "dep") { cambiarDep(b.getAttribute("data-clave"), parseInt(b.getAttribute("data-delta"), 10)); return; }
-    if (a === "via-directa" || a === "via-ordinaria") { var vd = a === "via-directa" ? "directa" : "ordinaria"; E = estadoInicial(); E.via = vd; E.paso = vd === "directa" ? 4 : 1; if (vd === "directa") E.supuesto = "AD"; renderFlujo(true); return; }
+    if (a === "via-directa" || a === "via-ordinaria") { var vd = a === "via-directa" ? "directa" : "ordinaria"; E = estadoInicial(); E.via = vd; E.paso = vd === "directa" ? 6 : 1; if (vd === "directa") E.supuesto = "AD"; renderFlujo(true); return; }
     if (a === "continuar") avanzar();
     else if (a === "atras") atras();
     else if (a === "reiniciar") reiniciar();

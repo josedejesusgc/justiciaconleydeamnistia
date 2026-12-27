@@ -3183,3 +3183,25 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
   #fed-operatividad-explorador .ox-met-tabla td:nth-child(2)::before{content:"Constancia / información requerida"}
   #fed-operatividad-explorador .ox-met-tabla td:nth-child(3)::before{content:"Impacto si se despeja a favor / en contra"}
 }
+
+/* 3.3 · Amnistía Directa: filtros de entrada y notoria improcedencia (artículo 9) */
+#fed-operatividad-explorador .ox-prog-lista.ox-prog-n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#fed-operatividad-explorador .ox-ad-filtro{border:1px solid rgba(123,44,191,.22);border-radius:12px;margin:14px 0 0;padding:10px 14px 12px;min-width:0}
+#fed-operatividad-explorador .ox-ad-filtro legend.ox-sub{padding:0 6px;margin:0;font-weight:700;color:#2a0d3d}
+#fed-operatividad-explorador .ox-ad-just:empty{display:none}
+#fed-operatividad-explorador .ox-ad-call{margin:10px 0 0;padding:10px 13px;border-radius:0 10px 10px 0;border-left:4px solid var(--p2);background:rgba(123,44,191,.07)}
+#fed-operatividad-explorador .ox-ad-call p{margin:.25em 0;font-size:.9rem;text-align:justify;hyphens:auto}
+#fed-operatividad-explorador .ox-ad-call-t{font-weight:700;color:#2a0d3d}
+#fed-operatividad-explorador .ox-ad-call-no{border-left-color:var(--alert);background:#fff1f0}
+#fed-operatividad-explorador .ox-ad-call-no .ox-ad-call-t{color:#7a1a14}
+#fed-operatividad-explorador .ox-ad-call-alerta{border-left-color:#b7791f;background:#fff8ea}
+#fed-operatividad-explorador .ox-ad-call-alerta .ox-ad-call-t{color:#7a4e0d}
+#fed-operatividad-explorador .ox-ad-call-pend{border-left-color:#6b5b7b;background:#f4f1f7}
+#fed-operatividad-explorador .ox-ad-call-ok{border-left-color:#2f7d4f;background:#eef8f1}
+#fed-operatividad-explorador .ox-ad-call-ok .ox-ad-call-t{color:#1f5a38}
+#fed-operatividad-explorador .ox-ad-ficha{margin:0 0 10px}
+#fed-operatividad-explorador .ox-ad-lin{margin-top:12px}
+@media (max-width:720px){
+  #fed-operatividad-explorador .ox-prog-lista.ox-prog-n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #fed-operatividad-explorador .ox-ad-filtro{padding:8px 10px 10px}
+}
