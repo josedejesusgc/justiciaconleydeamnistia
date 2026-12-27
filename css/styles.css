@@ -2706,3 +2706,19 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
 }
 .man-pasos .man-info-lista li{counter-increment:none;padding:8px 10px;border-left:1px solid rgba(123,44,191,.14);margin-left:0}
 .man-pasos .man-info-lista li::before{content:none}
+
+/* Macroprocesos nuevos: Calificaciones de Amnistía y reinserción social */
+.mf-meta{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:7px}
+.mf-meta span{font-size:.78rem;line-height:1.35;background:rgba(123,44,191,.09);color:#3d1a52;border-radius:8px;padding:2px 9px;text-align:left}
+.mf-meta b{color:var(--p1)}
+.mf-nota-dec{width:min(100%,640px);margin:8px 0 0;font-size:.88rem;color:#3d1a52;text-align:center}
+.mf-nota-dec .mf-meta{justify-content:center}
+.mf-ramas.mf-ramas-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mf-prev{border-top:3px solid #a06a00}
+.mf-prev .mf-etiq{background:#a06a00}
+.mf-lado{display:block;margin-top:7px;font-size:.82rem;color:var(--p1);border-left:3px solid var(--p2);padding-left:8px}
+@media (max-width:760px){
+  .mf-ramas.mf-ramas-3{grid-template-columns:minmax(0,1fr)}
+  .mf-nota-dec{text-align:left}
+  .mf-nota-dec .mf-meta{justify-content:flex-start}
+}

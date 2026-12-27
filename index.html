@@ -6,16 +6,16 @@
 <title>Justicia con Ley de Amnistía · Estados Unidos Mexicanos</title>
 <meta name="description" content="Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en los Estados Unidos Mexicanos: sesiones de la Comisión de Amnistía, Calificaciones judiciales y leyes locales.">
 <meta name="author" content="José de Jesús González Cruz">
-<link rel="icon" href="assets/favicon.svg?v=20261227z63" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png?v=20261227z63" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261227z63">
-<link rel="preload" href="assets/logo-dark.svg?v=20261227z63" as="image" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=20261227z64" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png?v=20261227z64" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261227z64">
+<link rel="preload" href="assets/logo-dark.svg?v=20261227z64" as="image" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261227z63">
+<link rel="stylesheet" href="css/styles.css?v=20261227z64">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261227z63" defer></script>
+<script src="js/app.js?v=20261227z64" defer></script>
 </head>
 <body>
 <div id="barra-lectura" aria-hidden="true"></div>
@@ -185,7 +185,7 @@ fill="#000000" stroke="none">
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio" aria-label="Justicia con Ley de Amnistía, inicio">
-      <img src="assets/logo-dark.svg?v=20261227z63" alt="Justicia con Ley de Amnistía" width="1864" height="657">
+      <img src="assets/logo-dark.svg?v=20261227z64" alt="Justicia con Ley de Amnistía" width="1864" height="657">
     </a>
     <p class="brand-sub">Observatorio de datos abiertos sobre la aplicación de la Ley de Amnistía</p>
   </div>
@@ -353,13 +353,58 @@ fill="#000000" stroke="none">
       </div>
     </details>
 
-    <details class="ped ped-ancho fed-sec" id="fed-determinaciones">
-      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="m9 13 2 2 4-4"/></svg></span><span class="ped-t">2. Determinaciones de solicitudes de Amnistía y macroproceso</span></summary>
+    <details class="ped ped-ancho fed-sec" id="fed-calificaciones">
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 6h6Z"/><path d="m19 7-3 6h6Z"/><path d="M8 21h8"/></svg></span><span class="ped-t">2. Calificaciones de Amnistía</span></summary>
       <div class="ped-body">
-        <p class="det-intro">Este apartado explica, paso a paso, cómo se analiza una solicitud de Amnistía y cómo recorre el procedimiento hasta su determinación. Se divide en dos partes: un manual pedagógico sobre la técnica jurídica para determinar el beneficio y el diagrama de flujo del macroproceso que siguen las solicitudes ante la Comisión de Amnistía.</p>
+    <!-- Bloque 2 · Acumulado de Calificaciones judiciales -->
+    <article class="card cal-acumulado-2026" id="bloque-calificaciones" aria-labelledby="cal-acumulado-t">
+      <div class="cal-acumulado-head">
+        <div>
+          <h3 id="cal-acumulado-t">Acumulado de Calificaciones judiciales a la fecha</h3>
+          <p class="muted small" style="margin:2px 0 0">Corte al 31 de agosto de 2026, de conformidad con el Informe Anual 2026.</p>
+        </div>
+      </div>
+      <div class="kpis kpis-cal-2026">
+        <div class="kpi kpi-legal"><div class="v" data-meta="425">425</div><div class="l">Calificadas de legal</div><div class="s">87.4% de las 486 resueltas · confirmadas por juzgado</div></div>
+        <div class="kpi kpi-nolegal"><div class="v" data-meta="46">46</div><div class="l">No calificadas de legal</div><div class="s">9.5% · determinación no confirmada</div></div>
+        <div class="kpi kpi-sinmat"><div class="v" data-meta="15">15</div><div class="l">Sin materia / imposibilidad</div><div class="s">3.1% · 12 sin materia + 3 imposibilidad</div></div>
+        <div class="kpi kpi-pend"><div class="v" data-meta="5">5</div><div class="l">Pendientes de Calificación</div><div class="s">En trámite ante autoridad judicial</div></div>
+      </div>
+    </article>
+
+
+    <!-- Bloque 3 · ¿Qué es la Calificación de Amnistía? -->
+    <article class="card cal-explica cal-explica-federal" id="cal-explica" aria-labelledby="cal-explica-titulo">
+      <h3 id="cal-explica-titulo">¿Qué es la Calificación de Amnistía?</h3>
+      <p>En términos del Artículo 3 y 7 de la Ley de Amnistía, los efectos de esta Ley se producirán a partir de que el juez federal competente resuelva o califique sobre el otorgamiento de la Amnistía que determine la Comisión de Amnistía. Tratándose de personas sujetas a proceso, o indiciadas pero prófugas, el juez federal ordenará a la Fiscalía General de la República el desistimiento de la acción penal, y tratándose de personas con sentencia firme, se realizarán las actuaciones conducentes para, en su caso, ordenar su liberación.</p>
+      <p>La resolución judicial puede adoptar distintos sentidos. Los tres principales son los siguientes:</p>
+      <div class="cal-conceptos cal-sentidos" id="cal-conceptos">
+        <article class="cal-concepto calificada_de_legal" data-concepto="calificada_de_legal">
+          <h4>Calificadas de legal <span class="cal-sentido-alias">· solicitudes que se calificaron de legal</span> <button type="button" class="info-btn" data-modal="modal-de-legal" aria-haspopup="dialog" aria-label="Más información: solicitudes que se calificaron de legal">i</button></h4>
+          <p>Se considera que se califica de legal la determinación administrativa adoptada por la Comisión de Amnistía que otorgó el beneficio de Amnistía a la persona interesada, cuando en la intervención jurisdiccional se confirma dicha determinación y se resuelve ordenar la libertad inmediata, así como la materialización de la extinción de la acción penal o la ejecución de la pena, también en la medida posible, los antecedentes penales que se registraron con motivo de la sanción penal.</p>
+          <p>En otras palabras, una Calificación se considera <strong>de legal</strong> cuando la persona juzgadora federal verifica que la determinación de procedencia de la Comisión de Amnistía cumple con los requisitos de la Ley de Amnistía y confirma su legalidad, lo que da paso a la extinción de la acción penal o de las sanciones impuestas y, en su caso, a la liberación de la persona.</p>
+        </article>
+        <article class="cal-concepto no_calificada_de_legal" data-concepto="no_calificada_de_legal">
+          <h4>No calificadas de legal <span class="cal-sentido-alias">· solicitudes que no se calificaron de legal</span> <button type="button" class="info-btn" data-modal="modal-no-de-legal" aria-haspopup="dialog" aria-label="Más información: solicitudes que no se calificaron de legal">i</button></h4>
+          <p>Se considera que no se califica de legal la determinación administrativa adoptada por la Comisión de Amnistía, en virtud de que en la intervención jurisdiccional no se confirma dicha determinación, o bien, se califica de improcedente la determinación de la Comisión de Amnistía en el sentido de no conceder el beneficio y efectos de la Amnistía.</p>
+          <p>Una Calificación <strong>no es de legal</strong> cuando el órgano jurisdiccional advierte impedimentos legales, excluyentes de procedencia o la falta de acreditación de los supuestos previstos en la Ley de Amnistía y, por ello, niega la validación judicial de la determinación de la Comisión de Amnistía.</p>
+        </article>
+        <article class="cal-concepto sin_materia" data-concepto="sin_materia">
+          <h4>Declaradas sin materia (e imposibilidad) <span class="cal-sentido-alias">· solicitudes que se declararon sin materia</span> <button type="button" class="info-btn" data-modal="modal-sin-materia" aria-haspopup="dialog" aria-label="Más información: solicitudes que se declararon sin materia">i</button></h4>
+          <p>Se considera que se declara sin materia la Calificación de Amnistía, cuando la intervención jurisdiccional o del juzgado de ejecución ha culminado, en atención a que la situación jurídica de la persona interesada ha cambiado en ulterior incidente de ejecución, modificación o extinción de la pena, en la que se le otorgó a la persona interesada el beneficio de libertad anticipada quedando exánime la sanción penal.</p>
+          <p>Una Calificación se <strong>declara sin materia</strong> cuando sobreviene un cambio en la situación jurídica de la persona solicitante —por ejemplo, haber obtenido previamente su libertad o preliberación, o la extinción de la pena por otra vía—, de modo que la solicitud de Amnistía deja de tener objeto jurídico. En el acumulado del Informe Anual 2026 también se contabilizan en este rubro los casos de imposibilidad, en los que la autoridad judicial determinó no contar con parámetros suficientes para calificar.</p>
+        </article>
+      </div>
+    </article>
+      </div>
+    </details>
+    <details class="ped ped-ancho fed-sec" id="fed-determinaciones">
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="m9 13 2 2 4-4"/></svg></span><span class="ped-t">3. Operatividad de la Ley de Amnistía y macroprocesos</span></summary>
+      <div class="ped-body">
+        <p class="det-intro">Este apartado explica, paso a paso, cómo opera la Ley de Amnistía: cómo se analiza una solicitud de Amnistía y cómo recorren los macroprocesos de determinación de las solicitudes, de Amnistía Directa, de Calificaciones de Amnistía y de reinserción social. Se divide en dos partes: un manual pedagógico sobre la técnica jurídica para determinar el beneficio y los diagramas de flujo de los macroprocesos.</p>
 
         <details class="ped-sub det-sub" id="fed-manual">
-          <summary><span class="det-sub-t">2.1 Manual pedagógico: ¿Cómo se analizan los casos de Amnistía?</span></summary>
+          <summary><span class="det-sub-t">3.1 Manual pedagógico: ¿Cómo se analizan los casos de Amnistía?</span></summary>
           <div class="det-sub-body">
             <p>Analizar un caso de Amnistía consiste en verificar, con documentos y en un orden determinado, si la persona solicitante reúne los elementos que exige el artículo 1 de la Ley de Amnistía, si no se actualiza alguna de las causales de exclusión del artículo 2 y si su situación encuadra en alguno de los supuestos que la propia Ley prevé. Ese análisis de fondo se realiza dentro de un procedimiento que inicia con la presentación de la solicitud y concluye con la determinación de la Comisión de Amnistía y, cuando ésta es favorable, con la Calificación de la autoridad jurisdiccional federal.</p>
             <nav class="man-indice" aria-label="Mapa de ruta del manual">
@@ -1051,8 +1096,11 @@ fill="#000000" stroke="none">
         </details>
 
         <details class="ped-sub det-sub" id="fed-macroproceso">
-          <summary><span class="det-sub-t">2.2 Diagrama de flujo del macroproceso</span></summary>
+          <summary><span class="det-sub-t">3.2 Diagramas de flujo de los macroprocesos</span></summary>
           <div class="det-sub-body">
+            <details class="ped-sub det-sub det-directa" id="fed-macro-determinacion">
+              <summary><span class="det-sub-t">Macroproceso de determinación de solicitudes de Amnistía</span></summary>
+              <div class="det-sub-body">
             <p>El diagrama muestra el macroproceso de dictaminación de las solicitudes de Amnistía, organizado por responsable: la persona interesada o peticionaria, la Secretaría Técnica de la Comisión de Amnistía, la Comisión de Amnistía y las autoridades que intervienen en la integración del expediente y en la etapa judicial. Los rombos señalan las decisiones del procedimiento y las etiquetas «Sí» y «No» indican el camino que sigue cada solicitud.</p>
             <figure class="mf" aria-labelledby="mf-titulo">
               <figcaption id="mf-titulo" class="mf-titulo">Macroproceso de dictaminación de solicitudes de Amnistía</figcaption>
@@ -1152,6 +1200,8 @@ fill="#000000" stroke="none">
               </div>
               <p class="mf-pie">Marco normativo: Ley de Amnistía (22 de abril de 2020) y Lineamientos para el procedimiento de atención de las solicitudes de Amnistía (19 de agosto de 2020), con su modificación del 10 de marzo de 2022.</p>
             </figure>
+              </div>
+            </details>
 
             <details class="ped-sub det-sub det-directa" id="fed-macro-directa">
               <summary><span class="det-sub-t">Macroproceso de las solicitudes de Amnistía Directa</span></summary>
@@ -1173,54 +1223,83 @@ fill="#000000" stroke="none">
                 </ol>
               </div>
             </details>
+
+            <details class="ped-sub det-sub det-directa" id="fed-macro-calificaciones">
+              <summary><span class="det-sub-t">Macroproceso para las Calificaciones de Amnistía</span></summary>
+              <div class="det-sub-body">
+                <p>Este diagrama de proceso tiene como marco normativo la Ley Nacional de Ejecución Penal, específicamente en su apartado de controversias para la extinción de la sanción penal, aplicable únicamente para personas que se encuentran sentenciadas en el Sistema Penal Acusatorio. Conforme a los artículos 3 y 7 de la Ley de Amnistía, la Comisión de Amnistía determina la procedencia del beneficio y somete su decisión a la Calificación de un juez federal; los efectos de la Ley se producen a partir de que el juez federal resuelve sobre el otorgamiento de la Amnistía, o bien de la Calificación de la misma. El diagrama se organiza por carriles: la Secretaría Técnica de la Comisión de Amnistía, las partes procesales y el Juzgado de Ejecución de Sentencias (Poder Judicial Federal). El rombo señala el auto inicial del juez, cuyas ramas «Admite», «Previene» y «Desecha» indican el camino que sigue la solicitud. La actividad, los responsables y el fundamento de cada etapa corresponden al macroproceso de las Calificaciones de Amnistía.</p>
+                <figure class="mf" aria-labelledby="mf-calif-titulo">
+                  <figcaption id="mf-calif-titulo" class="mf-titulo">Macroproceso para las Calificaciones de Amnistía</figcaption>
+
+                  <div class="mf-carril">
+                    <div class="mf-actor">Secretaría Técnica de la Comisión de Amnistía</div>
+                    <div class="mf-pasos">
+                      <div class="mf-nodo mf-inicio"><span class="mf-k" aria-hidden="true">●</span><span class="mf-txt"><strong>Inicio del procedimiento</strong>El procedimiento inicia en el carril de la Secretaría Técnica de la Comisión de Amnistía, que presenta por escrito la solicitud de extinción de la pena.</span></div>
+                    </div>
+                  </div>
+                  <div class="mf-flecha mf-flecha-carril" aria-hidden="true"><span>Pasa al Juzgado de Ejecución de Sentencias</span></div>
+
+                  <div class="mf-carril">
+                    <div class="mf-actor">Juzgado de Ejecución de Sentencias (Poder Judicial Federal)</div>
+                    <div class="mf-pasos">
+                      <div class="mf-nodo"><span class="mf-k">1</span><span class="mf-txt"><strong>Presentación de solicitud de extinción de la pena</strong>Presentación por escrito de la solicitud de extinción de la pena.<span class="mf-meta"><span><b>Responsable:</b> Secretaría Técnica de la Comisión de Amnistía</span><span><b>Fundamento (LNEP):</b> Art. 122</span></span></span></div>
+                      <div class="mf-flecha" aria-hidden="true"></div>
+                      <div class="mf-nodo"><span class="mf-k">2</span><span class="mf-txt"><strong>Registro y turno al juez de ejecución</strong>Registro de la causa en el juzgado y turno al Juez de Ejecución.<span class="mf-meta"><span><b>Responsable:</b> Administración del Juzgado de Ejecución</span><span><b>Fundamento (LNEP):</b> Art. 123 párr. 1</span></span></span></div>
+                      <div class="mf-flecha" aria-hidden="true"></div>
+                      <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>3. Auto inicial: ¿Admite, previene o desecha?</span></div>
+                      <p class="mf-nota-dec">Emisión de auto de: admitir, prevenir o desechar la solicitud. <span class="mf-meta"><span><b>Responsable:</b> Juez de Ejecución</span><span><b>Fundamento (LNEP):</b> Art. 123 frac. I-III</span></span></p>
+                      <div class="mf-ramas mf-ramas-3">
+                        <div class="mf-rama mf-si"><span class="mf-etiq">Admite</span><p>Pasa al auto admisorio y a la sustanciación del procedimiento (paso 4).</p></div>
+                        <div class="mf-rama mf-prev"><span class="mf-etiq">Previene</span><p>Promovente subsana en 72 h; después pasa al paso 4.</p></div>
+                        <div class="mf-rama mf-no"><span class="mf-etiq">Desecha</span><p>Fin del procedimiento, solicitud desechada.</p></div>
+                      </div>
+                      <div class="mf-flecha" aria-hidden="true"></div>
+                      <div class="mf-nodo"><span class="mf-k">4</span><span class="mf-txt"><strong>Auto admisorio y sustanciación del procedimiento</strong>Traslado a las partes de la copia de la solicitud y anexos; contestación y ofrecimiento de pruebas, informe a la autoridad penitenciaria. Notificación inmediata al promovente.<span class="mf-meta"><span><b>Responsables:</b> Administración del juzgado · Partes procesales (incluye Autoridad Penitenciaria)</span><span><b>Fundamento (LNEP):</b> Art. 123 párr. 6, Art. 124</span></span></span></div>
+                      <div class="mf-flecha" aria-hidden="true"></div>
+                      <div class="mf-nodo"><span class="mf-k">5</span><span class="mf-txt"><strong>Contestada la acción, se fija fecha para celebración de audiencia</strong>Fijación de fecha para audiencia (mín. 3 y máx. 10 días después de la notificación).<span class="mf-meta"><span><b>Responsable:</b> Juez de Ejecución</span><span><b>Fundamento (LNEP):</b> Art. 124 párr. 4</span></span></span></div>
+                      <div class="mf-flecha" aria-hidden="true"></div>
+                      <div class="mf-nodo"><span class="mf-k">6</span><span class="mf-txt"><strong>Celebración de audiencia</strong>Celebración de audiencia bajo principios orales y adversariales.<span class="mf-meta"><span><b>Responsables:</b> Juez de Ejecución, partes procesales</span><span><b>Fundamento (LNEP):</b> Arts. 125 y 126</span></span></span></div>
+                      <div class="mf-flecha" aria-hidden="true"></div>
+                      <div class="mf-nodo"><span class="mf-k">7</span><span class="mf-txt"><strong>Resolución</strong>Emisión de resolución en la misma audiencia. Redacción por escrito, notificación y entrega de copia a las partes.<span class="mf-meta"><span><b>Responsable:</b> Juez de Ejecución</span><span><b>Fundamento (LNEP):</b> Art. 126 frac. VIII, 127</span></span></span></div>
+                      <div class="mf-flecha" aria-hidden="true"></div>
+                      <div class="mf-nodo mf-fin"><span class="mf-k">8</span><span class="mf-txt"><strong>Ejecución</strong>Cumplimiento de la resolución por la autoridad penitenciaria.<span class="mf-meta"><span><b>Responsables:</b> Autoridad Penitenciaria, Juez de Ejecución</span><span><b>Fundamento (LNEP):</b> Art. 129 párr. 1</span></span></span></div>
+                    </div>
+                  </div>
+                  <p class="mf-pie">Marco normativo: Ley Nacional de Ejecución Penal, apartado de controversias para la extinción de la sanción penal (aplicable únicamente para personas sentenciadas en el Sistema Penal Acusatorio), y artículos 3 y 7 de la Ley de Amnistía.</p>
+                </figure>
+              </div>
+            </details>
+
+            <details class="ped-sub det-sub det-directa" id="fed-macro-reinsercion">
+              <summary><span class="det-sub-t">Proceso de reinserción social</span></summary>
+              <div class="det-sub-body">
+                <p>Conforme al artículo 8 de la Ley de Amnistía, las personas a quienes beneficie esta Ley no podrán ser en lo futuro detenidas ni procesadas por los mismos hechos, y la Secretaría de Gobernación coordinará las acciones para facilitar la reinserción social de las personas beneficiarias de esta Ley, en términos de la legislación aplicable. El diagrama ubica las siete etapas del proceso en el carril de la Secretaría de Gobernación, dentro de los procesos de reinserción, y señala a las autoridades de la Administración Pública Federal y locales a la altura de la vinculación con instituciones. La actividad, los responsables y el fundamento de cada etapa corresponden al macroproceso de reinserción social y servicios postpenales.</p>
+                <figure class="mf" aria-labelledby="mf-rein-titulo">
+                  <figcaption id="mf-rein-titulo" class="mf-titulo">Reinserción social, servicios postpenales</figcaption>
+                  <div class="mf-carril">
+                    <div class="mf-actor">Procesos de reinserción · Secretaría de Gobernación</div>
+                    <div class="mf-pasos">
+                      <div class="mf-nodo mf-inicio"><span class="mf-k">1</span><span class="mf-txt"><strong>Identificación de personas beneficiarias de Amnistía</strong>Integrar listado de personas beneficiarias de Amnistía con datos de contacto, lugar de residencia y situación jurídica actual.<span class="mf-meta"><span><b>Responsables:</b> Comisión de Amnistía / SEGOB - UASJ</span><span><b>Fundamento:</b> Art. 207 LNEP / Art. 4 LNEP</span></span></span></div>
+                      <div class="mf-flecha" aria-hidden="true"></div>
+                      <div class="mf-nodo"><span class="mf-k">2</span><span class="mf-txt"><strong>Notificación e invitación a participar en programas de reinserción</strong>Informar a las personas beneficiarias sobre su derecho a acceder a servicios postpenales.<span class="mf-meta"><span><b>Responsable:</b> SEGOB - UASJ</span><span><b>Fundamento:</b> Art. 207 LNEP</span></span></span></div>
+                      <div class="mf-flecha" aria-hidden="true"></div>
+                      <div class="mf-nodo"><span class="mf-k">3</span><span class="mf-txt"><strong>Evaluación diagnóstica de necesidades</strong>Realizar un diagnóstico personalizado de necesidades en trabajo, educación, salud, deporte y documentación.<span class="mf-meta"><span><b>Responsables:</b> UASJ / Sistemas Estatales de Reinserción</span><span><b>Fundamento:</b> Art. 4 y 207 LNEP / Art. 18 Const.</span></span></span></div>
+                      <div class="mf-flecha" aria-hidden="true"></div>
+                      <div class="mf-nodo"><span class="mf-k">4</span><span class="mf-txt"><strong>Vinculación con instituciones (Trabajo, Capacitación para el Trabajo, Educación, Salud y Deporte)</strong>Contacto con dependencias federales y estatales para canalizar apoyos (capacitación, empleo, educación, salud, etc.).<span class="mf-meta"><span><b>Responsables:</b> SEGOB (UASJ) + STPS, SNDIF, SEP, IMSS, SS, INEA, INJUVE, INMUJERES, etc.</span><span><b>Fundamento:</b> Art. 4 LNEP / Art. 18 Const.</span></span><span class="mf-lado">En el diagrama, a la altura de esta etapa: Autoridades de la Administración Pública Federal y locales.</span></span></div>
+                      <div class="mf-flecha" aria-hidden="true"></div>
+                      <div class="mf-nodo"><span class="mf-k">5</span><span class="mf-txt"><strong>Restitución de derechos civiles y políticos</strong>Apoyo jurídico para restauración de derechos y trámite de documentos de identidad (CURP, INE, acta de nacimiento).<span class="mf-meta"><span><b>Responsables:</b> UASJ / INE</span><span><b>Fundamento:</b> Art. 18 Const. / Principio de reinserción integral</span></span></span></div>
+                      <div class="mf-flecha" aria-hidden="true"></div>
+                      <div class="mf-nodo"><span class="mf-k">6</span><span class="mf-txt"><strong>Seguimiento y acompañamiento postpenal</strong>Establecer mecanismos de seguimiento, asesoría y evaluación periódica del proceso de reinserción.<span class="mf-meta"><span><b>Responsables:</b> UASJ / Sistemas Estatales de Reinserción</span><span><b>Fundamento:</b> Art. 207 LNEP / Políticas públicas de reinserción</span></span></span></div>
+                      <div class="mf-flecha" aria-hidden="true"></div>
+                      <div class="mf-nodo mf-fin"><span class="mf-k">7</span><span class="mf-txt"><strong>Evaluación de resultados e impacto social</strong>Monitorear indicadores de éxito, obstáculos y necesidades institucionales para retroalimentar políticas públicas.<span class="mf-meta"><span><b>Responsable:</b> SEGOB</span><span><b>Fundamento:</b> Art. 4 y 207 LNEP</span></span></span></div>
+                    </div>
+                  </div>
+                  <p class="mf-pie">Marco normativo: artículo 8 de la Ley de Amnistía, artículo 18 constitucional y artículos 4 y 207 de la Ley Nacional de Ejecución Penal.</p>
+                </figure>
+              </div>
+            </details>
           </div>
         </details>
-      </div>
-    </details>
-
-    <details class="ped ped-ancho fed-sec" id="fed-calificaciones">
-      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 6h6Z"/><path d="m19 7-3 6h6Z"/><path d="M8 21h8"/></svg></span><span class="ped-t">3. Calificaciones de Amnistía</span></summary>
-      <div class="ped-body">
-    <!-- Bloque 2 · Acumulado de Calificaciones judiciales -->
-    <article class="card cal-acumulado-2026" id="bloque-calificaciones" aria-labelledby="cal-acumulado-t">
-      <div class="cal-acumulado-head">
-        <div>
-          <h3 id="cal-acumulado-t">Acumulado de Calificaciones judiciales a la fecha</h3>
-          <p class="muted small" style="margin:2px 0 0">Corte al 31 de agosto de 2026, de conformidad con el Informe Anual 2026.</p>
-        </div>
-      </div>
-      <div class="kpis kpis-cal-2026">
-        <div class="kpi kpi-legal"><div class="v" data-meta="425">425</div><div class="l">Calificadas de legal</div><div class="s">87.4% de las 486 resueltas · confirmadas por juzgado</div></div>
-        <div class="kpi kpi-nolegal"><div class="v" data-meta="46">46</div><div class="l">No calificadas de legal</div><div class="s">9.5% · determinación no confirmada</div></div>
-        <div class="kpi kpi-sinmat"><div class="v" data-meta="15">15</div><div class="l">Sin materia / imposibilidad</div><div class="s">3.1% · 12 sin materia + 3 imposibilidad</div></div>
-        <div class="kpi kpi-pend"><div class="v" data-meta="5">5</div><div class="l">Pendientes de Calificación</div><div class="s">En trámite ante autoridad judicial</div></div>
-      </div>
-    </article>
-
-
-    <!-- Bloque 3 · ¿Qué es la Calificación de Amnistía? -->
-    <article class="card cal-explica cal-explica-federal" id="cal-explica" aria-labelledby="cal-explica-titulo">
-      <h3 id="cal-explica-titulo">¿Qué es la Calificación de Amnistía?</h3>
-      <p>En términos del Artículo 3 y 7 de la Ley de Amnistía, los efectos de esta Ley se producirán a partir de que el juez federal competente resuelva o califique sobre el otorgamiento de la Amnistía que determine la Comisión de Amnistía. Tratándose de personas sujetas a proceso, o indiciadas pero prófugas, el juez federal ordenará a la Fiscalía General de la República el desistimiento de la acción penal, y tratándose de personas con sentencia firme, se realizarán las actuaciones conducentes para, en su caso, ordenar su liberación.</p>
-      <p>La resolución judicial puede adoptar distintos sentidos. Los tres principales son los siguientes:</p>
-      <div class="cal-conceptos cal-sentidos" id="cal-conceptos">
-        <article class="cal-concepto calificada_de_legal" data-concepto="calificada_de_legal">
-          <h4>Calificadas de legal <span class="cal-sentido-alias">· solicitudes que se calificaron de legal</span> <button type="button" class="info-btn" data-modal="modal-de-legal" aria-haspopup="dialog" aria-label="Más información: solicitudes que se calificaron de legal">i</button></h4>
-          <p>Se considera que se califica de legal la determinación administrativa adoptada por la Comisión de Amnistía que otorgó el beneficio de Amnistía a la persona interesada, cuando en la intervención jurisdiccional se confirma dicha determinación y se resuelve ordenar la libertad inmediata, así como la materialización de la extinción de la acción penal o la ejecución de la pena, también en la medida posible, los antecedentes penales que se registraron con motivo de la sanción penal.</p>
-          <p>En otras palabras, una Calificación se considera <strong>de legal</strong> cuando la persona juzgadora federal verifica que la determinación de procedencia de la Comisión de Amnistía cumple con los requisitos de la Ley de Amnistía y confirma su legalidad, lo que da paso a la extinción de la acción penal o de las sanciones impuestas y, en su caso, a la liberación de la persona.</p>
-        </article>
-        <article class="cal-concepto no_calificada_de_legal" data-concepto="no_calificada_de_legal">
-          <h4>No calificadas de legal <span class="cal-sentido-alias">· solicitudes que no se calificaron de legal</span> <button type="button" class="info-btn" data-modal="modal-no-de-legal" aria-haspopup="dialog" aria-label="Más información: solicitudes que no se calificaron de legal">i</button></h4>
-          <p>Se considera que no se califica de legal la determinación administrativa adoptada por la Comisión de Amnistía, en virtud de que en la intervención jurisdiccional no se confirma dicha determinación, o bien, se califica de improcedente la determinación de la Comisión de Amnistía en el sentido de no conceder el beneficio y efectos de la Amnistía.</p>
-          <p>Una Calificación <strong>no es de legal</strong> cuando el órgano jurisdiccional advierte impedimentos legales, excluyentes de procedencia o la falta de acreditación de los supuestos previstos en la Ley de Amnistía y, por ello, niega la validación judicial de la determinación de la Comisión de Amnistía.</p>
-        </article>
-        <article class="cal-concepto sin_materia" data-concepto="sin_materia">
-          <h4>Declaradas sin materia (e imposibilidad) <span class="cal-sentido-alias">· solicitudes que se declararon sin materia</span> <button type="button" class="info-btn" data-modal="modal-sin-materia" aria-haspopup="dialog" aria-label="Más información: solicitudes que se declararon sin materia">i</button></h4>
-          <p>Se considera que se declara sin materia la Calificación de Amnistía, cuando la intervención jurisdiccional o del juzgado de ejecución ha culminado, en atención a que la situación jurídica de la persona interesada ha cambiado en ulterior incidente de ejecución, modificación o extinción de la pena, en la que se le otorgó a la persona interesada el beneficio de libertad anticipada quedando exánime la sanción penal.</p>
-          <p>Una Calificación se <strong>declara sin materia</strong> cuando sobreviene un cambio en la situación jurídica de la persona solicitante —por ejemplo, haber obtenido previamente su libertad o preliberación, o la extinción de la pena por otra vía—, de modo que la solicitud de Amnistía deja de tener objeto jurídico. En el acumulado del Informe Anual 2026 también se contabilizan en este rubro los casos de imposibilidad, en los que la autoridad judicial determinó no contar con parámetros suficientes para calificar.</p>
-        </article>
-      </div>
-    </article>
       </div>
     </details>
 
@@ -1784,7 +1863,7 @@ fill="#000000" stroke="none">
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-brand">
-      <img src="assets/logo-dark.svg?v=20261227z63" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
+      <img src="assets/logo-dark.svg?v=20261227z64" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
       <p class="small">Datos abiertos para la investigación jurídica sobre la Ley de Amnistía en los Estados Unidos Mexicanos.</p>
     </div>
     <div class="footer-credit">
