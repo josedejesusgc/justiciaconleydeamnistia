@@ -16,9 +16,10 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
+const DATA_VER = "20261227z45";
 const DB = {};
 async function cargar(nombre) {
-  const r = await fetch("datos/json/" + nombre);
+  const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
   if (!r.ok) throw new Error("No se pudo cargar " + nombre + " (HTTP " + r.status + ")");
   return r.json();
 }
@@ -1031,6 +1032,7 @@ function renderDialogoSil(cve) {
         '<div><dt>Informe Anual 2026</dt><dd>' + EST[r.estatus_legislativo] + '</dd></div>' +
         (r.fecha_publicacion_ley ? '<div><dt>Publicación de la ley</dt><dd>' + fecha(r.fecha_publicacion_ley) + '</dd></div>' : "") +
         (r.estatus_legislativo === "con_ley" ? '<div><dt>Reglamentación</dt><dd>' + esc(r.tiene_reglamento_lineamientos || "Sin reglamento/lineamientos públicos localizados") + '</dd></div>' : "") +
+        (r.url_micrositio_implementacion ? '<div><dt>Sitio de implementación</dt><dd><a href="' + esc(r.url_micrositio_implementacion) + '" target="_blank" rel="noopener">amnistia.codhem.org.mx ↗</a></dd></div>' : "") +
       '</dl>' +
 
       (r.sintesis_catalogo ? (
