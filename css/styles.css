@@ -3408,3 +3408,5 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
 .ox-cot-g li.ox-cot-ok .ox-cot-ico{color:#1d6b34;font-weight:700;margin-right:6px}
 .ox-cot-g li.ox-cot-pend .ox-cot-ico{color:#8c7a9b;margin-right:6px}
 .ox-cot-g li.ox-cot-ok .ox-cot-est{color:#1d6b34;font-weight:600}
+
+.ox-disc-wrap{margin-top:8px;padding:10px 12px;border:1px solid rgba(123,44,191,.22);border-left:3px solid var(--p1);border-radius:10px;background:rgba(247,240,253,.55)}

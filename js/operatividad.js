@@ -195,7 +195,7 @@
       competencia: null, temporalidad: null,
       reinc: null, excl: [],
       supuesto: null,
-      narc: "cannabis", forma: "polvo", cantidad: "", unidad: "g", mpf: false, ind: [],
+      narc: "cannabis", forma: "polvo", cantidad: "", unidad: "g", mpf: false, ind: [], discTipos: [],
       situacion: null,
       lgdsIngreso: "", carencias: [], territorial: [], hipIII: [], prueba: {}, estudios: [],
       ivDelito: null, ivAuto: null, ivMotivos: [], ivAfectacion: null,
@@ -477,9 +477,31 @@
     { id: "dependientes", t: "Persona con dependientes económicos", d: "Personas bajo su cuidado o sustento económico, dato que suele constar en el estudio socioeconómico." },
     { id: "genero", t: "Violencia familiar o relación asimétrica de poder", d: "Indicación de una persona cercana, dependencia económica o presión (Bloque C.4)." },
     { id: "lgbt", t: "Población LGBT+", d: "Diversidad sexual y de género que puede concurrir como factor de exclusión o discriminación en el análisis de extrema vulnerabilidad (Bloque C.5)." },
+    { id: "discapacidad", t: "Persona con discapacidad", d: "Deficiencias físicas, sensoriales, intelectuales o psicosociales que interactúan con barreras del entorno (Convención sobre los Derechos de las Personas con Discapacidad y Reglas de Brasilia)." },
     { id: "migrante", t: "Condición migrante", d: "Movilidad internacional, asistencia consular y defensa adecuada (Bloque C.6)." }
   ];
-  function intersecTxt() { return E.ind.map(function (i) { var x = INTERSEC.filter(function (y) { return y.id === i; })[0]; return x ? x.t : i; }); }
+  var DISCAPACIDADES = [
+    { id: "motriz", t: "Física o motriz", d: "Limitaciones en la movilidad, desplazamiento o destreza física." },
+    { id: "visual", t: "Visual", d: "Ceguera o baja visión." },
+    { id: "auditiva", t: "Auditiva", d: "Sordera o hipoacusia." },
+    { id: "intelectual", t: "Intelectual", d: "Limitaciones en el funcionamiento intelectual y la conducta adaptativa." },
+    { id: "psicosocial", t: "Psicosocial o mental", d: "Condiciones de salud mental que generan barreras de participación." },
+    { id: "multiple", t: "Múltiple", d: "Concurrencia de dos o más tipos de discapacidad." }
+  ];
+  function discTiposTxt() {
+    return (E.discTipos || []).map(function (id) {
+      var x = DISCAPACIDADES.filter(function (d) { return d.id === id; })[0];
+      return x ? x.t.toLowerCase() : id;
+    });
+  }
+  function intersecTxt() {
+    return E.ind.map(function (i) {
+      var x = INTERSEC.filter(function (y) { return y.id === i; })[0];
+      var base = x ? x.t : i;
+      if (i === "discapacidad" && E.discTipos && E.discTipos.length) return base + " (" + discTiposTxt().join(", ") + ")";
+      return base;
+    });
+  }
   function ingresoTxt(id) { var x = INGRESOS.filter(function (y) { return y.id === id; })[0]; return x ? x.t : "Sin selección"; }
 
   function clasificarLGDS() {
@@ -514,7 +536,7 @@
     if (sd.length) out.push("Sub-variables desagregadas: " + sd.join(" | ") + ".");
     var idg = ingresoDesagTexto();
     if (idg) out.push("Desagregación del Indicador 1 · Bienestar económico: " + idg + ".");
-    if (E.ind.length) out.push("Factores interseccionales: " + E.ind.map(function (i) { return INTERSEC.filter(function (x) { return x.id === i; })[0].t.toLowerCase(); }).join("; ") + ". Su concurrencia con la pobreza o las carencias refuerza la extrema vulnerabilidad por exclusión y discriminación.");
+    if (E.ind.length) out.push("Factores interseccionales: " + intersecTxt().map(function (t) { return t.charAt(0).toLowerCase() + t.slice(1); }).join("; ") + ". Su concurrencia con la pobreza o las carencias refuerza la extrema vulnerabilidad por exclusión y discriminación.");
     return out;
   }
   function lgdsResumenTexto() {
@@ -1477,6 +1499,9 @@
       grupos +
       pruebaHTML() + '<p class="ox-sub">Factores interseccionales <span>(opcionales; refuerzan la extrema vulnerabilidad y activan los criterios aplicables)</span></p><div class="ox-checks">' +
       INTERSEC.map(function (x) { var rI = x.id === "indigena" ? (computeAutoRecs().recs.indigena || []) : []; var bI = rI.length ? '<span class="ox-rec-inline"><strong>Preseleccionada por correlación:</strong> ' + esc(rI[0]) + "</span>" : ""; return '<label class="ox-check' + (rI.length ? " ox-rec-item" : "") + '"><input type="checkbox" name="ox-ind" value="' + x.id + '"' + (E.ind.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small>" + bI + "</span></label>"; }).join("") + "</div>" +
+      '<div class="ox-desag ox-disc-wrap" id="ox-disc-wrap"' + (E.ind.indexOf("discapacidad") >= 0 ? "" : " hidden") + '><p class="ox-desag-t">Tipo de discapacidad <span>(marca una o más opciones)</span></p><div class="ox-checks">' +
+      DISCAPACIDADES.map(function (d) { return '<label class="ox-check ox-check-mini"><input type="checkbox" name="ox-disc" value="' + d.id + '"' + ((E.discTipos || []).indexOf(d.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(d.t) + "</strong><small>" + esc(d.d) + "</small></span></label>"; }).join("") +
+      "</div></div>" +
       "</div>" + hogarHTML() + (autoAplicaIII() ? autoHTML() : "");
   }
 
@@ -1922,7 +1947,7 @@
     if (s === "III") {
       k = k.concat(["c172545", "c159820", "c166608", "c166607"]);
       if (E.ind.indexOf("genero") >= 0 || E.ind.indexOf("mujer") >= 0) k = k.concat(["c2011430", "c2008545", "c2009998", "c2024635", "interBelem"]);
-      if (E.ind.indexOf("mayor") >= 0 || E.ind.indexOf("dependientes") >= 0) k = k.concat(["interBrasilia"]);
+      if (E.ind.indexOf("mayor") >= 0 || E.ind.indexOf("dependientes") >= 0 || E.ind.indexOf("discapacidad") >= 0) k = k.concat(["interBrasilia"]);
       if (E.ind.indexOf("migrante") >= 0) k = k.concat(["c2024801", "c2015593", "c2007979", "c2030786", "interOC16", "interOC18"]);
       if (E.ind.indexOf("indigena") >= 0 || E.hipIII.indexOf("etnico") >= 0) k = k.concat(["c2024732", "c2005032", "interOIT", "interFernandez"]);
       if (E.hipIII.indexOf("indicacion") >= 0 || E.hipIII.indexOf("temor") >= 0) k = k.concat(["c2011430", "c2008545", "c2024635", "interBelem"]);
@@ -3737,10 +3762,23 @@
       E.ind = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-ind"]:checked'), function (x) { return x.value; });
       if (el.value === "dependientes") E.depAuto = false;
       if (el.value === "mayor") { E.mayorAuto = false; var em = edadEfectiva(); E.mayorManualOff = !el.checked && em != null && em >= 60; }
+      var dw = document.getElementById("ox-disc-wrap");
+      if (dw) {
+        var onDisc = E.ind.indexOf("discapacidad") >= 0;
+        dw.hidden = !onDisc;
+        if (!onDisc) {
+          E.discTipos = [];
+          dw.querySelectorAll('input[name="ox-disc"]').forEach(function (x) { x.checked = false; });
+        }
+      }
       sincronizarDependientes();
       var dc = panelFlujo.querySelector('input[name="ox-ind"][value="dependientes"]'); if (dc) dc.checked = E.ind.indexOf("dependientes") >= 0;
       refrescarCoherencia();
       actualizarLGDS(); refrescarAuto("#ox-hogar", "afterend"); return;
+    }
+    else if (el.name === "ox-disc") {
+      E.discTipos = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-disc"]:checked'), function (x) { return x.value; });
+      actualizarLGDS(); return;
     }
     else if (el.name === "ox-car") {
       E.carencias = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-car"]:checked'), function (x) { return x.value; });
