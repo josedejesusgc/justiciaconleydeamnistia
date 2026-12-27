@@ -255,7 +255,7 @@
       return '<li class="' + cls + '"' + (n === actualIdx && !E.corte && !E.terminado && E.paso !== 0 ? ' aria-current="step"' : "") + '><span>' + n + "</span><em>" + esc(p) + "</em></li>";
     }).join("");
     var pct = E.terminado ? 100 : E.corte ? Math.round((idxDe(E.corte.paso) / total) * 100) : Math.round((Math.max(0, actualIdx - 1) / total) * 100);
-    var viaTxt = via === "directa" ? "Amnistía Directa (artículo 9) · " : via === "ordinaria" ? "Amnistía ordinaria (artículos 1, 2 y 3) · " : "";
+    var viaTxt = via === "directa" ? "Amnistía Directa (artículo 9) · " : via === "ordinaria" ? "Amnistía (2020) · " : "";
     var etiqueta = E.paso === 0 ? "Paso previo · Tipo de procedimiento" : E.terminado ? viaTxt + "Recorrido completo · ficha integral" : E.corte ? viaTxt + "Recorrido detenido en el paso " + idxDe(E.corte.paso) + " · notoria improcedencia" : viaTxt + "Paso " + actualIdx + " de " + total + " · " + lista_[actualIdx - 1];
     return '<div class="ox-prog"><p class="ox-prog-lbl">' + esc(etiqueta) + '</p><div class="ox-prog-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Avance del recorrido"><span style="width:' + pct + '%"></span></div><ol class="ox-prog-lista ox-prog-n' + (total + 1) + '">' + items + "</ol></div>";
   }
@@ -264,7 +264,7 @@
     return '<h4 class="ox-paso-t">Paso previo · Tipo de procedimiento</h4>' +
       '<p>Antes de iniciar el análisis del caso hipotético, identifica la vía por la que se tramita la solicitud. La Ley de Amnistía prevé dos procedimientos distintos, con autoridades, requisitos y rutas de determinación propias, por lo que conviene separarlos desde el inicio.</p>' +
       '<div class="ox-ops ox-via-ops" role="radiogroup" aria-label="Tipo de procedimiento">' +
-      opcion("ox-via", "ordinaria", "Amnistía ordinaria (artículos 1, 2 y 3 de la Ley de Amnistía)", "Trámite ante la Comisión de Amnistía. Comprende los filtros de competencia federal y temporalidad, la reincidencia y las causales de exclusión del artículo 2, la selección del supuesto aplicable (Fracciones I a VI del artículo 1), el análisis de fondo y la posterior Calificación judicial.", E.via === "ordinaria") +
+      opcion("ox-via", "ordinaria", "Amnistía (2020)", "Trámite ante la Comisión de Amnistía. Comprende los filtros de competencia federal y temporalidad, la reincidencia y las causales de exclusión del artículo 2, la selección del supuesto aplicable (Fracciones I a VI del artículo 1), el análisis de fondo y la posterior Calificación judicial.", E.via === "ordinaria") +
       opcion("ox-via", "directa", "Amnistía Directa (artículo 9 de la Ley de Amnistía)", "Facultad exclusiva de la persona titular del Poder Ejecutivo Federal, adicionada por la reforma publicada el 14 de junio de 2024, para otorgar de manera directa la Amnistía por cualquier delito a personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano. Sigue un trámite propio y no la ruta de Calificación judicial de las solicitudes ordinarias.", E.via === "directa") +
       "</div>" +
       '<p class="ox-nota"><strong>Naturaleza excepcional del artículo 9.</strong> Por su carácter excepcional y su trámite propio, la Amnistía Directa se analiza con sus propias variables (elementos comprobables, situación jurídica, comisiones especiales o grupos técnicos, información de autoridades competentes e indicadores de relevancia pública) y no se sujeta a la selección de las Fracciones I a VI del artículo 1.</p>';
@@ -272,7 +272,7 @@
   function cambiarViaHTML(destino) {
     return destino === "directa"
       ? '<p class="ox-via-cambio">¿El caso hipotético corresponde a la Amnistía Directa? <button type="button" class="ox-btn ox-btn-sec ox-btn-mini" data-ox="via-directa">Cambiar a Amnistía Directa (artículo 9)</button></p>'
-      : '<p class="ox-via-cambio">¿El caso hipotético corresponde a la Amnistía ordinaria? <button type="button" class="ox-btn ox-btn-sec ox-btn-mini" data-ox="via-ordinaria">Cambiar a Amnistía ordinaria (artículos 1, 2 y 3)</button></p>';
+      : '<p class="ox-via-cambio">¿El caso hipotético corresponde a la Amnistía (2020)? <button type="button" class="ox-btn ox-btn-sec ox-btn-mini" data-ox="via-ordinaria">Cambiar a Amnistía (2020)</button></p>';
   }
 
   function paso1() {
@@ -290,8 +290,7 @@
       '<div class="ox-ops" role="radiogroup" aria-label="Temporalidad de los hechos">' +
       opcion("ox-temp", "antes", "Los hechos ocurrieron antes de la entrada en vigor", "Delitos cometidos hasta el 22 de abril de 2020.", E.temporalidad === "antes") +
       opcion("ox-temp", "despues", "Los hechos son posteriores a la entrada en vigor", "Delitos cometidos a partir del 23 de abril de 2020.", E.temporalidad === "despues") +
-      "</div>" +
-      '<p class="ox-nota"><strong>Nota sobre la Amnistía Directa.</strong> La reforma publicada el 14 de junio de 2024 adicionó el artículo 9 para facultar al titular del Poder Ejecutivo Federal a otorgar de manera directa la Amnistía por cualquier delito a personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano. Si el caso hipotético se plantea por esa vía, se elige en el paso previo «Tipo de procedimiento».</p>';
+      "</div>";
   }
   var EXCLUSIONES = [
     { id: "vida", t: "Delitos contra la vida o la integridad corporal", d: "Salvo lo establecido en el artículo 1, fracciones I y II." },
@@ -3366,7 +3365,7 @@
     var sup = SUPUESTOS.filter(function (s) { return s.id === E.supuesto; })[0];
     var ad = !corte && E.supuesto === "AD";
     var h = '<div class="ox-ficha" id="ox-ficha">';
-    h += '<div class="ox-ficha-cab"><p class="ox-ficha-kicker">Ficha integral del recorrido</p><h4>' + (corte ? "Caso hipotético detenido en el paso " + (E.via === "directa" ? 1 : E.corte.paso) : "Caso hipotético completo") + '</h4><p class="ox-ficha-via"><strong>Tipo de procedimiento:</strong> ' + (E.via === "directa" || E.supuesto === "AD" ? "Amnistía Directa (artículo 9 de la Ley de Amnistía)" : "Amnistía ordinaria (artículos 1, 2 y 3 de la Ley de Amnistía)") + "</p></div>";
+    h += '<div class="ox-ficha-cab"><p class="ox-ficha-kicker">Ficha integral del recorrido</p><h4>' + (corte ? "Caso hipotético detenido en el paso " + (E.via === "directa" ? 1 : E.corte.paso) : "Caso hipotético completo") + '</h4><p class="ox-ficha-via"><strong>Tipo de procedimiento:</strong> ' + (E.via === "directa" || E.supuesto === "AD" ? "Amnistía Directa (artículo 9 de la Ley de Amnistía)" : "Amnistía (2020)") + "</p></div>";
     h += checklistHTML();
 
     // 1 dictamen
