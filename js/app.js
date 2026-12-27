@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z58";
+const DATA_VER = "20261227z59";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -1093,8 +1093,8 @@ function fmtSupuesto(s) {
   const t = (s || "").trim();
   if (/FRACCI[ÓO]N\s+III/i.test(t)) return "Art. 1, fracción III · Delitos contra la salud";
   if (/FRACCI[ÓO]N\s+V\b/i.test(t)) return "Art. 1, fracción V · Robo simple";
-  if (/FRACCI[ÓO]N\s+IV/i.test(t) && /TRANSPORTE/i.test(t)) return "Art. 1, fracción IV · Cualquier delito (contra la salud en la modalidad de transporte) · Personas indígenas";
-  if (/FRACCI[ÓO]N\s+IV/i.test(t) && /TR[ÁA]FICO DE PERSONAS/i.test(t)) return "Art. 1, fracción IV · Cualquier delito (tráfico de personas) · Personas indígenas";
+  if (/FRACCI[ÓO]N\s+IV/i.test(t) && /TRANSPORTE/i.test(t)) return "Art. 1, fracción IV · Cualquier delito (contra la salud en la modalidad de transporte) · Personas indígenas (tomando en consideración las causales de exclusión del artículo 2 de la Ley de Amnistía)";
+  if (/FRACCI[ÓO]N\s+IV/i.test(t) && /TR[ÁA]FICO DE PERSONAS/i.test(t)) return "Art. 1, fracción IV · Cualquier delito (tráfico de personas) · Personas indígenas (tomando en consideración las causales de exclusión del artículo 2 de la Ley de Amnistía)";
   return t;
 }
 function fmtVul(s) {

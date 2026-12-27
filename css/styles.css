@@ -2671,3 +2671,38 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
 }
 .lgds-card p{hyphens:auto;-webkit-hyphens:auto}
 .lgds-card p:not(.man-etq){text-align:left!important}
+
+
+/* GEN-25 · Criterios jurisprudenciales ampliados, precisión de la fracción IV e integración del expediente */
+.man-tesis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.man-tesis{display:flex;flex-direction:column;min-width:0;padding:11px 13px 12px;border:1px solid rgba(123,44,191,.16);border-top:3px solid var(--p2);border-radius:10px;background:rgba(255,255,255,.86)}
+.man-tesis-ancho{grid-column:1/-1}
+.man-tesis-meta{display:flex!important;flex-wrap:wrap;gap:5px;margin:0 0 6px!important;text-align:left!important}
+.man-chip{display:inline-block;padding:1px 8px;border-radius:999px;background:rgba(123,44,191,.1);color:var(--p1);font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.02em;line-height:1.6}
+.man-chip-reg{background:rgba(42,13,61,.08);color:#3d2a4a}
+.man-chip-int{background:rgba(184,134,11,.14);color:#6b4e06}
+#fed-manual .man-tesis h6{display:block!important;margin:0 0 3px!important;font-family:var(--serif);font-size:1.02rem;font-weight:600;line-height:1.25;color:#2a0d3d}
+.man-tesis .man-tesis-rubro{font-family:var(--serif);font-style:italic;font-size:.86rem!important;line-height:1.4;color:#4a2a63;margin:0 0 4px!important}
+#fed-manual .man-tesis p{font-size:.87rem!important;line-height:1.48;margin:.3em 0 0!important;text-align:justify;hyphens:auto}
+#fed-manual .man-tesis p.man-tesis-meta{margin:0 0 6px!important}
+.man-tesis .man-tesis-uso{margin-top:auto!important;padding-top:7px;border-top:1px dashed rgba(123,44,191,.25)}
+#fed-manual .man-sub-intro{margin:10px 0 0!important;font-size:.93rem}
+.man-juris{margin-top:16px;padding:12px 13px 13px;border:1px solid rgba(123,44,191,.18);border-left:4px solid var(--p2);border-radius:10px;background:rgba(241,232,248,.45)}
+.man-juris > .man-etq{margin-top:0!important}
+#fed-manual .man-juris > p{font-size:.92rem}
+.man-rein{margin-top:14px;padding:12px 13px;border:1px solid rgba(123,44,191,.18);border-radius:10px;background:rgba(241,232,248,.45)}
+.man-rein > .man-etq{margin-top:0!important}
+.man-precision{display:inline;padding:0 4px;border-radius:4px;background:rgba(228,180,60,.32);color:#4a3200;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.man-precision-nota{margin:.6em 0 0!important;padding:9px 12px;border-left:4px solid #c9971c;background:rgba(255,244,214,.75);border-radius:0 8px 8px 0}
+.man-info{margin:10px 0 4px;padding:12px 13px;border:1px solid rgba(123,44,191,.18);border-left:4px solid var(--p2);border-radius:10px;background:rgba(255,255,255,.82)}
+#fed-manual .man-info .man-info-t{margin:0 0 4px!important;font-family:var(--serif);font-size:1.04rem!important;font-weight:600;color:#2a0d3d;text-align:left!important}
+#fed-manual .man-info p{font-size:.9rem;margin:.3em 0 0}
+.man-info-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0!important;padding:0!important;list-style:none}
+#fed-manual .man-info-lista li{margin:0;padding:8px 10px;border:1px solid rgba(123,44,191,.14);border-top:3px solid var(--p3);border-radius:8px;background:rgba(255,255,255,.9);font-size:.86rem;line-height:1.45}
+@media (max-width:760px){
+  .man-tesis-grid{grid-template-columns:minmax(0,1fr)}
+  .man-info-lista{grid-template-columns:minmax(0,1fr)}
+  .man-juris{padding:10px}
+}
+.man-pasos .man-info-lista li{counter-increment:none;padding:8px 10px;border-left:1px solid rgba(123,44,191,.14);margin-left:0}
+.man-pasos .man-info-lista li::before{content:none}
