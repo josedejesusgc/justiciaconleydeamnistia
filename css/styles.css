@@ -1360,3 +1360,35 @@ details.audit-grupo-plegable>summary.audit-grupo-t:hover{background:rgba(124,95,
     max-width:100%;
   }
 }
+
+/* Complemento visual del hito 22 de abril de 2020: coacción y vulnerabilidad */
+.hito-complemento{
+  margin:14px 0 6px;
+  padding:10px 12px 8px;
+  width:100%;
+  box-sizing:border-box;
+  background:rgba(249,243,254,.86);
+  border:1px solid rgba(123,44,191,.16);
+  border-radius:12px;
+  text-align:center;
+}
+.hito-complemento img{
+  display:block;
+  width:100%;
+  max-height:220px;
+  object-fit:contain;
+  opacity:.78;
+  margin:0 auto;
+}
+.hito-complemento figcaption{
+  margin-top:6px;
+  font-size:.8rem;
+  font-style:italic;
+  line-height:1.4;
+  color:var(--muted, #6b6375);
+}
+@media (max-width:720px){
+  .hito-complemento{padding:8px 8px 6px;margin:12px 0 4px}
+  .hito-complemento img{max-height:170px;opacity:.82}
+  .hito-complemento figcaption{font-size:.76rem}
+}
