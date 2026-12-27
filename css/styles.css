@@ -1911,3 +1911,37 @@ a.sil-src-item:hover{border-color:var(--p2);background:#faf5ff}
   .map-box-title{font-size:1.12rem}
   .sil-zoom-ctrl{top:64px}
 }
+/* Transparencia cristalina en el mapa interactivo de Amnistía Local para percibir el fondo de partículas */
+#silalerm > details.card{
+  background:rgba(255,255,255,.36);
+  backdrop-filter:blur(2.5px);
+  -webkit-backdrop-filter:blur(2.5px);
+}
+.map-canvas-box.sil-map-box{
+  background:rgba(255,255,255,.14);
+  backdrop-filter:blur(1.5px);
+  -webkit-backdrop-filter:blur(1.5px);
+  border-color:rgba(123,44,191,.18);
+  box-shadow:0 8px 24px rgba(42,16,68,.06),inset 0 1px 0 rgba(255,255,255,.65);
+}
+.map-canvas-box.sil-map-box .map-box-head{
+  background:linear-gradient(180deg,rgba(255,255,255,.54),rgba(248,244,253,.24));
+  border-bottom-color:rgba(123,44,191,.12);
+}
+.map-canvas-box.sil-map-box svg#mapa-sil{
+  background:transparent;
+}
+.map-canvas-box.sil-map-box .legend,
+.map-canvas-box.sil-map-box .map-attr-bar{
+  background:rgba(255,255,255,.68);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+}
+.sil-editorial{
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+}
+.sil-ed-filters{
+  background:linear-gradient(180deg,rgba(252,250,255,.76),rgba(246,241,251,.66));
+}
