@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z46";
+const DATA_VER = "20261227z47";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -40,7 +40,7 @@ function parseCSV(txt) {
   const head = rows.shift();
   return rows.filter((r) => r.length > 1 || r[0] !== "").map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
 }
-async function cargarCSV(ruta) { const r = await fetch(ruta); if (!r.ok) throw new Error(ruta); return parseCSV(await r.text()); }
+async function cargarCSV(ruta) { const r = await fetch(ruta + "?v=" + DATA_VER); if (!r.ok) throw new Error(ruta); return parseCSV(await r.text()); }
 function descargarCSV(nombre, cols, filas) {
   const q = (v) => { v = v === null || v === undefined ? "" : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
   const txt = "\ufeff" + [cols.join(","), ...filas.map((f) => cols.map((c) => q(f[c])).join(","))].join("\r\n");
