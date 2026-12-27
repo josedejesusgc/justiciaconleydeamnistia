@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z51";
+const DATA_VER = "20261227z52";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -101,10 +101,10 @@ function observarConteoCalificaciones() {
 }
 
 /* ---------------- Pestañas ---------------- */
-const TABS = ["amnistia", "seguimiento", "silalerm", "blog", "acerca"];
+const TABS = ["amnistia", "seguimiento", "silalerm", "acerca"];
 /* Alias de rutas anteriores o alternativas: la antigua pestaña «Calificaciones de Amnistía» quedó fusionada en «Comisión de Amnistía (Federal)». */
-const TAB_ALIAS = { calificaciones: "seguimiento", comision: "seguimiento", "comision-federal": "seguimiento", "calificaciones-de-amnistia": "seguimiento" };
-const ANCLAS_FUSION = { calificaciones: "bloque-calificaciones", "calificaciones-de-amnistia": "bloque-calificaciones" };
+const TAB_ALIAS = { calificaciones: "seguimiento", comision: "seguimiento", "comision-federal": "seguimiento", "calificaciones-de-amnistia": "seguimiento", descargas: "acerca", blog: "acerca", "datos-abiertos": "acerca", "blog-y-datos-abiertos": "acerca" };
+const ANCLAS_FUSION = { calificaciones: "bloque-calificaciones", "calificaciones-de-amnistia": "bloque-calificaciones", descargas: "descargas", blog: "descargas", "datos-abiertos": "descargas", "blog-y-datos-abiertos": "descargas" };
 function activarTab(nombre, actualizarHash = true) {
   nombre = String(nombre || "").trim();
   const alias = Object.prototype.hasOwnProperty.call(TAB_ALIAS, nombre) ? nombre : null;
@@ -621,22 +621,181 @@ function calFiltradas(omitir) {
     (!q || norm([r.id_caso, r.centro_penitenciario, r.narcotico_original, r.supuesto_amnistia, r.situacion_vulnerabilidad, r.entidad_federativa, r.entidad_original, r.adscripcion_indigena, r.situacion_juridica_previa, r.motivo_sin_materia, r.peso_original].join(" ")).includes(q)));
 }
 
+
+/* Escudos estatales: resuelve assets/escudos/{cve}.webp desde la clave INEGI o el nombre de la entidad. */
+const ESCUDO_ALIAS = {
+  "mexico": "15", "estado de mexico": "15", "edomex": "15", "edo. de mexico": "15", "edo de mexico": "15",
+  "coahuila": "05", "coahuila de zaragoza": "05",
+  "michoacan": "16", "michoacan de ocampo": "16",
+  "veracruz": "30", "veracruz de ignacio de la llave": "30", "veracruz llave": "30",
+  "ciudad de mexico": "09", "cdmx": "09", "distrito federal": "09", "df": "09",
+  "queretaro": "22", "queretaro de arteaga": "22",
+  "aguascalientes": "01", "baja california": "02", "baja california sur": "03", "campeche": "04", "colima": "06",
+  "chiapas": "07", "chihuahua": "08", "durango": "10", "guanajuato": "11", "guerrero": "12", "hidalgo": "13",
+  "jalisco": "14", "morelos": "17", "nayarit": "18", "nuevo leon": "19", "oaxaca": "20", "puebla": "21",
+  "quintana roo": "23", "san luis potosi": "24", "sinaloa": "25", "sonora": "26", "tabasco": "27",
+  "tamaulipas": "28", "tlaxcala": "29", "yucatan": "31", "zacatecas": "32"
+};
+function cveEscudoEntidad(ref) {
+  if (ref === null || ref === undefined || ref === "") return "";
+  if (typeof ref === "object") {
+    const porCve = cveEscudoEntidad(ref.cve_ent);
+    if (porCve) return porCve;
+    return cveEscudoEntidad(ref.entidad_federativa || ref.entidad_original || ref.entidad || "");
+  }
+  const bruto = String(ref).trim();
+  if (/^\d{1,2}$/.test(bruto)) {
+    const cve = bruto.padStart(2, "0");
+    return (+cve >= 1 && +cve <= 32) ? cve : "";
+  }
+  const n = norm(bruto).replace(/[.]/g, "").replace(/\s+/g, " ").trim();
+  if (ESCUDO_ALIAS[n]) return ESCUDO_ALIAS[n];
+  const partes = n.split(/\s*(?:\/|,|;|\|| y )\s*/).filter(Boolean);
+  if (partes.length > 1) {
+    for (const parte of partes) { const c = cveEscudoEntidad(parte); if (c) return c; }
+  }
+  const hit = (DB.sil || []).find((e) => norm(e.entidad_federativa).replace(/\s+/g, " ").trim() === n);
+  return hit ? hit.cve_ent : "";
+}
+function escudoEntidadSrc(ref) {
+  const cve = cveEscudoEntidad(ref);
+  if (!cve) return "";
+  const local = (DB.sil || []).find((e) => e.cve_ent === cve);
+  return ((local && local.escudo_local) || ("assets/escudos/" + cve + ".webp")) + "?v=" + DATA_VER;
+}
+function htmlEscudoMiniCal(ref) {
+  const src = escudoEntidadSrc(ref);
+  if (!src) return '<span class="sil-escudo-mini cal-escudo-vacio" aria-hidden="true"></span>';
+  return '<img class="sil-escudo-mini" src="' + esc(src) + '" alt="" width="22" height="24" decoding="async">';
+}
+function nombreOficialEntidad(cve) {
+  return titulo(nombreEnt(cve));
+}
+
+function conteosSentidoCal(rs) {
+  const c = (k) => rs.filter((r) => r.categoria_calificacion === k).length;
+  return { total: rs.length, legal: c("calificada_de_legal"), nolegal: c("no_calificada_de_legal"), sin: c("sin_materia"),
+    h: rs.filter((r) => r.sexo === "Hombre").length, m: rs.filter((r) => r.sexo === "Mujer").length };
+}
+function renderListaCal(d) {
+  const base = calFiltradas("cve");
+  const grupos = new Map();
+  base.forEach((r) => {
+    const clave = r.cve_ent || ("fuera:" + (r.entidad_original || r.entidad_federativa || "—"));
+    if (!grupos.has(clave)) grupos.set(clave, []);
+    grupos.get(clave).push(r);
+  });
+  const filas = [...grupos.entries()].map(([clave, rs]) => {
+    const fuera = clave.startsWith("fuera:");
+    const nom = fuera ? titulo(clave.slice(6)) : nombreOficialEntidad(clave);
+    return { clave, fuera, nom, rs, n: conteosSentidoCal(rs) };
+  }).sort((a, b) => a.nom.localeCompare(b.nom, "es"));
+  const hayFiltro = Boolean(F.cat || F.narc || F.sexo || F.ind || F.q || F.ids || F.sup || F.vul);
+  const personas = base.length;
+  const cabecera =
+    '<div class="sil-ed-filters cal-ed-head">' +
+      '<div class="sil-ed-filter-top">' +
+        '<span class="sil-ed-kicker">Consulta editorial</span>' +
+        '<span class="count-pill">' + filas.length + (filas.length === 1 ? " entidad" : " entidades") + " · " + personas + (personas === 1 ? " persona" : " personas") + '</span>' +
+      '</div>' +
+      '<p class="small muted cal-ed-lead">' + (hayFiltro
+        ? "Entidades con registros en la vista filtrada. Pulsa una para abrir su ficha y filtrar la tabla."
+        : "Pulsa una entidad en el mapa o en este índice para abrir su ficha de Calificaciones y filtrar la tabla.") + '</p>' +
+    '</div>';
+  if (!filas.length) {
+    d.innerHTML = cabecera + '<div class="sil-ed-body"><div class="sil-ed-empty"><p class="muted">No hay entidades con registros para los filtros actuales.</p></div></div>';
+    return;
+  }
+  d.innerHTML = cabecera +
+    '<div class="sil-ed-body"><ul class="sil-ed-list cal-ed-list">' + filas.map((f) => {
+      const pills =
+        (f.n.legal ? '<span class="tag calificada_de_legal" title="Calificadas de legal">' + f.n.legal + '</span>' : "") +
+        (f.n.nolegal ? '<span class="tag no_calificada_de_legal" title="No calificadas de legal">' + f.n.nolegal + '</span>' : "") +
+        (f.n.sin ? '<span class="tag sin_materia" title="Sin materia">' + f.n.sin + '</span>' : "");
+      const escudo = f.fuera ? '<span class="sil-escudo-mini cal-escudo-vacio" aria-hidden="true"></span>' : htmlEscudoMiniCal(f.clave);
+      return '<li><button type="button" class="sil-ed-row cal-ed-row" ' + (f.fuera ? 'data-fuera="1"' : 'data-cve="' + esc(f.clave) + '"') + ' aria-label="' + esc(f.nom + ": " + f.n.total + (f.n.total === 1 ? " persona" : " personas")) + '">' +
+        escudo +
+        '<span class="sil-ed-row-name">' + esc(f.nom) + (f.fuera ? ' <span class="cal-ed-fuera">fuera de catálogo</span>' : "") + '</span>' +
+        '<span class="sil-ed-row-meta cal-ed-row-meta">' + pills + '<span class="cal-ed-total">' + f.n.total + '</span></span>' +
+      '</button></li>';
+    }).join("") + '</ul></div>';
+  $$(".cal-ed-row", d).forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.fuera) {
+      const btn = $("#cal-guatemala");
+      if (btn && !F.ids) btn.click();
+      return;
+    }
+    seleccionarEstadoCal(b.dataset.cve);
+  }));
+}
+function fichaMetricasCal(n) {
+  return '<div class="cal-ed-metricas" role="list">' +
+    '<div class="cal-ed-metrica total" role="listitem"><span class="n">' + n.total + '</span><span class="t">Total en la muestra</span></div>' +
+    '<div class="cal-ed-metrica calificada_de_legal" role="listitem"><span class="n">' + n.legal + '</span><span class="t">Calificadas de legal</span></div>' +
+    '<div class="cal-ed-metrica no_calificada_de_legal" role="listitem"><span class="n">' + n.nolegal + '</span><span class="t">No calificadas de legal</span></div>' +
+    '<div class="cal-ed-metrica sin_materia" role="listitem"><span class="n">' + n.sin + '</span><span class="t">Sin materia</span></div>' +
+  '</div>';
+}
+function renderFichaFueraCal(d) {
+  const rs = calFiltradas();
+  const n = conteosSentidoCal(rs);
+  const nom = titulo((rs[0] && (rs[0].entidad_original || rs[0].entidad_federativa)) || "Guatemala");
+  d.innerHTML =
+    '<div class="sil-ed-body cal-ed-body"><div class="sil-dossier">' +
+      '<div class="sil-dossier-nav"><button type="button" class="sil-back-btn" data-volver-fuera>← Volver al listado</button></div>' +
+      '<header class="sil-dossier-head">' +
+        '<div class="sil-escudo-box cal-escudo-fuera" aria-hidden="true"></div>' +
+        '<div class="sil-dossier-title-wrap">' +
+          '<p class="sil-ed-kicker">Registro fuera de catálogo</p>' +
+          '<h4>' + esc(nom) + '</h4>' +
+          '<div class="sil-dossier-badges"><span class="tag">Sin entidad federativa en el mapa</span></div>' +
+        '</div>' +
+      '</header>' +
+      fichaMetricasCal(n) +
+      '<div class="sil-dossier-block"><p class="sil-prose">Este registro (' + esc(rs.map((r) => r.id_caso).join(", ") || "CAL-119") + ') consigna «' + esc(nom) + '» como entidad en la fuente original, por lo que no se ubica en el mapa ni tiene escudo estatal. La tabla inferior muestra sólo este registro.</p></div>' +
+    '</div></div>';
+  $("[data-volver-fuera]", d).addEventListener("click", () => { const btn = $("#cal-guatemala"); if (btn && F.ids) btn.click(); });
+}
 function renderDialogoCal(cve) {
   const d = $("#dialogo-cal");
-  if (!cve) { d.innerHTML = '<p class="muted">Selecciona un estado en el mapa para ver cuántas personas —hombres y mujeres— se registraron en esa entidad, y para filtrar la tabla de abajo.</p>'; return; }
+  if (!d) return;
+  if (!cve) {
+    if (F.ids) { renderFichaFueraCal(d); return; }
+    renderListaCal(d);
+    return;
+  }
   const rs = calFiltradas("cve").filter((r) => r.cve_ent === cve);
-  const h = rs.filter((r) => r.sexo === "Hombre").length, m = rs.filter((r) => r.sexo === "Mujer").length;
-  const c = (k) => rs.filter((r) => r.categoria_calificacion === k).length;
-  d.innerHTML = '<p class="eyebrow" style="margin-bottom:2px">Entidad ' + cve + "</p><h4>" + esc(titulo(nombreEnt(cve))) + "</h4>" +
-    '<div><span class="big">' + rs.length + '</span> <span class="muted">' + (rs.length === 1 ? "persona" : "personas") + "</span></div>" +
-    '<div class="dlg-grid"><div class="dlg-cell"><div class="n">' + h + '</div><div class="t">Hombres</div></div>' +
-    '<div class="dlg-cell"><div class="n">' + m + '</div><div class="t">Mujeres</div></div></div>' +
-    '<div class="dlg-grid" style="grid-template-columns:1fr 1fr 1fr">' +
-    '<div class="dlg-cell"><div class="n">' + c("calificada_de_legal") + '</div><div class="t">De legal</div></div>' +
-    '<div class="dlg-cell"><div class="n">' + c("no_calificada_de_legal") + '</div><div class="t">No de legal</div></div>' +
-    '<div class="dlg-cell"><div class="n">' + c("sin_materia") + '</div><div class="t">Sin materia</div></div></div>' +
-    (rs.length ? '<p class="small muted" style="margin:.4em 0">La tabla inferior muestra sólo los registros de esta entidad.</p>' : '<p class="small muted">Sin registros en esta base (corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria).</p>') +
-    '<button class="btn" type="button" data-quitar>Quitar filtro de estado</button>';
+  const n = conteosSentidoCal(rs);
+  const nom = nombreOficialEntidad(cve);
+  const src = escudoEntidadSrc(cve);
+  const otros = [F.cat ? CAT[F.cat] : "", F.sexo, F.narc, F.ind, F.q ? "búsqueda" : ""].filter(Boolean);
+  d.innerHTML =
+    '<div class="sil-ed-body cal-ed-body"><div class="sil-dossier">' +
+      '<div class="sil-dossier-nav"><button type="button" class="sil-back-btn" data-quitar>← Volver al listado</button></div>' +
+      '<header class="sil-dossier-head">' +
+        (src ? '<div class="sil-escudo-box"><img class="sil-escudo" src="' + esc(src) + '" alt="Escudo oficial de ' + esc(nom) + '" width="54" height="60" decoding="async"></div>' : "") +
+        '<div class="sil-dossier-title-wrap">' +
+          '<p class="sil-ed-kicker">Calificaciones · entidad ' + esc(cve) + '</p>' +
+          '<h4>' + esc(nom) + '</h4>' +
+          '<div class="sil-dossier-badges">' +
+            '<span class="tag calificada_de_legal">Calificadas de legal · ' + n.legal + '</span>' +
+            '<span class="tag no_calificada_de_legal">No calificadas de legal · ' + n.nolegal + '</span>' +
+            '<span class="tag sin_materia">Sin materia · ' + n.sin + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</header>' +
+      fichaMetricasCal(n) +
+      '<dl class="sil-dossier-meta">' +
+        '<div><dt>Hombres</dt><dd>' + n.h + '</dd></div>' +
+        '<div><dt>Mujeres</dt><dd>' + n.m + '</dd></div>' +
+        '<div><dt>Corte de la muestra</dt><dd>17 de junio de 2022</dd></div>' +
+      '</dl>' +
+      '<div class="sil-dossier-block">' +
+        (rs.length
+          ? '<p class="sil-prose">La tabla inferior muestra sólo los registros de esta entidad' + (otros.length ? ", combinados con los demás filtros activos" : "") + '.</p>'
+          : '<p class="sil-prose">Sin registros de esta entidad en la vista actual de la muestra (corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria).</p>') +
+      '</div>' +
+    '</div></div>';
   $("[data-quitar]", d).addEventListener("click", () => seleccionarEstadoCal(""));
 }
 function seleccionarEstadoCal(cve) {
@@ -651,7 +810,7 @@ function renderTablaCal() {
   $("#tabla-cal tbody").innerHTML = rs.map((r) => "<tr>" +
     "<td><strong>" + r.id_caso + '</strong></td><td><span class="tag ' + r.categoria_calificacion + '">' + CAT[r.categoria_calificacion] + "</span></td>" +
     "<td>" + esc(r.sexo) + "</td><td>" + (esc(r.poblacion_lgbt) || "—") + "</td><td>" + (esc(r.adscripcion_indigena) || "—") + "</td>" +
-    "<td>" + esc(titulo(r.entidad_federativa)) + "</td>" +
+    "<td><span class=\"cal-ent-celda\">" + htmlEscudoMiniCal(r.cve_ent || r) + "<span>" + esc(titulo(r.entidad_federativa || r.entidad_original)) + "</span></span></td>" +
     '<td class="wide">' + (esc(r.centro_penitenciario) || "—") + "</td><td>" + (esc(r.motivo_sin_materia || r.situacion_juridica_previa) || "—") + "</td>" +
     "<td>" + (esc(r.estatus_proceso_penal) || "—") + "</td><td>" + (esc(r.sistema_penal) || "—") + '</td><td class="wide">' + (esc(r.supuesto_amnistia) || "—") + "</td>" +
     '<td class="wide">' + (esc(r.situacion_vulnerabilidad) || "—") + "</td><td>" + (esc(r.narcotico_original) || "—") + "</td><td>" + (esc(r.peso_original) || "—") + "</td>" +
@@ -674,6 +833,7 @@ function renderTablaCal() {
   actualizarKpisCal(rs);
   $("#cal-contexto").textContent = F.cve ? "· " + titulo(nombreEnt(F.cve)) : "";
   colorearMapa($("#mapa-cal"), colorCal, F.cve);
+  renderDialogoCal(F.cve);
   actualizarGraficasCal();
 }
 let maxCal = 1;
@@ -1436,7 +1596,8 @@ function initSilalerm() {
 
 /* ======================= 4. BLOG Y DESCARGAS ======================= */
 function initBlog() {
-  $("#blog-lista").innerHTML = DB.blog.map((p) => {
+  const listaBlog = $("#blog-lista");
+  if (listaBlog) listaBlog.innerHTML = DB.blog.map((p) => {
     if (p.solo_titulo || !p.contenido_html) {
       return '<article class="post post-solo-titulo"><h3 style="margin:0">' + esc(p.titulo) + "</h3></article>";
     }

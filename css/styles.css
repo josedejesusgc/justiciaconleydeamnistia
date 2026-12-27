@@ -2245,3 +2245,155 @@ img,svg{max-width:100%}
 .ejercicio-desag .cal-categorias{margin:1rem 0}
 #hallazgos-calificaciones.audit-grupo{margin-top:.6rem}
 @media (max-width:760px){.ejercicio-desag{padding:.7rem .55rem .2rem;border-radius:12px}}
+
+/* ===== GEN-22: fichas editoriales del ejercicio de 152 Calificaciones con escudos ===== */
+#dialogo-cal.cal-editorial{
+  display:flex;
+  flex-direction:column;
+  padding:0;
+  overflow:hidden;
+  min-height:180px;
+  border:1px solid rgba(123,44,191,.18);
+  border-radius:14px;
+  background:rgba(255,255,255,.76);
+  box-shadow:0 8px 26px rgba(42,16,68,.06);
+}
+#dialogo-cal .cal-ed-head{padding:14px 16px 12px}
+#dialogo-cal .cal-ed-lead{margin:0;line-height:1.45;text-align:left}
+#dialogo-cal .sil-ed-body{max-height:560px}
+#dialogo-cal .cal-ed-body{padding:14px 16px 16px}
+.cal-ed-row-meta{gap:4px}
+.cal-ed-row-meta .tag{font-size:.68rem;padding:1px 6px;min-width:20px;text-align:center}
+.cal-ed-total{
+  display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 6px;
+  border-radius:999px;background:rgba(85,0,122,.08);color:var(--p1);
+  font:700 .76rem var(--sans);
+}
+.cal-ed-fuera{font:500 .72rem var(--sans);color:var(--muted)}
+.cal-escudo-vacio{width:22px;height:24px;border-radius:4px;border:1px dashed rgba(123,44,191,.28);background:rgba(123,44,191,.04)}
+.cal-escudo-fuera{border:1px dashed rgba(123,44,191,.28);border-radius:8px;background:rgba(123,44,191,.04)}
+#dialogo-cal .sil-dossier-title-wrap .sil-ed-kicker{display:block;margin:0 0 4px}
+#dialogo-cal .sil-dossier-badges .tag{white-space:normal;line-height:1.3}
+.cal-ed-metricas{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin:12px 0 4px;
+}
+.cal-ed-metrica{
+  display:flex;flex-direction:column;gap:2px;
+  padding:9px 11px 8px;
+  border:1px solid rgba(123,44,191,.14);
+  border-top:2.5px solid var(--p2);
+  border-radius:10px;
+  background:rgba(250,247,253,.72);
+  min-width:0;
+}
+.cal-ed-metrica .n{font-family:"Newsreader",var(--serif),Georgia,serif;font-size:1.55rem;font-weight:700;line-height:1;color:#2a0d3d}
+.cal-ed-metrica .t{font:600 .72rem/1.3 var(--sans);color:#5a4d68}
+.cal-ed-metrica.calificada_de_legal{border-top-color:#1e8449}
+.cal-ed-metrica.calificada_de_legal .n{color:#17613c}
+.cal-ed-metrica.no_calificada_de_legal{border-top-color:#c0392b}
+.cal-ed-metrica.no_calificada_de_legal .n{color:#8f1d17}
+.cal-ed-metrica.sin_materia{border-top-color:#8d7aa3}
+.cal-ed-metrica.sin_materia .n{color:#4b3d5a}
+#dialogo-cal .sil-dossier-meta{margin-top:10px}
+.cal-ent-celda{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.cal-ent-celda .sil-escudo-mini{width:20px;height:22px}
+#tabla-cal .cal-escudo-vacio{width:20px;height:22px}
+@media (max-width:760px){
+  #dialogo-cal .sil-ed-body{max-height:420px}
+  #dialogo-cal .cal-ed-body{padding:12px}
+  .cal-ed-metricas{gap:7px}
+}
+
+/* ===== GEN-22: auditoría y hallazgos con el lenguaje editorial de Amnistía Local ===== */
+.audit > p.muted{text-align:justify}
+.audit .audit-grupos{gap:12px}
+.audit details.audit-grupo-plegable{
+  border:1px solid rgba(123,44,191,.14);
+  border-radius:12px;
+  background:rgba(255,255,255,.42);
+  padding:4px 8px 6px;
+}
+.audit details.audit-grupo-plegable[open]{padding-bottom:12px}
+.audit .audit-grid,
+.audit .audit-grupo .audit-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.audit .audit-item,
+.audit #hallazgos-calificaciones details.ped-sub{
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(123,44,191,.16);
+  border-left:1px solid rgba(123,44,191,.16);
+  border-top:2.5px solid var(--p2);
+  border-radius:10px;
+  padding:13px 15px 14px;
+  box-shadow:0 4px 14px rgba(42,16,68,.04);
+  height:auto;
+}
+.audit .audit-item > .badge{
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  background:transparent;
+  border:0;
+  padding:0;
+  border-radius:0;
+  font-family:var(--sans);
+  font-size:.69rem;
+  font-weight:700;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--p1);
+  margin:0 0 5px;
+}
+.audit .audit-item > .badge.alert{color:#8f1d17}
+.audit .audit-item > .badge.warn{color:#8a5a10}
+.audit .audit-item > .badge.ok{color:#17613c}
+.audit .audit-item h4{
+  font-family:"Newsreader",var(--serif),Georgia,serif;
+  font-size:1.08rem;
+  font-weight:700;
+  line-height:1.25;
+  color:#240e36;
+  margin:0 0 7px;
+}
+.audit .audit-item p{
+  margin:0;
+  font-family:var(--sans);
+  font-size:.88rem;
+  line-height:1.58;
+  color:#3b2d4a;
+  text-align:justify;
+  hyphens:auto;
+}
+.audit #hallazgos-calificaciones{border-left:1px solid rgba(123,44,191,.14)}
+.audit #hallazgos-calificaciones details.ped-sub{margin:.55rem 0}
+.audit #hallazgos-calificaciones details.ped-sub > summary{
+  font-family:"Newsreader",var(--serif),Georgia,serif;
+  font-size:1.06rem;
+  font-weight:700;
+  line-height:1.3;
+  color:#240e36;
+  align-items:flex-start;
+}
+.audit #hallazgos-calificaciones .ped-body p,
+.audit #hallazgos-calificaciones .ped-body li{
+  font-family:var(--sans);
+  font-size:.88rem;
+  line-height:1.58;
+  color:#3b2d4a;
+  text-align:justify;
+}
+@media (max-width:860px){
+  .audit .audit-grid,
+  .audit .audit-grupo .audit-grid{grid-template-columns:1fr}
+}
+
+/* Descargas de datos abiertos al final de Acerca del sitio */
+.descargas-acerca{margin-top:2rem;padding-top:.4rem;border-top:1px solid rgba(123,44,191,.16)}
+.descargas-acerca .section-head{scroll-margin-top:96px}
+
