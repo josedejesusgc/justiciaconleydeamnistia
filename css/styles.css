@@ -3328,3 +3328,15 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
 #fed-operatividad-explorador .ox-dosis-tbl tr.ox-dt-warn{background:#fff7ed;color:#9a3412}
 #fed-operatividad-explorador .ox-dosis-tbl tr.ox-dt-no{background:#fef3f2;color:#b42318}
 #fed-operatividad-explorador .ox-res.ox-res-no{background:#fef3f2;border:1px solid #fecdca;border-left:4px solid #b42318;color:#7a271a;padding:8px 10px;border-radius:8px}
+
+/* 3.3 · Criterios judiciales e interamericanos contraídos por defecto */
+#fed-operatividad-explorador details.ox-crit-d{padding:0!important}
+#fed-operatividad-explorador details.ox-crit-d > summary.ox-crit-sum{list-style:none;cursor:pointer;padding:10px 12px;display:flex;flex-direction:column;gap:4px;position:relative;padding-right:28px}
+#fed-operatividad-explorador details.ox-crit-d > summary.ox-crit-sum::-webkit-details-marker{display:none}
+#fed-operatividad-explorador details.ox-crit-d > summary.ox-crit-sum::after{content:"▸";position:absolute;right:12px;top:10px;color:#7b2cbf;font-size:.9rem;transition:transform .15s ease}
+#fed-operatividad-explorador details.ox-crit-d[open] > summary.ox-crit-sum::after{transform:rotate(90deg)}
+#fed-operatividad-explorador details.ox-crit-d > summary.ox-crit-sum .ox-crit-meta{margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#fed-operatividad-explorador details.ox-crit-d > summary.ox-crit-sum .ox-crit-rubro{margin:0;font-weight:700}
+#fed-operatividad-explorador details.ox-crit-d .ox-crit-body{padding:0 12px 10px;border-top:1px dashed rgba(123,44,191,.16);padding-top:8px}
+#fed-operatividad-explorador details.ox-crit-d .ox-crit-body p{margin:0 0 6px}
+#fed-operatividad-explorador details.ox-crit-d .ox-crit-body p:last-child{margin-bottom:0}

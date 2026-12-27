@@ -165,7 +165,7 @@
     if (!keys.length) return "";
     return '<div class="ox-crits">' + keys.map(function (k) {
       var c = CRIT[k];
-      return '<article class="ox-crit"><p class="ox-crit-meta"><span>' + esc(c.tipo) + '</span><span class="ox-reg">' + esc(c.clave) + '</span></p><p class="ox-crit-rubro">' + (c.cita === false ? esc(c.rubro) : '«' + esc(c.rubro) + '»') + '</p><p>' + esc(c.uso) + "</p>" + (c.enlace ? '<p class="ox-crit-link"><a href="' + c.enlace + '" target="_blank" rel="noopener">Consultar el Acuerdo General 21/2020 (PDF oficial del CJF)</a></p>' : "") + "</article>";
+      return '<details class="ox-crit ox-crit-d"><summary class="ox-crit-sum"><span class="ox-crit-meta"><span>' + esc(c.tipo) + '</span><span class="ox-reg">' + esc(c.clave) + '</span></span><span class="ox-crit-rubro">' + (c.cita === false ? esc(c.rubro) : '«' + esc(c.rubro) + '»') + '</span></summary><div class="ox-crit-body"><p>' + esc(c.uso) + "</p>" + (c.enlace ? '<p class="ox-crit-link"><a href="' + c.enlace + '" target="_blank" rel="noopener">Consultar el Acuerdo General 21/2020 (PDF oficial del CJF)</a></p>' : "") + "</div></details>";
     }).join("") + "</div>";
   }
   function critTexto(keys) {
@@ -1972,7 +1972,7 @@
     var s = E.supuesto;
     var pjf = ["Copia certificada de la sentencia ejecutoriada o del auto de vinculación a proceso o de formal prisión.", "Cómputo de la pena.", "Constancia de firmeza y de la situación procesal actual."];
     if (s === "IV") pjf.push("Actas y constancias del proceso sobre la asistencia de intérprete o traductor y de persona defensora con conocimiento de la lengua y cultura, así como sobre los motivos de falta de acceso pleno a la jurisdicción del Estado.");
-    if (s === "III") pjf.push("Dictamen pericial de cantidad y tipo de narcótico (artículos 474 y 479 de la Ley General de Salud).");
+    if (s === "III") pjf.push("Se constata tipo y peso de narcótico.");
     if (s === "V") pjf.push("Constancias que precisen si el robo fue simple y sin violencia, y la pena privativa de libertad que amerita.");
     if (s === "VI") pjf.push("Constancias que permitan verificar que no se trató de terrorismo y que no hubo privación de la vida, lesiones graves ni uso de armas de fuego.");
     var sol = ["Escrito de solicitud de Amnistía.", "Acreditación de la representación o del interés legítimo.", "Constancias complementarias (por ejemplo, actas, constancias comunitarias o comprobantes)."];
@@ -2660,7 +2660,7 @@
       // inciso c
       if (E.hipIII.indexOf("consumidor") >= 0) {
         if (d.otro) { imp("Inciso c) no aplicable: el narcótico no está contemplado en la tabla del artículo 479 de la Ley General de Salud, por lo que no hay dosis de referencia para el límite de dos tantos; valora los incisos a) o b)", 0.3); alertas.push("inciso c) no aplicable por narcótico fuera de la tabla del artículo 479"); }
-        else if (d.vacio) pend({ v: "Cantidad y tipo de narcótico para el inciso c) (personas consumidoras)", c: "Dictamen pericial de cantidad y tipo de narcótico (artículos 474 y 479 de la Ley General de Salud)", fav: { t: "cantidad dentro de hasta dos tantos de la dosis", ap: [["pro", "Cantidad compatible con el inciso c)", 0.4]] }, des: { t: "cantidad superior a dos tantos", ap: [["imp", "Cantidad fuera del límite del inciso c)", 0.4]] } });
+        else if (d.vacio) pend({ v: "Cantidad y tipo de narcótico para el inciso c) (personas consumidoras)", c: "Se constata tipo y peso de narcótico", fav: { t: "cantidad dentro de hasta dos tantos de la dosis", ap: [["pro", "Cantidad compatible con el inciso c)", 0.4]] }, des: { t: "cantidad superior a dos tantos", ap: [["imp", "Cantidad fuera del límite del inciso c)", 0.4]] } });
         else if (d.doble) pro("Cantidad dentro del límite de hasta dos tantos de la dosis (inciso c, personas consumidoras)", 0.45);
         else if (d.sobreDoble) imp("Cantidad superior al doble de la dosis del artículo 479, fuera del límite del inciso c)", 0.3);
         crit(!d.vacio || d.otro);
@@ -3512,8 +3512,8 @@
     if (corte) c4 = "<p>Al determinarse la notoria improcedencia, la solicitud no se remite para su Calificación judicial. Si la determinación de la Comisión de Amnistía es negativa, quedan a salvo las vías de impugnación del bloque siguiente.</p>";
     else if (ad) c4 = "<p>La Amnistía Directa no sigue la ruta de Calificación judicial de las solicitudes ordinarias: si la Comisión de Amnistía aprueba el proyecto favorable, lo remite a la Consejería Jurídica, que lo valida y lo remite al Ejecutivo Federal para su suscripción. Después se notifica la resolución y se remite a la autoridad judicial para su cumplimiento y ejecución.</p>";
     else {
-      c4 = "<p><strong>Competencia jurisdiccional (Acuerdo General 21/2020 del CJF, artículos 37 y 38).</strong> " + (E.situacion === "profuga" ? "Tratándose de personas sujetas a proceso o indiciadas, pero prófugas, en términos del artículo 3, fracción I, de la Ley de Amnistía, conocen los Juzgados de Distrito de Procesos Penales Federales o las y los jueces de control o de enjuiciamiento de los Centros de Justicia Penal Federal, según sus competencias." : "Deben tramitar y resolver las solicitudes de Amnistía que presente la Comisión los Juzgados Especializados en Materia de Ejecución con competencia en todo el país y domicilio en la Ciudad de México, los Juzgados de Procesos Penales Federales y las y los jueces de Distrito Especializados en el Sistema Penal Acusatorio en funciones de Ejecución, quienes deben resolver de manera prioritaria.") + " Si las cargas de trabajo lo ameritan, el artículo 38 prevé la distribución entre las juezas y jueces de Distrito Especializados en el Sistema Penal Acusatorio adscritos a los 41 Centros de Justicia Penal Federal.</p>";
-      c4 += '<p><strong>Macroproceso para las Calificaciones de Amnistía</strong> (tres carriles: Secretaría Técnica de la Comisión de Amnistía, partes procesales y Juzgado de Ejecución de Sentencias del Poder Judicial Federal):</p>' + '<ol class="ox-lista ox-ol">' + CALIFICACION.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>";
+      c4 = "<p><strong>Competencia (Acuerdo General 21/2020 del CJF, arts. 37 y 38).</strong> " + (E.situacion === "profuga" ? "En casos de personas sujetas a proceso o indiciadas prófugas (art. 3, fracc. I), conocen los Juzgados de Distrito de Procesos Penales Federales o las juezas y jueces de control o enjuiciamiento de los Centros de Justicia Penal Federal." : "Conocen de forma prioritaria los Juzgados Especializados en Ejecución con competencia nacional (CDMX), los Juzgados de Procesos Penales Federales y las juezas y jueces de Distrito Especializados en Ejecución de los 41 Centros de Justicia Penal Federal.") + "</p>";
+      c4 += "<p><strong>Calificación judicial.</strong> Aprobada la procedencia por la Comisión de Amnistía, el expediente se remite al juzgado federal competente para confirmar la Amnistía y ordenar su ejecución inmediata con todos sus efectos.</p>";
     }
     h += bloque(4, "Competencia jurisdiccional y Calificación", c4);
 
