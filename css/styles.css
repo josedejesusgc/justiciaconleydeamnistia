@@ -3267,3 +3267,43 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
   body.ox-imprimiendo #ox-ficha .ox-ct-ini{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body.ox-imprimiendo #ox-ficha .ox-met-evol{border-color:#666;background:#fff!important}
 }
+
+/* 3.3 · Compuerta de completitud, Ruta interactiva de despeje y Alertas inteligentes en rojo */
+#fed-operatividad-explorador .ox-auto-alertas{margin:10px 0 14px;padding:12px 14px;border:1.5px solid #b42318;border-left:5px solid #b42318;border-radius:10px;background:#fef3f2;color:#55160c}
+#fed-operatividad-explorador .ox-auto-al-cab{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+#fed-operatividad-explorador .ox-auto-al-ico{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#b42318;color:#fff;font-weight:800;font-size:.9rem;line-height:1;margin-top:2px}
+#fed-operatividad-explorador .ox-auto-al-t{margin:0!important;font-weight:700;font-size:.95rem;color:#912018;text-align:left!important}
+#fed-operatividad-explorador .ox-auto-al-sub{margin:2px 0 0!important;font-size:.84rem;color:#55160c;text-align:justify}
+#fed-operatividad-explorador .ox-auto-al-lista{margin:6px 0 0;padding-left:18px;font-size:.85rem}
+#fed-operatividad-explorador .ox-auto-al-lista li{margin:5px 0;line-height:1.45;text-align:justify}
+#fed-operatividad-explorador .ox-auto-al-raz{color:#7a271a}
+#fed-operatividad-explorador .ox-rec-roja{margin:8px 0!important;padding:8px 11px;border:1px solid rgba(180,35,24,.35);border-left:4px solid #b42318;border-radius:8px;background:#fef3f2;color:#55160c;font-size:.85rem!important;line-height:1.45;text-align:justify}
+#fed-operatividad-explorador .ox-rec-badge{display:inline-block;padding:1px 7px;margin-right:5px;border-radius:999px;background:#b42318;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.02em;vertical-align:middle}
+#fed-operatividad-explorador .ox-rec-item{border-color:#b42318!important;background:#fff5f5!important}
+#fed-operatividad-explorador .ox-rec-inline{display:block;margin-top:4px;padding:4px 8px;border-left:3px solid #b42318;border-radius:4px;background:#fef3f2;color:#912018;font-size:.8rem;line-height:1.38;text-align:justify}
+#fed-operatividad-explorador .ox-volver-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 13px;border:1px solid rgba(123,44,191,.35);border-left:4px solid var(--p1);border-radius:10px;background:#f7f1fc;color:#2a0d3d;font-size:.86rem}
+#fed-operatividad-explorador .ox-dict-prelim{background:#fff8eb;border-left:4px solid #b45309;color:#5a2e08;padding:10px 12px;border-radius:8px;text-align:justify}
+#fed-operatividad-explorador .ox-met-incompleto{border-color:#b45309}
+#fed-operatividad-explorador .ox-met-callout-incompleto{background:#fff8eb;border-left:4px solid #b45309;color:#5a2e08}
+#fed-operatividad-explorador .ox-met-callout-incompleto p{text-align:justify}
+#fed-operatividad-explorador .ox-met-cob span{background:linear-gradient(90deg,#b45309,#d97706)}
+#fed-operatividad-explorador .ox-despeje{margin:12px 0 8px}
+#fed-operatividad-explorador .ox-despeje-lista{display:grid;gap:10px;margin-top:8px}
+#fed-operatividad-explorador .ox-despeje-card{padding:11px 13px;border:1px solid rgba(123,44,191,.24);border-left:4px solid var(--p2);border-radius:10px;background:#fff}
+#fed-operatividad-explorador .ox-despeje-card.ox-despeje-rec{border-color:rgba(180,35,24,.38);border-left-color:#b42318;background:#fffafa}
+#fed-operatividad-explorador .ox-despeje-cab{display:flex;align-items:flex-start;gap:8px;margin-bottom:5px}
+#fed-operatividad-explorador .ox-despeje-cab h6{margin:0;font-size:.93rem;font-weight:700;color:#2a0d3d;line-height:1.35}
+#fed-operatividad-explorador .ox-despeje-con{margin:4px 0 6px!important;font-size:.85rem!important;color:#4a3b57;text-align:justify}
+#fed-operatividad-explorador .ox-despeje-acc{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(123,44,191,.2)}
+#fed-operatividad-explorador .ox-despeje-acc-t{margin:0 0 6px!important;font-size:.82rem!important;font-weight:700;color:#2a0d3d;text-align:left!important}
+#fed-operatividad-explorador .ox-despeje-chk{margin:0!important}
+@media (max-width:720px){
+  #fed-operatividad-explorador .ox-volver-banner{flex-direction:column;align-items:stretch}
+  #fed-operatividad-explorador .ox-auto-alertas{padding:10px 11px}
+}
+@media print{
+  body.ox-imprimiendo #ox-ficha .ox-despeje-acc,
+  body.ox-imprimiendo #ox-ficha .ox-volver-banner{display:none!important}
+  body.ox-imprimiendo #ox-ficha .ox-despeje-card{break-inside:avoid;border-color:#666;background:#fff!important}
+  body.ox-imprimiendo #ox-ficha .ox-rec-roja{border-color:#666;background:#fff!important;color:#111!important}
+}

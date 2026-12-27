@@ -176,6 +176,8 @@
       contrasteOn: false, ns: nsInicial(), contrasteSnap: null,
       infRes: {}, pluralidad: "", compurgada: false, victimas: "",
       medios: [], titularidad: "",
+      iModalidad: "", iConst: false, iiModalidad: "", iiConst: false, viPolitico: "",
+      volverFicha: false, autoDismissed: {},
       metInf: "", metNuevo: "", metAdVerif: ""
     };
   }
@@ -730,7 +732,15 @@
     var ev = evalRezago();
     var tono = ev.estado === "si" ? "si" : ev.estado === "no" ? "no" : "pend";
     var etq = ev.estado === "si" ? "Sí actualiza rezago educativo" : ev.estado === "no" ? "No actualiza rezago educativo" : ev.estado === "pend" ? "Falta la escolaridad" : "Sin edad registrada";
-    return '<p class="ox-res ox-estudio-linea"><span class="ox-coh-badge ox-coh-' + tono + '">' + etq + "</span> " + esc(ev.texto) + "</p>" + notasHTML(notasEdad());
+    var rec = "";
+    if (ev.estado === "si") {
+      rec += '<p class="ox-rec-roja"><span class="ox-rec-badge">Recomendación por cohorte</span> ' + (E.carencias.indexOf("edu") >= 0 ? "Preseleccionado automáticamente <strong>Rezago educativo (Indicador II del artículo 36 de la LGDS)</strong> porque la escolaridad capturada queda por debajo del mínimo obligatorio de su cohorte de nacimiento (≤ 1981 primaria; 1982–1997 secundaria; ≥ 1998 media superior)." : "Se desmarcó manualmente <strong>Rezago educativo (Indicador II)</strong> pese a que la escolaridad es inferior al mínimo obligatorio de su cohorte: verifica y aclara la inconsistencia en el expediente.") + "</p>";
+    }
+    var em = edadEfectiva();
+    if (em != null && em >= 60) {
+      rec += '<p class="ox-rec-roja"><span class="ox-rec-badge">Recomendación por edad</span> Edad de ' + em + ' años: se activó <strong>Persona adulta mayor (60 años o más)</strong> como factor de vulnerabilidad interseccional.</p>';
+    }
+    return '<p class="ox-res ox-estudio-linea"><span class="ox-coh-badge ox-coh-' + tono + '">' + etq + "</span> " + esc(ev.texto) + "</p>" + rec + notasHTML(notasEdad());
   }
   function edadHTML() {
     var e = edadEfectiva();
@@ -916,7 +926,11 @@
   }
   function indicadorItemHTML(x, nombre) {
     var arr = nombre === "ox-car" ? E.carencias : E.territorial;
-    return '<div class="ox-ind-item"><label class="ox-check"><input type="checkbox" name="' + nombre + '" value="' + x.id + '"' + (arr.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong><i class="ox-lgds-n">' + x.n + "</i>" + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>" + subDesagHTML(x.id) + "</div>";
+    var extraRec = "";
+    if (nombre === "ox-car" && x.id === "edu" && evalRezago().estado === "si") {
+      extraRec = '<span class="ox-rec-inline"><strong>Recomendación por cohorte:</strong> escolaridad inferior al mínimo obligatorio de la cohorte de nacimiento (CONEVAL / INEGI).</span>';
+    }
+    return '<div class="ox-ind-item' + (extraRec ? " ox-rec-item" : "") + '"><label class="ox-check"><input type="checkbox" name="' + nombre + '" value="' + x.id + '"' + (arr.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong><i class="ox-lgds-n">' + x.n + "</i>" + esc(x.t) + "</strong><small>" + esc(x.d) + "</small>" + extraRec + "</span></label>" + subDesagHTML(x.id) + "</div>";
   }
   function subTextoInd(id) {
     var x = indDe(id), p = [];
@@ -986,13 +1000,139 @@
     if (E.riesgo.indexOf("ninguno") >= 0) return '<p class="ox-res ox-estudio-linea"><span class="ox-estudio-badge ox-estudio-ok">Sin variables de riesgo penal o financiero detectadas</span> El expediente y la causa penal no muestran indicios que deban concatenarse con el resto del análisis.</p>';
     return '<p class="ox-res">Marca las variables de riesgo detectadas o confirma que no se detectó ninguna.</p>';
   }
+  /* Motor inteligente de alertas y preselecciones por correlación / cohorte */
+  function computeAutoRecs() {
+    var recs = { sspc: [], fgr: [], shcp: [], nuevoEstudio: [], edu: [], mayor: [], ivAcceso: [] };
+    var alertas = [];
+    function add(clave, disparador, accion, razon) {
+      if (recs[clave].indexOf(razon) < 0) recs[clave].push(razon);
+      alertas.push({ clave: clave, disparador: disparador, accion: accion, razon: razon });
+    }
+    var rDO = E.riesgo.indexOf("do") >= 0;
+    var rPrensa = E.riesgo.indexOf("prensa") >= 0;
+    var rOrpi = E.riesgo.indexOf("orpi") >= 0;
+    var rPat = E.riesgo.indexOf("patrimonio") >= 0;
+    if (rDO || rPrensa) {
+      var dispDO = rDO && rPrensa ? "Indicios de delincuencia organizada / grupos delictivos y notas en datos abiertos o prensa" : rDO ? "Indicios de relación con delincuencia organizada o grupos generadores de violencia" : "Datos abiertos públicos o comunicados de prensa con presuntos vínculos delictivos";
+      var razDO = "Preseleccionado como recomendación por indicios de delincuencia organizada o grupos generadores de violencia.";
+      add("sspc", dispDO, "Informe a SSPC / SSC (inteligencia y seguridad pública)", razDO);
+      add("fgr", dispDO, "Informe a FGR (carpetas de investigación y vínculos)", razDO);
+    }
+    if (rOrpi || rPat || rPrensa) {
+      var dispOrpi = rOrpi ? "Indicios de ORPI (lavado de dinero)" : rPat ? "Inconsistencias patrimoniales o financieras frente a la pobreza alegada" : "Datos abiertos públicos o comunicados de prensa con mención de ORPI";
+      var razOrpi = "Preseleccionado como recomendación por indicios de ORPI (lavado de dinero) o inconsistencias patrimoniales.";
+      add("shcp", dispOrpi, "Informe a SHCP / UIF (inteligencia financiera / ORPI)", razOrpi);
+      if (rOrpi) add("fgr", dispOrpi, "Informe a FGR (carpetas de investigación por delitos conexos / ORPI)", razOrpi);
+    }
+    if (E.supuesto === "III") {
+      var cl = clasificarLGDS();
+      var pob = E.hipIII.indexOf("pobreza") >= 0 || E.hipIII.indexOf("etnico") >= 0 || cl.clave === "extrema" || cl.clave === "moderada" || cl.clave === "carencias" || cl.clave === "ingresos";
+      var infra = mediosInfra();
+      var vol = volumenMedios();
+      var volAlto = vol.capturado && vol.federal;
+      if (infra.length && E.titularidad === "propia" && pob) {
+        var razProp = "Preseleccionado como recomendación por infraestructura logística o vehículo a nombre propio incompatible con la pobreza o vulnerabilidad alegada.";
+        add("shcp", "Infraestructura (" + mediosListaTxt() + ") a nombre propio + pobreza/vulnerabilidad alegada", "Informe a SHCP / UIF (verificación patrimonial y ORPI)", razProp);
+        add("nuevoEstudio", "Infraestructura a nombre propio frente a pobreza/vulnerabilidad alegada", "Practicar un nuevo estudio socioeconómico en contraste", "Preseleccionado como recomendación para contrastar la titularidad patrimonial con la condición de pobreza o vulnerabilidad alegada.");
+      }
+      if (volAlto && infra.length) {
+        var razVol = "Preseleccionado como recomendación por cantidad igual o superior al umbral federal del artículo 474 de la LGS con infraestructura logística.";
+        add("shcp", "Cantidad ≥ umbral federal (art. 474 LGS) + infraestructura logística", "Informe a SHCP / UIF (verificación financiera)", razVol);
+        add("fgr", "Cantidad ≥ umbral federal (art. 474 LGS) + infraestructura logística", "Informe a FGR (posible estructura logística o delitos conexos)", razVol);
+      }
+      if (pob && (rPat || rOrpi)) {
+        add("nuevoEstudio", "Inconsistencias patrimoniales / ORPI + pobreza o vulnerabilidad alegada", "Practicar un nuevo estudio socioeconómico en contraste", "Preseleccionado como recomendación para subsanar inconsistencias patrimoniales o financieras frente al estudio socioeconómico inicial.");
+      }
+      var ev = evalRezago();
+      if (ev.estado === "si") {
+        add("edu", "Cohorte de nacimiento y escolaridad capturada (CONEVAL / INEGI)", "Rezago educativo (Indicador II del artículo 36 de la LGDS)", "Activado por cohorte de nacimiento: la escolaridad queda por debajo del mínimo obligatorio (≤ 1981 primaria; 1982–1997 secundaria; ≥ 1998 media superior).");
+      }
+      var em = edadEfectiva();
+      if (em != null && em >= 60) {
+        add("mayor", "Edad capturada (" + em + " años)", "Persona adulta mayor (60 años o más)", "Activado automáticamente por edad ≥ 60 años como factor de vulnerabilidad interseccional.");
+      }
+    }
+    if (E.supuesto === "IV") {
+      var dispIV = E.ivAuto === "si" ? "Fracción IV + autoadscripción indígena confirmada" : "Selección de Fracción IV (personas indígenas)";
+      add("ivAcceso", dispIV, "Verificación obligatoria de intérprete/traductor y defensor con conocimiento de lengua y cultura", "Recomendación obligatoria en Fracción IV: verificar expresamente en autos si existió intérprete y persona defensora con conocimiento de lengua y cultura (constancia judicial pjf-3).");
+    }
+    return { recs: recs, alertas: alertas };
+  }
+
+  function applyAutoRecommendations() {
+    var ar = computeAutoRecs();
+    var recs = ar.recs;
+    var cambioInf = false, cambioNuevo = false;
+    ["sspc", "fgr", "shcp"].forEach(function (id) {
+      if (recs[id].length && !E.autoDismissed["inf_" + id] && E.informes.indexOf(id) < 0) {
+        E.informes.push(id);
+        cambioInf = true;
+      }
+    });
+    if (E.supuesto === "III" && recs.nuevoEstudio.length && !E.autoDismissed.nuevoEstudio && !E.nuevoEstudio) {
+      E.nuevoEstudio = true;
+      cambioNuevo = true;
+    }
+    // Sync DOM if we are in Paso 4
+    if (E.paso === 4 && !E.terminado && !E.corte) {
+      var infDet = document.getElementById("ox-informes");
+      if (infDet) {
+        if (cambioInf || E.informes.length) infDet.open = true;
+        var wrap = infDet.querySelector(".ox-checks");
+        if (wrap) wrap.innerHTML = informesChecksHTML();
+        refrescarInfRes();
+        var rgr = document.getElementById("ox-riesgo-res"); if (rgr) rgr.innerHTML = riesgoResHTML();
+      }
+      var neWrap = document.getElementById("ox-nuevo-est");
+      if (neWrap && E.supuesto === "III") {
+        var neChk = document.getElementById("ox-nuevo-estudio");
+        if (neChk) neChk.checked = !!E.nuevoEstudio;
+        var neSub = document.getElementById("ox-nuevo-est-sub");
+        if (neSub) neSub.hidden = !E.nuevoEstudio;
+        neWrap.classList.toggle("ox-rec-item", recs.nuevoEstudio.length > 0);
+        var neRecEl = neWrap.querySelector(".ox-rec-nuevo-slot");
+        if (neRecEl) neRecEl.innerHTML = recs.nuevoEstudio.length ? '<span class="ox-rec-inline"><strong>Recomendación activada:</strong> ' + esc(recs.nuevoEstudio[0]) + "</span>" : "";
+        var er = document.getElementById("ox-estudios-res"); if (er) er.innerHTML = estudiosResHTML();
+        if (cambioNuevo) {
+          var cz = document.getElementById("ox-contraste-zona");
+          if (cz) cz.outerHTML = contrasteZonaHTML();
+          else { var lg = document.getElementById("ox-lgds"); if (lg) lg.insertAdjacentHTML("afterend", contrasteZonaHTML()); }
+        }
+      }
+      refrescarAutoAlertas();
+    }
+    return ar;
+  }
+
+  function autoAlertasBannerHTML() {
+    var ar = computeAutoRecs();
+    if (!ar.alertas.length) return "";
+    return '<aside class="ox-auto-alertas" role="alert"><div class="ox-auto-al-cab"><span class="ox-auto-al-ico" aria-hidden="true">!</span><div><p class="ox-auto-al-t">Alertas de preselecciones inteligentes activas (' + ar.alertas.length + ')</p><p class="ox-auto-al-sub">El explorador detectó variables correlacionadas y activó o recomendó automáticamente las siguientes diligencias para evitar un análisis incompleto. Puedes desmarcar una casilla si justificadamente no aplica en el expediente.</p></div></div><ul class="ox-auto-al-lista">' +
+      ar.alertas.map(function (a) {
+        var desm = (a.clave === "sspc" || a.clave === "fgr" || a.clave === "shcp") ? !!E.autoDismissed["inf_" + a.clave] : a.clave === "nuevoEstudio" ? !!E.autoDismissed.nuevoEstudio : false;
+        return '<li><span class="ox-rec-badge">' + (desm ? "Desmarcada manualmente" : "Preseleccionada") + '</span> <strong>' + esc(a.accion) + '</strong> — <em>Disparador:</em> ' + esc(a.disparador) + '. <span class="ox-auto-al-raz">' + esc(a.razon) + "</span></li>";
+      }).join("") + "</ul></aside>";
+  }
+  function refrescarAutoAlertas() {
+    var el = document.getElementById("ox-auto-alertas");
+    if (el) el.innerHTML = autoAlertasBannerHTML();
+  }
+  function informesChecksHTML() {
+    var recs = computeAutoRecs().recs;
+    return INFORMES.map(function (x) {
+      var r = recs[x.id] || [];
+      var badge = r.length ? '<span class="ox-rec-inline"><strong>Recomendación activada:</strong> ' + esc(r[0]) + "</span>" : "";
+      return '<label class="ox-check' + (r.length ? " ox-rec-item" : "") + '"><input type="checkbox" name="ox-informe" value="' + x.id + '"' + (E.informes.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small>" + badge + "</span></label>";
+    }).join("");
+  }
+
   function riesgoHTML() {
-    return '<div class="ox-guia ox-riesgo" id="ox-riesgo"><p class="ox-sub">Variables de riesgo penal y financiero <span>(concatenación con el expediente y la causa penal · opcional)</span></p>' +
+    return '<div class="ox-guia ox-riesgo" id="ox-riesgo"><p class="ox-sub">Variables de riesgo penal y financiero <span>(concatenación con el expediente y la causa penal · verificación obligatoria)</span></p>' +
       '<p class="ox-lgds-intro">Este bloque responde a los casos en que, durante el análisis del expediente de la solicitud de Amnistía, se detectan inconsistencias en la solicitud y en los estudios socioeconómicos. Cuando ello ocurre, es necesario contrastar esas inconsistencias con las constancias de la causa penal, con datos abiertos públicos o comunicados de prensa y, en su caso, con los informes que se soliciten a la SSPC / SSC, a la FGR y a la SHCP / UIF, antes de concatenarlas con el resto del análisis.</p>' +
       '<div class="ox-checks ox-checks-1">' + RIESGOS.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-riesgo" value="' + x.id + '"' + (E.riesgo.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong></span></label>"; }).join("") +
       '<label class="ox-check"><input type="checkbox" name="ox-riesgo" value="ninguno"' + (E.riesgo.indexOf("ninguno") >= 0 ? " checked" : "") + '><span><strong>Sin variables de riesgo penal o financiero detectadas en el expediente</strong></span></label></div>' +
       '<details class="ox-desag ox-informes" id="ox-informes"' + (E.informes.length || riesgoIndicios().length ? " open" : "") + '><summary>Informes interinstitucionales para corroboración y concatenación</summary>' +
-      '<div class="ox-checks ox-checks-1">' + INFORMES.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-informe" value="' + x.id + '"' + (E.informes.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>" + infResultadosHTML() + "</details>" +
+      '<div class="ox-checks ox-checks-1">' + informesChecksHTML() + "</div>" + infResultadosHTML() + "</details>" +
       '<div class="ox-guia-res" id="ox-riesgo-res" aria-live="polite">' + riesgoResHTML() + "</div></div>";
   }
   function riesgoTexto() {
@@ -1119,14 +1259,14 @@
       '<div class="ox-ad-just" id="' + nombre + '-just" aria-live="polite">' + just() + "</div></fieldset>";
   }
   function pasoADFiltros() {
-    return '<h4 class="ox-paso-t">Paso 1 de 3 · Filtros de entrada y notoria improcedencia (Amnistía Directa, artículo 9)</h4>' +
+    return '<div id="ox-ad-filtros"><h4 class="ox-paso-t">Paso 1 de 3 · Filtros de entrada y notoria improcedencia (Amnistía Directa, artículo 9)</h4>' +
       '<p>Antes de pasar al análisis de fondo de la solicitud de Amnistía Directa, verifica los filtros previos de entrada. Registra lo que conste en el expediente; si alguna variable aún no tiene constancia, márcala como pendiente para que se refleje al cierre de la Ficha integral.</p>' +
       '<p class="ox-nota ox-ad-nota-art2"><strong>Nota previa.</strong> ' + esc(AD_NOTA_ART2) + "</p>" +
       adGrupoHTML("a", "Competencia federal (tribunales del orden federal)", "ox-ad-comp", AD_COMP, E.adComp, adJustCompHTML) +
       adGrupoHTML("b", "Existencia de acción penal, proceso o sentencia (artículo 9, fracción II)", "ox-ad-accion", AD_ACCION, E.adAccion, adJustAccionHTML) +
       adGrupoHTML("c", "Vigencia / entrada en vigor (fecha de comisión de los hechos)", "ox-ad-fecha", AD_FECHA, E.adFecha, adJustFechaHTML) +
       adGrupoHTML("d", "Reincidencia respecto del delito", "ox-ad-reinc", AD_REINC, E.adReinc, adJustReincHTML) +
-      cambiarViaHTML("ordinaria");
+      "</div>" + cambiarViaHTML("ordinaria");
   }
   function adFiltrosResumenHTML() {
     var d = adDuras();
@@ -1214,11 +1354,11 @@
   }
 
   function hipIIIHTML() {
-    return '<p class="ox-sub">Hipótesis específicas de la fracción III <span>(marca las que consten en el expediente)</span></p><div class="ox-checks">' +
+    return '<div id="ox-hip"><p class="ox-sub">Hipótesis específicas de la fracción III <span>(marca las que consten en el expediente)</span></p><div class="ox-checks">' +
       HIPIII.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-hip" value="' + x.id + '"' + (E.hipIII.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong><i class="ox-lgds-n">' + x.g + ")</i>" + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>" +
       pruebaHTML() + '<p class="ox-sub">Factores interseccionales <span>(opcionales; refuerzan la extrema vulnerabilidad y activan los criterios aplicables)</span></p><div class="ox-checks">' +
       INTERSEC.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-ind" value="' + x.id + '"' + (E.ind.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>" +
-      hogarHTML() + (autoAplicaIII() ? autoHTML() : "");
+      "</div>" + hogarHTML() + (autoAplicaIII() ? autoHTML() : "");
   }
 
 
@@ -1291,7 +1431,7 @@
     return '<div class="ox-lgds-grupo ox-estudios" id="ox-estudios"><p class="ox-lgds-gt"><span>Constatación</span> Checklist de constatación del estudio socioeconómico en el expediente</p>' +
       '<p class="ox-lgds-intro">Indica con qué estudio o estudios se acreditan y contrastan los indicadores de pobreza y vulnerabilidad.</p>' +
       '<div class="ox-checks ox-checks-1">' + ESTUDIOS.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-estudio" value="' + x.id + '"' + (E.estudios.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong>" + (x.d ? "<small>" + esc(x.d) + "</small>" : "") + "</span></label>"; }).join("") + "</div>" +
-      '<div class="ox-nuevo-est" id="ox-nuevo-est"><label class="ox-check"><input type="checkbox" id="ox-nuevo-estudio"' + (E.nuevoEstudio ? " checked" : "") + '><span><strong>' + esc(NUEVO_EST_TXT) + "</strong></span></label>" +
+      (function () { var rN = computeAutoRecs().recs.nuevoEstudio; return '<div class="ox-nuevo-est' + (rN.length ? " ox-rec-item" : "") + '" id="ox-nuevo-est"><label class="ox-check"><input type="checkbox" id="ox-nuevo-estudio"' + (E.nuevoEstudio ? " checked" : "") + '><span><strong>' + esc(NUEVO_EST_TXT) + '</strong><span class="ox-rec-nuevo-slot">' + (rN.length ? '<span class="ox-rec-inline"><strong>Recomendación activada:</strong> ' + esc(rN[0]) + "</span>" : "") + "</span></span></label>"; })() +
       '<div class="ox-nuevo-est-sub" id="ox-nuevo-est-sub"' + (E.nuevoEstudio ? "" : " hidden") + '><p class="ox-desag-t">Instancia a la que se solicitaría el nuevo estudio socioeconómico</p><div class="ox-checks">' +
         NUEVO_EST_A.map(function (x) { return '<label class="ox-check ox-check-mini"><input type="checkbox" name="ox-nuevo-est-a" value="' + x.id + '"' + (E.nuevoEstudioA.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong></span></label>"; }).join("") + "</div></div></div>" +
       '<div class="ox-guia-res" id="ox-estudios-res" aria-live="polite">' + estudiosResHTML() + "</div></div>";
@@ -1361,6 +1501,7 @@
       '<div class="ox-preg"><p class="ox-preg-t">1. Autoadscripción indígena acreditada o manifestada en el expediente o en la solicitud</p><div class="ox-seg" role="radiogroup" aria-label="Autoadscripción indígena">' +
         seg("ox-iv-auto", "si", "Sí", E.ivAuto === "si") + seg("ox-iv-auto", "no", "No", E.ivAuto === "no") + "</div><small>La autoadscripción no requiere documentos oficiales ni registro previo (1a./J. 57/2022 (11a.), Registro digital 2024732).</small></div>" +
       (autoAplicaIV() ? autoHTML() : "") +
+      '<p class="ox-rec-roja"><span class="ox-rec-badge">Recomendación obligatoria · Fracción IV</span> Al analizar el supuesto de persona indígena, es indispensable verificar expresamente en las actuaciones judiciales si existió <strong>intérprete o traductor</strong> y <strong>persona defensora con conocimiento de la lengua y la cultura</strong>, y confirmar esa constancia en la guía de cotejo (<code>pjf-3</code>).</p>' +
       '<div class="ox-preg"><p class="ox-preg-t">2 y 3. Motivos de falta de acceso pleno a la jurisdicción del Estado</p><div class="ox-checks ox-checks-1">' +
         MOTIVOS_IV.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-iv-mot" value="' + x.id + '"' + (E.ivMotivos.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div></div>" +
       '<div class="ox-preg"><p class="ox-preg-t">¿La omisión afectó sustancialmente el derecho de defensa y el acceso pleno a la jurisdicción del Estado?</p><div class="ox-seg" role="radiogroup" aria-label="Afectación al derecho de defensa">' +
@@ -1396,6 +1537,42 @@
       '<div class="ox-guia-res" id="ox-v-res" aria-live="polite">' + vResultadoHTML() + "</div></div>";
   }
 
+  /* Fracción I (Aborto) y Fracción II (Homicidio en razón de parentesco) */
+  var MOD_I = [
+    { id: "madre", t: "Madre del producto del embarazo", d: "Artículo 1, fracción I, inciso a), de la Ley de Amnistía." },
+    { id: "salud", t: "Personal médico, parteras o personal de servicios de salud", d: "Que haya auxiliado sin violencia y con el consentimiento de la madre (inciso b)." },
+    { id: "familiar", t: "Familiares que auxiliaron a la madre", d: "Artículo 1, fracción I, inciso c), de la Ley de Amnistía." },
+    { id: "otra", t: "No corresponde a ninguna de las modalidades del artículo 1, fracción I", d: "Improcedencia objetiva: la calidad o modalidad imputada queda fuera del supuesto." }
+  ];
+  function iResultadoHTML() {
+    if (E.iModalidad === "otra") return '<p class="ox-res ox-res-alerta"><strong>Improcedencia en el análisis de fondo.</strong> La modalidad imputada no corresponde a las previstas en el artículo 1, fracción I, de la Ley de Amnistía.</p>';
+    if (E.iModalidad && E.iConst) return '<p class="ox-res ox-res-ok"><strong>Elementos materiales de la fracción I constatados.</strong> Modalidad verificada en la causa penal: ' + esc(txtDe(MOD_I, E.iModalidad)) + ".</p>";
+    return '<p class="ox-res">Selecciona la modalidad imputada y confirma su verificación en las constancias de la causa penal.</p>';
+  }
+  function iHTML() {
+    return '<div class="ox-guia" id="ox-i"><p class="ox-sub">Guía de determinación de la fracción I <span>(aborto · constatación de modalidad y causa penal)</span></p>' +
+      '<div class="ox-ops" role="radiogroup" aria-label="Modalidad del supuesto de la fracción I">' +
+      MOD_I.map(function (x) { return opcion("ox-i-mod", x.id, esc(x.t), esc(x.d), E.iModalidad === x.id); }).join("") + "</div>" +
+      '<div class="ox-checks ox-checks-1"><label class="ox-check"><input type="checkbox" id="ox-i-const"' + (E.iConst ? " checked" : "") + '><span><strong>Se verificó en las constancias de la causa penal el tipo penal de aborto y la calidad/modalidad imputada</strong></span></label></div>' +
+      '<div class="ox-guia-res" id="ox-i-res" aria-live="polite">' + iResultadoHTML() + "</div></div>";
+  }
+  var MOD_II = [
+    { id: "madre", t: "Madre del producto del embarazo por homicidio en razón de parentesco respecto del producto", d: "Artículo 1, fracción II, de la Ley de Amnistía." },
+    { id: "otra", t: "No corresponde al supuesto del artículo 1, fracción II", d: "Improcedencia objetiva: el delito o la calidad de la persona imputada queda fuera del supuesto." }
+  ];
+  function iiResultadoHTML() {
+    if (E.iiModalidad === "otra") return '<p class="ox-res ox-res-alerta"><strong>Improcedencia en el análisis de fondo.</strong> El delito o la calidad de la persona imputada no encuadra en el artículo 1, fracción II, de la Ley de Amnistía.</p>';
+    if (E.iiModalidad === "madre" && E.iiConst) return '<p class="ox-res ox-res-ok"><strong>Elementos materiales de la fracción II constatados.</strong> Se verificó en autos la modalidad prevista en el artículo 1, fracción II.</p>';
+    return '<p class="ox-res">Confirma el encuadramiento del delito y su verificación en las constancias de la causa penal.</p>';
+  }
+  function iiHTML() {
+    return '<div class="ox-guia" id="ox-ii"><p class="ox-sub">Guía de determinación de la fracción II <span>(homicidio en razón de parentesco · constatación en causa penal)</span></p>' +
+      '<div class="ox-ops" role="radiogroup" aria-label="Encuadramiento de la fracción II">' +
+      MOD_II.map(function (x) { return opcion("ox-ii-mod", x.id, esc(x.t), esc(x.d), E.iiModalidad === x.id); }).join("") + "</div>" +
+      '<div class="ox-checks ox-checks-1"><label class="ox-check"><input type="checkbox" id="ox-ii-const"' + (E.iiConst ? " checked" : "") + '><span><strong>Se verificó en las constancias de la causa penal el tipo penal de homicidio en razón de parentesco respecto del producto del embarazo</strong></span></label></div>' +
+      '<div class="ox-guia-res" id="ox-ii-res" aria-live="polite">' + iiResultadoHTML() + "</div></div>";
+  }
+
   /* Fracción VI */
   var NEG_VI = [
     { id: "terrorismo", t: "Se trata de terrorismo" },
@@ -1404,12 +1581,15 @@
     { id: "armas", t: "Se emplearon o utilizaron armas de fuego" }
   ];
   function viResultadoHTML() {
+    if (E.viPolitico === "no") return '<p class="ox-res ox-res-alerta"><strong>Improcedencia en el análisis de fondo.</strong> El supuesto de la fracción VI exige sedición o invitación/instigación/incitación formando parte de grupos impulsados por razones políticas.</p>';
     if (E.viNeg.length) return '<p class="ox-res ox-res-alerta"><strong>Improcedencia o exclusión en el análisis de fondo.</strong> El supuesto de la fracción VI no se actualiza porque ' + esc(E.viNeg.map(function (i) { return NEG_VI.filter(function (x) { return x.id === i; })[0].t.toLowerCase(); }).join("; ")) + '. El artículo 1, fracción VI, exige que no se trate de terrorismo y que en los hechos no se haya producido la privación de la vida, lesiones graves a otra persona o se hayan empleado o utilizado armas de fuego; además, el artículo 2 excluye los delitos contra la vida o la integridad corporal y los cometidos con uso de armas de fuego. Puedes corregir la selección o continuar.</p>';
-    if (E.viNinguno) return '<p class="ox-res ox-res-ok"><strong>Requisitos negativos satisfechos.</strong> No se trata de terrorismo y en los hechos no se produjo la privación de la vida ni lesiones graves, ni se emplearon armas de fuego.</p>';
-    return '<p class="ox-res">Marca las circunstancias que concurran o confirma que no concurre ninguna.</p>';
+    if (E.viPolitico === "si" && E.viNinguno) return '<p class="ox-res ox-res-ok"><strong>Requisitos positivos y negativos satisfechos.</strong> Se acredita el móvil político / grupo y no concurre terrorismo, privación de la vida, lesiones graves ni armas de fuego.</p>';
+    return '<p class="ox-res">Confirma el móvil político / grupo y marca si concurre o no alguna circunstancia excluyente.</p>';
   }
   function viHTML() {
-    return '<div class="ox-guia" id="ox-vi"><p class="ox-sub">Guía de determinación de la fracción VI <span>(sedición · requisitos negativos de fondo)</span></p>' +
+    return '<div class="ox-guia" id="ox-vi"><p class="ox-sub">Guía de determinación de la fracción VI <span>(sedición · móvil político y requisitos negativos de fondo)</span></p>' +
+      '<div class="ox-preg"><p class="ox-preg-t">¿Se acredita sedición o invitación/instigación/incitación formando parte de grupos impulsados por razones políticas?</p><div class="ox-seg" role="radiogroup" aria-label="Móvil político y grupo">' +
+      seg("ox-vi-pol", "si", "Sí, consta en la causa penal", E.viPolitico === "si") + seg("ox-vi-pol", "no", "No se acredita", E.viPolitico === "no") + "</div></div>" +
       '<div class="ox-checks ox-checks-1">' + NEG_VI.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-vi" value="' + x.id + '"' + (E.viNeg.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong></span></label>"; }).join("") +
       '<label class="ox-check"><input type="checkbox" id="ox-vi-ninguno"' + (E.viNinguno ? " checked" : "") + '><span><strong>No concurre ninguna de las circunstancias anteriores</strong></span></label></div>' +
       '<div class="ox-guia-res" id="ox-vi-res" aria-live="polite">' + viResultadoHTML() + "</div></div>";
@@ -1529,7 +1709,11 @@
   function paso4() {
     var ops = SUPUESTOS.filter(function (s) { return s.id !== "AD"; }).map(function (s) { return opcion("ox-sup", s.id, esc(s.nombre), esc(s.desc), E.supuesto === s.id); }).join("");
     var extra = "";
-    if (E.supuesto === "III") {
+    if (E.supuesto === "I") {
+      extra = iHTML();
+    } else if (E.supuesto === "II") {
+      extra = iiHTML();
+    } else if (E.supuesto === "III") {
       extra = dosisHTML() + mediosHTML() + hipIIIHTML() + lgdsHTML() + contrasteZonaHTML();
     } else if (E.supuesto === "IV") {
       extra = ivHTML();
@@ -1548,6 +1732,7 @@
     }
     return '<h4 class="ox-paso-t">Paso 4 · Selección de supuesto aplicable (artículo 1, fracciones I a VI)</h4>' +
       '<p>El cuarto elemento de estudio son los supuestos de la Ley. Conviene analizarlos de manera individual, porque de cada uno se desprenden variables distintas para su determinación.</p>' +
+      '<div id="ox-auto-alertas" aria-live="polite">' + autoAlertasBannerHTML() + "</div>" +
       '<div class="ox-ops" role="radiogroup" aria-label="Supuesto aplicable">' + ops + "</div>" + extra + cambiarViaHTML("directa");
   }
   function paso5() {
@@ -1563,6 +1748,7 @@
   function navHTML(opts) {
     opts = opts || {};
     return '<div class="ox-nav">' +
+      (E.volverFicha && !E.terminado && !E.corte ? '<button type="button" class="ox-btn ox-btn-pri ox-btn-volver-ficha" data-ox="volver-ficha">← Volver a la Ficha integral</button>' : "") +
       (opts.atras !== false ? '<button type="button" class="ox-btn ox-btn-sec" data-ox="atras"' + (opts.atrasOff ? " disabled" : "") + ">← Volver atrás</button>" : "") +
       (opts.continuar ? '<button type="button" class="ox-btn ox-btn-pri" data-ox="continuar"' + (opts.contOff ? " disabled" : "") + ">" + (opts.contTxt || "Continuar →") + "</button>" : "") +
       '<button type="button" class="ox-btn ox-btn-reset" data-ox="reiniciar">Reiniciar recorrido</button>' +
@@ -2285,6 +2471,9 @@
     }
     if (!E.corte && s === "IV") { var dv = delitoIV(); if (dv && dv.ex) { duras.push("el delito seleccionado en el catálogo de la fracción IV («" + dv.t + "») está comprendido en las causales de exclusión del artículo 2"); via.push("La calidad indígena y la falta de intérprete o de defensa no tornan procedente la Amnistía cuando el delito está excluido (Registro digital 2025793, criterio orientador y comparativo). Si la clasificación jurídica del delito en las constancias es distinta, puede revisarse la selección del catálogo."); } }
     if (!E.corte && s === "V") { var va = vAlertas(); if (va.length) { duras.push("no se reúnen los requisitos de fondo de la fracción V: " + va.join("; ")); via.push("Si las constancias de la causa penal acreditan que el robo fue simple y sin violencia y que la pena no excede de cuatro años, puede revisarse la respuesta; de lo contrario, puede valorarse si otro supuesto resulta aplicable."); } }
+    if (!E.corte && s === "I" && E.iModalidad === "otra") { duras.push("la modalidad imputada no corresponde a ninguna de las previstas en el artículo 1, fracción I (aborto)"); }
+    if (!E.corte && s === "II" && E.iiModalidad === "otra") { duras.push("el delito o la calidad de la persona imputada no encuadra en el artículo 1, fracción II (homicidio en razón de parentesco respecto del producto del embarazo)"); }
+    if (!E.corte && s === "VI" && E.viPolitico === "no") { duras.push("no se acredita sedición ni participación en grupos impulsados por razones políticas (artículo 1, fracción VI)"); }
     if (!E.corte && s === "VI" && E.viNeg.length) { duras.push("concurre una circunstancia que excluye la fracción VI: " + E.viNeg.map(function (i) { return metMinus(txtDe(NEG_VI, i)); }).join("; ")); }
 
     var base = { F: F, P: P, C: C, duras: duras, via: via, alertas: alertas };
@@ -2411,10 +2600,17 @@
     }
 
     // ---- Fracciones I y II ----
-    if (s === "I" || s === "II") {
-      pro("Supuesto de la " + (s === "I" ? "fracción I" : "fracción II") + " dentro de los filtros superados", 0.3);
-      pend({ v: "Constancias que acrediten la calidad de la persona (madre, personal de salud o familiar que auxilió) y las circunstancias del hecho", c: "Constancias de la causa penal y de la solicitud", fav: { t: "acreditan la calidad y las circunstancias del supuesto", ap: [["pro", "Calidad y circunstancias del supuesto acreditadas", 0.4]] }, des: { t: "no acreditan la calidad exigida por el supuesto", ap: [["imp", "Calidad exigida por el supuesto no acreditada", 0.7]] } });
-      crit(metCot("pjf-0"), false);
+    if (s === "I") {
+      if (E.iModalidad && E.iModalidad !== "otra") { pro("Modalidad de la fracción I identificada (" + txtDe(MOD_I, E.iModalidad) + ")", 0.4); crit(true); }
+      else { pend({ v: "Modalidad imputada del supuesto de la fracción I (madre, personal de salud o familiar)", c: "Constancias de la causa penal y escrito de solicitud", fav: { t: "corresponde a una modalidad de la fracción I", ap: [["set", "iModalidad", "madre"]] }, des: { t: "no corresponde a las modalidades del supuesto", ap: [["set", "iModalidad", "otra"]] }, clave: true }); crit(false); }
+      if (E.iConst) { pro("Tipo penal de aborto y calidad/modalidad verificados en la causa penal", 0.35); crit(true); }
+      else { pend({ v: "Verificación en la causa penal del tipo penal de aborto y su modalidad", c: "Constancias certificadas de la causa penal", fav: { t: "constancias acreditan el tipo y modalidad", ap: [["set", "iConst", true]] }, des: { t: "constancias no acreditan el supuesto", ap: [["imp", "Tipo penal no acreditado", 0.7]] }, clave: true }); crit(false); }
+    }
+    if (s === "II") {
+      if (E.iiModalidad === "madre") { pro("Encuadramiento de la fracción II identificado (madre del producto del embarazo)", 0.4); crit(true); }
+      else { pend({ v: "Encuadramiento en el supuesto de la fracción II (madre del producto del embarazo)", c: "Constancias de la causa penal y escrito de solicitud", fav: { t: "corresponde al supuesto de la fracción II", ap: [["set", "iiModalidad", "madre"]] }, des: { t: "no encuadra en la fracción II", ap: [["set", "iiModalidad", "otra"]] }, clave: true }); crit(false); }
+      if (E.iiConst) { pro("Tipo penal de homicidio en razón de parentesco verificado en la causa penal", 0.35); crit(true); }
+      else { pend({ v: "Verificación en la causa penal del delito de homicidio en razón de parentesco", c: "Constancias certificadas de la causa penal", fav: { t: "constancias acreditan el tipo penal", ap: [["set", "iiConst", true]] }, des: { t: "constancias no acreditan el supuesto", ap: [["imp", "Tipo penal no acreditado", 0.7]] }, clave: true }); crit(false); }
     }
 
     // ---- Fracción IV ----
@@ -2448,6 +2644,8 @@
 
     // ---- Fracción VI ----
     if (s === "VI") {
+      if (E.viPolitico === "si") { pro("Móvil político / participación en grupos impulsados por razones políticas acreditado", 0.35); crit(true); }
+      else { pend({ v: "Móvil político y pertenencia a grupos impulsados por razones políticas (fracción VI)", c: "Constancias de la causa penal sobre el contexto y móvil de los hechos", fav: { t: "se acredita móvil político y grupo", ap: [["set", "viPolitico", "si"]] }, des: { t: "no se acredita móvil político", ap: [["set", "viPolitico", "no"]] }, clave: true }); crit(false); }
       if (E.viNinguno) { pro("Requisitos negativos de la fracción VI satisfechos", 0.6); crit(true); }
       else { pend({ v: "Requisitos negativos de la fracción VI (terrorismo, privación de la vida, lesiones graves o armas de fuego)", c: "Constancias de la causa penal sobre las circunstancias de los hechos", fav: { t: "no concurre ninguna circunstancia negativa", ap: [["set", "viNinguno", true]] }, des: { t: "concurre alguna circunstancia negativa", ap: [["push", "viNeg", "armas"]] }, clave: true }); crit(false); }
     }
@@ -2624,6 +2822,286 @@
     } finally { MET_MODO_ANTES = false; E.contrasteOn = guardaC; E.metNuevo = guardaM; E.metInf = guardaI; E.infRes = guardaR; }
   }
 
+  function evalObligatorias() {
+    var s = E.supuesto;
+    var recs = computeAutoRecs().recs;
+    var total = 0;
+    var pend = [];
+    function req(ok, item) {
+      total++;
+      if (!ok) pend.push(item);
+    }
+    if (s !== "AD") {
+      // Transversales ordinaria
+      req(metCot("pjf-0") || metCot("pjf-2"), {
+        id: "cot-pjf-0",
+        v: "Sentencia definitiva o auto de vinculación a proceso (constancia judicial troncal)",
+        c: "Copia certificada del Poder Judicial de la Federación en la guía de cotejo documental.",
+        accion: { tipo: "cotejo", cotId: "pjf-0", etiqueta: "Marcar sentencia / auto de vinculación como recibido y revisado" }
+      });
+      req(metCot("oadprs-0"), {
+        id: "cot-oadprs-0",
+        v: "Constancia de antecedentes penales federales (verificación de no reincidencia)",
+        c: "Informe oficial de antecedentes penales del OADPRS en la guía de cotejo documental.",
+        accion: { tipo: "cotejo", cotId: "oadprs-0", etiqueta: "Marcar informe de antecedentes penales del OADPRS como revisado" }
+      });
+      // Riesgo penal y financiero + informes
+      var rInd = riesgoIndicios();
+      if (rInd.length) {
+        var auths = infSeleccionados();
+        if (auths.length) {
+          auths.forEach(function (a) {
+            var rr = infResDe(a.id);
+            req(rr === "descarta" || rr === "reporta", {
+              id: "inf-" + a.id,
+              v: "Resultado del informe interinstitucional de " + INF_CORTO[a.id],
+              c: "Oficio de respuesta de " + INF_CORTO[a.id] + " (indicar si descarta hallazgos o reporta ORPI / grupos generadores de violencia).",
+              accion: { tipo: "inf", infId: a.id },
+              autoMotivo: recs[a.id] && recs[a.id].length ? recs[a.id][0] : ""
+            });
+          });
+        } else {
+          req(E.metInf === "descarta" || E.metInf === "confirma", {
+            id: "met-inf",
+            v: "Resultado de informes complementarios ante inconsistencias detectadas",
+            c: "Respuesta de SSPC / SSC, FGR o SHCP / UIF o contraste con la causa penal.",
+            accion: { tipo: "metInf" }
+          });
+        }
+      } else {
+        req(E.riesgo.indexOf("ninguno") >= 0, {
+          id: "riesgo-confirm",
+          v: "Verificación de variables de riesgo penal y financiero",
+          c: "Confirmar en el Paso 4 si existen inconsistencias/indicios o si no se detectó ninguna variable de riesgo.",
+          accion: { tipo: "ir", paso: 4, ancla: "ox-riesgo", btnTxt: "Completar este bloque" }
+        });
+      }
+    }
+
+    if (s === "I") {
+      req(!!E.iModalidad && E.iModalidad !== "otra", {
+        id: "i-mod",
+        v: "Modalidad del supuesto de la fracción I (madre, personal de salud o familiar)",
+        c: "Selección de la modalidad imputada en el bloque de la fracción I.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-i", btnTxt: "Completar este bloque" }
+      });
+      req(!!E.iConst, {
+        id: "i-const",
+        v: "Constatación en la causa penal del tipo penal de aborto y la calidad imputada",
+        c: "Casilla de verificación de constancias en el bloque de la fracción I.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-i", btnTxt: "Completar este bloque" }
+      });
+    }
+
+    if (s === "II") {
+      req(E.iiModalidad === "madre", {
+        id: "ii-mod",
+        v: "Encuadramiento de la fracción II (madre del producto del embarazo)",
+        c: "Selección del supuesto en el bloque de la fracción II.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-ii", btnTxt: "Completar este bloque" }
+      });
+      req(!!E.iiConst, {
+        id: "ii-const",
+        v: "Constatación en la causa penal del homicidio en razón de parentesco",
+        c: "Casilla de verificación de constancias en el bloque de la fracción II.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-ii", btnTxt: "Completar este bloque" }
+      });
+    }
+
+    if (s === "III") {
+      var d = calcularDosis();
+      req(!d.vacio || d.otro, {
+        id: "iii-dosis",
+        v: "Verificador de dosis: sustancia y cantidad acreditada en la causa penal (arts. 474 y 479 LGS)",
+        c: "Dictamen pericial de química forense sobre tipo de narcótico y peso neto.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-dosis", btnTxt: "Completar este bloque" }
+      });
+      var infra = mediosInfra();
+      req(mediosRegistrado(), {
+        id: "iii-medios",
+        v: "Contexto material e infraestructura del hecho (medio de transporte, almacén o posesión personal)",
+        c: "Constancias de aseguramiento y cadena de custodia de la causa penal.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-medios", btnTxt: "Completar este bloque" }
+      });
+      if (infra.length) {
+        req(E.titularidad === "propia" || E.titularidad === "tercero", {
+          id: "iii-titularidad",
+          v: "Titularidad jurídica del medio o inmueble identificado (" + mediosListaTxt() + ")",
+          c: "Constancia registral, de propiedad, arrendamiento o aseguramiento (propia o de tercero).",
+          accion: { tipo: "ir", paso: 4, ancla: "ox-medios", btnTxt: "Completar este bloque" }
+        });
+      }
+      req(E.hipIII.length > 0, {
+        id: "iii-hip",
+        v: "Hipótesis normativa aplicable de la fracción III (incisos a, b o c)",
+        c: "Ubicación del caso en al menos una hipótesis del artículo 1, fracción III.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-hip", btnTxt: "Completar este bloque" }
+      });
+      HIP_PRUEBA.filter(function (h) { return E.hipIII.indexOf(h.id) >= 0; }).forEach(function (h) {
+        req(E.prueba[h.id] === "acreditado" || E.prueba[h.id] === "discrepancia", {
+          id: "iii-prueba-" + h.id,
+          v: "Verificación probatoria de la hipótesis: " + h.t,
+          c: "Constancias de la causa penal que confirmen o descarten discrepancia o ambigüedad.",
+          accion: { tipo: "ir", paso: 4, ancla: "ox-prueba", btnTxt: "Completar este bloque" }
+        });
+      });
+      var cl = clasificarLGDS();
+      var otrasHip = E.hipIII.filter(function (h) { return h !== "pobreza" && h !== "etnico"; });
+      var pob = E.hipIII.indexOf("pobreza") >= 0 || E.hipIII.indexOf("etnico") >= 0 || cl.clave === "extrema" || cl.clave === "moderada" || cl.clave === "carencias" || cl.clave === "ingresos";
+      if (pob || !otrasHip.length) {
+        if (E.nuevoEstudio) {
+          req(contrasteCargado(), {
+            id: "iii-nuevo-est",
+            v: "Carga del nuevo estudio socioeconómico en contraste (registro inicial en gris vs. nuevas variables)",
+            c: "Nuevo estudio socioeconómico (IFDP, CEFERESO / CERESO o trabajo social) con ingreso y carencias del artículo 36 de la LGDS.",
+            accion: { tipo: "contraste" },
+            autoMotivo: recs.nuevoEstudio.length ? recs.nuevoEstudio[0] : ""
+          });
+        } else {
+          req(E.estudios.length > 0, {
+            id: "iii-estudios",
+            v: "Estudio socioeconómico practicado en el expediente (IFDP, CEFERESO / CERESO o particular)",
+            c: "Constancia del estudio socioeconómico con los indicadores del artículo 36 de la LGDS.",
+            accion: { tipo: "ir", paso: 4, ancla: "ox-estudios", btnTxt: "Completar este bloque" }
+          });
+          req(!!E.lgdsIngreso && E.lgdsIngreso !== "sindato" && cl.clave !== "sin", {
+            id: "iii-lgds",
+            v: "Evaluación de ingreso (LPEI / LPI) y carencias sociales del artículo 36 de la LGDS",
+            c: "Captura del nivel de ingreso y evaluación de las 6 carencias del artículo 36 de la LGDS.",
+            accion: { tipo: "ir", paso: 4, ancla: "ox-lgds", btnTxt: "Completar este bloque" }
+          });
+        }
+      }
+    }
+
+    if (s === "IV") {
+      req(!!delitoIV(), {
+        id: "iv-delito",
+        v: "Delito federal seleccionado y verificado frente a las exclusiones del artículo 2",
+        c: "Clasificación jurídica del delito en la causa penal.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-iv", btnTxt: "Completar este bloque" }
+      });
+      req(E.ivAuto === "si" || E.ivAuto === "no", {
+        id: "iv-auto",
+        v: "Autoadscripción indígena acreditada o manifestada",
+        c: "Manifestación en la solicitud, actuaciones de la causa penal o entrevista de trabajo social.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-iv", btnTxt: "Completar este bloque" }
+      });
+      req(E.ivMotivos.length > 0 && (E.ivAfectacion === "si" || E.ivAfectacion === "no"), {
+        id: "iv-acceso",
+        v: "Verificación de falta de acceso pleno a la jurisdicción (intérprete y defensor con conocimiento de lengua y cultura)",
+        c: "Motivos de omisión y valoración de su afectación sustancial al derecho de defensa.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-iv", btnTxt: "Completar este bloque" },
+        autoMotivo: recs.ivAcceso.length ? recs.ivAcceso[0] : ""
+      });
+      req(metCotIV(), {
+        id: "cot-pjf-3",
+        v: "Constancia judicial sobre asistencia de intérprete y persona defensora (guía de cotejo)",
+        c: "Actas y constancias del juzgado federal sobre intérprete y defensa adecuada.",
+        accion: { tipo: "cotejo", cotId: "pjf-3", etiqueta: "Marcar constancia judicial de intérprete y defensa como revisada" }
+      });
+    }
+
+    if (s === "V") {
+      req(!!E.vViolencia, {
+        id: "v-viol",
+        v: "Confirmación de robo simple sin violencia (artículo 1, fracción V)",
+        c: "Constancias de la causa penal sobre la modalidad del robo.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-v", btnTxt: "Completar este bloque" }
+      });
+      req(!!E.vPena, {
+        id: "v-pena",
+        v: "Confirmación de pena privativa de libertad no mayor a cuatro años",
+        c: "Sentencia o constancias que precisen la pena aplicable.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-v", btnTxt: "Completar este bloque" }
+      });
+    }
+
+    if (s === "VI") {
+      req(E.viPolitico === "si", {
+        id: "vi-pol",
+        v: "Confirmación de móvil político / participación en grupos impulsados por razones políticas",
+        c: "Constancias de la causa penal sobre el móvil y contexto del delito de sedición.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-vi", btnTxt: "Completar este bloque" }
+      });
+      req(!!E.viNinguno, {
+        id: "vi-neg",
+        v: "Confirmación de requisitos negativos (sin terrorismo, privación de la vida, lesiones graves ni armas de fuego)",
+        c: "Constancias de la causa penal que descarten las exclusiones de la fracción VI.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-vi", btnTxt: "Completar este bloque" }
+      });
+    }
+
+    if (s === "AD") {
+      req(E.adComp === "federal", {
+        id: "ad-comp",
+        v: "Constancia de competencia federal (juzgado federal, Lineamiento Décimo Segundo, fracción II)",
+        c: "Constancia de la causa penal radicada ante un juzgado federal.",
+        accion: { tipo: "ir", paso: 6, ancla: "ox-ad-filtros", btnTxt: "Completar en Paso 1" }
+      });
+      req(E.adAccion === "si", {
+        id: "ad-accion",
+        v: "Constancia de acción penal ejercida, proceso penal o sentencia (artículo 9, fracción II)",
+        c: "Informe de situación jurídica actualizada de la autoridad judicial o penitenciaria.",
+        accion: { tipo: "ir", paso: 6, ancla: "ox-ad-filtros", btnTxt: "Completar en Paso 1" }
+      });
+      req(E.adFecha === "antes" || E.adFecha === "franja", {
+        id: "ad-fecha",
+        v: "Constancia de fecha de comisión de los hechos (vigencia / entrada en vigor)",
+        c: "Constancias de la causa penal sobre las circunstancias de tiempo de los hechos.",
+        accion: { tipo: "ir", paso: 6, ancla: "ox-ad-filtros", btnTxt: "Completar en Paso 1" }
+      });
+      req(E.adReinc === "no", {
+        id: "ad-reinc",
+        v: "Constancia de antecedentes penales federales del OADPRS sobre reincidencia",
+        c: "Informe del OADPRS y verificación de sentencias ejecutorias previas.",
+        accion: { tipo: "ir", paso: 6, ancla: "ox-ad-filtros", btnTxt: "Completar en Paso 1" }
+      });
+      req(E.adReq.indexOf("elementos") >= 0, {
+        id: "ad-elem",
+        v: "Aportación de elementos comprobables útiles para conocer la verdad de los hechos (artículo 9, fracción I)",
+        c: "Escrito de solicitud y elementos probatorios aportados por la persona interesada.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-ad", btnTxt: "Completar este bloque" }
+      });
+      req(E.adReq.indexOf("situacion") >= 0, {
+        id: "ad-sit",
+        v: "Confirmación documental de la situación jurídica en análisis de fondo (artículo 9, fracción II)",
+        c: "Constancia judicial o ministerial en el bloque de Amnistía Directa.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-ad", btnTxt: "Completar este bloque" }
+      });
+      req(E.adRel.length > 0, {
+        id: "ad-rel",
+        v: "Relevancia del caso para el Estado Mexicano",
+        c: "Indicadores de relevancia pública, trascendencia o carácter esclarecedor del caso.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-ad", btnTxt: "Completar este bloque" }
+      });
+      req(E.adAtrib.length === 5, {
+        id: "ad-atrib",
+        v: "Evaluación completa de los cinco atributos de la información aportada (Lineamiento Décimo Noveno, fracción II)",
+        c: "Confirmar idoneidad, trascendencia, veracidad, verificabilidad y oportunidad (" + E.adAtrib.length + " de 5 marcados).",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-ad-lin", btnTxt: "Completar este bloque" }
+      });
+      req(!!E.adRep, {
+        id: "ad-rep",
+        v: "Reparación del daño, garantías de no repetición y derechos de la víctima u ofendido",
+        c: "Verificación conforme a los Lineamientos Cuarto y Vigésimo, fracción V.",
+        accion: { tipo: "ir", paso: 4, ancla: "ox-ad-lin", btnTxt: "Completar este bloque" }
+      });
+      if (E.adReq.indexOf("comisiones") >= 0 || E.adReq.indexOf("informacion") >= 0) {
+        req(E.metAdVerif === "verificados" || E.metAdVerif === "no", {
+          id: "ad-verif",
+          v: "Resultado de la verificación de comisiones especiales o informes solicitados",
+          c: "Conclusión oficial sobre si los elementos aportados resultaron comprobables y útiles.",
+          accion: { tipo: "adVerif" }
+        });
+      }
+    }
+
+    var despejadas = total - pend.length;
+    var cobertura = total ? Math.round(100 * despejadas / total) : 100;
+    return { total: total, despejadas: despejadas, cobertura: cobertura, pendientes: pend };
+  }
+
   function computeDecisionMetric(state) {
     var guarda = E;
     if (state && state !== E) E = state;
@@ -2695,16 +3173,38 @@
           }
         }
       }
+      var ob = an.duras.length ? { total: 0, despejadas: 0, cobertura: 100, pendientes: [] } : evalObligatorias();
+      var completo = an.duras.length > 0 || ob.pendientes.length === 0;
+      var obligList = ob.pendientes.map(function (o, idx) {
+        return {
+          id: o.id,
+          prioridad: idx + 1,
+          variable: o.v,
+          constancia: o.c,
+          accion: o.accion,
+          autoMotivo: o.autoMotivo || ""
+        };
+      });
+      if (!completo) {
+        estado = "incompleto";
+        var nOb = obligList.length;
+        recom = "No se puede emitir una determinación porcentual mientras falten " + nOb + " variable" + (nOb === 1 ? "" : "s") + " obligatoria" + (nOb === 1 ? "" : "s") + " por despejar (" + ob.despejadas + " de " + ob.total + " cubiertas, " + ob.cobertura + " %). El expediente debe permanecer en etapa de requerimiento de información e integración documental hasta completar la Ruta interactiva de despeje progresivo.";
+      }
       return {
-        rango: rango,
+        completo: completo,
+        obligTotal: ob.total,
+        obligDespejadas: ob.despejadas,
+        obligCobertura: ob.cobertura,
+        obligatoriasPendientes: obligList,
+        rango: completo ? rango : null,
         consistencia: consist.valor,
         contradicciones: consist.contradicciones,
-        evolucion: evolucion,
-        probProcedente: p,
-        probImprocedente: 100 - p,
+        evolucion: completo ? evolucion : null,
+        probProcedente: completo ? p : null,
+        probImprocedente: completo ? (100 - p) : null,
         suficiencia: suf,
         estado: estado,
-        estadoDeterminacion: MET_ESTADOS[estado],
+        estadoDeterminacion: completo ? MET_ESTADOS[estado] : "Análisis preliminar · Expediente en integración (sin resultado definitivo)",
         recomendacion: recom,
         factoresProcedencia: an.F.filter(function (f) { return f.lado === "pro"; }).map(function (f) { return { etiqueta: f.t, peso: metPesoPP(f.w) }; }),
         factoresImprocedencia: an.F.filter(function (f) { return f.lado === "imp"; }).map(function (f) { return { etiqueta: f.t, peso: metPesoPP(f.w) }; }),
@@ -2745,8 +3245,54 @@
     return { fav: w.favTxt + ": " + a[0], des: w.desTxt + ": " + b };
   }
 
+  function despejeAccionHTML(o) {
+    var ac = o.accion;
+    if (!ac) return "";
+    if (ac.tipo === "cotejo") {
+      return '<div class="ox-despeje-acc"><label class="ox-check ox-despeje-chk"><input type="checkbox" name="ox-desp-cot" value="' + esc(ac.cotId) + '"><span><strong>' + esc(ac.etiqueta) + "</strong></span></label></div>";
+    }
+    if (ac.tipo === "inf") {
+      var ops = INF_RES[ac.infId] || [];
+      return '<div class="ox-despeje-acc"><p class="ox-despeje-acc-t">Registrar resultado del oficio recibido de ' + esc(INF_CORTO[ac.infId]) + ':</p><div class="ox-ops" role="radiogroup" aria-label="Resultado del informe de ' + esc(INF_CORTO[ac.infId]) + '">' +
+        ops.map(function (x) { return opcion("ox-desp-inf-" + ac.infId, x.id, esc(x.t), "", infResDe(ac.infId) === x.id); }).join("") + "</div></div>";
+    }
+    if (ac.tipo === "metInf") {
+      return '<div class="ox-despeje-acc"><p class="ox-despeje-acc-t">Registrar resultado de los informes complementarios:</p><div class="ox-ops" role="radiogroup" aria-label="Resultado de los informes complementarios">' +
+        MET_INF.map(function (x) { return opcion("ox-met-inf", x.id, esc(x.t), "", (E.metInf || "pendiente") === x.id); }).join("") + "</div></div>";
+    }
+    if (ac.tipo === "adVerif") {
+      return '<div class="ox-despeje-acc"><p class="ox-despeje-acc-t">Registrar conclusión de la verificación:</p><div class="ox-ops" role="radiogroup" aria-label="Resultado de la verificación en Amnistía Directa">' +
+        MET_AD.map(function (x) { return opcion("ox-met-ad", x.id, esc(x.t), "", (E.metAdVerif || "pendiente") === x.id); }).join("") + "</div></div>";
+    }
+    if (ac.tipo === "contraste") {
+      return '<div class="ox-despeje-acc"><button type="button" class="ox-btn ox-btn-pri ox-btn-mini" data-ox="ir-contraste-auto">Abrir contraste del nuevo estudio socioeconómico (inicial en gris → nuevas variables)</button></div>';
+    }
+    if (ac.tipo === "ir") {
+      return '<div class="ox-despeje-acc"><button type="button" class="ox-btn ox-btn-sec ox-btn-mini" data-ox="ir-bloque" data-paso="' + ac.paso + '" data-ancla="' + esc(ac.ancla) + '">' + esc(ac.btnTxt || "Completar este bloque") + "</button></div>";
+    }
+    return "";
+  }
+
   function metricaHTML() {
     var m = computeDecisionMetric(E);
+    if (m.estado === "incompleto") {
+      var h0 = '<section class="ox-metrica ox-met-incompleto" id="ox-metrica" aria-labelledby="ox-met-t">';
+      h0 += '<p class="ox-ficha-kicker">Cierre de la Ficha integral · Etapa 1: Análisis preliminar</p>';
+      h0 += '<h5 id="ox-met-t">Análisis preliminar · Expediente en integración (sin resultado definitivo todavía)</h5>';
+      h0 += '<div class="ox-met-barras"><div class="ox-met-fila"><p class="ox-met-lbl"><span>Cobertura de variables obligatorias despejadas</span><span class="ox-met-suf-badge">' + m.obligDespejadas + " de " + m.obligTotal + " (" + m.obligCobertura + " %)</span></p>" +
+        '<div class="ox-met-suf ox-met-cob" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + m.obligCobertura + '" aria-label="Cobertura de variables obligatorias"><span style="width:' + m.obligCobertura + '%"></span></div></div></div>';
+      h0 += '<div class="ox-met-callout ox-met-callout-incompleto" role="status"><p class="ox-met-estado"><strong>Estado del análisis:</strong> <span class="ox-met-estado-badge">' + esc(m.estadoDeterminacion) + '</span></p><p>' + esc(m.recomendacion) + '</p><p><strong>Regla metodológica:</strong> para evitar resultados porcentuales a medias o engañosos, el explorador bloquea la barra de probabilidad definitiva hasta que se cubran las <strong>' + m.obligatoriasPendientes.length + ' variables obligatorias pendientes</strong> (salvo que sobrevenga una causal de notoria improcedencia, la cual cierra de plano en 0 % Procedente / 100 % Improcedente).</p></div>';
+      h0 += '<div class="ox-despeje" id="ox-despeje"><p class="ox-met-col-t">Ruta interactiva de despeje progresivo <small>(despeja cada variable pendiente para liberar el resultado definitivo)</small></p><div class="ox-despeje-lista">';
+      h0 += m.obligatoriasPendientes.map(function (o) {
+        return '<article class="ox-despeje-card' + (o.autoMotivo ? " ox-despeje-rec" : "") + '">' +
+          '<div class="ox-despeje-cab"><span class="ox-met-prio">#' + o.prioridad + '</span><h6>' + esc(o.variable) + '</h6></div>' +
+          '<p class="ox-despeje-con"><strong>Constancia o información por recabar:</strong> ' + esc(o.constancia) + "</p>" +
+          (o.autoMotivo ? '<p class="ox-rec-roja"><span class="ox-rec-badge">Preselección recomendada</span> ' + esc(o.autoMotivo) + "</p>" : "") +
+          despejeAccionHTML(o) + "</article>";
+      }).join("");
+      h0 += '</div></div><p class="ox-met-nota">' + esc(MET_NOTA) + "</p></section>";
+      return h0;
+    }
     var h = '<section class="ox-metrica ox-met-' + m.estado + '" id="ox-metrica" aria-labelledby="ox-met-t">';
     h += '<p class="ox-ficha-kicker">Cierre de la Ficha integral</p><h5 id="ox-met-t">Métrica analítica de probabilidad de determinación (Procedente vs. Improcedente)</h5>';
     h += '<div class="ox-met-barras">' +
@@ -2780,15 +3326,29 @@
     return h;
   }
   function refrescarMetrica() {
-    var el = document.getElementById("ox-metrica"); if (!el) return;
+    var fichaEl = document.getElementById("ox-ficha");
+    if (!fichaEl) return;
     var ab = document.activeElement;
-    var foco = ab && ab.name && ab.name.indexOf("ox-met-") === 0 ? { n: ab.name, v: ab.value } : null;
-    el.outerHTML = metricaHTML();
-    var chkEl = document.getElementById("ox-chk"); if (chkEl) { var abierto = chkEl.open; chkEl.outerHTML = checklistHTML(); document.getElementById("ox-chk").open = abierto; }
+    var foco = ab && ab.name ? { n: ab.name, v: ab.value } : null;
+    var chkEl = document.getElementById("ox-chk");
+    var abierto = chkEl ? chkEl.open : false;
+    fichaEl.outerHTML = fichaHTML();
+    var chkN = document.getElementById("ox-chk");
+    if (chkN) chkN.open = abierto;
     if (foco) { var f = panelFlujo.querySelector('input[name="' + foco.n + '"][value="' + foco.v + '"]'); if (f) f.focus({ preventScroll: true }); }
   }
   function metricaFilaChk() {
     var m = computeDecisionMetric(E);
+    if (m.estado === "incompleto") {
+      var nOb = m.obligatoriasPendientes.length;
+      var fInc = filaChk(
+        "Métrica analítica de determinación y completitud documental",
+        EST.pend,
+        "Sin determinación definitiva hasta despejar " + nOb + " variable" + (nOb === 1 ? "" : "s") + " obligatoria" + (nOb === 1 ? "" : "s") + " (" + m.obligDespejadas + " de " + m.obligTotal + " cubiertas, " + m.obligCobertura + " %). Diligencias requeridas: " + m.obligatoriasPendientes.map(function (o) { return "#" + o.prioridad + " " + o.variable + " (" + o.constancia + ")"; }).join("; ") + "."
+      );
+      fInc.estTxt = "Análisis preliminar · Pendiente de despejar " + nOb + " variable" + (nOb === 1 ? "" : "s");
+      return fInc;
+    }
     var est = (m.estado === "objetiva" || m.estado === "improcedente") ? EST.no : m.estado === "procedente" ? EST.ok : EST.pend;
     var etq = m.estado === "objetiva" ? "Improcedencia objetiva" : m.estado === "diferir" ? "Diferir hasta despejar " + m.pendientes.length + " variable" + (m.pendientes.length === 1 ? "" : "s") : m.estado === "improcedente" ? "Listo para determinación · tendencia a Improcedencia" : "Listo para determinación";
     var con = "Procedente " + m.probProcedente + " % · Improcedente " + m.probImprocedente + " % · Suficiencia documental " + m.suficiencia + " % · Consistencia probatoria " + m.consistencia + " %. " + m.rango.texto + " " + (m.evolucion ? m.evolucion.texto + " " : "") + m.estadoDeterminacion + ". ";
@@ -2810,10 +3370,18 @@
     h += checklistHTML();
 
     // 1 dictamen
+    var mF = computeDecisionMetric(E);
     var d;
     if (corte) d = '<p class="ox-dictamen ox-dict-no"><strong>Notoriamente improcedente.</strong> ' + esc(info.titulo) + ".</p><p>" + esc(info.texto) + "</p>" + lista(info.fund.map(esc));
-    else if (ad) d = adFiltrosResumenHTML() + adFichaHTML() + adLinFichaHTML() + '<p class="ox-dictamen ox-dict-ad"><strong>Amnistía Directa (artículo 9).</strong> El caso hipotético se plantea por la vía de la Amnistía Directa, facultad exclusiva del titular del Poder Ejecutivo Federal para personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano. Su análisis de fondo se realiza conforme a los criterios para el análisis de fondo de esa vía.</p>';
+    else if (mF.estado === "incompleto") {
+      var nPendB1 = mF.obligatoriasPendientes.length;
+      var encB1 = '<p class="ox-dictamen ox-dict-prelim"><strong>Análisis preliminar · Pendiente de integración (sin determinación definitiva).</strong> El caso hipotético superó los filtros previos de entrada, pero faltan <strong>' + nPendB1 + " variable" + (nPendB1 === 1 ? "" : "s") + " obligatoria" + (nPendB1 === 1 ? "" : "s") + "</strong> por despejar (" + mF.obligDespejadas + " de " + mF.obligTotal + " cubiertas, " + mF.obligCobertura + " %). Utiliza la <strong>Ruta interactiva de despeje progresivo</strong> al final de esta ficha para recabar e incorporar la información faltante antes de emitir una determinación orientadora.</p>";
+      if (ad) d = encB1 + adFiltrosResumenHTML() + adFichaHTML() + adLinFichaHTML();
+      else d = encB1 + "<p><strong>Supuesto preliminar seleccionado:</strong> " + esc(sup.nombre) + ". " + esc(sup.desc) + "</p>";
+    } else if (ad) d = adFiltrosResumenHTML() + adFichaHTML() + adLinFichaHTML() + '<p class="ox-dictamen ox-dict-ad"><strong>Amnistía Directa (artículo 9).</strong> El caso hipotético se plantea por la vía de la Amnistía Directa, facultad exclusiva del titular del Poder Ejecutivo Federal para personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano. Su análisis de fondo se realiza conforme a los criterios para el análisis de fondo de esa vía.</p>';
     else d = '<p class="ox-dictamen ox-dict-si"><strong>Procedente para análisis de fondo.</strong> El caso hipotético acredita la competencia federal, se refiere a hechos anteriores a la entrada en vigor de la Ley, no presenta reincidencia ni causales de exclusión del artículo 2, y se ubica en el supuesto: <strong>' + esc(sup.nombre) + "</strong>.</p><p>" + esc(sup.desc) + "</p>";
+    if (!corte && E.supuesto === "I") d += '<div class="ox-guia-res" id="ox-i-ficha"><p><strong>Modalidad de la fracción I:</strong> ' + esc(E.iModalidad ? txtDe(MOD_I, E.iModalidad) : "sin selección") + ". <strong>Constatación en causa penal:</strong> " + (E.iConst ? "verificada" : "pendiente") + ".</p></div>";
+    if (!corte && E.supuesto === "II") d += '<div class="ox-guia-res" id="ox-ii-ficha"><p><strong>Encuadramiento de la fracción II:</strong> ' + esc(E.iiModalidad ? txtDe(MOD_II, E.iiModalidad) : "sin selección") + ". <strong>Constatación en causa penal:</strong> " + (E.iiConst ? "verificada" : "pendiente") + ".</p></div>";
     if (!corte && E.supuesto === "III") {
       d += '<div class="ox-dosis-res">' + resultadoDosisHTML() + "</div>";
       d += mediosFichaHTML();
@@ -2892,6 +3460,7 @@
     tmp.innerHTML = fichaHTML();
     var f = tmp.querySelector("#ox-ficha");
     var acc = f.querySelector(".ox-ficha-acc"); if (acc) acc.remove();
+    f.querySelectorAll(".ox-despeje-acc").forEach(function (x) { x.remove(); });
     var lineas = ["FICHA INTEGRAL DEL RECORRIDO · 3.3 Explorador interactivo de operatividad", "JUSTICIACONLEYDEAMNISTÍA · carácter pedagógico y orientador; no sustituye un dictamen oficial ni una resolución de la Comisión de Amnistía o del Poder Judicial Federal.", ""];
     Array.prototype.forEach.call(f.children, function (el) {
       if (el.classList.contains("ox-ficha-cab")) { lineas.push(el.querySelector("h4").textContent.trim(), ""); return; }
@@ -2940,7 +3509,8 @@
       html += fichaHTML();
       html += navHTML({ continuar: false });
     } else {
-      html += '<div class="ox-paso">' + (E.paso === 0 ? pasoVia() : E.paso === 6 ? pasoADFiltros() : [paso1, paso2, paso3, paso4, paso5][E.paso - 1]()) + "</div>";
+      var banVolv = E.volverFicha ? '<div class="ox-volver-banner"><span><strong>Despeje de variable pendiente:</strong> completa este bloque y regresa a la Ficha integral para actualizar la cobertura.</span><button type="button" class="ox-btn ox-btn-pri ox-btn-mini" data-ox="volver-ficha">← Volver a la Ficha integral</button></div>' : "";
+      html += '<div class="ox-paso">' + banVolv + (E.paso === 0 ? pasoVia() : E.paso === 6 ? pasoADFiltros() : [paso1, paso2, paso3, paso4, paso5][E.paso - 1]()) + "</div>";
       html += navHTML({ atrasOff: E.paso === 0, continuar: true, contOff: !puedeContinuar(), contTxt: E.paso === 5 ? "Ver ficha integral →" : "Continuar →" });
     }
     panelFlujo.innerHTML = html;
@@ -3026,7 +3596,7 @@
     else if (el.id === "ox-civil") { E.civil = el.value; actualizarHogar(); return; }
     else if (el.id === "ox-sustento") { E.sustento = el.checked; actualizarHogar(); return; }
     else if (el.id === "ox-noasiste") { E.noAsiste = el.checked; refrescarCoherencia(); actualizarLGDS(); actualizarHogar(); return; }
-    else if (el.id === "ox-edad" || el.id === "ox-anio") { aplicarEdad(el); return; }
+    else if (el.id === "ox-edad" || el.id === "ox-anio") { aplicarEdad(el); refrescarAutoAlertas(); return; }
     else if (el.name === "ox-ambito") { E.ambito = el.value; panelFlujo.querySelectorAll(".ox-seg-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-seg-on", i && i.checked); }); actualizarLGDS(); return; }
     else if (el.id === "ox-laboral") { E.laboral = el.value; actualizarLGDS(); return; }
     else if (el.name === "ox-respaldo") {
@@ -3036,7 +3606,7 @@
       panelFlujo.querySelectorAll('input[name="ox-respaldo"]').forEach(function (x) { x.checked = rr.indexOf(x.value) >= 0; });
       actualizarLGDS(); return;
     }
-    else if (el.id === "ox-escolaridad" || el.id === "ox-escolaridad-edad") { E.escolaridad = el.value; refrescarCoherencia(); actualizarLGDS(); actualizarHogar(); return; }
+    else if (el.id === "ox-escolaridad" || el.id === "ox-escolaridad-edad") { E.escolaridad = el.value; refrescarCoherencia(); actualizarLGDS(); actualizarHogar(); refrescarAutoAlertas(); return; }
     else if (el.classList.contains("ox-dep-esc")) { var dd = depDe(el); if (dd) dd.esc = el.value; refrescarDeps(false); actualizarHogar(); actualizarLGDS(); return; }
     else if (el.name && el.name.indexOf("ox-dep-ing-") === 0) {
       var partes = el.name.slice(11).split("-");
@@ -3071,11 +3641,20 @@
       E.riesgo = rg;
       panelFlujo.querySelectorAll('input[name="ox-riesgo"]').forEach(function (x) { x.checked = rg.indexOf(x.value) >= 0; });
       var inf = document.getElementById("ox-informes"); if (inf && riesgoIndicios().length) inf.open = true;
+      applyAutoRecommendations();
       var rgr = document.getElementById("ox-riesgo-res"); if (rgr) rgr.innerHTML = riesgoResHTML();
       refrescarDeps(false);
       return;
     }
-    else if (el.name === "ox-informe") { E.informes = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-informe"]:checked'), function (x) { return x.value; }); if (E.infRes[el.value] && E.informes.indexOf(el.value) < 0) delete E.infRes[el.value]; refrescarInfRes(); var rgi = document.getElementById("ox-riesgo-res"); if (rgi) rgi.innerHTML = riesgoResHTML(); return; }
+    else if (el.name === "ox-informe") {
+      E.informes = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-informe"]:checked'), function (x) { return x.value; });
+      if (!el.checked) E.autoDismissed["inf_" + el.value] = true; else delete E.autoDismissed["inf_" + el.value];
+      if (E.infRes[el.value] && E.informes.indexOf(el.value) < 0) delete E.infRes[el.value];
+      refrescarInfRes();
+      var rgi = document.getElementById("ox-riesgo-res"); if (rgi) rgi.innerHTML = riesgoResHTML();
+      refrescarAutoAlertas();
+      return;
+    }
     else if (el.name && el.name.indexOf("ox-inf-res-") === 0) { E.infRes[el.name.slice(11)] = el.value; panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); }); var rgi2 = document.getElementById("ox-riesgo-res"); if (rgi2) rgi2.innerHTML = riesgoResHTML(); return; }
     else if (el.name && el.name.indexOf("ox-ns-") === 0) {
       if (el.name === "ox-ns-inst") E.ns.instancia = el.value;
@@ -3091,9 +3670,9 @@
     else if (el.name === "ox-plural") { E.pluralidad = el.value; refrescarCierre(); return; }
     else if (el.name === "ox-victimas") { E.victimas = el.value; refrescarCierre(); return; }
     else if (el.id === "ox-compurgada") { E.compurgada = el.checked; refrescarCierre(); return; }
-    else if (el.name === "ox-lgds-ing") { E.lgdsIngreso = el.value; refrescarDeps(false); panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); }); actualizarLGDS(); return; }
+    else if (el.name === "ox-lgds-ing") { E.lgdsIngreso = el.value; refrescarDeps(false); panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); }); actualizarLGDS(); applyAutoRecommendations(); return; }
     else if (el.name === "ox-estudio") { E.estudios = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-estudio"]:checked'), function (x) { return x.value; }); var er = document.getElementById("ox-estudios-res"); if (er) er.innerHTML = estudiosResHTML(); return; }
-    else if (el.id === "ox-nuevo-estudio") { E.nuevoEstudio = el.checked; if (!el.checked) { E.nuevoEstudioA = []; E.contrasteOn = false; } renderFlujo(false); var ne = document.getElementById("ox-nuevo-estudio"); if (ne) ne.focus({ preventScroll: true }); return; }
+    else if (el.id === "ox-nuevo-estudio") { E.nuevoEstudio = el.checked; if (!el.checked) { E.autoDismissed.nuevoEstudio = true; E.nuevoEstudioA = []; E.contrasteOn = false; } else delete E.autoDismissed.nuevoEstudio; renderFlujo(false); var ne = document.getElementById("ox-nuevo-estudio"); if (ne) ne.focus({ preventScroll: true }); return; }
     else if (el.name === "ox-nuevo-est-a") { E.nuevoEstudioA = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-nuevo-est-a"]:checked'), function (x) { return x.value; }); var er3 = document.getElementById("ox-estudios-res"); if (er3) er3.innerHTML = estudiosResHTML(); return; }
     else if (el.name === "ox-medio") {
       var mm = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-medio"]:checked'), function (x) { return x.value; });
@@ -3104,7 +3683,7 @@
       actualizarMedios();
       return;
     }
-    else if (el.name === "ox-titular") { E.titularidad = el.value; actualizarMedios(); return; }
+    else if (el.name === "ox-titular") { E.titularidad = el.value; actualizarMedios(); applyAutoRecommendations(); return; }
     else if (el.name === "ox-hip") {
       E.hipIII = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-hip"]:checked'), function (x) { return x.value; });
       Object.keys(E.prueba).forEach(function (k) { if (E.hipIII.indexOf(k) < 0) delete E.prueba[k]; });
@@ -3113,6 +3692,7 @@
       if (cont) { if (nuevo) cont.outerHTML = nuevo; else cont.remove(); }
       else if (nuevo) { var anc = panelFlujo.querySelector('input[name="ox-hip"]').closest(".ox-checks"); anc.insertAdjacentHTML("afterend", nuevo); }
       refrescarAuto("#ox-hogar", "afterend");
+      applyAutoRecommendations();
       return;
     }
     else if (el.name && el.name.indexOf("ox-prueba-") === 0) {
@@ -3122,11 +3702,27 @@
       return;
     }
     else if (el.name === "ox-iv-del") { E.ivDelito = el.value; panelFlujo.querySelectorAll(".ox-del").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-del-on", i && i.checked); }); actualizarIV(); return; }
-    else if (el.name === "ox-iv-auto") { E.ivAuto = el.value; actualizarIV(); refrescarAuto('.ox-preg:has(input[name="ox-iv-auto"])', "afterend"); return; }
+    else if (el.name === "ox-iv-auto") { E.ivAuto = el.value; actualizarIV(); refrescarAuto('.ox-preg:has(input[name="ox-iv-auto"])', "afterend"); refrescarAutoAlertas(); return; }
     else if (el.name === "ox-iv-afec") { E.ivAfectacion = el.value; actualizarIV(); }
     else if (el.name === "ox-iv-mot") { E.ivMotivos = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-iv-mot"]:checked'), function (x) { return x.value; }); actualizarIV(); return; }
     else if (el.name === "ox-v-viol") { E.vViolencia = el.value; actualizarV(); }
     else if (el.name === "ox-v-pena") { E.vPena = el.value; actualizarV(); }
+    else if (el.name === "ox-i-mod") { E.iModalidad = el.value; panelFlujo.querySelectorAll('input[name="ox-i-mod"]').forEach(function (x) { var l = x.closest(".ox-op"); if (l) l.classList.toggle("ox-op-on", x.checked); }); var ir1 = document.getElementById("ox-i-res"); if (ir1) ir1.innerHTML = iResultadoHTML(); return; }
+    else if (el.id === "ox-i-const") { E.iConst = el.checked; var ir2 = document.getElementById("ox-i-res"); if (ir2) ir2.innerHTML = iResultadoHTML(); return; }
+    else if (el.name === "ox-ii-mod") { E.iiModalidad = el.value; panelFlujo.querySelectorAll('input[name="ox-ii-mod"]').forEach(function (x) { var l = x.closest(".ox-op"); if (l) l.classList.toggle("ox-op-on", x.checked); }); var iir1 = document.getElementById("ox-ii-res"); if (iir1) iir1.innerHTML = iiResultadoHTML(); return; }
+    else if (el.id === "ox-ii-const") { E.iiConst = el.checked; var iir2 = document.getElementById("ox-ii-res"); if (iir2) iir2.innerHTML = iiResultadoHTML(); return; }
+    else if (el.name === "ox-vi-pol") { E.viPolitico = el.value; panelFlujo.querySelectorAll('input[name="ox-vi-pol"]').forEach(function (x) { var l = x.closest(".ox-seg-op"); if (l) l.classList.toggle("ox-seg-on", x.checked); }); actualizarVI(); return; }
+    else if (el.name === "ox-desp-cot") {
+      if (el.checked && E.cotejo.indexOf(el.value) < 0) E.cotejo.push(el.value);
+      else if (!el.checked) E.cotejo = E.cotejo.filter(function (v) { return v !== el.value; });
+      refrescarMetrica();
+      return;
+    }
+    else if (el.name && el.name.indexOf("ox-desp-inf-") === 0) {
+      E.infRes[el.name.slice(12)] = el.value;
+      refrescarMetrica();
+      return;
+    }
     else if (el.name === "ox-vi") { E.viNeg = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-vi"]:checked'), function (x) { return x.value; }); if (E.viNeg.length) E.viNinguno = false; var nn = document.getElementById("ox-vi-ninguno"); if (nn) nn.checked = E.viNinguno; actualizarVI(); return; }
     else if (el.id === "ox-vi-ninguno") { E.viNinguno = el.checked; if (el.checked) { E.viNeg = []; panelFlujo.querySelectorAll('input[name="ox-vi"]').forEach(function (x) { x.checked = false; }); } actualizarVI(); return; }
     else if (el.name === "ox-cot") {
@@ -3147,7 +3743,7 @@
     else if (el.id === "ox-unidad") { E.unidad = el.value; }
     else if (el.id === "ox-mpf") { E.mpf = el.checked; }
     else if (el.id === "ox-cant") { E.cantidad = el.value; }
-    if (el.closest(".ox-dosis")) { var r = document.getElementById("ox-dosis-res"); if (r) r.innerHTML = resultadoDosisHTML(); actualizarMedios(); }
+    if (el.closest(".ox-dosis")) { var r = document.getElementById("ox-dosis-res"); if (r) r.innerHTML = resultadoDosisHTML(); actualizarMedios(); applyAutoRecommendations(); }
     panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); });
     var c = panelFlujo.querySelector('[data-ox="continuar"]'); if (c) c.disabled = !puedeContinuar();
   });
@@ -3178,7 +3774,45 @@
     var a = b.getAttribute("data-ox");
     if (a === "ct-cargar") { E.contrasteOn = true; E.contrasteSnap = JSON.parse(JSON.stringify({ lgdsIngreso: E.lgdsIngreso, carencias: E.carencias, territorial: E.territorial, ambito: E.ambito, depMen: E.depMen, depMay: E.depMay, sustento: E.sustento, estudios: E.estudios })); renderFlujo(false); var z = document.getElementById("ox-ns"); if (z) z.scrollIntoView({ block: "start" }); return; }
     if (a === "ct-editar") { E.contrasteOn = false; renderFlujo(false); var zb = document.getElementById("ox-contraste-zona"); if (zb) zb.scrollIntoView({ block: "center" }); return; }
-    if (a === "ir-contraste" || a === "ir-informes") { E.terminado = false; E.paso = 4; renderFlujo(false); var zt = document.getElementById(a === "ir-contraste" ? "ox-contraste-zona" : "ox-informes"); if (zt) { if (zt.tagName === "DETAILS") zt.open = true; zt.scrollIntoView({ block: "start" }); } return; }
+    if (a === "ir-contraste" || a === "ir-informes") { E.volverFicha = true; E.terminado = false; E.paso = 4; renderFlujo(false); var zt = document.getElementById(a === "ir-contraste" ? "ox-contraste-zona" : "ox-informes"); if (zt) { if (zt.tagName === "DETAILS") zt.open = true; zt.scrollIntoView({ block: "start" }); } return; }
+    if (a === "ir-contraste-auto") {
+      E.volverFicha = true; E.terminado = false; E.paso = 4;
+      if (!E.contrasteOn) {
+        E.contrasteOn = true;
+        E.contrasteSnap = JSON.parse(JSON.stringify({ lgdsIngreso: E.lgdsIngreso, carencias: E.carencias, territorial: E.territorial, ambito: E.ambito, depMen: E.depMen, depMay: E.depMay, sustento: E.sustento, estudios: E.estudios }));
+      }
+      renderFlujo(false);
+      var zns = document.getElementById("ox-ns"); if (zns) zns.scrollIntoView({ block: "start" });
+      return;
+    }
+    if (a === "ir-bloque") {
+      var pDest = parseInt(b.getAttribute("data-paso"), 10) || 4;
+      var ancla = b.getAttribute("data-ancla");
+      E.volverFicha = true; E.terminado = false; E.paso = pDest;
+      renderFlujo(false);
+      if (ancla) {
+        var zb2 = document.getElementById(ancla);
+        if (zb2) {
+          var det = zb2.closest("details"); if (det) det.open = true;
+          if (zb2.tagName === "DETAILS") zb2.open = true;
+          zb2.scrollIntoView({ block: "start" });
+        }
+      }
+      return;
+    }
+    if (a === "volver-ficha") {
+      E.volverFicha = false;
+      if (E.via === "directa" && adDuras().length) { E.corte = { paso: 6, tipo: "ad" }; E.terminado = false; renderFlujo(true); return; }
+      if (E.via !== "directa") {
+        if (E.competencia === "comun") { E.corte = { paso: 1, tipo: "comun" }; E.terminado = false; renderFlujo(true); return; }
+        if (E.competencia === "extranjero") { E.corte = { paso: 1, tipo: "extranjero" }; E.terminado = false; renderFlujo(true); return; }
+        if (E.temporalidad === "despues") { E.corte = { paso: 2, tipo: "temporalidad" }; E.terminado = false; renderFlujo(true); return; }
+        if (E.reinc === "si" || E.excl.length) { E.corte = { paso: 3, tipo: "exclusion" }; E.terminado = false; renderFlujo(true); return; }
+      }
+      E.terminado = true; renderFlujo(false);
+      var zm = document.getElementById("ox-metrica"); if (zm) zm.scrollIntoView({ block: "start" });
+      return;
+    }
     if (a === "dep") { cambiarDep(b.getAttribute("data-clave"), parseInt(b.getAttribute("data-delta"), 10)); return; }
     if (a === "via-directa" || a === "via-ordinaria") { var vd = a === "via-directa" ? "directa" : "ordinaria"; E = estadoInicial(); E.via = vd; E.paso = vd === "directa" ? 6 : 1; if (vd === "directa") E.supuesto = "AD"; renderFlujo(true); return; }
     if (a === "continuar") avanzar();
