@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z87";
+const DATA_VER = "20261227z88";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -577,13 +577,44 @@ function renderSeguimiento() {
 
     if (wrap) {
       let presionado = false, inicioX = 0, scrollInicio = 0;
+      const track = $("#chart-sesiones-track");
       const btnIzq = $("#chart-sesiones-izq"), btnDer = $("#chart-sesiones-der");
+      const btnZOut = $("#chart-sesiones-zoom-out"), btnZIn = $("#chart-sesiones-zoom-in"), btnZVal = $("#chart-sesiones-zoom-val");
+      const slider = $("#chart-sesiones-slider"), sliderRow = $("#chart-sesiones-slider-row");
+      const BASE_W = 1160, MIN_Z = 0.75, MAX_Z = 2.5, STEP_Z = 0.25;
+      let zoom = 1;
+
       const syncFlechas = () => {
-        if (!btnIzq || !btnDer) return;
         const maxScroll = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
-        btnIzq.disabled = wrap.scrollLeft <= 2;
-        btnDer.disabled = wrap.scrollLeft >= maxScroll - 2;
+        if (btnIzq) btnIzq.disabled = wrap.scrollLeft <= 2;
+        if (btnDer) btnDer.disabled = wrap.scrollLeft >= maxScroll - 2;
+        if (sliderRow) sliderRow.hidden = maxScroll <= 4;
+        if (slider && maxScroll > 4) {
+          slider.value = String(Math.round((wrap.scrollLeft / maxScroll) * 1000));
+        }
       };
+
+      const aplicarZoom = (nuevoZoom) => {
+        const z = Math.max(MIN_Z, Math.min(MAX_Z, Math.round(nuevoZoom * 100) / 100));
+        if (!track) return;
+        const maxAntes = Math.max(1, wrap.scrollWidth - wrap.clientWidth);
+        const centroRatio = wrap.clientWidth > 0 ? (wrap.scrollLeft + wrap.clientWidth / 2) / Math.max(1, wrap.scrollWidth) : 0;
+        zoom = z;
+        const ancho = Math.max(Math.round(BASE_W * zoom), wrap.clientWidth || 0);
+        track.style.width = ancho + "px";
+        track.style.minWidth = Math.round(BASE_W * zoom) + "px";
+        if (btnZVal) btnZVal.textContent = Math.round(zoom * 100) + " %";
+        if (btnZOut) btnZOut.disabled = zoom <= MIN_Z + 0.001;
+        if (btnZIn) btnZIn.disabled = zoom >= MAX_Z - 0.001;
+        chartSes.resize();
+        requestAnimationFrame(() => {
+          if (maxAntes > 1 || wrap.scrollWidth > wrap.clientWidth) {
+            wrap.scrollLeft = Math.max(0, Math.round(centroRatio * wrap.scrollWidth - wrap.clientWidth / 2));
+          }
+          syncFlechas();
+        });
+      };
+
       wrap.addEventListener("pointerdown", (e) => {
         if (e.pointerType === "touch") return;
         presionado = true; arrastro = false;
@@ -602,11 +633,51 @@ function renderSeguimiento() {
         wrap.classList.remove("arrastrando");
         setTimeout(() => { arrastro = false; }, 60);
       });
+
+      // Soporte de zoom con pellizco (dos dedos) en dispositivos táctiles
+      let pinchDist0 = 0, pinchZoom0 = 1;
+      wrap.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches.length === 2) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          pinchDist0 = Math.hypot(dx, dy);
+          pinchZoom0 = zoom;
+        }
+      }, { passive: true });
+      wrap.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches.length === 2 && pinchDist0 > 10) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dist = Math.hypot(dx, dy);
+          if (Math.abs(dist - pinchDist0) > 12) {
+            e.preventDefault();
+            aplicarZoom(pinchZoom0 * (dist / pinchDist0));
+          }
+        }
+      }, { passive: false });
+      wrap.addEventListener("touchend", () => { pinchDist0 = 0; }, { passive: true });
+
       wrap.addEventListener("scroll", syncFlechas, { passive: true });
-      window.addEventListener("resize", syncFlechas, { passive: true });
+      window.addEventListener("resize", () => { chartSes.resize(); syncFlechas(); }, { passive: true });
       if (btnIzq) btnIzq.addEventListener("click", () => wrap.scrollBy({ left: -340, behavior: "smooth" }));
       if (btnDer) btnDer.addEventListener("click", () => wrap.scrollBy({ left: 340, behavior: "smooth" }));
-      requestAnimationFrame(syncFlechas);
+      if (btnZOut) btnZOut.addEventListener("click", () => aplicarZoom(zoom - STEP_Z));
+      if (btnZIn) btnZIn.addEventListener("click", () => aplicarZoom(zoom + STEP_Z));
+      if (btnZVal) btnZVal.addEventListener("click", () => aplicarZoom(1));
+      if (slider) {
+        slider.addEventListener("input", () => {
+          const maxScroll = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
+          wrap.scrollLeft = Math.round((Number(slider.value) / 1000) * maxScroll);
+          syncFlechas();
+        });
+      }
+      const detPadre = wrap.closest("details");
+      if (detPadre) {
+        detPadre.addEventListener("toggle", () => {
+          if (detPadre.open) requestAnimationFrame(() => aplicarZoom(zoom));
+        });
+      }
+      requestAnimationFrame(() => aplicarZoom(1));
     }
   }
 }

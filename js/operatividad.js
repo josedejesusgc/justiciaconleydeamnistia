@@ -3582,6 +3582,14 @@
     setTimeout(limpiar, 1500);
   }
 
+  function subirA(el) {
+    if (!el) return;
+    var nav = document.querySelector(".tabs");
+    var offset = (nav ? nav.getBoundingClientRect().height : 0) + 18;
+    var y = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  }
+
   function renderFlujo(foco) {
     var html = progresoHTML();
     if (E.corte) {
@@ -3599,7 +3607,12 @@
     }
     panelFlujo.innerHTML = html;
     aplicarReferenciaGris();
-    if (foco) { var t = panelFlujo.querySelector(".ox-paso-t, .ox-corte-t, .ox-ficha-cab h4"); if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); } }
+    if (foco) {
+      var dest = panelFlujo.querySelector(".ox-prog") || panelFlujo.querySelector(".ox-paso, .ox-corte, .ox-ficha") || panelFlujo;
+      var t = panelFlujo.querySelector(".ox-paso-t, .ox-corte-t, .ox-ficha-cab h4");
+      if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
+      requestAnimationFrame(function () { subirA(dest); });
+    }
   }
 
 
@@ -3661,7 +3674,14 @@
     else if (el.name === "ox-temp") E.temporalidad = el.value;
     else if (el.name === "ox-reinc") E.reinc = el.value;
     else if (el.name === "ox-excl") { E.excl = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-excl"]:checked'), function (x) { return x.value; }); }
-    else if (el.name === "ox-sup") { E.supuesto = el.value; renderFlujo(false); var s = panelFlujo.querySelector('input[name="ox-sup"][value="' + el.value + '"]'); if (s) s.focus({ preventScroll: true }); return; }
+    else if (el.name === "ox-sup") {
+      E.supuesto = el.value; renderFlujo(false);
+      var s = panelFlujo.querySelector('input[name="ox-sup"][value="' + el.value + '"]');
+      if (s) s.focus({ preventScroll: true });
+      var subSup = panelFlujo.querySelector("#ox-hip-iii, #ox-iv-res, #ox-v-res, .ox-det-sup, .ox-sub, .ox-paso-extra");
+      if (subSup) requestAnimationFrame(function () { subirA(subSup); });
+      return;
+    }
     else if (el.name === "ox-ind") {
       E.ind = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-ind"]:checked'), function (x) { return x.value; });
       if (el.value === "dependientes") E.depAuto = false;
@@ -3875,9 +3895,9 @@
   panelFlujo.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-ox]"); if (!b) return;
     var a = b.getAttribute("data-ox");
-    if (a === "ct-cargar") { E.contrasteOn = true; E.contrasteSnap = JSON.parse(JSON.stringify({ lgdsIngreso: E.lgdsIngreso, carencias: E.carencias, territorial: E.territorial, ambito: E.ambito, depMen: E.depMen, depMay: E.depMay, sustento: E.sustento, estudios: E.estudios })); renderFlujo(false); var z = document.getElementById("ox-ns"); if (z) z.scrollIntoView({ block: "start" }); return; }
-    if (a === "ct-editar") { E.contrasteOn = false; renderFlujo(false); var zb = document.getElementById("ox-contraste-zona"); if (zb) zb.scrollIntoView({ block: "center" }); return; }
-    if (a === "ir-contraste" || a === "ir-informes") { E.volverFicha = true; E.terminado = false; E.paso = 4; renderFlujo(false); var zt = document.getElementById(a === "ir-contraste" ? "ox-contraste-zona" : "ox-informes"); if (zt) { if (zt.tagName === "DETAILS") zt.open = true; zt.scrollIntoView({ block: "start" }); } return; }
+    if (a === "ct-cargar") { E.contrasteOn = true; E.contrasteSnap = JSON.parse(JSON.stringify({ lgdsIngreso: E.lgdsIngreso, carencias: E.carencias, territorial: E.territorial, ambito: E.ambito, depMen: E.depMen, depMay: E.depMay, sustento: E.sustento, estudios: E.estudios })); renderFlujo(false); var z = document.getElementById("ox-ns"); if (z) requestAnimationFrame(function () { subirA(z); }); return; }
+    if (a === "ct-editar") { E.contrasteOn = false; renderFlujo(false); var zb = document.getElementById("ox-contraste-zona"); if (zb) requestAnimationFrame(function () { subirA(zb); }); return; }
+    if (a === "ir-contraste" || a === "ir-informes") { E.volverFicha = true; E.terminado = false; E.paso = 4; renderFlujo(false); var zt = document.getElementById(a === "ir-contraste" ? "ox-contraste-zona" : "ox-informes"); if (zt) { if (zt.tagName === "DETAILS") zt.open = true; requestAnimationFrame(function () { subirA(zt); }); } return; }
     if (a === "ir-contraste-auto") {
       E.volverFicha = true; E.terminado = false; E.paso = 4;
       if (!E.contrasteOn) {
@@ -3885,7 +3905,7 @@
         E.contrasteSnap = JSON.parse(JSON.stringify({ lgdsIngreso: E.lgdsIngreso, carencias: E.carencias, territorial: E.territorial, ambito: E.ambito, depMen: E.depMen, depMay: E.depMay, sustento: E.sustento, estudios: E.estudios }));
       }
       renderFlujo(false);
-      var zns = document.getElementById("ox-ns"); if (zns) zns.scrollIntoView({ block: "start" });
+      var zns = document.getElementById("ox-ns"); if (zns) requestAnimationFrame(function () { subirA(zns); });
       return;
     }
     if (a === "ir-bloque") {
@@ -3898,7 +3918,7 @@
         if (zb2) {
           var det = zb2.closest("details"); if (det) det.open = true;
           if (zb2.tagName === "DETAILS") zb2.open = true;
-          zb2.scrollIntoView({ block: "start" });
+          requestAnimationFrame(function () { subirA(zb2); });
         }
       }
       return;
@@ -3913,7 +3933,7 @@
         if (E.reinc === "si" || E.excl.length) { E.corte = { paso: 3, tipo: "exclusion" }; E.terminado = false; renderFlujo(true); return; }
       }
       E.terminado = true; renderFlujo(false);
-      var zm = document.getElementById("ox-metrica"); if (zm) zm.scrollIntoView({ block: "start" });
+      var zm = document.getElementById("ox-metrica"); if (zm) requestAnimationFrame(function () { subirA(zm); });
       return;
     }
     if (a === "dep") { cambiarDep(b.getAttribute("data-clave"), parseInt(b.getAttribute("data-delta"), 10)); return; }

@@ -6,17 +6,17 @@
 <title>Justicia con Ley de Amnistía · Estados Unidos Mexicanos</title>
 <meta name="description" content="Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en los Estados Unidos Mexicanos: sesiones de la Comisión de Amnistía, Calificaciones judiciales y leyes locales.">
 <meta name="author" content="José de Jesús González Cruz">
-<link rel="icon" href="assets/favicon.svg?v=20261227z87" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png?v=20261227z87" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261227z87">
-<link rel="preload" href="assets/logo-dark.svg?v=20261227z87" as="image" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=20261227z88" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png?v=20261227z88" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261227z88">
+<link rel="preload" href="assets/logo-dark.svg?v=20261227z88" as="image" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261227z87">
+<link rel="stylesheet" href="css/styles.css?v=20261227z88">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261227z87" defer></script>
-<script src="js/operatividad.js?v=20261227z87" defer></script>
+<script src="js/app.js?v=20261227z88" defer></script>
+<script src="js/operatividad.js?v=20261227z88" defer></script>
 </head>
 <body>
 <div id="barra-lectura" aria-hidden="true"></div>
@@ -186,7 +186,7 @@ fill="#000000" stroke="none">
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio" aria-label="Justicia con Ley de Amnistía, inicio">
-      <img src="assets/logo-dark.svg?v=20261227z87" alt="Justicia con Ley de Amnistía" width="1864" height="657">
+      <img src="assets/logo-dark.svg?v=20261227z88" alt="Justicia con Ley de Amnistía" width="1864" height="657">
     </a>
     <p class="brand-sub">Observatorio de datos abiertos sobre la aplicación de la Ley de Amnistía</p>
   </div>
@@ -340,14 +340,26 @@ fill="#000000" stroke="none">
     <article class="card">
       <h3>Determinaciones por sesión de la Comisión de Amnistía <button type="button" class="info-btn" data-dialogo="dialogo-comision" aria-haspopup="dialog" aria-label="Cómo está conformada la Comisión de Amnistía y su fundamento">i</button></h3>
       <div class="chart-nav-bar">
-        <span class="chart-hint"><span class="chart-hint-ico" aria-hidden="true">⇄</span> Arrastra o desliza la gráfica para recorrer las sesiones · Pulsa una barra o la marca de Instalación para abrir la ficha de la sesión</span>
-        <div class="chart-nav-btns" role="group" aria-label="Desplazar gráfica horizontalmente">
-          <button type="button" class="chart-nav-btn" id="chart-sesiones-izq" aria-label="Desplazar gráfica a la izquierda" title="Desplazar a la izquierda">‹</button>
-          <button type="button" class="chart-nav-btn" id="chart-sesiones-der" aria-label="Desplazar gráfica a la derecha" title="Desplazar a la derecha">›</button>
+        <span class="chart-hint"><span class="chart-hint-ico" aria-hidden="true">⇄</span> Desliza o usa la barra inferior y el zoom para recorrer las sesiones · Pulsa una barra o la marca de Instalación para abrir la ficha</span>
+        <div class="chart-nav-controles">
+          <div class="chart-zoom-btns" role="group" aria-label="Zoom de la gráfica">
+            <button type="button" class="chart-nav-btn chart-zoom-btn" id="chart-sesiones-zoom-out" aria-label="Alejar gráfica" title="Alejar">−</button>
+            <button type="button" class="chart-zoom-val" id="chart-sesiones-zoom-val" aria-label="Restablecer zoom al 100 por ciento" title="Restablecer zoom a 100 %">100 %</button>
+            <button type="button" class="chart-nav-btn chart-zoom-btn" id="chart-sesiones-zoom-in" aria-label="Acercar gráfica" title="Acercar">+</button>
+          </div>
+          <div class="chart-nav-btns" role="group" aria-label="Desplazar gráfica horizontalmente">
+            <button type="button" class="chart-nav-btn" id="chart-sesiones-izq" aria-label="Desplazar gráfica a la izquierda" title="Desplazar a la izquierda">‹</button>
+            <button type="button" class="chart-nav-btn" id="chart-sesiones-der" aria-label="Desplazar gráfica a la derecha" title="Desplazar a la derecha">›</button>
+          </div>
         </div>
       </div>
       <div class="chart-scroll-wrap" id="chart-sesiones-wrap" tabindex="0" aria-label="Área desplazable de la gráfica de sesiones">
-        <div class="chart-box chart-sesiones-track"><canvas id="chart-sesiones" aria-label="Gráfica de determinaciones por sesión" role="img"></canvas></div>
+        <div class="chart-box chart-sesiones-track" id="chart-sesiones-track"><canvas id="chart-sesiones" aria-label="Gráfica de determinaciones por sesión" role="img"></canvas></div>
+      </div>
+      <div class="chart-slider-row" id="chart-sesiones-slider-row">
+        <span class="chart-slider-et" aria-hidden="true">2020</span>
+        <input type="range" class="chart-slider" id="chart-sesiones-slider" min="0" max="1000" value="0" aria-label="Barra de desplazamiento horizontal de la gráfica de sesiones">
+        <span class="chart-slider-et" aria-hidden="true">2026</span>
       </div>
       <p class="chart-filtro-nota" id="chart-sesiones-filtro"><span class="chart-filtro-ico" aria-hidden="true">◉</span> <span><strong>Acotaciones interactivas:</strong> haz clic en <span class="chart-filtro-sw" style="--c:#55007a"></span>Procedentes o en <span class="chart-filtro-sw" style="--c:#b79ad1"></span>Improcedentes, debajo de la gráfica, para filtrar y mostrar sólo esa serie; vuelve a hacer clic para restaurarla.</span></p>
     </article>
@@ -1896,7 +1908,7 @@ fill="#000000" stroke="none">
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-brand">
-      <img src="assets/logo-dark.svg?v=20261227z87" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
+      <img src="assets/logo-dark.svg?v=20261227z88" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
       <p class="small">Datos abiertos para la investigación jurídica sobre la Ley de Amnistía en los Estados Unidos Mexicanos.</p>
     </div>
     <div class="footer-credit">
