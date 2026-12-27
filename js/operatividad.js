@@ -162,7 +162,11 @@
       lgdsIngreso: "", carencias: [], territorial: [], hipIII: [], prueba: {}, estudios: [],
       ivDelito: null, ivAuto: null, ivMotivos: [], ivAfectacion: null,
       vViolencia: null, vPena: null, viNeg: [], viNinguno: false,
-      cotejo: []
+      cotejo: [],
+      civil: "", depMen: 0, depMay: 0, sustento: false, depAuto: false,
+      ambito: "", laboral: "", respaldoIng: [],
+      sub: {}, escolaridad: "",
+      riesgo: [], informes: [], autoConst: []
     };
   }
   var E = estadoInicial();
@@ -397,6 +401,10 @@
   function refuerzosLGDS() {
     var out = [];
     if (E.territorial.length) out.push("Contexto territorial: " + E.territorial.map(function (i) { return TERRITORIALES.filter(function (x) { return x.id === i; })[0].t.toLowerCase(); }).join(" y ") + ". Los indicadores VIII y IX no se suman a las seis carencias, pero describen el entorno de desigualdad, exclusión o aislamiento en que vivía la persona y refuerzan el análisis de extrema vulnerabilidad, en especial tratándose de comunidades rurales, indígenas o afromexicanas.");
+    var sd = subDesagregadasLista();
+    if (sd.length) out.push("Sub-variables desagregadas: " + sd.join(" | ") + ".");
+    var idg = ingresoDesagTexto();
+    if (idg) out.push("Desagregación del Indicador 1 · Bienestar económico: " + idg + ".");
     if (E.ind.length) out.push("Factores interseccionales: " + E.ind.map(function (i) { return INTERSEC.filter(function (x) { return x.id === i; })[0].t.toLowerCase(); }).join("; ") + ". Su concurrencia con la pobreza o las carencias refuerza la extrema vulnerabilidad por exclusión y discriminación.");
     return out;
   }
@@ -419,20 +427,314 @@
       '<p class="ox-sub">Calculadora de pobreza y extrema vulnerabilidad <span>(9 indicadores del artículo 36 de la LGDS, según obren en el expediente)</span></p>' +
       '<p class="ox-lgds-intro">Registra los indicadores tal como consten en los estudios socioeconómicos de trabajo social del IFDP o de los centros penitenciarios, en constancias de programas sociales o en certificados de pobreza.</p>' +
       '<div class="ox-lgds-grupo"><p class="ox-lgds-gt"><span>Bienestar económico</span> Indicador 1 · Ingreso corriente per cápita</p>' +
-        '<div class="ox-ops ox-lgds-ing" role="radiogroup" aria-label="Indicador 1 · Ingreso corriente per cápita">' + INGRESOS.map(function (x) { return opcion("ox-lgds-ing", x.id, esc(x.t), "", E.lgdsIngreso === x.id); }).join("") + "</div></div>" +
+        '<div class="ox-ops ox-lgds-ing" role="radiogroup" aria-label="Indicador 1 · Ingreso corriente per cápita">' + INGRESOS.map(function (x) { return opcion("ox-lgds-ing", x.id, esc(x.t), "", E.lgdsIngreso === x.id); }).join("") + "</div>" + ingresoDesagHTML() + "</div>" +
       '<div class="ox-lgds-grupo"><p class="ox-lgds-gt"><span>Derechos sociales</span> Indicadores 2 a 7 · Seis carencias sociales <em class="ox-lgds-cont" id="ox-car-cont2">' + E.carencias.length + ' de 6 carencias</em></p>' +
-        '<div class="ox-checks">' + CARENCIAS.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-car" value="' + x.id + '"' + (E.carencias.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong><i class="ox-lgds-n">' + x.n + "</i>" + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div></div>" +
+        '<div class="ox-checks ox-ind-list">' + CARENCIAS.map(function (x) { return indicadorItemHTML(x, "ox-car"); }).join("") + "</div></div>" +
       '<div class="ox-lgds-grupo"><p class="ox-lgds-gt"><span>Contexto territorial</span> Indicadores 8 y 9 <em>(no se suman a las seis carencias)</em></p>' +
-        '<div class="ox-checks">' + TERRITORIALES.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-terr" value="' + x.id + '"' + (E.territorial.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong><i class="ox-lgds-n">' + x.n + "</i>" + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div></div>" +
+        '<div class="ox-checks ox-ind-list">' + TERRITORIALES.map(function (x) { return indicadorItemHTML(x, "ox-terr"); }).join("") + "</div></div>" +
       '<div class="ox-lgds-res" id="ox-lgds-res" aria-live="polite">' + lgdsResultadoHTML() + "</div>" +
       estudiosHTML() +
       "</div>";
   }
+
+  /* ------------------------------------------------------------------ */
+  /* Desagregación: hogar y dependientes, ingreso, sub-variables LGDS,    */
+  /* riesgo penal y financiero, y constatación de la autoadscripción      */
+  /* ------------------------------------------------------------------ */
+  var CIVIL = [
+    { id: "casada", t: "Casada(o)" },
+    { id: "concubinato", t: "Concubinato / unión libre" },
+    { id: "soltera", t: "Soltera(o)" },
+    { id: "separada", t: "Separada(o) o divorciada(o)" },
+    { id: "viuda", t: "Viuda(o)" },
+    { id: "sindato", t: "Sin dato en el expediente" }
+  ];
+  var AMBITOS = [
+    { id: "rural", t: "Rural" },
+    { id: "urbano", t: "Urbano" },
+    { id: "sinesp", t: "Sin especificar" }
+  ];
+  var LABORAL = [
+    { id: "informal", t: "Trabajo informal sin prestaciones" },
+    { id: "autoempleo", t: "Autoempleo o actividad agrícola/artesanal de subsistencia" },
+    { id: "formal", t: "Empleo formal con salario mínimo o inferior" },
+    { id: "eventual", t: "Ingresos eventuales o inestables" },
+    { id: "desempleo", t: "Desempleo" },
+    { id: "sindato", t: "Sin dato en el expediente" }
+  ];
+  var RESPALDO_ING = [
+    { id: "estudio", t: "Estudio socioeconómico" },
+    { id: "recibos", t: "Recibos o constancias laborales/fiscales" },
+    { id: "manifestacion", t: "Manifestación de la persona solicitante" },
+    { id: "sin", t: "Sin comprobante económico" }
+  ];
+  var ESCOLARIDAD = [
+    { id: "sin", t: "Sin escolaridad" },
+    { id: "pinc", t: "Primaria incompleta" },
+    { id: "pcom", t: "Primaria completa" },
+    { id: "sinc", t: "Secundaria incompleta" },
+    { id: "scom", t: "Secundaria completa" },
+    { id: "media", t: "Media superior o superior" },
+    { id: "sindato", t: "Sin dato" }
+  ];
+  var SUBVARS = {
+    edu: [
+      { id: "noasisten", t: "Menores en edad escolar sin asistir a la escuela" },
+      { id: "basico", t: "Nivel básico (preescolar/primaria)" },
+      { id: "secundaria", t: "Nivel secundaria" },
+      { id: "media", t: "Nivel media superior" },
+      { id: "desercion", t: "Rezago o deserción escolar asociada a la privación de libertad" }
+    ],
+    salud: [
+      { id: "sinafil", t: "Sin afiliación a institución pública de salud (IMSS, ISSSTE, IMSS-Bienestar o servicios estatales)" },
+      { id: "medicamentos", t: "Dificultad de acceso a medicamentos o atención médica" },
+      { id: "cronica", t: "Enfermedad crónica o discapacidad sin atención suficiente" }
+    ],
+    segsoc: [
+      { id: "sinprest", t: "Empleo sin seguridad social ni prestaciones" },
+      { id: "sinpension", t: "Sin pensión o jubilación (adulto mayor)" },
+      { id: "sinahorro", t: "Sin ahorro para el retiro ni cobertura familiar" }
+    ],
+    calidad: [
+      { id: "tierra", t: "Piso de tierra" },
+      { id: "endeble", t: "Techos o muros de material endeble/precario" },
+      { id: "hacinamiento", t: "Hacinamiento (más de 2.5 personas por cuarto)" }
+    ],
+    servicios: [
+      { id: "agua", t: "Sin agua entubada" },
+      { id: "drenaje", t: "Sin drenaje" },
+      { id: "luz", t: "Sin energía eléctrica" },
+      { id: "lena", t: "Combustible de leña o carbón sin chimenea" }
+    ],
+    alim: [
+      { id: "moderada", t: "Inseguridad alimentaria moderada" },
+      { id: "severa", t: "Inseguridad alimentaria severa" },
+      { id: "porciones", t: "Reducción de porciones u omisión de comidas por falta de recursos" }
+    ],
+    cohesion: [
+      { id: "marginacion", t: "Alta desigualdad o marginación en la localidad" },
+      { id: "violencia", t: "Presencia de violencia comunitaria o inseguridad" },
+      { id: "discriminacion", t: "Discriminación o exclusión social" },
+      { id: "redes", t: "Falta de redes comunitarias o familiares de apoyo" }
+    ],
+    carretera: [
+      { id: "aislada", t: "Comunidad rural aislada" },
+      { id: "traslado", t: "Traslado prolongado a escuelas, centros de salud o servicios básicos" },
+      { id: "transporte", t: "Sin transporte público regular" }
+    ]
+  };
+  var RIESGOS = [
+    { id: "do", t: "Posible relación o vínculo con miembros de la delincuencia organizada o grupos delictivos violentos" },
+    { id: "orpi", t: "Posibles indicios de operaciones con recursos de procedencia ilícita (ORPI / lavado de dinero)" },
+    { id: "patrimonio", t: "Inconsistencias patrimoniales o financieras incompatibles con la condición de pobreza o vulnerabilidad alegada" }
+  ];
+  var INFORMES = [
+    { id: "sspc", t: "Secretaría de Seguridad y Protección Ciudadana / Secretaría de Seguridad Ciudadana (SSPC / SSC)", d: "Informe de contexto, inteligencia o vinculación con grupos delictivos." },
+    { id: "fgr", t: "Fiscalía General de la República (FGR)", d: "Informe sobre carpetas de investigación, antecedentes o vínculos con delincuencia organizada o delitos conexos." },
+    { id: "shcp", t: "Secretaría de Hacienda y Crédito Público (SHCP / UIF)", d: "Informe financiero o fiscal ante posibles indicios de lavado de dinero / ORPI." }
+  ];
+  var AUTO_CONST = [
+    { id: "causa", t: "Constatada en actuaciones de la causa penal", d: "Declaraciones, actas de audiencia, sentencia o dictamen." },
+    { id: "entidad", t: "Constancia remitida por la entidad federativa", d: "Gobierno estatal, instituto estatal de pueblos indígenas o autoridad municipal." },
+    { id: "comunidad", t: "Constancia comunitaria o de autoridad tradicional / asamblea comunitaria", d: "O constancia del Instituto Nacional de los Pueblos Indígenas (INPI)." },
+    { id: "manifestacion", t: "Manifestación directa en la solicitud de Amnistía o en entrevista de trabajo social", d: "Entrevista practicada por el IFDP o por el centro penitenciario." }
+  ];
+  var NOTA_AUTO = "Conforme a la SCJN (1a./J. 57/2022 (11a.), Registro digital 2024732), la autoadscripción indígena no exige documentos oficiales ni registro previo; no obstante, constatar constancias en el expediente fortalece el análisis integral.";
+
+  function txtDe(arr, id, def) { var x = arr.filter(function (y) { return y.id === id; })[0]; return x ? x.t : (def || ""); }
+  function listaDe(arr, ids) { return ids.map(function (i) { return txtDe(arr, i); }).filter(Boolean); }
+  function indDe(id) { return CARENCIAS.concat(TERRITORIALES).filter(function (x) { return x.id === id; })[0]; }
+  function marcadoInd(id) { return E.carencias.indexOf(id) >= 0 || E.territorial.indexOf(id) >= 0; }
+  function subMarcadas(id) { return marcadoInd(id) ? (E.sub[id] || []) : []; }
+
+  /* Hogar, estado civil y dependientes */
+  function totalDep() { return (E.depMen || 0) + (E.depMay || 0); }
+  function sincronizarDependientes() {
+    var i = E.ind.indexOf("dependientes");
+    if (totalDep() > 0 && i < 0) { E.ind.push("dependientes"); E.depAuto = true; }
+    else if (totalDep() === 0 && E.depAuto && i >= 0) { E.ind.splice(i, 1); E.depAuto = false; }
+  }
+  function plural(n, s, p) { return n + " " + (n === 1 ? s : p); }
+  function hogarTexto() {
+    var partes = [];
+    if (totalDep() > 0) {
+      var d = [];
+      if (E.depMen) d.push(plural(E.depMen, "menor de edad", "menores de edad"));
+      if (E.depMay) d.push(plural(E.depMay, "mayor de edad", "mayores de edad"));
+      partes.push(d.join(" y "));
+    } else partes.push("sin dependientes económicos registrados");
+    partes.push("estado civil: " + (E.civil ? txtDe(CIVIL, E.civil).toLowerCase() : "sin dato registrado"));
+    if (E.sustento) partes.push("principal o único sustento económico del hogar");
+    return partes.join("; ");
+  }
+  function hogarCapturado() { return !!(E.civil || totalDep() > 0 || E.sustento); }
+  function stepperHTML(clave, etiqueta, ayuda, valor) {
+    return '<div class="ox-step-campo"><span class="ox-step-et" id="ox-et-' + clave + '">' + etiqueta + '</span><small>' + ayuda + '</small>' +
+      '<div class="ox-stepper" role="group" aria-labelledby="ox-et-' + clave + '">' +
+      '<button type="button" class="ox-step-btn" data-ox="dep" data-clave="' + clave + '" data-delta="-1" aria-label="Restar: ' + etiqueta + '"' + (valor <= 0 ? " disabled" : "") + '>−</button>' +
+      '<output class="ox-step-val" id="ox-val-' + clave + '" aria-live="polite">' + valor + "</output>" +
+      '<button type="button" class="ox-step-btn" data-ox="dep" data-clave="' + clave + '" data-delta="1" aria-label="Sumar: ' + etiqueta + '"' + (valor >= 15 ? " disabled" : "") + '>+</button>' +
+      "</div></div>";
+  }
+  function hogarResHTML() {
+    if (!hogarCapturado()) return '<p class="ox-res">Registra el estado civil y los dependientes económicos tal como consten en el estudio socioeconómico.</p>';
+    var t = hogarTexto();
+    return '<p class="ox-res ' + (totalDep() > 0 ? "ox-res-info" : "") + '"><strong>Composición del hogar:</strong> ' + esc(t.charAt(0).toUpperCase() + t.slice(1)) + "." +
+      (totalDep() > 0 ? " Al registrarse dependientes económicos, se activa la referencia a «Persona con dependientes económicos» en los factores interseccionales." : "") + "</p>";
+  }
+  function hogarHTML() {
+    return '<div class="ox-lgds-grupo ox-hogar" id="ox-hogar"><p class="ox-lgds-gt"><span>Hogar</span> Composición familiar, estado civil y dependientes económicos</p>' +
+      '<div class="ox-hogar-grid">' +
+        '<label class="ox-campo"><span>Estado civil / vínculo de pareja</span><select id="ox-civil"><option value="">Sin registrar</option>' + CIVIL.map(function (x) { return '<option value="' + x.id + '"' + (E.civil === x.id ? " selected" : "") + ">" + esc(x.t) + "</option>"; }).join("") + "</select></label>" +
+        stepperHTML("men", "Dependientes menores de edad", "Niñas, niños y adolescentes (0 a 15).", E.depMen) +
+        stepperHTML("may", "Dependientes mayores de edad", "Personas adultas mayores, con discapacidad u otros adultos a cargo (0 a 15).", E.depMay) +
+      "</div>" +
+      '<label class="ox-check ox-sustento"><input type="checkbox" id="ox-sustento"' + (E.sustento ? " checked" : "") + '><span><strong>La persona solicitante era el principal o único sustento económico del hogar</strong></span></label>' +
+      '<div class="ox-guia-res" id="ox-hogar-res" aria-live="polite">' + hogarResHTML() + "</div></div>";
+  }
+  function hogarFichaHTML() {
+    if (!hogarCapturado()) return "";
+    return '<div class="ox-desag-ficha" id="ox-hogar-ficha"><p><strong>Composición familiar, estado civil y dependientes económicos:</strong> ' + esc(hogarTexto()) + ".</p></div>";
+  }
+
+  /* Desagregación del Indicador 1 · Bienestar económico */
+  function ingresoDesagTexto() {
+    var p = [];
+    if (E.ambito) p.push("ámbito geográfico del umbral: " + txtDe(AMBITOS, E.ambito).toLowerCase());
+    if (E.laboral) p.push("situación laboral o fuente de ingreso previa a la detención: " + txtDe(LABORAL, E.laboral).toLowerCase());
+    if (E.respaldoIng.length) p.push("respaldo del ingreso en el expediente: " + listaDe(RESPALDO_ING, E.respaldoIng).map(function (t) { return t.toLowerCase(); }).join("; "));
+    return p.join("; ");
+  }
+  function ingresoDesagHTML() {
+    var abierto = !!(E.ambito || E.laboral || E.respaldoIng.length);
+    return '<details class="ox-desag ox-desag-ing" id="ox-desag-ing"' + (abierto ? " open" : "") + '><summary>Desagregar parámetros del ingreso</summary>' +
+      '<p class="ox-desag-nota">Las líneas LPEI y LPI varían según el ámbito rural o urbano en la metodología oficial de medición multidimensional de la pobreza.</p>' +
+      '<div class="ox-desag-bl"><p class="ox-desag-t">Ámbito geográfico del umbral</p><div class="ox-seg" role="radiogroup" aria-label="Ámbito geográfico del umbral">' +
+        AMBITOS.map(function (x) { return seg("ox-ambito", x.id, esc(x.t), E.ambito === x.id); }).join("") + "</div></div>" +
+      '<div class="ox-desag-bl"><label class="ox-campo"><span>Situación laboral / fuente de ingreso previa a la detención</span><select id="ox-laboral"><option value="">Sin registrar</option>' +
+        LABORAL.map(function (x) { return '<option value="' + x.id + '"' + (E.laboral === x.id ? " selected" : "") + ">" + esc(x.t) + "</option>"; }).join("") + "</select></label></div>" +
+      '<div class="ox-desag-bl"><p class="ox-desag-t">Respaldo del ingreso en el expediente</p><div class="ox-checks">' +
+        RESPALDO_ING.map(function (x) { return '<label class="ox-check ox-check-mini"><input type="checkbox" name="ox-respaldo" value="' + x.id + '"' + (E.respaldoIng.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong></span></label>"; }).join("") + "</div></div>" +
+      "</details>";
+  }
+
+  /* Sub-variables de carencias sociales y contexto territorial */
+  function subDesagHTML(id) {
+    var on = marcadoInd(id);
+    var sel = E.sub[id] || [];
+    var x = indDe(id);
+    var n = sel.length + (id === "edu" && E.escolaridad ? 1 : 0);
+    var h = '<details class="ox-desag ox-subvars" id="ox-sub-' + id + '"' + (on ? "" : " hidden") + (n ? " open" : "") + '><summary>Desagregar variables <span class="ox-desag-cont" id="ox-sub-cont-' + id + '">' + (n ? "(" + n + ")" : "") + "</span></summary>";
+    if (id === "edu") {
+      h += '<div class="ox-desag-bl"><label class="ox-campo"><span>Escolaridad de la persona solicitante</span><select id="ox-escolaridad"><option value="">Sin registrar</option>' +
+        ESCOLARIDAD.map(function (e) { return '<option value="' + e.id + '"' + (E.escolaridad === e.id ? " selected" : "") + ">" + esc(e.t) + "</option>"; }).join("") + "</select></label></div>" +
+        '<p class="ox-desag-t">Nivel de estudios / situación escolar de los dependientes económicos</p>';
+    }
+    h += '<div class="ox-checks ox-checks-1">' + SUBVARS[id].map(function (s) {
+      return '<label class="ox-check ox-check-mini"><input type="checkbox" name="ox-sub-' + id + '" value="' + s.id + '"' + (sel.indexOf(s.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(s.t) + "</strong></span></label>";
+    }).join("") + "</div>";
+    h += '<p class="ox-desag-nota">Sub-variables de «' + esc(x.t) + "» según consten en el expediente; sirven para precisar la carencia y no modifican por sí solas el conteo de las seis carencias.</p></details>";
+    return h;
+  }
+  function indicadorItemHTML(x, nombre) {
+    var arr = nombre === "ox-car" ? E.carencias : E.territorial;
+    return '<div class="ox-ind-item"><label class="ox-check"><input type="checkbox" name="' + nombre + '" value="' + x.id + '"' + (arr.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong><i class="ox-lgds-n">' + x.n + "</i>" + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>" + subDesagHTML(x.id) + "</div>";
+  }
+  function subTextoInd(id) {
+    var x = indDe(id), p = [];
+    if (id === "edu" && E.escolaridad) p.push("escolaridad de la persona solicitante: " + txtDe(ESCOLARIDAD, E.escolaridad).toLowerCase());
+    var sel = subMarcadas(id);
+    if (sel.length) p.push((id === "edu" ? "dependientes económicos: " : "") + listaDe(SUBVARS[id], sel).map(function (t) { return t.charAt(0).toLowerCase() + t.slice(1); }).join("; "));
+    return p.length ? x.n + ". " + x.t + " — " + p.join("; ") : "";
+  }
+  function subDesagregadasLista() {
+    return CARENCIAS.concat(TERRITORIALES).filter(function (x) { return marcadoInd(x.id); }).map(function (x) { return subTextoInd(x.id); }).filter(Boolean);
+  }
+  function actualizarContSub(id) {
+    var c = document.getElementById("ox-sub-cont-" + id); if (!c) return;
+    var n = (E.sub[id] || []).length + (id === "edu" && E.escolaridad ? 1 : 0);
+    c.textContent = n ? "(" + n + ")" : "";
+  }
+  function mostrarSub(id) {
+    var d = document.getElementById("ox-sub-" + id); if (!d) return;
+    var on = marcadoInd(id);
+    d.hidden = !on;
+    if (on) d.open = true;
+  }
+
+  /* Autoadscripción indígena: constatación en el expediente */
+  function autoAplicaIII() { return E.supuesto === "III" && (E.hipIII.indexOf("etnico") >= 0 || E.ind.indexOf("indigena") >= 0); }
+  function autoAplicaIV() { return E.supuesto === "IV" && E.ivAuto === "si"; }
+  function autoAplica() { return autoAplicaIII() || autoAplicaIV(); }
+  function autoEstatus() {
+    var n = E.autoConst.length;
+    if (n >= 2) return { etq: "Autoadscripción con respaldo documental en el expediente", tono: "ok", txt: "Constan " + n + " fuentes de constatación de la autoadscripción, lo que fortalece el análisis integral." };
+    if (n === 1) return { etq: "Autoadscripción con una constancia de respaldo", tono: "ok", txt: "Consta una fuente de constatación de la autoadscripción en el expediente." };
+    return { etq: "Autoadscripción manifestada, sin constancias adicionales marcadas", tono: "neutro", txt: "La falta de constancias no impide reconocer la autoadscripción; pueden recabarse si obran o pueden solicitarse a la entidad federativa o a la comunidad." };
+  }
+  function autoResHTML() {
+    var a = autoEstatus();
+    return '<p class="ox-res ox-estudio-linea"><span class="ox-estudio-badge ox-estudio-' + a.tono + '">' + esc(a.etq) + "</span> " + esc(a.txt) + "</p>";
+  }
+  function autoHTML() {
+    return '<div class="ox-auto" id="ox-auto"><p class="ox-sub">Constatación de la autoadscripción indígena <span>(checklist de respaldo documental)</span></p>' +
+      '<p class="ox-nota">' + esc(NOTA_AUTO) + "</p>" +
+      '<div class="ox-checks">' + AUTO_CONST.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-auto-c" value="' + x.id + '"' + (E.autoConst.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>" +
+      '<div class="ox-guia-res" id="ox-auto-res" aria-live="polite">' + autoResHTML() + "</div></div>";
+  }
+  function refrescarAuto(anclaSel, despues) {
+    var cont = document.getElementById("ox-auto");
+    var aplica = E.paso === 4 && !E.corte && autoAplica();
+    if (aplica && !cont) { var a = panelFlujo.querySelector(anclaSel); if (a) a.insertAdjacentHTML(despues, autoHTML()); }
+    else if (!aplica && cont) cont.remove();
+  }
+  function autoTexto() {
+    return E.autoConst.length ? listaDe(AUTO_CONST, E.autoConst).join("; ") : "sin constancias de respaldo marcadas";
+  }
+  function autoFichaHTML() {
+    if (!autoAplica()) return "";
+    return '<div class="ox-desag-ficha" id="ox-auto-ficha"><p><strong>Constatación de la autoadscripción indígena:</strong> ' + esc(autoTexto()) + ".</p>" + autoResHTML() + '<p class="ox-ref">' + esc(NOTA_AUTO) + "</p></div>";
+  }
+
+  /* Variables de riesgo penal y financiero */
+  function riesgoAplica() { return ["I", "II", "III", "IV", "V", "VI"].indexOf(E.supuesto) >= 0; }
+  function riesgoIndicios() { return E.riesgo.filter(function (r) { return r !== "ninguno"; }); }
+  function riesgoResHTML() {
+    if (riesgoIndicios().length) {
+      var inf = E.informes.length ? " Informes marcados para corroboración: " + listaDe(INFORMES, E.informes).join("; ") + "." : " Todavía no se ha marcado ningún informe interinstitucional para corroboración.";
+      return '<p class="ox-res ox-res-riesgo"><strong>Variables de riesgo detectadas: concatenar antes de resolver el fondo.</strong> Se detectaron en el expediente o en la causa penal: ' + esc(listaDe(RIESGOS, riesgoIndicios()).map(function (t) { return t.charAt(0).toLowerCase() + t.slice(1); }).join("; ")) + ". Estas variables deben concatenarse con los estudios socioeconómicos, con los informes que se soliciten a la SSPC / SSC, a la FGR o a la SHCP / UIF, y con las causales de exclusión del artículo 2 (en particular, delincuencia organizada) antes de resolver el fondo." + esc(inf) + "</p>";
+    }
+    if (E.riesgo.indexOf("ninguno") >= 0) return '<p class="ox-res ox-estudio-linea"><span class="ox-estudio-badge ox-estudio-ok">Sin variables de riesgo penal o financiero detectadas</span> El expediente y la causa penal no muestran indicios que deban concatenarse con el resto del análisis.</p>';
+    return '<p class="ox-res">Marca las variables de riesgo detectadas o confirma que no se detectó ninguna.</p>';
+  }
+  function riesgoHTML() {
+    return '<div class="ox-guia ox-riesgo" id="ox-riesgo"><p class="ox-sub">Variables de riesgo penal y financiero <span>(concatenación con el expediente y la causa penal · opcional)</span></p>' +
+      '<p class="ox-lgds-intro">Constata si en el expediente o en la causa penal se detectaron variables o indicios de riesgo que deban concatenarse con el resto del análisis. Resulta especialmente relevante en delitos contra la salud, robo, sedición y en los supuestos de personas indígenas.</p>' +
+      '<div class="ox-checks ox-checks-1">' + RIESGOS.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-riesgo" value="' + x.id + '"' + (E.riesgo.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong></span></label>"; }).join("") +
+      '<label class="ox-check"><input type="checkbox" name="ox-riesgo" value="ninguno"' + (E.riesgo.indexOf("ninguno") >= 0 ? " checked" : "") + '><span><strong>Sin variables de riesgo penal o financiero detectadas en el expediente</strong></span></label></div>' +
+      '<details class="ox-desag ox-informes" id="ox-informes"' + (E.informes.length || riesgoIndicios().length ? " open" : "") + '><summary>Informes interinstitucionales para corroboración y concatenación</summary>' +
+      '<div class="ox-checks ox-checks-1">' + INFORMES.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-informe" value="' + x.id + '"' + (E.informes.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div></details>" +
+      '<div class="ox-guia-res" id="ox-riesgo-res" aria-live="polite">' + riesgoResHTML() + "</div></div>";
+  }
+  function riesgoTexto() {
+    var t;
+    if (riesgoIndicios().length) t = "variables detectadas: " + listaDe(RIESGOS, riesgoIndicios()).map(function (x) { return x.charAt(0).toLowerCase() + x.slice(1); }).join("; ");
+    else if (E.riesgo.indexOf("ninguno") >= 0) t = "sin variables de riesgo penal o financiero detectadas en el expediente";
+    else t = "sin revisión registrada";
+    t += ". Informes interinstitucionales marcados: " + (E.informes.length ? listaDe(INFORMES, E.informes).join("; ") : "ninguno");
+    return t;
+  }
+  function riesgoFichaHTML() {
+    if (!riesgoAplica()) return "";
+    return '<div class="ox-desag-ficha" id="ox-riesgo-ficha"><p><strong>Variables de riesgo penal y financiero:</strong> ' + esc(riesgoTexto()) + ".</p>" + riesgoResHTML() + "</div>";
+  }
+
   function hipIIIHTML() {
     return '<p class="ox-sub">Hipótesis específicas de la fracción III <span>(marca las que consten en el expediente)</span></p><div class="ox-checks">' +
       HIPIII.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-hip" value="' + x.id + '"' + (E.hipIII.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong><i class="ox-lgds-n">' + x.g + ")</i>" + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>" +
       pruebaHTML() + '<p class="ox-sub">Factores interseccionales <span>(opcionales; refuerzan la extrema vulnerabilidad y activan los criterios aplicables)</span></p><div class="ox-checks">' +
-      INTERSEC.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-ind" value="' + x.id + '"' + (E.ind.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>";
+      INTERSEC.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-ind" value="' + x.id + '"' + (E.ind.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>" +
+      hogarHTML() + (autoAplicaIII() ? autoHTML() : "");
   }
 
 
@@ -559,6 +861,7 @@
       '<p class="ox-sub">Guía de determinación de la fracción IV <span>(4 puntos del expediente)</span></p>' +
       '<div class="ox-preg"><p class="ox-preg-t">1. Autoadscripción indígena acreditada o manifestada en el expediente o en la solicitud</p><div class="ox-seg" role="radiogroup" aria-label="Autoadscripción indígena">' +
         seg("ox-iv-auto", "si", "Sí", E.ivAuto === "si") + seg("ox-iv-auto", "no", "No", E.ivAuto === "no") + "</div><small>La autoadscripción no requiere documentos oficiales ni registro previo (1a./J. 57/2022 (11a.), Registro digital 2024732).</small></div>" +
+      (autoAplicaIV() ? autoHTML() : "") +
       '<div class="ox-preg"><p class="ox-preg-t">2 y 3. Motivos de falta de acceso pleno a la jurisdicción del Estado</p><div class="ox-checks ox-checks-1">' +
         MOTIVOS_IV.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-iv-mot" value="' + x.id + '"' + (E.ivMotivos.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div></div>" +
       '<div class="ox-preg"><p class="ox-preg-t">¿La omisión afectó sustancialmente el derecho de defensa y el acceso pleno a la jurisdicción del Estado?</p><div class="ox-seg" role="radiogroup" aria-label="Afectación al derecho de defensa">' +
@@ -627,6 +930,7 @@
     } else if (E.supuesto === "AD") {
       extra = '<p class="ox-nota"><strong>Trámite propio.</strong> La Amnistía Directa sigue el procedimiento previsto en la Ley de Amnistía con su reforma del 14 de junio de 2024 y en los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa, publicados el 4 de junio de 2024. La determinación favorable no sigue la ruta de Calificación judicial de las solicitudes ordinarias: se remite a la Consejería Jurídica y es suscrita por la persona titular del Ejecutivo Federal.</p>';
     }
+    if (riesgoAplica()) extra += riesgoHTML();
     return '<h4 class="ox-paso-t">Paso 4 · Selección de supuesto aplicable (artículo 1, fracciones I a VI, o artículo 9, Amnistía Directa)</h4>' +
       '<p>El cuarto elemento de estudio son los supuestos de la Ley. Conviene analizarlos de manera individual, porque de cada uno se desprenden variables distintas para su determinación.</p>' +
       '<div class="ox-ops" role="radiogroup" aria-label="Supuesto aplicable">' + ops + "</div>" + extra;
@@ -751,7 +1055,7 @@
     var cereso = ["Ficha jurídica.", "Estudios socioeconómicos de trabajo social" + (s === "III" ? ", útiles para ubicar el ingreso, las seis carencias sociales y el contexto territorial." : ".")];
     var loc = ["Información complementaria, constancias de programas sociales o registros locales, cuando sea necesario."];
     if (s === "III") loc.push("Certificados de pobreza emitidos por autoridades municipales o estatales.");
-    return [
+    var grupos = [
       { id: "sol", t: "Persona solicitante", items: sol },
       { id: "pjf", t: "Poder Judicial Federal (juzgados penales o de ejecución)", items: pjf },
       { id: "oadprs", t: "OADPRS", items: ["Informe de antecedentes penales (reincidencia).", "Estatus jurídico actualizado."] },
@@ -759,6 +1063,13 @@
       { id: "ifdp", t: "IFDP (Instituto Federal de Defensoría Pública)", items: ifdp },
       { id: "local", t: "Dependencias estatales o locales", items: loc }
     ];
+    if (autoAplica()) grupos.push({ id: "auto", t: "Constancias de autoadscripción indígena", items: ["Actuaciones de la causa penal donde conste la autoadscripción (declaraciones, actas de audiencia, sentencia o dictamen).", "Constancia remitida por la entidad federativa (gobierno estatal, instituto estatal de pueblos indígenas o autoridad municipal).", "Constancia comunitaria, de autoridad tradicional o asamblea comunitaria, o constancia del INPI."] });
+    if (riesgoAplica() && riesgoIndicios().length) {
+      grupos.push({ id: "sspc", t: "SSPC / SSC (Secretaría de Seguridad y Protección Ciudadana / Secretaría de Seguridad Ciudadana)", items: ["Informe de contexto, inteligencia o vinculación con grupos delictivos."] });
+      grupos.push({ id: "fgr", t: "FGR (Fiscalía General de la República)", items: ["Informe sobre carpetas de investigación, antecedentes o vínculos con delincuencia organizada o delitos conexos."] });
+      grupos.push({ id: "shcp", t: "SHCP / UIF (Secretaría de Hacienda y Crédito Público)", items: ["Informe financiero o fiscal ante posibles indicios de lavado de dinero / ORPI."] });
+    }
+    return grupos;
   }
   function cotejoHTML() {
     var grupos = cotejoGrupos();
@@ -841,7 +1152,32 @@
       else c1 += " " + estudiosEstatus().etq + ".";
       if (E.ind.length) c1 += " Factores interseccionales: " + intersecTxt().join("; ") + ".";
       if (E.territorial.length) c1 += " Contexto territorial: " + E.territorial.length + " de 2 indicadores.";
+      var idg = ingresoDesagTexto();
+      if (idg) c1 += " Desagregación del ingreso: " + idg + ".";
+      var sd = subDesagregadasLista();
+      if (sd.length) c1 += " Sub-variables desagregadas: " + sd.join(" | ") + ".";
       F.push(filaChk("Indicadores del artículo 36 de la LGDS y vulnerabilidad interseccional", e1, c1));
+    }
+    // composición familiar y dependientes
+    if (!corte && E.supuesto === "III") {
+      var estH = totalDep() > 0 ? EST.ok : hogarCapturado() ? EST.ok : EST.pend;
+      var conH = hogarCapturado() ? hogarTexto().charAt(0).toUpperCase() + hogarTexto().slice(1) + "." : "Sin datos de estado civil ni dependientes registrados.";
+      conH += " Constatación: " + (E.estudios.length ? E.estudios.map(function (i) { return ESTUDIOS.filter(function (x) { return x.id === i; })[0].t.charAt(0).toLowerCase() + ESTUDIOS.filter(function (x) { return x.id === i; })[0].t.slice(1); }).join("; ") + " y ficha jurídica." : "estudio socioeconómico y ficha jurídica.");
+      F.push(filaChk("Composición familiar, estado civil y dependientes económicos", estH, conH));
+    }
+    // autoadscripción
+    if (!corte && (E.supuesto === "III" || E.supuesto === "IV")) {
+      if (autoAplica()) {
+        var ea = E.autoConst.length ? EST.ok : EST.pend;
+        F.push(filaChk("Constatación de la autoadscripción indígena", ea, (E.autoConst.length ? "Respaldo documental: " : "") + autoTexto().charAt(0).toUpperCase() + autoTexto().slice(1) + ". " + autoEstatus().etq + ". La autoadscripción no exige documentos oficiales (1a./J. 57/2022 (11a.), Registro digital 2024732)."));
+      } else F.push(filaChk("Constatación de la autoadscripción indígena", EST.na, E.supuesto === "III" ? "No se marcó la pertenencia a pueblo o comunidad indígena o afromexicana (inciso b o factor interseccional)." : "La autoadscripción indígena no se marcó como acreditada o manifestada."));
+    }
+    // riesgo penal y financiero
+    if (!corte && riesgoAplica()) {
+      var er = riesgoIndicios().length ? EST.pend : E.riesgo.indexOf("ninguno") >= 0 ? EST.ok : EST.pend;
+      var cr = riesgoTexto().charAt(0).toUpperCase() + riesgoTexto().slice(1) + ".";
+      if (riesgoIndicios().length) cr += " Deben concatenarse con los estudios socioeconómicos, los informes de SSPC / SSC, FGR o SHCP / UIF y las causales de exclusión del artículo 2 (en particular, delincuencia organizada) antes de resolver el fondo.";
+      F.push(filaChk("Variables de riesgo penal y financiero (concatenación con el expediente)", er, cr));
     }
     // control probatorio
     var hp = HIP_PRUEBA.filter(function (h) { return E.hipIII.indexOf(h.id) >= 0; });
@@ -909,16 +1245,19 @@
         refuerzosLGDS().map(function (x) { return '<p class="ox-res ox-res-info">' + esc(x) + "</p>"; }).join("") + "</div>";
       d += estudiosFichaHTML();
       if (E.ind.length) d += "<p><strong>Factores de vulnerabilidad interseccional marcados:</strong> " + intersecTxt().map(esc).join("; ") + ". Estos factores se suman al análisis de extrema vulnerabilidad por exclusión y discriminación y activan los criterios del bloque siguiente.</p>";
+      d += hogarFichaHTML();
+      d += autoFichaHTML();
     }
     if (!corte && E.supuesto === "IV") {
       var dv = delitoIV();
       d += '<div class="ox-guia-res" id="ox-iv-ficha"><p><strong>Delito federal seleccionado en el catálogo:</strong> ' + (dv ? esc(dv.t) + (dv.ex ? ' <span class="ox-ley ox-ley-ex">Excluido · art. 2</span>' : ' <span class="ox-ley ox-ley-ok">Análisis de fondo</span>') : "sin selección") + ".</p>" +
         "<p><strong>Autoadscripción indígena:</strong> " + (E.ivAuto === "si" ? "acreditada o manifestada en el expediente o en la solicitud." : E.ivAuto === "no" ? "no identificada." : "sin respuesta.") + "</p>" +
         "<p><strong>Motivos de falta de acceso pleno a la jurisdicción del Estado:</strong> " + (E.ivMotivos.length ? "" : "ninguno marcado.") + "</p>" + (E.ivMotivos.length ? lista(E.ivMotivos.map(function (i) { return esc(MOTIVOS_IV.filter(function (y) { return y.id === i; })[0].t); })) : "") +
-        "<p><strong>Afectación sustancial al derecho de defensa:</strong> " + (E.ivAfectacion === "si" ? "sí." : E.ivAfectacion === "no" ? "no acreditada." : "sin respuesta.") + "</p>" + ivResultadoHTML() + "</div>";
+        "<p><strong>Afectación sustancial al derecho de defensa:</strong> " + (E.ivAfectacion === "si" ? "sí." : E.ivAfectacion === "no" ? "no acreditada." : "sin respuesta.") + "</p>" + ivResultadoHTML() + autoFichaHTML() + "</div>";
     }
     if (!corte && E.supuesto === "V") d += '<div class="ox-guia-res" id="ox-v-ficha"><p><strong>Guía de determinación de la fracción V:</strong> robo simple sin violencia: ' + esc(E.vViolencia === "si-simple" ? "sí" : E.vViolencia === "si" ? "no, hubo violencia" : E.vViolencia === "agravado" ? "no, modalidad agravada" : "sin respuesta") + "; pena privativa de libertad no mayor de cuatro años: " + esc(E.vPena === "noexcede" ? "sí" : E.vPena === "excede" ? "no, excede de 4 años" : "sin respuesta") + ".</p>" + vResultadoHTML() + "</div>";
     if (!corte && E.supuesto === "VI") d += '<div class="ox-guia-res" id="ox-vi-ficha"><p><strong>Guía de determinación de la fracción VI (sedición):</strong> ' + (E.viNeg.length ? "circunstancias concurrentes: " + esc(E.viNeg.map(function (i) { return NEG_VI.filter(function (y) { return y.id === i; })[0].t.toLowerCase(); }).join("; ")) + "." : E.viNinguno ? "no concurre ninguna circunstancia negativa." : "sin respuesta.") + "</p>" + viResultadoHTML() + "</div>";
+    if (!corte) d += riesgoFichaHTML();
     h += bloque(1, "Dictamen orientador", d);
 
     // 2 expediente
@@ -967,9 +1306,10 @@
     var lineas = ["FICHA INTEGRAL DEL RECORRIDO · 3.3 Explorador interactivo de operatividad", "JUSTICIACONLEYDEAMNISTÍA · carácter pedagógico y orientador; no sustituye un dictamen oficial ni una resolución de la Comisión de Amnistía o del Poder Judicial Federal.", ""];
     Array.prototype.forEach.call(f.children, function (el) {
       if (el.classList.contains("ox-ficha-cab")) { lineas.push(el.querySelector("h4").textContent.trim(), ""); return; }
-      Array.prototype.forEach.call(el.querySelectorAll("h5, h6, p, li"), function (n) {
+      Array.prototype.forEach.call(el.querySelectorAll("h5, h6, p, li, tr"), function (n) {
         var t = n.textContent.replace(/\s+/g, " ").trim();
         if (!t) return;
+        if (n.tagName === "TR") { lineas.push("  " + Array.prototype.map.call(n.children, function (c) { return c.textContent.replace(/\s+/g, " ").trim(); }).join(" | ")); return; }
         if (n.tagName === "H5") lineas.push("", t.replace(/^(\d)\s*/, "$1. "));
         else if (n.tagName === "H6") lineas.push("  " + t + ":");
         else if (n.tagName === "LI") lineas.push("  • " + t);
@@ -1027,6 +1367,23 @@
   function actualizarV() { var r = document.getElementById("ox-v-res"); if (r) r.innerHTML = vResultadoHTML(); panelFlujo.querySelectorAll(".ox-seg-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-seg-on", i && i.checked); }); }
   function actualizarVI() { var r = document.getElementById("ox-vi-res"); if (r) r.innerHTML = viResultadoHTML(); }
 
+  function actualizarHogar() {
+    var hr = document.getElementById("ox-hogar-res"); if (hr) hr.innerHTML = hogarResHTML();
+    sincronizarDependientes();
+    var dc = panelFlujo.querySelector('input[name="ox-ind"][value="dependientes"]'); if (dc) dc.checked = E.ind.indexOf("dependientes") >= 0;
+    actualizarLGDS();
+  }
+  function cambiarDep(clave, delta) {
+    var k = clave === "men" ? "depMen" : "depMay";
+    E[k] = Math.max(0, Math.min(15, (E[k] || 0) + delta));
+    var v = document.getElementById("ox-val-" + clave); if (v) v.textContent = E[k];
+    panelFlujo.querySelectorAll('.ox-step-btn[data-clave="' + clave + '"]').forEach(function (b) {
+      var d = parseInt(b.getAttribute("data-delta"), 10);
+      b.disabled = d < 0 ? E[k] <= 0 : E[k] >= 15;
+    });
+    actualizarHogar();
+  }
+
   panelFlujo.addEventListener("change", function (ev) {
     var el = ev.target;
     if (el.name === "ox-comp") E.competencia = el.value;
@@ -1034,9 +1391,43 @@
     else if (el.name === "ox-reinc") E.reinc = el.value;
     else if (el.name === "ox-excl") { E.excl = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-excl"]:checked'), function (x) { return x.value; }); }
     else if (el.name === "ox-sup") { E.supuesto = el.value; renderFlujo(false); var s = panelFlujo.querySelector('input[name="ox-sup"][value="' + el.value + '"]'); if (s) s.focus({ preventScroll: true }); return; }
-    else if (el.name === "ox-ind") { E.ind = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-ind"]:checked'), function (x) { return x.value; }); actualizarLGDS(); return; }
-    else if (el.name === "ox-car") { E.carencias = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-car"]:checked'), function (x) { return x.value; }); actualizarLGDS(); return; }
-    else if (el.name === "ox-terr") { E.territorial = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-terr"]:checked'), function (x) { return x.value; }); actualizarLGDS(); return; }
+    else if (el.name === "ox-ind") {
+      E.ind = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-ind"]:checked'), function (x) { return x.value; });
+      if (el.value === "dependientes") E.depAuto = false;
+      sincronizarDependientes();
+      var dc = panelFlujo.querySelector('input[name="ox-ind"][value="dependientes"]'); if (dc) dc.checked = E.ind.indexOf("dependientes") >= 0;
+      actualizarLGDS(); refrescarAuto("#ox-hogar", "afterend"); return;
+    }
+    else if (el.name === "ox-car") { E.carencias = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-car"]:checked'), function (x) { return x.value; }); mostrarSub(el.value); actualizarLGDS(); return; }
+    else if (el.name === "ox-terr") { E.territorial = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-terr"]:checked'), function (x) { return x.value; }); mostrarSub(el.value); actualizarLGDS(); return; }
+    else if (el.id === "ox-civil") { E.civil = el.value; actualizarHogar(); return; }
+    else if (el.id === "ox-sustento") { E.sustento = el.checked; actualizarHogar(); return; }
+    else if (el.name === "ox-ambito") { E.ambito = el.value; panelFlujo.querySelectorAll(".ox-seg-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-seg-on", i && i.checked); }); actualizarLGDS(); return; }
+    else if (el.id === "ox-laboral") { E.laboral = el.value; actualizarLGDS(); return; }
+    else if (el.name === "ox-respaldo") {
+      var rr = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-respaldo"]:checked'), function (x) { return x.value; });
+      if (el.value === "sin" && el.checked) rr = ["sin"]; else if (el.checked) rr = rr.filter(function (v) { return v !== "sin"; });
+      E.respaldoIng = rr;
+      panelFlujo.querySelectorAll('input[name="ox-respaldo"]').forEach(function (x) { x.checked = rr.indexOf(x.value) >= 0; });
+      actualizarLGDS(); return;
+    }
+    else if (el.id === "ox-escolaridad") { E.escolaridad = el.value; actualizarContSub("edu"); actualizarLGDS(); return; }
+    else if (el.name && el.name.indexOf("ox-sub-") === 0) {
+      var sid = el.name.slice(7);
+      E.sub[sid] = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="' + el.name + '"]:checked'), function (x) { return x.value; });
+      actualizarContSub(sid); actualizarLGDS(); return;
+    }
+    else if (el.name === "ox-auto-c") { E.autoConst = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-auto-c"]:checked'), function (x) { return x.value; }); var ar = document.getElementById("ox-auto-res"); if (ar) ar.innerHTML = autoResHTML(); return; }
+    else if (el.name === "ox-riesgo") {
+      var rg = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-riesgo"]:checked'), function (x) { return x.value; });
+      if (el.value === "ninguno" && el.checked) rg = ["ninguno"]; else if (el.checked) rg = rg.filter(function (v) { return v !== "ninguno"; });
+      E.riesgo = rg;
+      panelFlujo.querySelectorAll('input[name="ox-riesgo"]').forEach(function (x) { x.checked = rg.indexOf(x.value) >= 0; });
+      var inf = document.getElementById("ox-informes"); if (inf && riesgoIndicios().length) inf.open = true;
+      var rgr = document.getElementById("ox-riesgo-res"); if (rgr) rgr.innerHTML = riesgoResHTML();
+      return;
+    }
+    else if (el.name === "ox-informe") { E.informes = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-informe"]:checked'), function (x) { return x.value; }); var rgi = document.getElementById("ox-riesgo-res"); if (rgi) rgi.innerHTML = riesgoResHTML(); return; }
     else if (el.name === "ox-lgds-ing") { E.lgdsIngreso = el.value; panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); }); actualizarLGDS(); return; }
     else if (el.name === "ox-estudio") { E.estudios = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-estudio"]:checked'), function (x) { return x.value; }); var er = document.getElementById("ox-estudios-res"); if (er) er.innerHTML = estudiosResHTML(); return; }
     else if (el.name === "ox-hip") {
@@ -1046,6 +1437,7 @@
       var nuevo = pruebaHTML();
       if (cont) { if (nuevo) cont.outerHTML = nuevo; else cont.remove(); }
       else if (nuevo) { var anc = panelFlujo.querySelector('input[name="ox-hip"]').closest(".ox-checks"); anc.insertAdjacentHTML("afterend", nuevo); }
+      refrescarAuto("#ox-hogar", "afterend");
       return;
     }
     else if (el.name && el.name.indexOf("ox-prueba-") === 0) {
@@ -1055,7 +1447,7 @@
       return;
     }
     else if (el.name === "ox-iv-del") { E.ivDelito = el.value; panelFlujo.querySelectorAll(".ox-del").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-del-on", i && i.checked); }); actualizarIV(); return; }
-    else if (el.name === "ox-iv-auto") { E.ivAuto = el.value; actualizarIV(); }
+    else if (el.name === "ox-iv-auto") { E.ivAuto = el.value; actualizarIV(); refrescarAuto('.ox-preg:has(input[name="ox-iv-auto"])', "afterend"); return; }
     else if (el.name === "ox-iv-afec") { E.ivAfectacion = el.value; actualizarIV(); }
     else if (el.name === "ox-iv-mot") { E.ivMotivos = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-iv-mot"]:checked'), function (x) { return x.value; }); actualizarIV(); return; }
     else if (el.name === "ox-v-viol") { E.vViolencia = el.value; actualizarV(); }
@@ -1085,6 +1477,7 @@
   panelFlujo.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-ox]"); if (!b) return;
     var a = b.getAttribute("data-ox");
+    if (a === "dep") { cambiarDep(b.getAttribute("data-clave"), parseInt(b.getAttribute("data-delta"), 10)); return; }
     if (a === "continuar") avanzar();
     else if (a === "atras") atras();
     else if (a === "reiniciar") reiniciar();
