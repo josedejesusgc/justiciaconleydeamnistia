@@ -53,19 +53,20 @@ function descargarCSV(nombre, cols, filas) {
 function animarConteo(raiz, duracion = 950) {
   if (!raiz) return;
   const reducir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  raiz.querySelectorAll(".kpi .v[data-meta]").forEach((el) => {
+  raiz.querySelectorAll(".kpi .v[data-meta], .sil-akpi-v[data-meta]").forEach((el) => {
     const meta = Number(el.dataset.meta);
+    const suf = el.dataset.sufijo || "";
     if (!isFinite(meta)) return;
     if (el._rafConteo) cancelAnimationFrame(el._rafConteo);
-    if (reducir || meta === 0) { el.textContent = fmt(meta); return; }
+    if (reducir || meta === 0) { el.textContent = fmt(meta) + suf; return; }
     const inicio = performance.now();
-    el.textContent = "0";
+    el.textContent = "0" + suf;
     const paso = (ahora) => {
       const t = Math.min(1, (ahora - inicio) / duracion);
       const ease = 1 - Math.pow(1 - t, 3);
-      el.textContent = fmt(Math.round(meta * ease));
+      el.textContent = fmt(Math.round(meta * ease)) + suf;
       if (t < 1) el._rafConteo = requestAnimationFrame(paso);
-      else { el.textContent = fmt(meta); el._rafConteo = 0; }
+      else { el.textContent = fmt(meta) + suf; el._rafConteo = 0; }
     };
     el._rafConteo = requestAnimationFrame(paso);
   });
@@ -1049,14 +1050,24 @@ function renderAnalisisSil() {
   const nHomoAc = leyes.filter((r) => r.modelo_catalogo === "homologada_acotada").length;
   const nReg = leyes.filter((r) => Boolean(r.url_reglamento)).length;
 
-  $("#sil-analisis-kpis").innerHTML = [
-    [leyes.length, "Leyes locales expedidas desde 2020"],
-    [nAmpliadas, "Modelo ampliado (supuestos adicionales)"],
-    [nHomo + nHomoAc, "Modelo homologado (" + nHomo + " completas · " + nHomoAc + " acotadas)"],
-    [nReg + " / " + leyes.length, "Con reglamento o lineamientos públicos"],
-  ].map(([v, l]) =>
-    '<div class="sil-akpi"><div class="sil-akpi-v">' + esc(String(v)) + '</div><div class="sil-akpi-l">' + esc(l) + '</div></div>'
+  const akpisEl = $("#sil-analisis-kpis");
+  akpisEl.innerHTML = [
+    [leyes.length, "", "Leyes locales expedidas desde 2020"],
+    [nAmpliadas, "", "Modelo ampliado (supuestos adicionales)"],
+    [nHomo + nHomoAc, "", "Modelo homologado (" + nHomo + " completas · " + nHomoAc + " acotadas)"],
+    [nReg, " / " + leyes.length, "Con reglamento o lineamientos públicos"],
+  ].map(([v, suf, l]) =>
+    '<div class="sil-akpi"><div class="sil-akpi-v" data-meta="' + Number(v) + '"' + (suf ? ' data-sufijo="' + esc(suf) + '"' : '') + '>' + fmt(v) + esc(suf) + '</div><div class="sil-akpi-l">' + esc(l) + '</div></div>'
   ).join("");
+  animarConteo(akpisEl, 950);
+  if ("IntersectionObserver" in window && !akpisEl._obsConteo) {
+    akpisEl._obsConteo = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        animarConteo(akpisEl, 950);
+      }
+    }, { threshold: 0.25 });
+    akpisEl._obsConteo.observe(akpisEl);
+  }
 
   $("#tabla-sil-analisis tbody").innerHTML = leyes.map((r) => {
     const nom = titulo(r.entidad_federativa);
