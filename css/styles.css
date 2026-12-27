@@ -660,8 +660,8 @@ img,svg,iframe,video,canvas{max-width:100%}
 .card,.table-scroll,.chart-box,.state-dialog{max-width:100%}
 .chart-box{min-width:0}
 .table-scroll{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-main code{overflow-wrap:anywhere}
-dialog.dialogo-cristal,dialog.dialogo-cristal *{overflow-wrap:anywhere}
+main code{overflow-wrap:break-word}
+dialog.dialogo-cristal,dialog.dialogo-cristal *{overflow-wrap:break-word}
 
 @media (max-width:760px){
   .wrap{padding-left:14px;padding-right:14px}
@@ -2417,3 +2417,114 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
   #seguimiento > details.fed-sec > summary{padding:14px 46px 14px 14px;gap:10px}
   #seguimiento > details.fed-sec > .ped-body{padding:12px 12px 14px}
 }
+
+/* Comisión de Amnistía (Federal): 2. Determinaciones de solicitudes de Amnistía y macroproceso */
+#fed-determinaciones .det-intro{margin:0 0 14px}
+#fed-determinaciones details.det-sub{margin:12px 0;padding:0;border:1px solid rgba(123,44,191,.22);border-top:3px solid var(--p1);border-radius:12px;background:rgba(255,255,255,.56)}
+#fed-determinaciones details.det-sub > summary{padding:13px 16px;font-family:var(--serif);font-size:1.18rem;font-weight:600;color:#2a0d3d;line-height:1.3;align-items:flex-start}
+#fed-determinaciones details.det-sub > summary::before{margin-top:.05em}
+#fed-determinaciones .det-sub-body{padding:2px 18px 18px}
+#fed-determinaciones .det-sub-body p, #fed-determinaciones .det-sub-body li{text-align:justify;hyphens:auto}
+#fed-determinaciones details.det-directa{margin-top:18px;border-top-color:var(--p2)}
+#fed-determinaciones details.det-directa > summary{font-size:1.06rem}
+
+.man-ruta{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:6px 0 18px}
+.man-ruta li{display:flex;align-items:center;gap:8px;background:rgba(123,44,191,.09);border:1px solid rgba(123,44,191,.18);border-radius:999px;padding:5px 12px 5px 6px;font-size:.86rem;font-weight:600;color:var(--p1);text-align:left!important}
+.man-ruta li span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--p1);color:#fff;font-size:.8rem;flex:none}
+
+.man-fase{margin:0 0 22px}
+.man-fase > h4{display:flex;align-items:center;gap:10px;font-size:1.28rem;margin:0 0 .5em;color:#2a0d3d}
+.man-num{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;font-family:var(--sans);font-size:.95rem;font-weight:700}
+.man-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.man-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.man-card{background:rgba(255,255,255,.62);border:1px solid rgba(123,44,191,.16);border-left:4px solid var(--p2);border-radius:10px;padding:12px 14px;min-width:0}
+.man-card h5, .man-sup h5{font-family:var(--serif);font-size:1.08rem;margin:0 0 .4em;color:#2a0d3d;line-height:1.25}
+.man-card h5 span, .man-sup h5 span{display:inline-block;background:var(--p-soft);color:var(--p1);border-radius:6px;padding:1px 7px;font-family:var(--sans);font-size:.78rem;font-weight:700;margin-right:4px;vertical-align:middle}
+.man-card p, .man-sup p{font-size:.93rem;margin:.45em 0 0}
+.man-card ul, .man-sup ul{margin:.35em 0 0;padding-left:1.15em;font-size:.92rem}
+.man-card li, .man-sup li{margin:.2em 0}
+.man-etq{font-size:.76rem!important;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--p2);margin-top:.7em!important;text-align:left!important}
+
+.man-excl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+.man-excl div{background:rgba(123,44,191,.07);border:1px solid rgba(123,44,191,.18);border-radius:10px;padding:10px 12px}
+.man-excl strong{display:block;color:var(--p1);font-size:.92rem;line-height:1.3}
+.man-excl span{display:block;font-size:.84rem;color:#4a3a55;margin-top:3px}
+
+.man-supuestos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.man-sup{background:rgba(255,255,255,.55);border:1px solid rgba(123,44,191,.16);border-top:3px solid var(--p2);border-radius:10px;padding:12px 14px;min-width:0}
+.man-sup-ancho{grid-column:1 / -1}
+
+.man-tabla-wrap{margin-top:14px;overflow-x:auto;border:1px solid rgba(123,44,191,.18);border-radius:10px;background:rgba(255,255,255,.6)}
+.man-tabla{width:100%;border-collapse:collapse;font-size:.9rem}
+.man-tabla caption{caption-side:top;text-align:left;font-family:var(--serif);font-size:1rem;color:#2a0d3d;padding:10px 12px 6px}
+.man-tabla th, .man-tabla td{padding:7px 12px;border-top:1px solid rgba(123,44,191,.12);text-align:left}
+.man-tabla th{background:rgba(85,0,122,.08);color:var(--p1);font-weight:700}
+.man-tabla tbody tr:nth-child(even){background:rgba(123,44,191,.04)}
+
+.man-pasos{list-style:none;counter-reset:paso;padding:0;margin:10px 0 0}
+.man-pasos li{counter-increment:paso;position:relative;padding:8px 0 8px 44px;border-left:2px solid rgba(123,44,191,.22);margin-left:15px;font-size:.95rem}
+.man-pasos li::before{content:counter(paso);position:absolute;left:-16px;top:7px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--p2);color:var(--p1);font-weight:700;font-size:.85rem}
+.man-pasos li strong{color:var(--p1)}
+.man-cierre{margin-top:12px;padding:12px 16px;border-left:4px solid var(--p3);background:rgba(241,232,248,.7);border-radius:0 10px 10px 0}
+
+/* Diagrama de flujo del macroproceso */
+.mf{margin:14px 0 0;padding:0}
+.mf-titulo{font-family:var(--serif);font-size:1.3rem;color:#2a0d3d;text-align:center;margin:0 0 12px}
+.mf-carril{border:1px solid rgba(123,44,191,.2);border-radius:14px;background:rgba(255,255,255,.5);overflow:hidden}
+.mf-actor{background:linear-gradient(120deg,rgba(61,0,88,.92),rgba(123,44,191,.88));color:#fff;font-family:var(--serif);font-size:1.08rem;padding:9px 16px;letter-spacing:.01em}
+.mf-pasos{padding:14px 16px 16px;display:flex;flex-direction:column;align-items:center}
+.mf-nodo{display:flex;gap:12px;align-items:flex-start;width:min(100%,640px);background:rgba(255,255,255,.78);border:1px solid rgba(123,44,191,.25);border-radius:12px;padding:10px 14px;box-shadow:0 1px 0 rgba(85,0,122,.05)}
+.mf-k{flex:none;display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:999px;background:var(--p1);color:#fff;font-weight:700;font-size:.88rem}
+.mf-txt{font-size:.94rem;line-height:1.45;min-width:0}
+.mf-txt strong{display:block;font-family:var(--serif);font-size:1.06rem;color:#2a0d3d;font-weight:600}
+.mf-inicio{border-radius:999px;padding-left:16px}
+.mf-fin{border-color:var(--p1);border-width:2px}
+.mf-flecha{width:2px;height:26px;background:var(--p2);position:relative;margin:0 auto}
+.mf-flecha::after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--p2);border-bottom:0}
+.mf-flecha-carril{height:40px;display:flex;justify-content:center}
+.mf-flecha-carril span{position:absolute;left:14px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.78rem;font-weight:600;color:var(--p1);background:rgba(241,232,248,.9);border-radius:999px;padding:1px 9px}
+.mf-decision{display:flex;align-items:center;gap:12px;width:min(100%,640px);justify-content:center;background:rgba(241,232,248,.75);border:1.5px dashed var(--p2);border-radius:12px;padding:10px 14px;font-weight:600;color:#2a0d3d;text-align:center}
+.mf-rombo{flex:none;width:16px;height:16px;background:var(--p2);transform:rotate(45deg);border-radius:2px}
+.mf-ramas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin-top:12px;position:relative}
+.mf-rama{border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.72);border:1px solid rgba(123,44,191,.18);min-width:0}
+.mf-rama p{margin:6px 0 0;font-size:.9rem}
+.mf-si{border-top:3px solid #2e7d4f}
+.mf-no{border-top:3px solid #9b3a5a}
+.mf-etiq{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:1px 10px;color:#fff}
+.mf-si .mf-etiq{background:#2e7d4f}
+.mf-no .mf-etiq{background:#9b3a5a}
+.mf-fuentes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mf-fuentes span{font-size:.78rem;background:rgba(123,44,191,.1);color:var(--p1);border-radius:999px;padding:2px 9px;font-weight:600}
+.mf-pie{font-size:.84rem;color:#4a3a55;margin:12px 0 0;text-align:center!important}
+
+.md-lista{list-style:none;counter-reset:md;padding:0;margin:10px 0 0}
+.md-lista li{counter-increment:md;position:relative;margin:0 0 10px;padding:10px 14px 10px 50px;background:rgba(255,255,255,.62);border:1px solid rgba(123,44,191,.16);border-radius:10px;font-size:.93rem}
+.md-lista li::before{content:counter(md);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--p1);color:#fff;font-weight:700;font-size:.84rem}
+.md-lista li strong{color:#2a0d3d}
+.md-actor{display:block;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--p2);text-align:left!important}
+
+@media (max-width:900px){
+  .man-grid, .man-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  #fed-determinaciones details.det-sub > summary{padding:12px;font-size:1.06rem}
+  #fed-determinaciones .det-sub-body{padding:2px 10px 14px}
+  .man-grid, .man-grid-3, .man-supuestos, .mf-ramas{grid-template-columns:minmax(0,1fr)}
+  .man-fase > h4{font-size:1.14rem}
+  .mf-pasos{padding:12px 10px 14px}
+  .mf-actor{font-size:1rem;padding:8px 12px}
+  .mf-decision{justify-content:flex-start;text-align:left}
+  .mf-flecha-carril{height:auto;min-height:34px;width:100%;background:none;flex-direction:column;align-items:center;padding:0}
+  .mf-flecha-carril span{position:static;transform:none;left:auto;margin:0 0 4px;max-width:100%;white-space:normal;line-height:1.25;border-radius:8px;text-align:center}
+  .mf-flecha-carril::before{content:"";display:block;width:2px;height:18px;background:var(--p2)}
+  .mf-flecha-carril::after{bottom:0}
+  .mf-nodo{gap:10px;padding:9px 11px}
+  .man-tabla{font-size:.8rem}
+  .man-tabla th, .man-tabla td{padding:6px 4px}
+  .man-tabla caption{font-size:.92rem;padding:8px 8px 4px}
+  .man-tabla{table-layout:fixed}
+  .man-tabla th:first-child, .man-tabla td:first-child{width:40%}
+  .man-tabla td, .man-tabla th{overflow-wrap:break-word}
+  .mf-inicio{border-radius:14px}
+}
+

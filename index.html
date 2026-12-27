@@ -6,16 +6,16 @@
 <title>Justicia con Ley de Amnistía · Estados Unidos Mexicanos</title>
 <meta name="description" content="Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en los Estados Unidos Mexicanos: sesiones de la Comisión de Amnistía, Calificaciones judiciales y leyes locales.">
 <meta name="author" content="José de Jesús González Cruz">
-<link rel="icon" href="assets/favicon.svg?v=20261227z54" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png?v=20261227z54" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261227z54">
-<link rel="preload" href="assets/logo-dark.svg?v=20261227z54" as="image" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=20261227z55" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png?v=20261227z55" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261227z55">
+<link rel="preload" href="assets/logo-dark.svg?v=20261227z55" as="image" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261227z54">
+<link rel="stylesheet" href="css/styles.css?v=20261227z55">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261227z54" defer></script>
+<script src="js/app.js?v=20261227z55" defer></script>
 </head>
 <body>
 <div id="barra-lectura" aria-hidden="true"></div>
@@ -185,7 +185,7 @@ fill="#000000" stroke="none">
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio" aria-label="Justicia con Ley de Amnistía, inicio">
-      <img src="assets/logo-dark.svg?v=20261227z54" alt="Justicia con Ley de Amnistía" width="1864" height="657">
+      <img src="assets/logo-dark.svg?v=20261227z55" alt="Justicia con Ley de Amnistía" width="1864" height="657">
     </a>
     <p class="brand-sub">Observatorio de datos abiertos sobre la aplicación de la Ley de Amnistía</p>
   </div>
@@ -325,14 +325,14 @@ fill="#000000" stroke="none">
 
   <!-- ===================== 1. COMISIÓN DE AMNISTÍA (FEDERAL) ===================== -->
   <section id="seguimiento" class="panel" role="tabpanel" aria-labelledby="tab-seguimiento">
-    <!-- Cinco secciones contraídas por defecto -->
+    <!-- Seis secciones contraídas por defecto -->
     <div class="plegar-bar" role="group" aria-label="Desplegar o contraer los bloques de este apartado">
       <button type="button" class="btn btn-plegar" data-plegar="abrir">⊞ Desplegar todo</button>
       <button type="button" class="btn btn-plegar" data-plegar="cerrar">⊟ Contraer todo</button>
     </div>
 
     <details class="ped ped-ancho fed-sec" id="fed-seguimiento">
-      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span><span class="ped-t">1. Seguimiento de casos de la Comisión de Amnistía</span></summary>
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span><span class="ped-t">1. Determinaciones de la Comisión de Amnistía</span></summary>
       <div class="ped-body">
     <div class="kpis" id="kpis-federal"></div>
 
@@ -353,8 +353,320 @@ fill="#000000" stroke="none">
       </div>
     </details>
 
+    <details class="ped ped-ancho fed-sec" id="fed-determinaciones">
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="m9 13 2 2 4-4"/></svg></span><span class="ped-t">2. Determinaciones de solicitudes de Amnistía y macroproceso</span></summary>
+      <div class="ped-body">
+        <p class="det-intro">Este apartado explica, paso a paso, cómo se analiza una solicitud de Amnistía y cómo recorre el procedimiento hasta su determinación. Se divide en dos partes: un manual pedagógico sobre la técnica jurídica para determinar el beneficio y el diagrama de flujo del macroproceso que siguen las solicitudes ante la Comisión de Amnistía.</p>
+
+        <details class="ped-sub det-sub" id="fed-manual">
+          <summary><span class="det-sub-t">2.1 Manual pedagógico: ¿Cómo se analizan los casos de Amnistía?</span></summary>
+          <div class="det-sub-body">
+            <p>Analizar un caso de Amnistía consiste en verificar, con documentos y en un orden determinado, si la persona solicitante reúne los elementos que exige el artículo 1 de la Ley de Amnistía, si no se actualiza alguna de las causales de exclusión del artículo 2 y si su situación encuadra en alguno de los supuestos que la propia Ley prevé. Ese análisis de fondo se realiza dentro de un procedimiento que inicia con la presentación de la solicitud y concluye con la determinación de la Comisión de Amnistía y, cuando ésta es favorable, con la Calificación de la autoridad jurisdiccional federal.</p>
+            <ol class="man-ruta" aria-label="Ruta del análisis">
+              <li><span>1</span>Elementos previos del artículo 1</li>
+              <li><span>2</span>Causales de exclusión del artículo 2</li>
+              <li><span>3</span>Supuesto de Amnistía aplicable</li>
+              <li><span>4</span>Integración del expediente y proyecto</li>
+              <li><span>5</span>Determinación y Calificación</li>
+            </ol>
+
+            <section class="man-fase">
+              <h4><span class="man-num">1</span>Verificar los tres elementos previos del artículo 1</h4>
+              <p>El artículo 1 de la Ley de Amnistía decreta el beneficio en favor de las personas en contra de quienes se haya ejercitado acción penal, hayan sido procesadas o se les haya dictado sentencia firme, ante los tribunales del orden federal, siempre que no sean reincidentes respecto del delito por el que están indiciadas o sentenciadas, por los delitos cometidos antes de la fecha de entrada en vigor de la Ley, en los supuestos que el propio artículo enumera. De ese texto se desprenden cuatro elementos de estudio; los tres primeros deben actualizarse antes de examinar el supuesto concreto.</p>
+              <div class="man-grid">
+                <article class="man-card">
+                  <h5><span>1.º</span> Competencia federal y situación jurídica</h5>
+                  <p>La persona debe haber sido objeto de la acción penal, estar procesada en cualquiera de las etapas del proceso penal o tener sentencia firme ante los tribunales de la federación. Este elemento permite distinguir los asuntos del orden federal de los que corresponden a los órganos jurisdiccionales de las entidades federativas.</p>
+                  <p class="man-etq">¿Cómo se constata?</p>
+                  <p>Con copia certificada del último testimonio procesal de la causa penal: auto de formal prisión, de sujeción a proceso o sentencia de primera o segunda instancia, en el sistema tradicional; auto de vinculación a proceso, sentencia de procedimiento abreviado, auto de apertura a juicio oral o sentencia de juicio oral o de segunda instancia, en el sistema acusatorio.</p>
+                  <p>Si no se cuenta con esa documental pública certificada, se solicita a la autoridad que conoce del asunto: Juzgados de Distrito de Procesos Penales Federales, juzgados que hayan actuado como Juez de Control o intervenido en alguna etapa del proceso, tribunales de alzada o Juzgados de Ejecución competentes.</p>
+                </article>
+                <article class="man-card">
+                  <h5><span>2.º</span> Que no exista reincidencia</h5>
+                  <p>El beneficio no se aplica a quien ha cometido en más de una ocasión el mismo delito por el que solicita la Amnistía. Conforme al artículo 20 del Código Penal Federal, hay reincidencia cuando el condenado por sentencia ejecutoria comete un nuevo delito sin que haya transcurrido, desde el cumplimiento de la condena o desde el indulto, un término igual al de la prescripción de la pena.</p>
+                  <p class="man-etq">¿Cómo se constata?</p>
+                  <p>Los antecedentes penales no bastan por sí solos: son el género y la reincidencia, dadas ciertas condiciones, la especie. Por ello se requiere un informe o documental pública de Prevención y Readaptación Social, órgano administrativo desconcentrado de la Secretaría de Seguridad y Protección Ciudadana, que indique si existe registro de antecedente penal por el mismo delito en el ámbito federal y la situación jurídica actual.</p>
+                  <p>Si hay antecedentes por el mismo delito, deben revisarse las copias autorizadas de las sentencias condenatorias y de los autos que las declaran ejecutoriadas, que son los medios idóneos para determinar si se actualiza la reincidencia.</p>
+                </article>
+                <article class="man-card">
+                  <h5><span>3.º</span> Fecha de comisión del delito</h5>
+                  <p>El delito debe haberse cometido antes de la entrada en vigor de la Ley de Amnistía. Como el Decreto se publicó en el Diario Oficial de la Federación el 22 de abril de 2020 y entró en vigor al día siguiente, el análisis se refiere a los delitos cometidos hasta el 22 de abril de 2020.</p>
+                  <p class="man-etq">¿Cómo se constata?</p>
+                  <p>Basta identificar, en los testimonios o constancias certificadas del expediente penal, los apartados de la imputación o de los hechos materia de la acusación donde se refieren las circunstancias de tiempo y lugar de la comisión del delito.</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="man-fase">
+              <h4><span class="man-num">2</span>Revisar las causales de exclusión del artículo 2</h4>
+              <p>Una vez revisados los elementos de procedencia, el artículo 2 de la Ley de Amnistía establece las causales de exclusión del beneficio, que deben analizarse de manera independiente, como restricción al derecho que otorgó el legislador. No se concede la Amnistía a quienes hayan cometido delitos contra la vida o la integridad corporal, salvo lo establecido en el artículo 1, fracciones I y II; ni a quienes hayan cometido el delito de secuestro, o cuando se hayan utilizado armas de fuego en la comisión del delito. Tampoco pueden beneficiarse las personas indiciadas por los delitos a que se refiere el artículo 19 de la Constitución, o que hayan cometido otros delitos graves del orden federal.</p>
+              <div class="man-excl" role="list">
+                <div role="listitem"><strong>Delitos contra la vida o la integridad corporal</strong><span>Salvo los supuestos del artículo 1, fracciones I y II.</span></div>
+                <div role="listitem"><strong>Secuestro</strong><span>Excluido de manera expresa.</span></div>
+                <div role="listitem"><strong>Uso de armas de fuego</strong><span>Cuando se utilizaron en la comisión del delito.</span></div>
+                <div role="listitem"><strong>Delitos del artículo 19 constitucional</strong><span>Personas indiciadas por esos delitos.</span></div>
+                <div role="listitem"><strong>Otros delitos graves del orden federal</strong><span>Categoría propia del sistema penal tradicional.</span></div>
+              </div>
+              <p>Aunque el artículo 2 remite a delitos del artículo 19 constitucional y a los delitos graves, entre los que figuran delitos contra la salud, la Ley sí prevé la Amnistía para ciertos supuestos de delitos contra la salud en su artículo 1, fracción III. Una lectura que dejara fuera esos supuestos haría inoperante la Ley en esa parte, por lo que la exclusión no se aplica a los casos que la propia fracción III comprende.</p>
+            </section>
+
+            <section class="man-fase">
+              <h4><span class="man-num">3</span>Identificar el supuesto de Amnistía aplicable</h4>
+              <p>El cuarto elemento de estudio son los supuestos del artículo 1. Conviene analizarlos de manera individual, porque de cada uno se desprenden variables distintas para su determinación.</p>
+              <div class="man-supuestos">
+                <article class="man-sup">
+                  <h5><span>Fracción I</span> Delito de aborto</h5>
+                  <p>Procede por el delito de aborto, en cualquiera de sus modalidades, previsto en el Código Penal Federal, cuando se impute a la madre del producto del embarazo interrumpido; a las y los médicos, cirujanos, comadronas o parteras, u otro personal autorizado de servicios de la salud, que hayan auxiliado en la interrupción, siempre que la conducta se haya realizado sin violencia y con el consentimiento de la madre; o a los familiares de la madre que hayan auxiliado en la interrupción. En materia federal no se han registrado causas penales por este delito, por lo que el supuesto ha resultado inoperante en ese ámbito.</p>
+                </article>
+                <article class="man-sup">
+                  <h5><span>Fracción II</span> Homicidio por razón de parentesco</h5>
+                  <p>Procede cuando el sujeto pasivo sea el producto de la concepción en cualquier momento de la preñez, en los mismos supuestos de la fracción I. Comparte la misma situación de inoperancia en el ámbito federal que el delito de aborto.</p>
+                </article>
+                <article class="man-sup man-sup-ancho">
+                  <h5><span>Fracción III</span> Delitos contra la salud</h5>
+                  <p>Comprende los delitos contra la salud de los artículos 194, fracciones I y II, 195, 195 Bis y 198 del Código Penal Federal, siempre que sean de competencia federal en términos del artículo 474 de la Ley General de Salud. Antes de revisar las condiciones del supuesto, se identifica la conducta (producir, transportar, traficar, comerciar, suministrar, prescribir, introducir o extraer del país, poseer o sembrar, cultivar o cosechar) y se confirma la competencia federal: delincuencia organizada, cantidad igual o mayor a la que resulta de multiplicar por mil las previstas en la tabla, narcótico no contemplado en la tabla, o prevención o atracción por el Ministerio Público de la Federación.</p>
+                  <div class="man-grid man-grid-3">
+                    <article class="man-card">
+                      <h5><span>a)</span> Pobreza o extrema vulnerabilidad</h5>
+                      <p>Cuando quien cometió el delito se encuentra en situación de pobreza, o de extrema vulnerabilidad por su condición de exclusión y discriminación, o por tener una discapacidad permanente.</p>
+                      <p class="man-etq">¿Cómo se acredita?</p>
+                      <p>Con constancias de programas sociales, certificados de pobreza emitidos por autoridades municipales o estatales, o peritajes socioeconómicos elaborados por trabajo social de los centros de reinserción social o por la Defensoría Pública, analizando los indicadores con los que se mide la pobreza.</p>
+                    </article>
+                    <article class="man-card">
+                      <h5><span>a)</span> Indicación de una persona cercana</h5>
+                      <p>Cuando el delito se cometió por indicación del cónyuge, concubinario o concubina, pareja sentimental, o pariente consanguíneo o por afinidad sin limitación de grado. Reconoce relaciones marcadas por influencia emocional, dependencia económica o presión psicológica que reducen la autodeterminación.</p>
+                      <p>Ha sido relevante en casos de mujeres detenidas por transportar o poseer narcóticos cuando sus parejas o familiares tenían el control de la actividad, con una participación inducida y secundaria.</p>
+                    </article>
+                    <article class="man-card">
+                      <h5><span>a)</span> Temor fundado</h5>
+                      <p>Cuando existía una amenaza concreta e inminente contra la vida o la integridad de la persona o de sus seres queridos, y esa amenaza influyó directamente en la comisión del delito. Guarda relación con el estado de necesidad exculpante del artículo 15, fracción V, del Código Penal Federal.</p>
+                      <p>No basta el miedo: debe tratarse de un temor objetivamente razonable, derivado de una amenaza verosímil y relacionada directamente con la conducta imputada.</p>
+                    </article>
+                    <article class="man-card">
+                      <h5><span>a)</span> Obligación por la delincuencia organizada</h5>
+                      <p>Cuando la persona fue obligada por grupos de la delincuencia organizada a cometer el delito. En estos casos la participación no fue producto de una decisión libre, sino de una imposición mediante amenazas, secuestro, violencia o presión sistemática.</p>
+                    </article>
+                    <article class="man-card">
+                      <h5><span>b)</span> Pueblo o comunidad indígena o afromexicana</h5>
+                      <p>Cuando la persona pertenece a un pueblo o comunidad indígena o afromexicana, en términos del artículo 2 de la Constitución, y se encuentra en alguna de las hipótesis del inciso a).</p>
+                      <p class="man-etq">Dos elementos acumulativos</p>
+                      <ul>
+                        <li>Identidad étnica, acreditable mediante constancia de la comunidad, autoidentificación con reconocimiento social, o datos del INPI, del INEGI o de autoridades locales.</li>
+                        <li>Concurrencia de alguna causal del inciso a): pobreza, discapacidad, discriminación, indicación por persona cercana, temor fundado o coacción por la delincuencia organizada.</li>
+                      </ul>
+                    </article>
+                    <article class="man-card">
+                      <h5><span>c)</span> Personas consumidoras</h5>
+                      <p>Cuando la persona consumidora poseyó narcóticos en cantidades superiores hasta en dos tantos a la dosis máxima de consumo personal e inmediato del artículo 479 de la Ley General de Salud, siempre que no haya sido con fines de distribución o venta.</p>
+                      <p class="man-etq">Condiciones</p>
+                      <ul>
+                        <li>Cantidad superior a la dosis del artículo 479, pero no mayor a dos veces esa dosis.</li>
+                        <li>Que se acredite la calidad de persona consumidora y que la sustancia estaba destinada al uso personal e inmediato.</li>
+                        <li>Que no exista evidencia de fines de distribución, suministro o venta, como envoltorios múltiples, básculas, libretas de control o testimonios.</li>
+                      </ul>
+                      <p>El análisis se hace caso por caso, considerando el contexto personal, el historial de consumo, la situación social y el tipo de sustancia.</p>
+                    </article>
+                  </div>
+                  <div class="man-tabla-wrap">
+                    <table class="man-tabla">
+                      <caption>Dosis máxima de consumo personal e inmediato y su doble, conforme al artículo 479 de la Ley General de Salud</caption>
+                      <thead><tr><th scope="col">Sustancia</th><th scope="col">Dosis máxima</th><th scope="col">Dos tantos</th></tr></thead>
+                      <tbody>
+                        <tr><td>Opio</td><td>2 gramos</td><td>4 gramos</td></tr>
+                        <tr><td>Heroína</td><td>50 miligramos</td><td>100 miligramos</td></tr>
+                        <tr><td>Morfina</td><td>40 miligramos</td><td>80 miligramos</td></tr>
+                        <tr><td>Metanfetamina (cristal)</td><td>40 miligramos</td><td>80 miligramos</td></tr>
+                        <tr><td>Cocaína</td><td>500 miligramos</td><td>1 gramo</td></tr>
+                        <tr><td>Marihuana (cannabis)</td><td>5 gramos</td><td>10 gramos</td></tr>
+                        <tr><td>LSD</td><td>40 µg</td><td>80 µg</td></tr>
+                        <tr><td>MDA / MDMA (éxtasis)</td><td>40 miligramos</td><td>80 miligramos</td></tr>
+                        <tr><td>Psilocibina o psilocina</td><td>100 miligramos</td><td>200 miligramos</td></tr>
+                        <tr><td>Diacetilmorfina</td><td>50 miligramos</td><td>100 miligramos</td></tr>
+                        <tr><td>Meperidina</td><td>100 miligramos</td><td>200 miligramos</td></tr>
+                        <tr><td>Metilendioxi<wbr>anfetamina (MDA)</td><td>40 miligramos</td><td>80 miligramos</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+                <article class="man-sup">
+                  <h5><span>Fracción IV</span> Personas pertenecientes a pueblos y comunidades indígenas</h5>
+                  <p>Procede por cualquier delito cuando, durante su proceso, la persona perteneciente a un pueblo o comunidad indígena no accedió plenamente a la jurisdicción del Estado, por no habérsele garantizado el derecho a contar con intérpretes o defensores que tuvieran conocimiento de su lengua y cultura. En este supuesto no se juzga sólo la conducta, sino la legitimidad del procedimiento penal.</p>
+                  <p class="man-etq">Elementos que deben observarse</p>
+                  <ul>
+                    <li>Pertenencia a un pueblo o comunidad indígena, acreditable mediante constancia de la comunidad, registro del INPI o reconocimiento jurisdiccional.</li>
+                    <li>Comprobación de que no se garantizó intérprete o defensor que conociera la lengua y la cultura durante el proceso penal.</li>
+                    <li>Demostración de que esa omisión afectó sustancialmente el derecho de defensa y el acceso pleno a la jurisdicción del Estado.</li>
+                  </ul>
+                </article>
+                <article class="man-sup">
+                  <h5><span>Fracción V</span> Robo simple y sin violencia</h5>
+                  <p>Procede por el delito de robo simple y sin violencia, siempre que no amerite pena privativa de la libertad de más de cuatro años. Se trata del apoderamiento de una cosa ajena mueble, sin derecho y sin consentimiento, realizado sin violencia o intimidación sobre las personas.</p>
+                </article>
+                <article class="man-sup">
+                  <h5><span>Fracción VI</span> Sedición</h5>
+                  <p>Procede por el delito de sedición, o porque la persona haya invitado, instigado o incitado a cometerlo formando parte de grupos impulsados por razones políticas con el propósito de alterar la vida institucional, siempre que no se trate de terrorismo y que en los hechos no se haya producido la privación de la vida, lesiones graves a otra persona o se hayan empleado o utilizado armas de fuego.</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="man-fase">
+              <h4><span class="man-num">4</span>Seguir el procedimiento de la solicitud ante la Comisión de Amnistía</h4>
+              <p>El análisis anterior se desarrolla dentro del procedimiento de atención de las solicitudes, a cargo de la Secretaría Técnica, que integra los expedientes y elabora el proyecto de resolución de cada caso para someterlo a la Comisión de Amnistía.</p>
+              <ol class="man-pasos">
+                <li><strong>Presentación de la solicitud.</strong> La persona interesada o peticionaria presenta la solicitud, que se recibe formalmente.</li>
+                <li><strong>Evaluación preliminar.</strong> La Secretaría Técnica revisa los requisitos formales. Si se cumplen los requisitos mínimos, la solicitud pasa a admisión; si faltan, se requiere su cumplimiento mediante prevención o, cuando no se cumplen los requisitos de ley, se determina la notoria improcedencia y se notifica.</li>
+                <li><strong>Prevención.</strong> Se requiere subsanar los requisitos formales en un plazo de cinco días hábiles. Si se subsanan en tiempo, la solicitud pasa a admisión; si no, se desecha.</li>
+                <li><strong>Admisión.</strong> Se verifica el cumplimiento de los requisitos de forma y de fondo iniciales. Si el caso encuadra en el artículo 1 y no se actualiza el artículo 2, se admite la solicitud y se inicia el trámite; de lo contrario, se determina la notoria improcedencia.</li>
+                <li><strong>Integración del expediente.</strong> Se documenta el caso y, si hace falta, se solicita más información. Si el expediente no está completo, se amplía el plazo, hasta por dos meses, y se solicita la información necesaria para integrarlo.</li>
+                <li><strong>Evaluación jurídica de fondo.</strong> Se analizan los supuestos del artículo 1 y las exclusiones del artículo 2. Si el caso cumple con la Ley, se elabora un proyecto de procedencia de Amnistía; si no, un proyecto de improcedencia.</li>
+                <li><strong>Proyecto de resolución.</strong> La Secretaría Técnica elabora el proyecto fundado y motivado, en sentido procedente o improcedente, y lo turna a la Comisión de Amnistía junto con el expediente, convocando a sesión.</li>
+              </ol>
+            </section>
+
+            <section class="man-fase">
+              <h4><span class="man-num">5</span>Determinar el sentido y, en su caso, someterlo a Calificación judicial</h4>
+              <ol class="man-pasos">
+                <li><strong>Sesión de la Comisión de Amnistía.</strong> La Comisión discute y delibera el proyecto. Si resuelve favorablemente, autoriza la Amnistía; si no, aprueba la improcedencia. En ambos casos se genera la minuta de la resolución y ésta se notifica.</li>
+                <li><strong>Remisión judicial.</strong> La resolución favorable se remite al juzgado federal para su Calificación.</li>
+                <li><strong>Calificación judicial.</strong> El juzgado federal evalúa si la determinación procede conforme a la Ley. Si la confirma, pasa a la ejecución; en todo caso, la resolución se notifica.</li>
+                <li><strong>Ejecución.</strong> Según la situación jurídica de la persona, si está sujeta a proceso, se ordena a la Fiscalía General de la República el desistimiento de la acción penal; si tiene sentencia firme, se realizan las actuaciones conducentes para, en su caso, ordenar su liberación. Los efectos de la Ley se producen a partir de que el juez federal resuelve sobre el otorgamiento de la Amnistía o sobre su Calificación, y cuando ésta se califica de legal, las autoridades ejecutoras ponen en inmediata libertad a las personas beneficiarias.</li>
+                <li><strong>Notificación final.</strong> Se notifica la resolución a la persona interesada, se informa a la Comisión de Amnistía de la resolución judicial y se cierra el procedimiento.</li>
+              </ol>
+              <p class="man-cierre">En síntesis, un caso de Amnistía se analiza comprobando primero la competencia federal y la situación jurídica, la ausencia de reincidencia y la fecha de comisión del delito; después, que no se actualice una causal de exclusión; y, finalmente, que los hechos encuadren en alguno de los supuestos del artículo 1. Con ese resultado, la Secretaría Técnica propone el sentido del proyecto, la Comisión de Amnistía lo determina y, si es procedente, la autoridad jurisdiccional federal lo somete a Calificación.</p>
+            </section>
+          </div>
+        </details>
+
+        <details class="ped-sub det-sub" id="fed-macroproceso">
+          <summary><span class="det-sub-t">2.2 Diagrama de flujo del macroproceso</span></summary>
+          <div class="det-sub-body">
+            <p>El diagrama muestra el macroproceso de dictaminación de las solicitudes de Amnistía, organizado por responsable: la persona interesada o peticionaria, la Secretaría Técnica de la Comisión de Amnistía, la Comisión de Amnistía y las autoridades que intervienen en la integración del expediente y en la etapa judicial. Los rombos señalan las decisiones del procedimiento y las etiquetas «Sí» y «No» indican el camino que sigue cada solicitud.</p>
+            <figure class="mf" aria-labelledby="mf-titulo">
+              <figcaption id="mf-titulo" class="mf-titulo">Macroproceso de dictaminación de solicitudes de Amnistía</figcaption>
+
+              <div class="mf-carril">
+                <div class="mf-actor">Persona interesada o peticionaria</div>
+                <div class="mf-pasos">
+                  <div class="mf-nodo mf-inicio"><span class="mf-k">1</span><span class="mf-txt"><strong>Inicio del procedimiento</strong>Se habilita el trámite de solicitud de Amnistía.</span></div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-nodo"><span class="mf-k">2</span><span class="mf-txt"><strong>Presentación de la solicitud</strong>La persona interesada o peticionaria entrega la solicitud, que se recibe formalmente.</span></div>
+                </div>
+              </div>
+              <div class="mf-flecha mf-flecha-carril" aria-hidden="true"><span>Pasa a la Secretaría Técnica</span></div>
+
+              <div class="mf-carril">
+                <div class="mf-actor">Secretaría Técnica de la Comisión de Amnistía</div>
+                <div class="mf-pasos">
+                  <div class="mf-nodo"><span class="mf-k">3</span><span class="mf-txt"><strong>Evaluación preliminar</strong>Revisión de los requisitos formales.</span></div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>¿Cumple los requisitos?</span></div>
+                  <div class="mf-ramas">
+                    <div class="mf-rama mf-si"><span class="mf-etiq">Sí</span><p>Pasa a la admisión de la solicitud (paso 5).</p></div>
+                    <div class="mf-rama mf-no"><span class="mf-etiq">No</span><p>Si faltan requisitos formales, se requiere su cumplimiento y pasa a prevención (paso 4). Si no cumple los requisitos de ley, se determina la <strong>notoria improcedencia</strong> y se notifica.</p></div>
+                  </div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-nodo"><span class="mf-k">4</span><span class="mf-txt"><strong>Prevención</strong>Se requiere subsanar los requisitos formales en un plazo de 5 días hábiles.</span></div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>¿Subsana la prevención en tiempo?</span></div>
+                  <div class="mf-ramas">
+                    <div class="mf-rama mf-si"><span class="mf-etiq">Sí</span><p>Pasa a la admisión de la solicitud (paso 5).</p></div>
+                    <div class="mf-rama mf-no"><span class="mf-etiq">No</span><p>Se desecha la solicitud.</p></div>
+                  </div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-nodo"><span class="mf-k">5</span><span class="mf-txt"><strong>Admisión de la solicitud</strong>Verifica el cumplimiento de los requisitos de forma y de fondo iniciales.</span></div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>¿Encuadra en el artículo 1 y no se actualiza el artículo 2?</span></div>
+                  <div class="mf-ramas">
+                    <div class="mf-rama mf-si"><span class="mf-etiq">Sí</span><p>Se admite la solicitud y se inicia el trámite.</p></div>
+                    <div class="mf-rama mf-no"><span class="mf-etiq">No</span><p>Se determina la <strong>notoria improcedencia</strong>.</p></div>
+                  </div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-nodo"><span class="mf-k">6</span><span class="mf-txt"><strong>Integración del expediente</strong>Se documenta el caso, se prepara el expediente y, si aplica, se solicita más información.</span></div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>¿El expediente está completo?</span></div>
+                  <div class="mf-ramas">
+                    <div class="mf-rama mf-si"><span class="mf-etiq">Sí</span><p>Pasa a la evaluación jurídica de fondo (paso 7).</p></div>
+                    <div class="mf-rama mf-no mf-info"><span class="mf-etiq">No</span><p>Se amplía el plazo, hasta por 2 meses, y se solicita información para integrar el expediente a las autoridades que pueden aportarla. Con la información recibida, se continúa la integración.</p>
+                      <div class="mf-fuentes"><span>Prevención y Readaptación Social</span><span>Centros de reinserción social</span><span>Poder Judicial Federal</span><span>Fiscalía General de la República</span></div></div>
+                  </div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-nodo"><span class="mf-k">7</span><span class="mf-txt"><strong>Evaluación jurídica de fondo</strong>Se analizan los supuestos del artículo 1 y las exclusiones del artículo 2.</span></div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>¿Cumple con la Ley?</span></div>
+                  <div class="mf-ramas">
+                    <div class="mf-rama mf-si"><span class="mf-etiq">Sí</span><p>Se elabora el proyecto de <strong>procedencia</strong> de Amnistía.</p></div>
+                    <div class="mf-rama mf-no"><span class="mf-etiq">No</span><p>Se elabora el proyecto de <strong>improcedencia</strong> de Amnistía.</p></div>
+                  </div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-nodo"><span class="mf-k">8</span><span class="mf-txt"><strong>Elaboración del proyecto</strong>Proyecto fundado y motivado, procedente o improcedente.</span></div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-nodo"><span class="mf-k">9</span><span class="mf-txt"><strong>Turno a la Comisión</strong>Se remite el proyecto con el expediente y se convoca a sesión.</span></div>
+                </div>
+              </div>
+              <div class="mf-flecha mf-flecha-carril" aria-hidden="true"><span>Pasa a la Comisión de Amnistía</span></div>
+
+              <div class="mf-carril">
+                <div class="mf-actor">Comisión de Amnistía</div>
+                <div class="mf-pasos">
+                  <div class="mf-nodo"><span class="mf-k">10</span><span class="mf-txt"><strong>Sesión de la Comisión</strong>Discute y delibera el proyecto presentado.</span></div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>¿Aprueba la Amnistía?</span></div>
+                  <div class="mf-ramas">
+                    <div class="mf-rama mf-si"><span class="mf-etiq">Sí</span><p>Se autoriza la Amnistía, se genera la minuta de la resolución y ésta se notifica. Las solicitudes procedentes se remiten para su Calificación (paso 11).</p></div>
+                    <div class="mf-rama mf-no"><span class="mf-etiq">No</span><p>Se aprueba la improcedencia, se genera la minuta de la resolución y ésta se notifica.</p></div>
+                  </div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-nodo"><span class="mf-k">11</span><span class="mf-txt"><strong>Remisión judicial</strong>La Secretaría Técnica remite la resolución favorable al juzgado federal.</span></div>
+                </div>
+              </div>
+              <div class="mf-flecha mf-flecha-carril" aria-hidden="true"><span>Pasa a la autoridad jurisdiccional federal</span></div>
+
+              <div class="mf-carril">
+                <div class="mf-actor">Juzgado federal · Fiscalía General de la República · autoridades ejecutoras</div>
+                <div class="mf-pasos">
+                  <div class="mf-nodo"><span class="mf-k">12</span><span class="mf-txt"><strong>Calificación judicial</strong>El juzgado federal evalúa si la determinación procede conforme a la Ley.</span></div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>¿Califica de legal la Amnistía?</span></div>
+                  <div class="mf-ramas">
+                    <div class="mf-rama mf-si"><span class="mf-etiq">Sí</span><p>Pasa a la ejecución judicial (paso 13).</p></div>
+                    <div class="mf-rama mf-no"><span class="mf-etiq">No</span><p>Se notifica la resolución.</p></div>
+                  </div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-nodo"><span class="mf-k">13</span><span class="mf-txt"><strong>Ejecución judicial</strong>Según la situación jurídica: si la persona está sujeta a proceso, desistimiento de la acción penal; si tiene sentencia firme, liberación.</span></div>
+                  <div class="mf-flecha" aria-hidden="true"></div>
+                  <div class="mf-nodo mf-fin"><span class="mf-k">14</span><span class="mf-txt"><strong>Notificación final</strong>Se notifica la resolución a la persona interesada, se informa a la Comisión de Amnistía de la resolución judicial y se cierra el procedimiento.</span></div>
+                </div>
+              </div>
+              <p class="mf-pie">Marco normativo: Ley de Amnistía (22 de abril de 2020) y Lineamientos para el procedimiento de atención de las solicitudes de Amnistía (19 de agosto de 2020), con su modificación del 10 de marzo de 2022.</p>
+            </figure>
+
+            <details class="ped-sub det-sub det-directa" id="fed-macro-directa">
+              <summary><span class="det-sub-t">Macroproceso de las solicitudes de Amnistía Directa</span></summary>
+              <div class="det-sub-body">
+                <p>La Amnistía Directa sigue un procedimiento propio, previsto en la Ley de Amnistía con su reforma del 14 de junio de 2024 y en los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa, publicados el 4 de junio de 2024. Su diferencia principal está en la etapa final: la determinación favorable no sigue la ruta de Calificación judicial de las solicitudes ordinarias, sino que se remite a la Consejería Jurídica y es suscrita por la persona titular del Ejecutivo Federal.</p>
+                <ol class="md-lista">
+                  <li><span class="md-actor">Persona interesada o peticionaria</span><strong>Inicio y presentación de la solicitud.</strong> Puede presentarla la persona interesada, un familiar, su representante legal o un organismo público de derechos humanos.</li>
+                  <li><span class="md-actor">Secretaría Técnica</span><strong>Evaluación preliminar.</strong> Revisión de los requisitos formales mínimos.</li>
+                  <li><span class="md-actor">Secretaría Técnica</span><strong>Prevención, si aplica.</strong> Se previene por única vez; la persona debe contestar en 5 días hábiles. Si no contesta o no cumple lo prevenido, se desecha la solicitud.</li>
+                  <li><span class="md-actor">Secretaría Técnica</span><strong>Acuerdo de admisión.</strong> Se emite si se cumplen los requisitos de procedencia y se notifica.</li>
+                  <li><span class="md-actor">Secretaría Técnica</span><strong>Integración del expediente.</strong> Se integra un expediente por cada solicitud; puede solicitarse información, en vía de colaboración, a las autoridades competentes, así como información adicional a la persona interesada o peticionaria, y pueden crearse grupos de trabajo.</li>
+                  <li><span class="md-actor">Secretaría Técnica</span><strong>Análisis de fondo y proyecto de resolución.</strong> Conforme a los criterios para el análisis de fondo.</li>
+                  <li><span class="md-actor">Secretaría Técnica</span><strong>Turno a la Comisión.</strong> Se remite el proyecto con el expediente y se convoca a sesión.</li>
+                  <li><span class="md-actor">Comisión de Amnistía</span><strong>Sesión de la Comisión.</strong> Delibera y vota el sentido del proyecto, que se asienta en acta. Si determina la improcedencia, la resolución se notifica.</li>
+                  <li><span class="md-actor">Comisión de Amnistía · Consejería Jurídica</span><strong>Remisión y revisión legal.</strong> Si la Comisión aprueba el proyecto favorable, lo remite a la Consejería Jurídica, que lo valida y lo remite al Ejecutivo Federal para su suscripción.</li>
+                  <li><span class="md-actor">Ejecutivo Federal</span><strong>Suscripción de la Amnistía.</strong> Aprobación final y firma de la resolución por la persona titular del Poder Ejecutivo Federal.</li>
+                  <li><span class="md-actor">Secretaría Técnica</span><strong>Notificación.</strong> Se notifica la resolución a la persona interesada y se remite a la autoridad judicial.</li>
+                  <li><span class="md-actor">Poder Judicial Federal</span><strong>Cumplimiento y ejecución.</strong> La autoridad judicial ejecuta lo resuelto (liberación, cierre del proceso, entre otros efectos), según la situación jurídica de la persona, y se notifica la resolución a la persona interesada, informando a la Comisión.</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </details>
+      </div>
+    </details>
+
     <details class="ped ped-ancho fed-sec" id="fed-calificaciones">
-      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 6h6Z"/><path d="m19 7-3 6h6Z"/><path d="M8 21h8"/></svg></span><span class="ped-t">2. Calificaciones de Amnistía</span></summary>
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 6h6Z"/><path d="m19 7-3 6h6Z"/><path d="M8 21h8"/></svg></span><span class="ped-t">3. Calificaciones de Amnistía</span></summary>
       <div class="ped-body">
     <!-- Bloque 2 · Acumulado de Calificaciones judiciales -->
     <article class="card cal-acumulado-2026" id="bloque-calificaciones" aria-labelledby="cal-acumulado-t">
@@ -400,7 +712,7 @@ fill="#000000" stroke="none">
     </details>
 
     <details class="ped ped-ancho fed-sec" id="fed-desagregar">
-      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="M8 10.5h5"/><path d="M10.5 8v5"/></svg></span><span class="ped-t">3. Desagregar datos de Amnistía para evaluación</span></summary>
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="M8 10.5h5"/><path d="M10.5 8v5"/></svg></span><span class="ped-t">4. Desagregar datos de Amnistía para evaluación</span></summary>
       <div class="ped-body">
     <section class="ejercicio-desag" id="ejercicio-desagregacion" aria-label="Ejercicio con solicitud de información pública">
       <article class="card ejercicio-intro">
@@ -580,7 +892,7 @@ fill="#000000" stroke="none">
     </details>
 
     <details class="ped ped-ancho fed-sec audit" id="fed-hallazgos">
-      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M9 5.5H6.5A1.5 1.5 0 0 0 5 7v12a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V7a1.5 1.5 0 0 0-1.5-1.5H15"/><path d="m8.5 13 2.2 2.2 4.8-4.8"/></svg></span><span class="ped-t">4. Hallazgos</span></summary>
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M9 5.5H6.5A1.5 1.5 0 0 0 5 7v12a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V7a1.5 1.5 0 0 0-1.5-1.5H15"/><path d="m8.5 13 2.2 2.2 4.8-4.8"/></svg></span><span class="ped-t">5. Hallazgos</span></summary>
       <div class="ped-body">
       <p class="muted">Hallazgos obtenidos al sistematizar y contrastar las solicitudes de acceso a la información pública (PNT) y los recursos de revisión ante el INAI, las minutas y anexos de las sesiones de la Comisión de Amnistía, los informes anuales oficiales (2021–2026) y la base de 152 Calificaciones judiciales desagregadas caso por caso. Se documentan tal como aparecen en esos documentos, sin corregirlos.</p>
       <div class="audit-grupos">
@@ -674,7 +986,7 @@ fill="#000000" stroke="none">
     </details>
 
     <details class="ped ped-ancho fed-sec" id="fed-documentos">
-      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z"/></svg></span><span class="ped-t">5. Documentos de referencia</span></summary>
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z"/></svg></span><span class="ped-t">6. Documentos de referencia</span></summary>
       <div class="ped-body">
       <div class="subtabs" role="tablist" aria-label="Documentos de referencia">
         <button class="subtab active" data-sub="marco" role="tab" aria-selected="true">Marco normativo</button>
@@ -959,7 +1271,7 @@ fill="#000000" stroke="none">
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-brand">
-      <img src="assets/logo-dark.svg?v=20261227z54" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
+      <img src="assets/logo-dark.svg?v=20261227z55" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
       <p class="small">Datos abiertos para la investigación jurídica sobre la Ley de Amnistía en los Estados Unidos Mexicanos.</p>
     </div>
     <div class="footer-credit">
