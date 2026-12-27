@@ -3065,3 +3065,38 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
 @media (max-width:760px){
   #fed-operatividad-explorador .ox-hogar-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* 3.3 · Edad y cohorte de rezago educativo, desglose por dependiente y Amnistía Directa */
+#fed-operatividad-explorador .ox-edad{margin-top:10px;padding:8px 10px 10px;border:1px dashed rgba(123,44,191,.32);border-radius:9px;background:#fdfbff}
+#fed-operatividad-explorador .ox-edad-t{margin:2px 0 6px!important}
+#fed-operatividad-explorador .ox-edad-t span{font-weight:500;color:#5a4a66}
+#fed-operatividad-explorador .ox-edad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#fed-operatividad-explorador .ox-edad .ox-campo small{font-weight:500;color:#5a4a66}
+#fed-operatividad-explorador .ox-noasiste{margin-top:8px}
+#fed-operatividad-explorador .ox-coh-badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78rem;font-weight:700;margin-right:4px;vertical-align:baseline}
+#fed-operatividad-explorador .ox-coh-si{background:#fbe3d6;color:#8c3d12}
+#fed-operatividad-explorador .ox-coh-no{background:rgba(31,122,77,.14);color:#1d6b45}
+#fed-operatividad-explorador .ox-coh-pend{background:rgba(123,44,191,.12);color:#4a1d72}
+#fed-operatividad-explorador .ox-coher{margin-top:6px}
+#fed-operatividad-explorador .ox-coher-warn{background:#fff6e6;border-left:3px solid var(--warn)}
+#fed-operatividad-explorador .ox-coher-info{background:rgba(123,44,191,.08);border-left:3px solid var(--p2)}
+#fed-operatividad-explorador .ox-edu-res,#fed-operatividad-explorador .ox-edu-deps{margin:6px 10px}
+#fed-operatividad-explorador .ox-edu-deps-lista{margin:4px 0}
+#fed-operatividad-explorador .ox-deps{margin-top:10px}
+#fed-operatividad-explorador .ox-dep-card{margin-top:6px;padding:8px 10px;border:1px solid rgba(123,44,191,.18);border-radius:9px;background:#fff}
+#fed-operatividad-explorador .ox-dep-t{margin:0 0 6px!important;font-weight:700;font-size:.84rem!important;color:#3d1a52;text-align:left!important}
+#fed-operatividad-explorador .ox-dep-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1fr);gap:10px;align-items:end}
+#fed-operatividad-explorador .ox-dep-ing{display:flex;flex-direction:column;gap:4px;min-width:0}
+#fed-operatividad-explorador .ox-dep-preg{font-size:.8rem;font-weight:600;color:#3d1a52}
+#fed-operatividad-explorador .ox-dep-ing .ox-seg-op{padding:6px 12px}
+#fed-operatividad-explorador .ox-deps-res{margin-top:8px}
+#fed-operatividad-explorador .ox-deps-ficha{margin-top:6px}
+#fed-operatividad-explorador .ox-ad .ox-desag-t{margin-left:0!important}
+#fed-operatividad-explorador .ox-ad-ej{margin-top:8px}
+@media (max-width:760px){
+  #fed-operatividad-explorador .ox-edad-grid,#fed-operatividad-explorador .ox-dep-grid{grid-template-columns:minmax(0,1fr)}
+}
+#fed-operatividad-explorador .ox-nuevo-est{margin-top:8px}
+#fed-operatividad-explorador .ox-nuevo-est-sub{margin-top:6px;padding:4px 10px 8px;border-left:3px solid rgba(123,44,191,.3)}
+#fed-operatividad-explorador .ox-nuevo-est-sub .ox-desag-t{margin-left:0!important}
+#fed-operatividad-explorador [hidden]{display:none!important}

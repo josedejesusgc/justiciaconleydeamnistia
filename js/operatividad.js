@@ -166,7 +166,12 @@
       civil: "", depMen: 0, depMay: 0, sustento: false, depAuto: false,
       ambito: "", laboral: "", respaldoIng: [],
       sub: {}, escolaridad: "",
-      riesgo: [], informes: [], autoConst: []
+      riesgo: [], informes: [], autoConst: [],
+      edad: "", anioNac: "", anioManual: false, noAsiste: false,
+      mayorAuto: false, mayorManualOff: false, eduAuto: false, eduManualOff: false,
+      depsMen: [], depsMay: [],
+      adReq: [], adRel: [],
+      nuevoEstudio: false, nuevoEstudioA: []
     };
   }
   var E = estadoInicial();
@@ -526,8 +531,10 @@
   var RIESGOS = [
     { id: "do", t: "Posible relación o vínculo con miembros de la delincuencia organizada o grupos delictivos violentos" },
     { id: "orpi", t: "Posibles indicios de operaciones con recursos de procedencia ilícita (ORPI / lavado de dinero)" },
-    { id: "patrimonio", t: "Inconsistencias patrimoniales o financieras incompatibles con la condición de pobreza o vulnerabilidad alegada" }
+    { id: "patrimonio", t: "Inconsistencias patrimoniales o financieras incompatibles con la condición de pobreza o vulnerabilidad alegada" },
+    { id: "prensa", t: "Se localizaron en datos abiertos públicos o en comunicados de prensa datos que relacionan a la persona solicitante con miembros de la delincuencia organizada, ORPI o grupos generadores de violencia" }
   ];
+  var NOTA_PRENSA = "Los datos abiertos públicos y los comunicados de prensa son indicios de contexto que no constituyen prueba plena por sí solos, pero justifican solicitar y contrastar informes oficiales (SSPC / SSC, FGR o SHCP / UIF) y revisar las constancias de la causa penal.";
   var INFORMES = [
     { id: "sspc", t: "Secretaría de Seguridad y Protección Ciudadana / Secretaría de Seguridad Ciudadana (SSPC / SSC)", d: "Informe de contexto, inteligencia o vinculación con grupos delictivos." },
     { id: "fgr", t: "Fiscalía General de la República (FGR)", d: "Informe sobre carpetas de investigación, antecedentes o vínculos con delincuencia organizada o delitos conexos." },
@@ -567,7 +574,7 @@
     if (E.sustento) partes.push("principal o único sustento económico del hogar");
     return partes.join("; ");
   }
-  function hogarCapturado() { return !!(E.civil || totalDep() > 0 || E.sustento); }
+  function hogarCapturado() { return !!(E.civil || totalDep() > 0 || E.sustento || edadCapturada() || E.escolaridad); }
   function stepperHTML(clave, etiqueta, ayuda, valor) {
     return '<div class="ox-step-campo"><span class="ox-step-et" id="ox-et-' + clave + '">' + etiqueta + '</span><small>' + ayuda + '</small>' +
       '<div class="ox-stepper" role="group" aria-labelledby="ox-et-' + clave + '">' +
@@ -583,18 +590,253 @@
       (totalDep() > 0 ? " Al registrarse dependientes económicos, se activa la referencia a «Persona con dependientes económicos» en los factores interseccionales." : "") + "</p>";
   }
   function hogarHTML() {
-    return '<div class="ox-lgds-grupo ox-hogar" id="ox-hogar"><p class="ox-lgds-gt"><span>Hogar</span> Composición familiar, estado civil y dependientes económicos</p>' +
+    return '<div class="ox-lgds-grupo ox-hogar" id="ox-hogar"><p class="ox-lgds-gt"><span>Hogar</span> Composición familiar, edad, estado civil y dependientes económicos</p>' +
       '<div class="ox-hogar-grid">' +
         '<label class="ox-campo"><span>Estado civil / vínculo de pareja</span><select id="ox-civil"><option value="">Sin registrar</option>' + CIVIL.map(function (x) { return '<option value="' + x.id + '"' + (E.civil === x.id ? " selected" : "") + ">" + esc(x.t) + "</option>"; }).join("") + "</select></label>" +
         stepperHTML("men", "Dependientes menores de edad", "Niñas, niños y adolescentes (0 a 15).", E.depMen) +
         stepperHTML("may", "Dependientes mayores de edad", "Personas adultas mayores, con discapacidad u otros adultos a cargo (0 a 15).", E.depMay) +
       "</div>" +
+      edadHTML() +
       '<label class="ox-check ox-sustento"><input type="checkbox" id="ox-sustento"' + (E.sustento ? " checked" : "") + '><span><strong>La persona solicitante era el principal o único sustento económico del hogar</strong></span></label>' +
+      '<div id="ox-deps-wrap">' + depsListaHTML() + depsResHTML() + "</div>" +
       '<div class="ox-guia-res" id="ox-hogar-res" aria-live="polite">' + hogarResHTML() + "</div></div>";
   }
   function hogarFichaHTML() {
-    if (!hogarCapturado()) return "";
-    return '<div class="ox-desag-ficha" id="ox-hogar-ficha"><p><strong>Composición familiar, estado civil y dependientes económicos:</strong> ' + esc(hogarTexto()) + ".</p></div>";
+    if (!hogarCapturado() && !totalDep()) return "";
+    var et = edadTexto();
+    var ev = evalRezago();
+    return '<div class="ox-desag-ficha" id="ox-hogar-ficha"><p><strong>Composición familiar, estado civil y dependientes económicos:</strong> ' + esc(hogarTexto()) + ".</p>" +
+      (et ? "<p><strong>Edad y escolaridad de la persona solicitante:</strong> " + esc(et) + ".</p>" : "") +
+      (edadCapturada() || E.escolaridad ? edadResHTML() : "") +
+      depsFichaHTML() + "</div>";
+  }
+
+
+  /* ------------------------------------------------------------------ */
+  /* Edad de la persona solicitante, cohorte de nacimiento y rezago       */
+  /* educativo (metodología multidimensional de la pobreza, CONEVAL)      */
+  /* ------------------------------------------------------------------ */
+  var ANIO_ACTUAL = new Date().getFullYear();
+  function numO(v) { if (v === "" || v == null) return null; var n = Number(v); return isFinite(n) ? n : null; }
+  function edadNum() { var n = numO(E.edad); return n != null && n >= 0 && n <= 110 && Math.floor(n) === n ? n : null; }
+  function anioNum() { var n = numO(E.anioNac); return n != null && n >= 1900 && n <= ANIO_ACTUAL && Math.floor(n) === n ? n : null; }
+  function edadCapturada() { return edadNum() != null || anioNum() != null; }
+  function anioEfectivo() { var a = anioNum(); if (a != null) return a; var e = edadNum(); return e != null ? ANIO_ACTUAL - e : null; }
+  function edadEfectiva() { var e = edadNum(); if (e != null) return e; var a = anioNum(); return a != null ? ANIO_ACTUAL - a : null; }
+  function cohorteDe(a) {
+    if (a == null) return null;
+    if (a <= 1981) return { id: "a", etq: "≤ 1981", req: "primaria completa", min: 2 };
+    if (a <= 1997) return { id: "b", etq: "1982–1997", req: "secundaria completa", min: 4 };
+    return { id: "c", etq: "≥ 1998", req: "educación media superior completa", min: 5 };
+  }
+  var NIVEL_ESC = { sin: 0, pinc: 1, pcom: 2, sinc: 3, scom: 4, media: 5 };
+  function evalRezago() {
+    var a = anioEfectivo(), c = cohorteDe(a), e = edadEfectiva();
+    var r = { anio: a, cohorte: c, edad: e, estado: "sin" };
+    if (a == null) { r.texto = "Captura la edad o el año de nacimiento de la persona solicitante para aplicar la regla de rezago educativo por cohorte de nacimiento."; return r; }
+    var base = "Nacida en " + a + (E.anioManual && anioNum() != null ? "" : " (año estimado)") + " (cohorte " + c.etq + "): ";
+    var menor16 = e != null && e < 16;
+    if (menor16 && E.noAsiste) {
+      r.estado = "si";
+      r.texto = base + "al ser menor de 16 años y no asistir a la escuela, sí actualiza rezago educativo.";
+      return r;
+    }
+    var esc = E.escolaridad;
+    if (!esc || esc === "sindato") {
+      r.estado = "pend";
+      r.texto = base + "requiere al menos " + c.req + (menor16 ? " (o, al ser menor de 16 años, asistir a la escuela)" : "") + "; registra la escolaridad de la persona solicitante para evaluar el rezago educativo.";
+      return r;
+    }
+    var nivel = NIVEL_ESC[esc];
+    var nombre = txtDe(ESCOLARIDAD, esc).toLowerCase();
+    if (nivel < c.min) {
+      r.estado = "si";
+      r.texto = base + "requiere al menos " + c.req + "; con " + nombre + " sí actualiza rezago educativo.";
+    } else {
+      r.estado = "no";
+      r.texto = base + "requiere al menos " + c.req + "; con " + nombre + " no actualiza rezago educativo" + (menor16 ? " por escolaridad (verifica además que asista a la escuela)" : "") + ".";
+    }
+    return r;
+  }
+  function sincronizarEdad() {
+    var e = edadEfectiva();
+    var i = E.ind.indexOf("mayor");
+    if (e != null && e >= 60) {
+      if (i < 0 && !E.mayorManualOff) { E.ind.push("mayor"); E.mayorAuto = true; }
+    } else {
+      E.mayorManualOff = false;
+      if (E.mayorAuto && i >= 0) { E.ind.splice(i, 1); }
+      E.mayorAuto = false;
+    }
+    var ev = evalRezago();
+    var j = E.carencias.indexOf("edu");
+    if (ev.estado === "si") {
+      if (j < 0 && !E.eduManualOff) { E.carencias.push("edu"); E.eduAuto = true; }
+    } else {
+      E.eduManualOff = false;
+    }
+  }
+  function notasEdad() {
+    var out = [];
+    var e = edadEfectiva();
+    var mayor = E.ind.indexOf("mayor") >= 0;
+    if (e != null && e >= 60 && E.mayorAuto && mayor) out.push({ tono: "info", t: "Coherencia: con " + e + " años se marcó automáticamente «Persona adulta mayor (tercera edad)» en los factores interseccionales." });
+    if (e != null && e >= 60 && !mayor) out.push({ tono: "warn", t: "Nota de coherencia: la edad registrada (" + e + " años) corresponde a una persona adulta mayor, pero la casilla «Persona adulta mayor (tercera edad)» fue desmarcada manualmente. Revísalo antes de concluir el análisis." });
+    if (e != null && e < 60 && mayor) out.push({ tono: "warn", t: "Nota de coherencia: la casilla «Persona adulta mayor (tercera edad)» está marcada, pero la edad registrada es de " + e + " años (menor de 60). Revisa la edad o la casilla." });
+    var ev = evalRezago();
+    var edu = E.carencias.indexOf("edu") >= 0;
+    if (ev.estado === "si" && E.eduAuto && edu) out.push({ tono: "info", t: "Coherencia: la evaluación por cohorte de nacimiento y escolaridad indica rezago educativo, por lo que se marcó automáticamente la carencia «Rezago educativo»." });
+    if (ev.estado === "si" && !edu) out.push({ tono: "warn", t: "Nota de coherencia: la evaluación por cohorte de nacimiento y escolaridad indica que sí hay rezago educativo, pero la carencia «Rezago educativo» fue desmarcada manualmente. Revísalo antes de concluir el análisis." });
+    if (ev.estado === "no" && edu) out.push({ tono: "warn", t: "Nota de coherencia: la carencia «Rezago educativo» está marcada, pero la evaluación por cohorte de nacimiento y escolaridad de la persona solicitante indica que no actualiza rezago educativo. Revisa si la marca obedece al rezago educativo de otros integrantes del hogar o a otra constancia del expediente." });
+    return out;
+  }
+  function notasHTML(arr) {
+    return arr.map(function (n) { return '<p class="ox-res ox-coher ox-coher-' + n.tono + '">' + esc(n.t) + "</p>"; }).join("");
+  }
+  function edadResHTML() {
+    var ev = evalRezago();
+    var tono = ev.estado === "si" ? "si" : ev.estado === "no" ? "no" : "pend";
+    var etq = ev.estado === "si" ? "Sí actualiza rezago educativo" : ev.estado === "no" ? "No actualiza rezago educativo" : ev.estado === "pend" ? "Falta la escolaridad" : "Sin edad registrada";
+    return '<p class="ox-res ox-estudio-linea"><span class="ox-coh-badge ox-coh-' + tono + '">' + etq + "</span> " + esc(ev.texto) + "</p>" + notasHTML(notasEdad());
+  }
+  function edadHTML() {
+    var e = edadEfectiva();
+    return '<div class="ox-edad" id="ox-edad-bl"><p class="ox-desag-t ox-edad-t">Edad y escolaridad de la persona solicitante <span>(rezago educativo por cohorte de nacimiento)</span></p>' +
+      '<div class="ox-edad-grid">' +
+        '<label class="ox-campo"><span>Edad de la persona solicitante (años)</span><input type="number" id="ox-edad" min="0" max="110" step="1" inputmode="numeric" placeholder="Ej. 64" value="' + esc(E.edad) + '"></label>' +
+        '<label class="ox-campo"><span>Año de nacimiento <small>(estimado o exacto del expediente)</small></span><input type="number" id="ox-anio" min="1900" max="' + ANIO_ACTUAL + '" step="1" inputmode="numeric" placeholder="Ej. 1962" value="' + esc(E.anioNac) + '"></label>' +
+        '<label class="ox-campo"><span>Escolaridad de la persona solicitante</span><select id="ox-escolaridad-edad"><option value="">Sin registrar</option>' +
+          ESCOLARIDAD.map(function (x) { return '<option value="' + x.id + '"' + (E.escolaridad === x.id ? " selected" : "") + ">" + esc(x.t) + "</option>"; }).join("") + "</select></label>" +
+      "</div>" +
+      '<label class="ox-check ox-check-mini ox-noasiste" id="ox-noasiste-lb"' + (e != null && e < 16 ? "" : " hidden") + '><input type="checkbox" id="ox-noasiste"' + (E.noAsiste ? " checked" : "") + '><span><strong>Menor de 16 años que no asiste a la escuela</strong></span></label>' +
+      '<p class="ox-desag-nota">Reglas de rezago educativo por periodo de nacimiento (metodología multidimensional de la pobreza): nacida hasta 1981, si no cuenta al menos con primaria completa; nacida entre 1982 y 1997, si no cuenta al menos con secundaria completa; nacida a partir de 1998, si no cuenta al menos con educación media superior completa (o, en menores de 16 años, si no asiste a la escuela). El año estimado se calcula respecto de ' + ANIO_ACTUAL + " y puede corregirse si el expediente contiene el año exacto.</p>" +
+      '<div class="ox-guia-res" id="ox-edad-res" aria-live="polite">' + edadResHTML() + "</div></div>";
+  }
+  function edadTexto() {
+    var p = [];
+    var e = edadNum(), a = anioEfectivo();
+    if (e != null) p.push("edad: " + e + " años");
+    if (a != null) p.push("año de nacimiento: " + a + (E.anioManual && anioNum() != null ? " (dato del expediente)" : " (estimado)"));
+    if (E.escolaridad) p.push("escolaridad: " + txtDe(ESCOLARIDAD, E.escolaridad).toLowerCase());
+    if (e != null && e < 16 && E.noAsiste) p.push("menor de 16 años que no asiste a la escuela");
+    return p.join("; ");
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Desglose individual de cada dependiente económico                    */
+  /* ------------------------------------------------------------------ */
+  var ESC_DEP_MEN = [
+    { id: "sin", t: "Sin escolaridad / primera infancia" },
+    { id: "pre", t: "Preescolar" },
+    { id: "pri", t: "Primaria" },
+    { id: "sec", t: "Secundaria" },
+    { id: "med", t: "Media superior" },
+    { id: "noasiste", t: "En edad escolar sin asistir a la escuela" },
+    { id: "sindato", t: "Sin dato" }
+  ];
+  var ESC_DEP_MAY = [
+    { id: "sin", t: "Sin escolaridad" },
+    { id: "pinc", t: "Primaria incompleta" },
+    { id: "pcom", t: "Primaria completa" },
+    { id: "sinc", t: "Secundaria incompleta" },
+    { id: "scom", t: "Secundaria completa" },
+    { id: "med", t: "Media superior" },
+    { id: "sup", t: "Superior" },
+    { id: "sindato", t: "Sin dato" }
+  ];
+  function nuevoDep() { return { esc: "", ing: "", monto: "" }; }
+  function ajustarDeps() {
+    E.depsMen = E.depsMen || []; E.depsMay = E.depsMay || [];
+    while (E.depsMen.length < (E.depMen || 0)) E.depsMen.push(nuevoDep());
+    if (E.depsMen.length > (E.depMen || 0)) E.depsMen.length = E.depMen || 0;
+    while (E.depsMay.length < (E.depMay || 0)) E.depsMay.push(nuevoDep());
+    if (E.depsMay.length > (E.depMay || 0)) E.depsMay.length = E.depMay || 0;
+  }
+  function listaDeps() {
+    ajustarDeps();
+    return E.depsMen.map(function (d, i) { return { d: d, tipo: "men", k: i }; }).concat(E.depsMay.map(function (d, i) { return { d: d, tipo: "may", k: i }; }));
+  }
+  function fmtMXN(n) { return "$" + Math.round(n).toLocaleString("es-MX") + " MXN"; }
+  function montoNum(d) { if (d.ing !== "si") return null; var n = numO(String(d.monto).replace(/[^0-9.]/g, "")); return n != null && n >= 0 ? n : null; }
+  function resumenDeps() {
+    var L = listaDeps();
+    var conIng = L.filter(function (x) { return x.d.ing === "si"; });
+    var suma = 0, sinMonto = 0;
+    conIng.forEach(function (x) { var m = montoNum(x.d); if (m == null) sinMonto++; else suma += m; });
+    var noAsisten = E.depsMen.filter(function (d) { return d.esc === "noasiste"; }).length;
+    var sinEsc = L.filter(function (x) { return !x.d.esc; }).length;
+    var sinResp = L.filter(function (x) { return !x.d.ing; }).length;
+    return { total: L.length, men: E.depsMen.length, may: E.depsMay.length, conIng: conIng.length, suma: suma, sinMonto: sinMonto, noAsisten: noAsisten, sinEsc: sinEsc, sinResp: sinResp };
+  }
+  function depEtiqueta(x, n) { return "Dependiente " + n + " · " + (x.tipo === "men" ? "Menor de edad" : "Mayor de edad"); }
+  function depTexto(x) {
+    var ops = x.tipo === "men" ? ESC_DEP_MEN : ESC_DEP_MAY;
+    var t = "nivel de estudios: " + (x.d.esc ? txtDe(ops, x.d.esc).toLowerCase() : "sin registrar");
+    if (x.d.ing === "si") { var m = montoNum(x.d); t += "; reporta ingresos propios" + (m != null ? " por " + fmtMXN(m) + " mensuales" : " (monto mensual sin registrar)"); }
+    else if (x.d.ing === "no") t += "; no reporta ingresos propios";
+    else t += "; ingresos propios sin registrar";
+    return t;
+  }
+  function resumenDepsTexto() {
+    var r = resumenDeps();
+    if (!r.total) return "";
+    var t = plural(r.men, "dependiente menor de edad", "dependientes menores de edad") + " y " + plural(r.may, "dependiente mayor de edad", "dependientes mayores de edad") + "; " + (r.conIng === 1 ? "1 reporta" : r.conIng + " reportan") + " ingresos propios; suma mensual de ingresos reportados por dependientes: " + fmtMXN(r.suma);
+    if (r.sinMonto) t += " (" + plural(r.sinMonto, "dependiente con ingresos sin monto registrado", "dependientes con ingresos sin monto registrado") + ")";
+    return t;
+  }
+  function notasDeps() {
+    var out = [];
+    var r = resumenDeps();
+    if (!r.total) return out;
+    if (E.sustento && r.conIng > 0) out.push({ tono: "warn", t: "Nota de coherencia: se marcó que la persona solicitante era el principal o único sustento económico del hogar, pero " + (r.conIng === 1 ? "un dependiente económico reporta" : r.conIng + " dependientes económicos reportan") + " ingresos propios (" + fmtMXN(r.suma) + " mensuales en total). Precisa en el expediente si la persona solicitante era el principal sustento (con ingresos complementarios de dependientes) y no el único, y valora el ingreso per cápita conjunto del hogar frente a la LPEI y la LPI." });
+    if (r.noAsisten > 0) out.push({ tono: "warn", t: "Rezago educativo del hogar: " + (r.noAsisten === 1 ? "un dependiente menor de edad está" : r.noAsisten + " dependientes menores de edad están") + " en edad escolar sin asistir a la escuela, lo que debe reflejarse en la valoración del rezago educativo del hogar." });
+    if (r.suma > 0 && (E.lgdsIngreso === "lpei" || E.lgdsIngreso === "lpi")) out.push({ tono: "info", t: "Coherencia con el Indicador 1: los dependientes reportan " + fmtMXN(r.suma) + " mensuales; verifica que el ingreso corriente per cápita del hogar frente a la LPEI y la LPI incluya estos ingresos." });
+    if (r.suma > 0 && E.riesgo && E.riesgo.indexOf("patrimonio") >= 0) out.push({ tono: "warn", t: "Coherencia con las variables de riesgo: hay inconsistencias patrimoniales marcadas y los dependientes reportan ingresos propios; contrasta ambos datos con el estudio socioeconómico." });
+    return out;
+  }
+  function depCardHTML(x, n) {
+    var ops = x.tipo === "men" ? ESC_DEP_MEN : ESC_DEP_MAY;
+    var id = x.tipo + "-" + x.k;
+    return '<div class="ox-dep-card" data-tipo="' + x.tipo + '" data-k="' + x.k + '"><p class="ox-dep-t">' + depEtiqueta(x, n) + "</p>" +
+      '<div class="ox-dep-grid">' +
+        '<label class="ox-campo"><span>Nivel de estudios / situación escolar</span><select class="ox-dep-esc" data-tipo="' + x.tipo + '" data-k="' + x.k + '" aria-label="Nivel de estudios: ' + depEtiqueta(x, n) + '"><option value="">Sin registrar</option>' +
+          ops.map(function (o) { return '<option value="' + o.id + '"' + (x.d.esc === o.id ? " selected" : "") + ">" + esc(o.t) + "</option>"; }).join("") + "</select></label>" +
+        '<div class="ox-dep-ing"><span class="ox-dep-preg" id="ox-dep-preg-' + id + '">¿Reporta ingresos propios?</span><div class="ox-seg" role="radiogroup" aria-labelledby="ox-dep-preg-' + id + '">' +
+          seg("ox-dep-ing-" + id, "no", "No", x.d.ing === "no") + seg("ox-dep-ing-" + id, "si", "Sí", x.d.ing === "si") + "</div></div>" +
+        (x.d.ing === "si" ? '<label class="ox-campo ox-dep-monto"><span>Monto mensual estimado (MXN)</span><input type="number" class="ox-dep-monto-in" data-tipo="' + x.tipo + '" data-k="' + x.k + '" min="0" step="1" inputmode="decimal" placeholder="$ 3,500" value="' + esc(x.d.monto) + '" aria-label="Monto mensual estimado: ' + depEtiqueta(x, n) + '"></label>' : "") +
+      "</div></div>";
+  }
+  function depsListaHTML() {
+    var L = listaDeps();
+    if (!L.length) return "";
+    return '<div class="ox-deps" id="ox-deps"><p class="ox-desag-t ox-edad-t">Desglose por dependiente económico <span>(nivel de estudios e ingresos propios de cada uno)</span></p>' +
+      L.map(function (x, i) { return depCardHTML(x, i + 1); }).join("") + "</div>";
+  }
+  function depsResHTML() {
+    var r = resumenDeps();
+    if (!r.total) return "";
+    return '<div class="ox-deps-res" id="ox-deps-res"><p class="ox-res ox-res-info"><strong>Resumen de dependientes económicos:</strong> ' + esc(resumenDepsTexto()) + ".</p>" + notasHTML(notasDeps()) + "</div>";
+  }
+  function depsFichaHTML() {
+    var L = listaDeps();
+    if (!L.length) return "";
+    return '<div class="ox-deps-ficha" id="ox-deps-ficha"><p><strong>Desglose por dependiente económico:</strong></p>' +
+      lista(L.map(function (x, i) { return esc(depEtiqueta(x, i + 1) + ": " + depTexto(x)) + "."; })) +
+      '<p class="ox-res ox-res-info"><strong>Resumen de dependientes económicos:</strong> ' + esc(resumenDepsTexto()) + ".</p>" + notasHTML(notasDeps()) + "</div>";
+  }
+  function depsChecklistTexto() {
+    var L = listaDeps();
+    if (!L.length) return "";
+    return " Desglose: " + L.map(function (x, i) { return depEtiqueta(x, i + 1) + ": " + depTexto(x); }).join(". ") + ". Resumen: " + resumenDepsTexto() + "." +
+      notasDeps().map(function (n) { return " " + n.t; }).join("");
+  }
+
+  function eduDepsHTML() {
+    var L = listaDeps();
+    if (!L.length) return '<p class="ox-desag-nota">Registra los dependientes económicos en «Composición familiar» para desglosar aquí el nivel de estudios de cada uno.</p>';
+    var r = resumenDeps();
+    return '<ul class="ox-lista ox-edu-deps-lista">' + L.map(function (x, i) { var ops = x.tipo === "men" ? ESC_DEP_MEN : ESC_DEP_MAY; return "<li>" + esc(depEtiqueta(x, i + 1) + ": " + (x.d.esc ? txtDe(ops, x.d.esc).toLowerCase() : "nivel de estudios sin registrar")) + "</li>"; }).join("") + "</ul>" +
+      (r.noAsisten > 0 ? '<p class="ox-res ox-coher ox-coher-warn">Rezago educativo del hogar: ' + (r.noAsisten === 1 ? "un dependiente menor de edad está" : r.noAsisten + " dependientes menores de edad están") + " en edad escolar sin asistir a la escuela.</p>" : "");
   }
 
   /* Desagregación del Indicador 1 · Bienestar económico */
@@ -624,11 +866,14 @@
     var sel = E.sub[id] || [];
     var x = indDe(id);
     var n = sel.length + (id === "edu" && E.escolaridad ? 1 : 0);
-    var h = '<details class="ox-desag ox-subvars" id="ox-sub-' + id + '"' + (on ? "" : " hidden") + (n ? " open" : "") + '><summary>Desagregar variables <span class="ox-desag-cont" id="ox-sub-cont-' + id + '">' + (n ? "(" + n + ")" : "") + "</span></summary>";
+    var vis = on || id === "edu";
+    var h = '<details class="ox-desag ox-subvars" id="ox-sub-' + id + '"' + (vis ? "" : " hidden") + (n || (id === "edu" && (edadCapturada() || E.escolaridad)) ? " open" : "") + '><summary>' + (id === "edu" ? "Escolaridad y rezago educativo por cohorte" : "Desagregar variables") + ' <span class="ox-desag-cont" id="ox-sub-cont-' + id + '">' + (n ? "(" + n + ")" : "") + "</span></summary>";
     if (id === "edu") {
       h += '<div class="ox-desag-bl"><label class="ox-campo"><span>Escolaridad de la persona solicitante</span><select id="ox-escolaridad"><option value="">Sin registrar</option>' +
         ESCOLARIDAD.map(function (e) { return '<option value="' + e.id + '"' + (E.escolaridad === e.id ? " selected" : "") + ">" + esc(e.t) + "</option>"; }).join("") + "</select></label></div>" +
-        '<p class="ox-desag-t">Nivel de estudios / situación escolar de los dependientes económicos</p>';
+        '<div class="ox-guia-res ox-edu-res" id="ox-edu-res" aria-live="polite">' + edadResHTML() + "</div>" +
+        '<p class="ox-desag-t">Nivel de estudios / situación escolar de los dependientes económicos</p>' +
+        '<div class="ox-guia-res ox-edu-deps" id="ox-edu-deps">' + eduDepsHTML() + "</div>";
     }
     h += '<div class="ox-checks ox-checks-1">' + SUBVARS[id].map(function (s) {
       return '<label class="ox-check ox-check-mini"><input type="checkbox" name="ox-sub-' + id + '" value="' + s.id + '"' + (sel.indexOf(s.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(s.t) + "</strong></span></label>";
@@ -658,7 +903,7 @@
   function mostrarSub(id) {
     var d = document.getElementById("ox-sub-" + id); if (!d) return;
     var on = marcadoInd(id);
-    d.hidden = !on;
+    d.hidden = !(on || id === "edu");
     if (on) d.open = true;
   }
 
@@ -702,14 +947,15 @@
   function riesgoResHTML() {
     if (riesgoIndicios().length) {
       var inf = E.informes.length ? " Informes marcados para corroboración: " + listaDe(INFORMES, E.informes).join("; ") + "." : " Todavía no se ha marcado ningún informe interinstitucional para corroboración.";
-      return '<p class="ox-res ox-res-riesgo"><strong>Variables de riesgo detectadas: concatenar antes de resolver el fondo.</strong> Se detectaron en el expediente o en la causa penal: ' + esc(listaDe(RIESGOS, riesgoIndicios()).map(function (t) { return t.charAt(0).toLowerCase() + t.slice(1); }).join("; ")) + ". Estas variables deben concatenarse con los estudios socioeconómicos, con los informes que se soliciten a la SSPC / SSC, a la FGR o a la SHCP / UIF, y con las causales de exclusión del artículo 2 (en particular, delincuencia organizada) antes de resolver el fondo." + esc(inf) + "</p>";
+      return '<p class="ox-res ox-res-riesgo"><strong>Variables de riesgo detectadas: concatenar antes de resolver el fondo.</strong> Se detectaron en el expediente, en la causa penal o en fuentes de contexto: ' + esc(listaDe(RIESGOS, riesgoIndicios()).map(function (t) { return t.charAt(0).toLowerCase() + t.slice(1); }).join("; ")) + ". Estas variables deben concatenarse con los estudios socioeconómicos, con los informes que se soliciten a la SSPC / SSC, a la FGR o a la SHCP / UIF, y con las causales de exclusión del artículo 2 (en particular, delincuencia organizada) antes de resolver el fondo." + esc(inf) + "</p>" +
+        (E.riesgo.indexOf("prensa") >= 0 ? '<p class="ox-res ox-res-warn ox-prensa-nota"><strong>Datos abiertos públicos o comunicados de prensa:</strong> ' + esc(NOTA_PRENSA) + "</p>" : "");
     }
     if (E.riesgo.indexOf("ninguno") >= 0) return '<p class="ox-res ox-estudio-linea"><span class="ox-estudio-badge ox-estudio-ok">Sin variables de riesgo penal o financiero detectadas</span> El expediente y la causa penal no muestran indicios que deban concatenarse con el resto del análisis.</p>';
     return '<p class="ox-res">Marca las variables de riesgo detectadas o confirma que no se detectó ninguna.</p>';
   }
   function riesgoHTML() {
     return '<div class="ox-guia ox-riesgo" id="ox-riesgo"><p class="ox-sub">Variables de riesgo penal y financiero <span>(concatenación con el expediente y la causa penal · opcional)</span></p>' +
-      '<p class="ox-lgds-intro">Constata si en el expediente o en la causa penal se detectaron variables o indicios de riesgo que deban concatenarse con el resto del análisis. Resulta especialmente relevante en delitos contra la salud, robo, sedición y en los supuestos de personas indígenas.</p>' +
+      '<p class="ox-lgds-intro">Este bloque responde a los casos en que, durante el análisis del expediente de la solicitud de Amnistía, se detectan inconsistencias en la solicitud y en los estudios socioeconómicos. Cuando ello ocurre, es necesario contrastar esas inconsistencias con las constancias de la causa penal, con datos abiertos públicos o comunicados de prensa y, en su caso, con los informes que se soliciten a la SSPC / SSC, a la FGR y a la SHCP / UIF, antes de concatenarlas con el resto del análisis.</p>' +
       '<div class="ox-checks ox-checks-1">' + RIESGOS.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-riesgo" value="' + x.id + '"' + (E.riesgo.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong></span></label>"; }).join("") +
       '<label class="ox-check"><input type="checkbox" name="ox-riesgo" value="ninguno"' + (E.riesgo.indexOf("ninguno") >= 0 ? " checked" : "") + '><span><strong>Sin variables de riesgo penal o financiero detectadas en el expediente</strong></span></label></div>' +
       '<details class="ox-desag ox-informes" id="ox-informes"' + (E.informes.length || riesgoIndicios().length ? " open" : "") + '><summary>Informes interinstitucionales para corroboración y concatenación</summary>' +
@@ -726,7 +972,61 @@
   }
   function riesgoFichaHTML() {
     if (!riesgoAplica()) return "";
-    return '<div class="ox-desag-ficha" id="ox-riesgo-ficha"><p><strong>Variables de riesgo penal y financiero:</strong> ' + esc(riesgoTexto()) + ".</p>" + riesgoResHTML() + "</div>";
+    var rt = riesgoTexto();
+    return '<div class="ox-desag-ficha" id="ox-riesgo-ficha"><p><strong>Variables de riesgo penal y financiero:</strong> ' + esc(rt) + (/\.$/.test(rt) ? "" : ".") + "</p>" + riesgoResHTML() + "</div>";
+  }
+
+
+  /* ------------------------------------------------------------------ */
+  /* Art. 9 · Amnistía Directa: variables de análisis                     */
+  /* ------------------------------------------------------------------ */
+  var AD_REQ = [
+    { id: "elementos", t: "Aportación de elementos comprobables que resulten útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano", d: "Artículo 9, fracción I, de la Ley de Amnistía." },
+    { id: "situacion", t: "Confirmación de la situación jurídica de la persona (acción penal en curso, proceso o sentencia)", d: "Artículo 9, fracción II, de la Ley de Amnistía." },
+    { id: "comisiones", t: "Necesidad de crear comisiones especiales o grupos técnicos interinstitucionales para el análisis y la verificación del caso", d: "La Secretaría Técnica puede crear grupos de trabajo para integrar y verificar el expediente." },
+    { id: "informacion", t: "Necesidad de solicitar información o corroboración a autoridades competentes", d: "FGR, PJF, SSPC, comisiones de búsqueda o de la verdad, CNDH, CEAV o fiscalías estatales." }
+  ];
+  var AD_REL = [
+    { id: "medios", t: "Caso mencionado recurrentemente en medios de comunicación de alcance nacional o internacional" },
+    { id: "mananera", t: "Caso referido o planteado en la conferencia matutina presidencial («la mañanera») o en la agenda pública del Ejecutivo Federal" },
+    { id: "trascendente", t: "Caso cuyo esclarecimiento resulta trascendente conforme a los supuestos normativos", d: "Verdad de los hechos en asuntos de alto impacto institucional, violaciones graves a derechos humanos o cadenas de responsabilidad aún no esclarecidas." }
+  ];
+  var AD_EJEMPLOS = "Ejemplos orientadores de casos susceptibles de análisis: asuntos de grave trascendencia nacional con investigación abierta o comisión especial, y casos con cobertura recurrente en medios o planteados en conferencias oficiales en los que una persona procesada o sentenciada ofrezca información verificable para esclarecer la verdad de los hechos.";
+  function adResHTML() {
+    var req = E.adReq, rel = E.adRel;
+    var base = req.indexOf("elementos") >= 0 && req.indexOf("situacion") >= 0;
+    var tono = base ? "ok" : "neutro";
+    var etq = base ? "Requisitos del artículo 9, fracciones I y II, marcados" : req.length || rel.length ? "Verificación de requisitos del artículo 9 en curso" : "Sin variables de Amnistía Directa marcadas";
+    var t = "";
+    if (req.length) t += "Requisitos y ruta operativa marcados: " + listaDe(AD_REQ, req).map(function (x) { return x.charAt(0).toLowerCase() + x.slice(1); }).join("; ") + ". ";
+    if (rel.length) t += "Indicadores de relevancia pública marcados: " + listaDe(AD_REL, rel).map(function (x) { return x.charAt(0).toLowerCase() + x.slice(1); }).join("; ") + ". ";
+    if (!req.length && !rel.length) t = "Marca los requisitos y los indicadores de relevancia pública que consten en el expediente de la solicitud de Amnistía Directa. ";
+    if (!base) {
+      var falt = [];
+      if (req.indexOf("elementos") < 0) falt.push("la aportación de elementos comprobables útiles para conocer la verdad de los hechos (fracción I)");
+      if (req.indexOf("situacion") < 0) falt.push("la confirmación de la situación jurídica (fracción II)");
+      t += "Pendiente de verificar: " + falt.join(" y ") + ".";
+    } else t += "La relevancia para el Estado Mexicano se valora en conjunto con los indicadores de relevancia pública y con la verificación de los elementos aportados.";
+    if (req.indexOf("comisiones") >= 0 || req.indexOf("informacion") >= 0) t += " La ruta operativa marcada orienta la integración del expediente por la Secretaría Técnica.";
+    return '<p class="ox-res ox-estudio-linea"><span class="ox-estudio-badge ox-estudio-' + tono + '">' + esc(etq) + "</span> " + esc(t) + "</p>";
+  }
+  function adHTML() {
+    return '<div class="ox-guia ox-ad" id="ox-ad"><p class="ox-sub">Variables de análisis de Amnistía Directa <span>(artículo 9 · caso hipotético)</span></p>' +
+      '<p class="ox-lgds-intro">Registra los requisitos, la ruta operativa de verificación y los indicadores de relevancia pública e interés para el Estado Mexicano que consten en el expediente de la solicitud de Amnistía Directa.</p>' +
+      '<p class="ox-desag-t ox-edad-t">Requisitos y ruta operativa de verificación</p>' +
+      '<div class="ox-checks ox-checks-1">' + AD_REQ.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-ad-req" value="' + x.id + '"' + (E.adReq.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>" +
+      '<p class="ox-desag-t ox-edad-t">Indicadores de relevancia pública e interés para el Estado Mexicano</p>' +
+      '<div class="ox-checks ox-checks-1">' + AD_REL.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-ad-rel" value="' + x.id + '"' + (E.adRel.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong>" + (x.d ? "<small>" + esc(x.d) + "</small>" : "") + "</span></label>"; }).join("") + "</div>" +
+      '<p class="ox-nota ox-ad-ej"><strong>Nota orientadora.</strong> ' + esc(AD_EJEMPLOS) + "</p>" +
+      '<div class="ox-guia-res" id="ox-ad-res" aria-live="polite">' + adResHTML() + "</div></div>";
+  }
+  function adTexto() {
+    var t = "requisitos y ruta operativa: " + (E.adReq.length ? listaDe(AD_REQ, E.adReq).map(function (x) { return x.charAt(0).toLowerCase() + x.slice(1); }).join("; ") : "ninguno marcado");
+    t += ". Indicadores de relevancia pública: " + (E.adRel.length ? listaDe(AD_REL, E.adRel).map(function (x) { return x.charAt(0).toLowerCase() + x.slice(1); }).join("; ") : "ninguno marcado");
+    return t;
+  }
+  function adFichaHTML() {
+    return '<div class="ox-desag-ficha" id="ox-ad-ficha"><p><strong>Variables de análisis de Amnistía Directa (artículo 9):</strong> ' + esc(adTexto().charAt(0).toUpperCase() + adTexto().slice(1)) + ".</p>" + adResHTML() + '<p class="ox-ref">' + esc(AD_EJEMPLOS) + "</p></div>";
   }
 
   function hipIIIHTML() {
@@ -787,18 +1087,33 @@
     if (n === 1) return { etq: "Acreditado por una fuente — puede complementarse", tono: "warn", txt: "Los indicadores constan en un solo estudio socioeconómico; puede complementarse con otro estudio o con constancias de programas sociales o certificados de pobreza." };
     return { etq: "Pendiente de recabar estudio socioeconómico en la integración del expediente", tono: "neutro", txt: "Todavía no se ha marcado ningún estudio socioeconómico que acredite o contraste los indicadores de pobreza y vulnerabilidad." };
   }
+  var NUEVO_EST_TXT = "Es necesario practicar un nuevo estudio socioeconómico porque el actual no identifica las variables necesarias del artículo 36 de la LGDS o presenta inconsistencias";
+  var NUEVO_EST_A = [
+    { id: "ifdp", t: "Instituto Federal de Defensoría Pública (IFDP)" },
+    { id: "cereso", t: "CEFERESO / CERESO (centro penitenciario)" },
+    { id: "social", t: "Área de trabajo social" }
+  ];
+  function nuevoEstudioTexto() {
+    if (!E.nuevoEstudio) return "";
+    return NUEVO_EST_TXT + ". Instancia a la que se solicitaría: " + (E.nuevoEstudioA.length ? listaDe(NUEVO_EST_A, E.nuevoEstudioA).join("; ") : "sin instancia seleccionada") + ".";
+  }
   function estudiosResHTML() {
     var e = estudiosEstatus();
-    return '<p class="ox-res ox-estudio-linea"><span class="ox-estudio-badge ox-estudio-' + e.tono + '">' + esc(e.etq) + "</span> " + esc(e.txt) + "</p>";
+    var h = '<p class="ox-res ox-estudio-linea"><span class="ox-estudio-badge ox-estudio-' + e.tono + '">' + esc(e.etq) + "</span> " + esc(e.txt) + "</p>";
+    if (E.nuevoEstudio) h += '<p class="ox-res ox-res-warn ox-nuevo-est-alerta"><strong>Nuevo estudio socioeconómico necesario.</strong> ' + esc(nuevoEstudioTexto()) + " Mientras no se practique, los indicadores de pobreza y vulnerabilidad quedan pendientes de acreditación o contraste; si además hay inconsistencias, contrástalas en el bloque de variables de riesgo penal y financiero.</p>";
+    return h;
   }
   function estudiosHTML() {
     return '<div class="ox-lgds-grupo ox-estudios" id="ox-estudios"><p class="ox-lgds-gt"><span>Constatación</span> Checklist de constatación del estudio socioeconómico en el expediente</p>' +
       '<p class="ox-lgds-intro">Indica con qué estudio o estudios se acreditan y contrastan los indicadores de pobreza y vulnerabilidad.</p>' +
       '<div class="ox-checks ox-checks-1">' + ESTUDIOS.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-estudio" value="' + x.id + '"' + (E.estudios.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong>" + (x.d ? "<small>" + esc(x.d) + "</small>" : "") + "</span></label>"; }).join("") + "</div>" +
+      '<div class="ox-nuevo-est" id="ox-nuevo-est"><label class="ox-check"><input type="checkbox" id="ox-nuevo-estudio"' + (E.nuevoEstudio ? " checked" : "") + '><span><strong>' + esc(NUEVO_EST_TXT) + "</strong></span></label>" +
+      '<div class="ox-nuevo-est-sub" id="ox-nuevo-est-sub"' + (E.nuevoEstudio ? "" : " hidden") + '><p class="ox-desag-t">Instancia a la que se solicitaría el nuevo estudio socioeconómico</p><div class="ox-checks">' +
+        NUEVO_EST_A.map(function (x) { return '<label class="ox-check ox-check-mini"><input type="checkbox" name="ox-nuevo-est-a" value="' + x.id + '"' + (E.nuevoEstudioA.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong></span></label>"; }).join("") + "</div></div></div>" +
       '<div class="ox-guia-res" id="ox-estudios-res" aria-live="polite">' + estudiosResHTML() + "</div></div>";
   }
   function estudiosFichaHTML() {
-    return '<div class="ox-estudios-ficha" id="ox-estudios-ficha"><p><strong>Constatación del estudio socioeconómico en el expediente:</strong> ' + (E.estudios.length ? esc(E.estudios.map(function (i) { return ESTUDIOS.filter(function (x) { return x.id === i; })[0].t; }).join("; ")) + "." : "ningún estudio marcado.") + "</p>" + estudiosResHTML() + "</div>";
+    return '<div class="ox-estudios-ficha" id="ox-estudios-ficha"><p><strong>Constatación del estudio socioeconómico en el expediente:</strong> ' + (E.estudios.length ? esc(E.estudios.map(function (i) { return ESTUDIOS.filter(function (x) { return x.id === i; })[0].t; }).join("; ")) + "." : "ningún estudio marcado.") + "</p>" + (E.nuevoEstudio ? "<p><strong>Nuevo estudio socioeconómico:</strong> " + esc(nuevoEstudioTexto()) + "</p>" : "") + estudiosResHTML() + "</div>";
   }
 
   /* Fracción IV · catálogo de delitos federales y motivos de falta de acceso pleno */
@@ -928,7 +1243,7 @@
     } else if (E.supuesto === "VI") {
       extra = viHTML();
     } else if (E.supuesto === "AD") {
-      extra = '<p class="ox-nota"><strong>Trámite propio.</strong> La Amnistía Directa sigue el procedimiento previsto en la Ley de Amnistía con su reforma del 14 de junio de 2024 y en los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa, publicados el 4 de junio de 2024. La determinación favorable no sigue la ruta de Calificación judicial de las solicitudes ordinarias: se remite a la Consejería Jurídica y es suscrita por la persona titular del Ejecutivo Federal.</p>';
+      extra = adHTML() + '<p class="ox-nota"><strong>Trámite propio.</strong> La Amnistía Directa sigue el procedimiento previsto en la Ley de Amnistía con su reforma del 14 de junio de 2024 y en los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa, publicados el 4 de junio de 2024. La determinación favorable no sigue la ruta de Calificación judicial de las solicitudes ordinarias: se remite a la Consejería Jurídica y es suscrita por la persona titular del Ejecutivo Federal.</p>';
     }
     if (riesgoAplica()) extra += riesgoHTML();
     return '<h4 class="ox-paso-t">Paso 4 · Selección de supuesto aplicable (artículo 1, fracciones I a VI, o artículo 9, Amnistía Directa)</h4>' +
@@ -1055,6 +1370,16 @@
     var cereso = ["Ficha jurídica.", "Estudios socioeconómicos de trabajo social" + (s === "III" ? ", útiles para ubicar el ingreso, las seis carencias sociales y el contexto territorial." : ".")];
     var loc = ["Información complementaria, constancias de programas sociales o registros locales, cuando sea necesario."];
     if (s === "III") loc.push("Certificados de pobreza emitidos por autoridades municipales o estatales.");
+    if (s === "III" && E.nuevoEstudio) {
+      var inst = E.nuevoEstudioA.length ? listaDe(NUEVO_EST_A, E.nuevoEstudioA).join("; ") : "IFDP, CEFERESO / CERESO o área de trabajo social";
+      var nuevo = "Nuevo estudio socioeconómico, por practicarse porque el actual no identifica las variables necesarias del artículo 36 de la LGDS o presenta inconsistencias. Instancia: " + inst + ".";
+      if (E.nuevoEstudioA.indexOf("ifdp") >= 0 && E.nuevoEstudioA.length === 1) ifdp.push(nuevo);
+      else if (E.nuevoEstudioA.indexOf("cereso") >= 0 && E.nuevoEstudioA.indexOf("ifdp") < 0 && E.nuevoEstudioA.indexOf("social") < 0) cereso.push(nuevo);
+      else if (E.nuevoEstudioA.indexOf("social") >= 0 && E.nuevoEstudioA.indexOf("ifdp") < 0 && E.nuevoEstudioA.indexOf("cereso") < 0) loc.push(nuevo);
+      else if (E.nuevoEstudioA.indexOf("ifdp") >= 0) ifdp.push(nuevo);
+      else if (E.nuevoEstudioA.indexOf("cereso") >= 0) cereso.push(nuevo);
+      else loc.push(nuevo);
+    }
     var grupos = [
       { id: "sol", t: "Persona solicitante", items: sol },
       { id: "pjf", t: "Poder Judicial Federal (juzgados penales o de ejecución)", items: pjf },
@@ -1146,10 +1471,11 @@
     if (corte || E.supuesto !== "III") F.push(filaChk("Indicadores del artículo 36 de la LGDS y vulnerabilidad interseccional", EST.na, corte ? "No se analiza el fondo por notoria improcedencia." : "Se valora en la Fracción III · Delitos contra la salud."));
     else {
       var cl = clasificarLGDS();
-      var e1 = (cl.clave === "extrema" || cl.clave === "moderada") ? EST.ok : EST.pend;
+      var e1 = (cl.clave === "extrema" || cl.clave === "moderada") && !E.nuevoEstudio ? EST.ok : EST.pend;
       var c1 = lgdsResumenTexto();
       if (E.estudios.length) c1 += " Estudios socioeconómicos: " + E.estudios.map(function (i) { return ESTUDIOS.filter(function (x) { return x.id === i; })[0].t.replace("Estudio socioeconómico ", "estudio socioeconómico "); }).join("; ") + " (" + estudiosEstatus().etq + ").";
       else c1 += " " + estudiosEstatus().etq + ".";
+      if (E.nuevoEstudio) c1 += " " + nuevoEstudioTexto();
       if (E.ind.length) c1 += " Factores interseccionales: " + intersecTxt().join("; ") + ".";
       if (E.territorial.length) c1 += " Contexto territorial: " + E.territorial.length + " de 2 indicadores.";
       var idg = ingresoDesagTexto();
@@ -1162,6 +1488,8 @@
     if (!corte && E.supuesto === "III") {
       var estH = totalDep() > 0 ? EST.ok : hogarCapturado() ? EST.ok : EST.pend;
       var conH = hogarCapturado() ? hogarTexto().charAt(0).toUpperCase() + hogarTexto().slice(1) + "." : "Sin datos de estado civil ni dependientes registrados.";
+      if (edadTexto()) conH += " Edad y escolaridad: " + edadTexto() + ". " + evalRezago().texto + notasEdad().map(function (n) { return " " + n.t; }).join("");
+      conH += depsChecklistTexto();
       conH += " Constatación: " + (E.estudios.length ? E.estudios.map(function (i) { return ESTUDIOS.filter(function (x) { return x.id === i; })[0].t.charAt(0).toLowerCase() + ESTUDIOS.filter(function (x) { return x.id === i; })[0].t.slice(1); }).join("; ") + " y ficha jurídica." : "estudio socioeconómico y ficha jurídica.");
       F.push(filaChk("Composición familiar, estado civil y dependientes económicos", estH, conH));
     }
@@ -1177,6 +1505,7 @@
       var er = riesgoIndicios().length ? EST.pend : E.riesgo.indexOf("ninguno") >= 0 ? EST.ok : EST.pend;
       var cr = riesgoTexto().charAt(0).toUpperCase() + riesgoTexto().slice(1) + ".";
       if (riesgoIndicios().length) cr += " Deben concatenarse con los estudios socioeconómicos, los informes de SSPC / SSC, FGR o SHCP / UIF y las causales de exclusión del artículo 2 (en particular, delincuencia organizada) antes de resolver el fondo.";
+      if (E.riesgo.indexOf("prensa") >= 0 && cr.indexOf(NOTA_PRENSA) < 0) cr += " " + NOTA_PRENSA;
       F.push(filaChk("Variables de riesgo penal y financiero (concatenación con el expediente)", er, cr));
     }
     // control probatorio
@@ -1202,6 +1531,11 @@
     // situación procesal
     if (corte) F.push(filaChk("Situación procesal actual", EST.na, "El recorrido se detuvo por notoria improcedencia."));
     else F.push(filaChk("Situación procesal actual", E.situacion ? EST.ok : EST.pend, E.situacion === "privada" ? "Persona privada de la libertad: debe recobrar su inmediata libertad y aplicarse todos los efectos de la Amnistía." : E.situacion === "profuga" ? "Persona sujeta a proceso o indiciada, pero prófuga (artículo 3, fracción I)." : E.situacion === "anticipada" ? "Libertad anticipada ya obtenida: la Calificación no debe omitir la cancelación de los antecedentes penales (Amparo en Revisión 637/2023, Registro digital 34038)." : "Sin respuesta."));
+    // Amnistía Directa
+    if (!corte && E.supuesto === "AD") {
+      var adBase = E.adReq.indexOf("elementos") >= 0 && E.adReq.indexOf("situacion") >= 0;
+      F.push(filaChk("Variables de análisis de Amnistía Directa (artículo 9)", adBase ? EST.ok : EST.pend, adTexto().charAt(0).toUpperCase() + adTexto().slice(1) + "."));
+    }
     // cotejo
     if (corte) F.push(filaChk("Documentos de la lista de cotejo institucional", EST.na, "La integración se limita a constatar el filtro de entrada."));
     else if (E.supuesto === "AD") F.push(filaChk("Documentos de la lista de cotejo institucional", EST.na, "La Amnistía Directa sigue su propio trámite de integración."));
@@ -1232,7 +1566,7 @@
     // 1 dictamen
     var d;
     if (corte) d = '<p class="ox-dictamen ox-dict-no"><strong>Notoriamente improcedente.</strong> ' + esc(info.titulo) + ".</p><p>" + esc(info.texto) + "</p>" + lista(info.fund.map(esc));
-    else if (ad) d = '<p class="ox-dictamen ox-dict-ad"><strong>Amnistía Directa (artículo 9).</strong> El caso hipotético superó los filtros de entrada y se plantea por la vía de la Amnistía Directa, facultad exclusiva del titular del Poder Ejecutivo Federal para personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano. Su análisis de fondo se realiza conforme a los criterios para el análisis de fondo de esa vía.</p>';
+    else if (ad) d = adFichaHTML() + '<p class="ox-dictamen ox-dict-ad"><strong>Amnistía Directa (artículo 9).</strong> El caso hipotético superó los filtros de entrada y se plantea por la vía de la Amnistía Directa, facultad exclusiva del titular del Poder Ejecutivo Federal para personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano. Su análisis de fondo se realiza conforme a los criterios para el análisis de fondo de esa vía.</p>';
     else d = '<p class="ox-dictamen ox-dict-si"><strong>Procedente para análisis de fondo.</strong> El caso hipotético acredita la competencia federal, se refiere a hechos anteriores a la entrada en vigor de la Ley, no presenta reincidencia ni causales de exclusión del artículo 2, y se ubica en el supuesto: <strong>' + esc(sup.nombre) + "</strong>.</p><p>" + esc(sup.desc) + "</p>";
     if (!corte && E.supuesto === "III") {
       d += '<div class="ox-dosis-res">' + resultadoDosisHTML() + "</div>";
@@ -1367,9 +1701,34 @@
   function actualizarV() { var r = document.getElementById("ox-v-res"); if (r) r.innerHTML = vResultadoHTML(); panelFlujo.querySelectorAll(".ox-seg-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-seg-on", i && i.checked); }); }
   function actualizarVI() { var r = document.getElementById("ox-vi-res"); if (r) r.innerHTML = viResultadoHTML(); }
 
+  function refrescarCoherencia() {
+    sincronizarEdad();
+    var er = document.getElementById("ox-edad-res"); if (er) er.innerHTML = edadResHTML();
+    var ed = document.getElementById("ox-edu-res"); if (ed) ed.innerHTML = edadResHTML();
+    var dp = document.getElementById("ox-edu-deps"); if (dp) dp.innerHTML = eduDepsHTML();
+    var mc = panelFlujo.querySelector('input[name="ox-ind"][value="mayor"]'); if (mc) mc.checked = E.ind.indexOf("mayor") >= 0;
+    var ec = panelFlujo.querySelector('input[name="ox-car"][value="edu"]');
+    if (ec && ec.checked !== (E.carencias.indexOf("edu") >= 0)) { ec.checked = E.carencias.indexOf("edu") >= 0; mostrarSub("edu"); }
+    var c2 = document.getElementById("ox-car-cont2"); if (c2) c2.textContent = E.carencias.length + " de 6 carencias";
+    ["ox-escolaridad", "ox-escolaridad-edad"].forEach(function (id) { var s = document.getElementById(id); if (s && s.value !== E.escolaridad) s.value = E.escolaridad; });
+    actualizarContSub("edu");
+    var na = document.getElementById("ox-noasiste-lb"); var ef = edadEfectiva(); if (na) na.hidden = !(ef != null && ef < 16);
+  }
+  function refrescarDeps(reconstruir) {
+    var w = document.getElementById("ox-deps-wrap"); if (!w) return;
+    if (reconstruir) w.innerHTML = depsListaHTML() + depsResHTML();
+    else { var r = document.getElementById("ox-deps-res"); var h = depsResHTML(); if (r) r.outerHTML = h; else if (h) w.insertAdjacentHTML("beforeend", h); }
+    var dp = document.getElementById("ox-edu-deps"); if (dp) dp.innerHTML = eduDepsHTML();
+  }
+  function depDe(el) {
+    var tipo = el.getAttribute("data-tipo"), k = parseInt(el.getAttribute("data-k"), 10);
+    var arr = tipo === "men" ? E.depsMen : E.depsMay;
+    return arr && arr[k] ? arr[k] : null;
+  }
   function actualizarHogar() {
     var hr = document.getElementById("ox-hogar-res"); if (hr) hr.innerHTML = hogarResHTML();
     sincronizarDependientes();
+    refrescarDeps(false);
     var dc = panelFlujo.querySelector('input[name="ox-ind"][value="dependientes"]'); if (dc) dc.checked = E.ind.indexOf("dependientes") >= 0;
     actualizarLGDS();
   }
@@ -1381,7 +1740,9 @@
       var d = parseInt(b.getAttribute("data-delta"), 10);
       b.disabled = d < 0 ? E[k] <= 0 : E[k] >= 15;
     });
+    ajustarDeps();
     actualizarHogar();
+    refrescarDeps(true);
   }
 
   panelFlujo.addEventListener("change", function (ev) {
@@ -1394,14 +1755,22 @@
     else if (el.name === "ox-ind") {
       E.ind = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-ind"]:checked'), function (x) { return x.value; });
       if (el.value === "dependientes") E.depAuto = false;
+      if (el.value === "mayor") { E.mayorAuto = false; var em = edadEfectiva(); E.mayorManualOff = !el.checked && em != null && em >= 60; }
       sincronizarDependientes();
       var dc = panelFlujo.querySelector('input[name="ox-ind"][value="dependientes"]'); if (dc) dc.checked = E.ind.indexOf("dependientes") >= 0;
+      refrescarCoherencia();
       actualizarLGDS(); refrescarAuto("#ox-hogar", "afterend"); return;
     }
-    else if (el.name === "ox-car") { E.carencias = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-car"]:checked'), function (x) { return x.value; }); mostrarSub(el.value); actualizarLGDS(); return; }
+    else if (el.name === "ox-car") {
+      E.carencias = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-car"]:checked'), function (x) { return x.value; });
+      if (el.value === "edu") { E.eduAuto = false; E.eduManualOff = !el.checked && evalRezago().estado === "si"; }
+      mostrarSub(el.value); refrescarCoherencia(); actualizarLGDS(); return;
+    }
     else if (el.name === "ox-terr") { E.territorial = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-terr"]:checked'), function (x) { return x.value; }); mostrarSub(el.value); actualizarLGDS(); return; }
     else if (el.id === "ox-civil") { E.civil = el.value; actualizarHogar(); return; }
     else if (el.id === "ox-sustento") { E.sustento = el.checked; actualizarHogar(); return; }
+    else if (el.id === "ox-noasiste") { E.noAsiste = el.checked; refrescarCoherencia(); actualizarLGDS(); actualizarHogar(); return; }
+    else if (el.id === "ox-edad" || el.id === "ox-anio") { aplicarEdad(el); return; }
     else if (el.name === "ox-ambito") { E.ambito = el.value; panelFlujo.querySelectorAll(".ox-seg-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-seg-on", i && i.checked); }); actualizarLGDS(); return; }
     else if (el.id === "ox-laboral") { E.laboral = el.value; actualizarLGDS(); return; }
     else if (el.name === "ox-respaldo") {
@@ -1411,7 +1780,19 @@
       panelFlujo.querySelectorAll('input[name="ox-respaldo"]').forEach(function (x) { x.checked = rr.indexOf(x.value) >= 0; });
       actualizarLGDS(); return;
     }
-    else if (el.id === "ox-escolaridad") { E.escolaridad = el.value; actualizarContSub("edu"); actualizarLGDS(); return; }
+    else if (el.id === "ox-escolaridad" || el.id === "ox-escolaridad-edad") { E.escolaridad = el.value; refrescarCoherencia(); actualizarLGDS(); actualizarHogar(); return; }
+    else if (el.classList.contains("ox-dep-esc")) { var dd = depDe(el); if (dd) dd.esc = el.value; refrescarDeps(false); actualizarHogar(); actualizarLGDS(); return; }
+    else if (el.name && el.name.indexOf("ox-dep-ing-") === 0) {
+      var partes = el.name.slice(11).split("-");
+      var arrD = partes[0] === "men" ? E.depsMen : E.depsMay;
+      var dep = arrD[parseInt(partes[1], 10)];
+      if (dep) { dep.ing = el.value; if (el.value !== "si") dep.monto = ""; }
+      refrescarDeps(true); actualizarHogar(); actualizarLGDS();
+      var foco = panelFlujo.querySelector('.ox-dep-monto-in[data-tipo="' + partes[0] + '"][data-k="' + partes[1] + '"]'); if (foco) foco.focus({ preventScroll: true });
+      return;
+    }
+    else if (el.name === "ox-ad-req") { E.adReq = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-ad-req"]:checked'), function (x) { return x.value; }); var adr = document.getElementById("ox-ad-res"); if (adr) adr.innerHTML = adResHTML(); return; }
+    else if (el.name === "ox-ad-rel") { E.adRel = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-ad-rel"]:checked'), function (x) { return x.value; }); var adl = document.getElementById("ox-ad-res"); if (adl) adl.innerHTML = adResHTML(); return; }
     else if (el.name && el.name.indexOf("ox-sub-") === 0) {
       var sid = el.name.slice(7);
       E.sub[sid] = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="' + el.name + '"]:checked'), function (x) { return x.value; });
@@ -1425,11 +1806,14 @@
       panelFlujo.querySelectorAll('input[name="ox-riesgo"]').forEach(function (x) { x.checked = rg.indexOf(x.value) >= 0; });
       var inf = document.getElementById("ox-informes"); if (inf && riesgoIndicios().length) inf.open = true;
       var rgr = document.getElementById("ox-riesgo-res"); if (rgr) rgr.innerHTML = riesgoResHTML();
+      refrescarDeps(false);
       return;
     }
     else if (el.name === "ox-informe") { E.informes = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-informe"]:checked'), function (x) { return x.value; }); var rgi = document.getElementById("ox-riesgo-res"); if (rgi) rgi.innerHTML = riesgoResHTML(); return; }
-    else if (el.name === "ox-lgds-ing") { E.lgdsIngreso = el.value; panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); }); actualizarLGDS(); return; }
+    else if (el.name === "ox-lgds-ing") { E.lgdsIngreso = el.value; refrescarDeps(false); panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); }); actualizarLGDS(); return; }
     else if (el.name === "ox-estudio") { E.estudios = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-estudio"]:checked'), function (x) { return x.value; }); var er = document.getElementById("ox-estudios-res"); if (er) er.innerHTML = estudiosResHTML(); return; }
+    else if (el.id === "ox-nuevo-estudio") { E.nuevoEstudio = el.checked; if (!el.checked) E.nuevoEstudioA = []; var ns = document.getElementById("ox-nuevo-est-sub"); if (ns) { ns.hidden = !el.checked; ns.querySelectorAll("input").forEach(function (x) { x.checked = false; }); } var er2 = document.getElementById("ox-estudios-res"); if (er2) er2.innerHTML = estudiosResHTML(); return; }
+    else if (el.name === "ox-nuevo-est-a") { E.nuevoEstudioA = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-nuevo-est-a"]:checked'), function (x) { return x.value; }); var er3 = document.getElementById("ox-estudios-res"); if (er3) er3.innerHTML = estudiosResHTML(); return; }
     else if (el.name === "ox-hip") {
       E.hipIII = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-hip"]:checked'), function (x) { return x.value; });
       Object.keys(E.prueba).forEach(function (k) { if (E.hipIII.indexOf(k) < 0) delete E.prueba[k]; });
@@ -1471,8 +1855,27 @@
     panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); });
     var c = panelFlujo.querySelector('[data-ox="continuar"]'); if (c) c.disabled = !puedeContinuar();
   });
+  function aplicarEdad(el) {
+    if (el.id === "ox-edad") {
+      E.edad = el.value;
+      var e = edadNum();
+      if (el.value === "") { if (!E.anioManual) E.anioNac = ""; }
+      else if (e != null) { E.anioNac = String(ANIO_ACTUAL - e); E.anioManual = false; }
+      var ai = document.getElementById("ox-anio"); if (ai && ai.value !== E.anioNac) ai.value = E.anioNac;
+    } else {
+      E.anioNac = el.value;
+      E.anioManual = el.value !== "";
+      var a = anioNum();
+      if (a != null) { E.edad = String(ANIO_ACTUAL - a); var ei = document.getElementById("ox-edad"); if (ei) ei.value = E.edad; }
+      else if (el.value === "") { E.edad = ""; var e2 = document.getElementById("ox-edad"); if (e2) e2.value = ""; }
+    }
+    var ef = edadEfectiva(); if (!(ef != null && ef < 16)) E.noAsiste = false;
+    refrescarCoherencia(); actualizarLGDS(); actualizarHogar();
+  }
   panelFlujo.addEventListener("input", function (ev) {
     if (ev.target.id === "ox-cant") { E.cantidad = ev.target.value; var r = document.getElementById("ox-dosis-res"); if (r) r.innerHTML = resultadoDosisHTML(); }
+    else if (ev.target.id === "ox-edad" || ev.target.id === "ox-anio") { aplicarEdad(ev.target); }
+    else if (ev.target.classList && ev.target.classList.contains("ox-dep-monto-in")) { var dm = depDe(ev.target); if (dm) dm.monto = ev.target.value; refrescarDeps(false); actualizarLGDS(); }
   });
   panelFlujo.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-ox]"); if (!b) return;
