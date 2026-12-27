@@ -266,8 +266,7 @@
       '<div class="ox-ops ox-via-ops" role="radiogroup" aria-label="Tipo de procedimiento">' +
       opcion("ox-via", "ordinaria", "Amnistía (2020)", "Trámite ante la Comisión de Amnistía. Comprende los filtros de competencia federal y temporalidad, la reincidencia y las causales de exclusión del artículo 2, la selección del supuesto aplicable (Fracciones I a VI del artículo 1), el análisis de fondo y la posterior Calificación judicial.", E.via === "ordinaria") +
       opcion("ox-via", "directa", "Amnistía Directa (artículo 9 de la Ley de Amnistía)", "Facultad exclusiva de la persona titular del Poder Ejecutivo Federal, adicionada por la reforma publicada el 14 de junio de 2024, para otorgar de manera directa la Amnistía por cualquier delito a personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano. Sigue un trámite propio y no la ruta de Calificación judicial de las solicitudes ordinarias.", E.via === "directa") +
-      "</div>" +
-      '<p class="ox-nota"><strong>Naturaleza excepcional del artículo 9.</strong> Por su carácter excepcional y su trámite propio, la Amnistía Directa se analiza con sus propias variables (elementos comprobables, situación jurídica, comisiones especiales o grupos técnicos, información de autoridades competentes e indicadores de relevancia pública) y no se sujeta a la selección de las Fracciones I a VI del artículo 1.</p>';
+      "</div>";
   }
   function cambiarViaHTML(destino) {
     return destino === "directa"
