@@ -1327,68 +1327,69 @@ details.audit-grupo-plegable>summary.audit-grupo-t:hover{background:rgba(124,95,
   .kpis.kpis-cal-2026{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* Visual editorial en contorno lineal como filigrana a la derecha en hitos desplegados */
-.hito-con-visual .hito-d{position:relative;overflow:hidden}
-.hito-con-visual .hito-d[open]::after{
-  content:"";
-  position:absolute;
-  top:6px;right:8px;bottom:6px;
-  width:min(46%, 340px);
-  background-image:var(--hito-visual);
-  background-repeat:no-repeat;
-  background-position:right center;
-  background-size:contain;
-  opacity:.17;
-  pointer-events:none;
-  z-index:0;
-  -webkit-mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,.65) 26%, #000 62%);
-  mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,.65) 26%, #000 62%);
+/* Ilustraciones editoriales a color en los hitos desplegados: texto a la izquierda, imagen a la derecha (sin superposición) */
+.hito-cuerpo{
+  display:grid;
+  grid-template-columns:minmax(0, 1.35fr) minmax(240px, 0.95fr);
+  gap:18px;
+  align-items:center;
+  margin-top:6px;
 }
-.hito-con-visual .hito-d>*{position:relative;z-index:1}
-.hito-con-visual .hito-d[open]>p,
-.hito-con-visual .hito-d[open]>.hito-links{
-  max-width:68%;
+.hito-texto{min-width:0}
+.hito-figura{
+  margin:0;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
-@media (max-width:720px){
-  .hito-con-visual .hito-d[open]::after{
-    width:58%;
-    opacity:.10;
-    background-position:right bottom;
-  }
-  .hito-con-visual .hito-d[open]>p,
-  .hito-con-visual .hito-d[open]>.hito-links{
-    max-width:100%;
-  }
+.hito-figura img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:300px;
+  object-fit:contain;
+  opacity:1;
+  background:#faf8fc;
+  border:1px solid rgba(123,44,191,.14);
+  border-radius:12px;
+  box-shadow:0 8px 22px rgba(42,16,68,.10),0 2px 6px rgba(42,16,68,.05);
 }
 
-/* Complemento visual del hito 22 de abril de 2020: coacción y vulnerabilidad */
+/* Complemento visual del hito 22 de abril de 2020: coacción y vulnerabilidad (debajo del cuerpo, sin pie de página) */
 .hito-complemento{
-  margin:14px 0 6px;
-  padding:10px 12px 8px;
+  margin:14px 0 4px;
+  padding:8px;
   width:100%;
   box-sizing:border-box;
-  background:rgba(249,243,254,.86);
-  border:1px solid rgba(123,44,191,.16);
+  background:#faf8fc;
+  border:1px solid rgba(123,44,191,.14);
   border-radius:12px;
+  box-shadow:0 8px 22px rgba(42,16,68,.08),0 2px 6px rgba(42,16,68,.04);
   text-align:center;
 }
 .hito-complemento img{
   display:block;
   width:100%;
-  max-height:220px;
+  height:auto;
+  max-height:340px;
   object-fit:contain;
-  opacity:.78;
+  opacity:1;
   margin:0 auto;
+  border-radius:8px;
 }
-.hito-complemento figcaption{
-  margin-top:6px;
-  font-size:.8rem;
-  font-style:italic;
-  line-height:1.4;
-  color:var(--muted, #6b6375);
-}
-@media (max-width:720px){
-  .hito-complemento{padding:8px 8px 6px;margin:12px 0 4px}
-  .hito-complemento img{max-height:170px;opacity:.82}
-  .hito-complemento figcaption{font-size:.76rem}
+@media (max-width:760px){
+  .hito-cuerpo{
+    grid-template-columns:1fr;
+    gap:12px;
+    align-items:start;
+  }
+  .hito-figura img{
+    width:100%;
+    height:auto;
+    max-height:260px;
+    object-fit:contain;
+  }
+  .hito-complemento{padding:6px;margin:14px 0 4px}
+  .hito-complemento img{max-height:260px}
 }
