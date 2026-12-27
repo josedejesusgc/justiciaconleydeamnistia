@@ -3452,22 +3452,25 @@
     }
     h += bloque(4, "Competencia jurisdiccional y Calificación", c4);
 
-    // 5 impugnación y efectos
-    var c5 = critHTML(["c2029343", "c2026770", "c2026769"]);
+    // 5 impugnación y efectos (si proyecta > 50 % favorable, se omiten vías de impugnación y jurisprudencia relacionada)
+    var favMayor = !corte && mF && mF.completo && typeof mF.probProcedente === "number" && mF.probProcedente > 50;
+    var c5 = favMayor ? "" : critHTML(["c2029343", "c2026770", "c2026769"]);
     if (!corte) {
-      c5 += critHTML(["c330276"]);
+      if (!favMayor) c5 += critHTML(["c330276"]);
       if (E.situacion === "privada") c5 += '<p class="ox-destacado"><strong>Persona privada de la libertad:</strong> la acción inmediata es que debe recobrar su inmediata libertad, y el órgano jurisdiccional debe ordenar que se apliquen todos los efectos de la Amnistía, entre ellos la eliminación de los antecedentes penales.</p>';
       if (E.situacion === "profuga") c5 += '<p class="ox-destacado"><strong>Persona sujeta a proceso o indiciada, pero prófuga:</strong> si la persona está sujeta a proceso, se ordena a la Fiscalía General de la República el desistimiento de la acción penal, y deben aplicarse todos los efectos de la Amnistía, entre ellos la eliminación de los antecedentes penales.</p>';
-      if (E.situacion === "anticipada") c5 += '<p class="ox-destacado ox-destacado-alerta"><strong>Cambio de situación jurídica por libertad anticipada:</strong> la Calificación de la Amnistía podría declararse sin materia en lo relativo a la excarcelación. Sin embargo, ello no es óbice para que el órgano jurisdiccional califique la Amnistía con todos sus efectos y no omita pronunciarse sobre la cancelación de los antecedentes penales. Esta cuestión cobra total relevancia, especialmente en delitos contra la salud, ante el precedente obligatorio del <strong>Amparo en Revisión 637/2023 (Registro digital 34038, SCJN)</strong>, que considera constitucional mantener los registros de antecedentes penales por delitos graves aun después de compurgada la pena. Si no se solicita y ordena la aplicación integral de la Amnistía con todos sus efectos, esos antecedentes seguirían vigentes.</p>' + critHTML(["ar637"]);
+      if (E.situacion === "anticipada") c5 += '<p class="ox-destacado ox-destacado-alerta"><strong>Cambio de situación jurídica por libertad anticipada:</strong> la Calificación de la Amnistía podría declararse sin materia en lo relativo a la excarcelación. Sin embargo, ello no es óbice para que el órgano jurisdiccional califique la Amnistía con todos sus efectos y no omita pronunciarse sobre la cancelación de los antecedentes penales. Esta cuestión cobra total relevancia, especialmente en delitos contra la salud, ante el precedente obligatorio del <strong>Amparo en Revisión 637/2023 (Registro digital 34038, SCJN)</strong>, que considera constitucional mantener los registros de antecedentes penales por delitos graves aun después de compurgada la pena. Si no se solicita y ordena la aplicación integral de la Amnistía con todos sus efectos, esos antecedentes seguirían vigentes.</p>' + (favMayor ? "" : critHTML(["ar637"]));
       if (E.pluralidad === "otras") c5 += '<p class="ox-destacado ox-destacado-alerta"><strong>Pluralidad de causas / concurso de delitos:</strong> ' + esc(NOTA_PLURAL_OTRAS) + "</p>";
       else if (E.pluralidad === "sinconst") c5 += '<p class="ox-destacado"><strong>Pluralidad de causas / concurso de delitos:</strong> ' + esc(NOTA_PLURAL_SINCONST) + "</p>";
       if (E.compurgada && E.situacion !== "anticipada") c5 += '<p class="ox-destacado ox-destacado-alerta"><strong>Cambio de situación jurídica por pena compurgada:</strong> ' + esc(NOTA_CAMBIO_SJ) + "</p>";
       if (E.via !== "directa" && E.supuesto !== "AD" && E.victimas) c5 += '<p class="ox-destacado"><strong>Víctimas identificables y responsabilidad civil (artículo 6):</strong> ' + esc(txtDe(VICTIMAS, E.victimas)) + ". " + esc(NOTA_VICTIMAS) + "</p>";
     } else c5 = "<p>Si la Comisión de Amnistía determina la notoria improcedencia o no resuelve, la persona puede controvertir esa negativa.</p>" + c5;
-    h += bloque(5, "Vías de impugnación y efectos plenos", c5);
+    h += bloque(5, favMayor ? "Efectos plenos de la Amnistía" : "Vías de impugnación y efectos plenos", c5);
 
-    // 6 reinserción
-    var c6 = corte ? "<p>La reinserción social del artículo 8 de la Ley de Amnistía se coordina respecto de las personas beneficiarias; en un caso notoriamente improcedente no se activa por esta vía.</p>" : "<p>Conforme al artículo 8 de la Ley de Amnistía, la Secretaría de Gobernación coordina las acciones para facilitar la reinserción social de las personas beneficiarias. El proceso comprende siete etapas:</p><ol class=\"ox-lista ox-ol\">" + REINSERCION.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol><p class=\"ox-ref\">Marco normativo: artículo 8 de la Ley de Amnistía, artículo 18 constitucional y artículos 4 y 207 de la Ley Nacional de Ejecución Penal.</p>";
+    // 6 reinserción (resumen breve de dos líneas)
+    var c6 = corte
+      ? "<p>La reinserción social del artículo 8 de la Ley de Amnistía solo se coordina para personas beneficiarias; en un caso notoriamente improcedente no se activa por esta vía.</p>"
+      : "<p>Conforme al artículo 8 de la Ley de Amnistía, la Secretaría de Gobernación coordina con instituciones federales y locales el acompañamiento posterior a la liberación —salud, educación, vivienda, empleo y atención psicosocial— para facilitar la reinserción social efectiva de las personas beneficiarias.</p>";
     h += bloque(6, "Reinserción social", c6);
 
     h += metricaHTML();
