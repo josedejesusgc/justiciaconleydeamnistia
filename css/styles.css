@@ -2140,17 +2140,44 @@ dialog.dialogo-sesion-ed h3{
 .ses-doc-title{grid-column:1;font-size:.84rem;font-weight:600;color:var(--p1);line-height:1.3}
 .ses-doc-cta{grid-column:2;grid-row:1 / span 2;font:600 .72rem var(--sans);color:#7a5a95;white-space:nowrap}
 .ses-ed-vacio{margin:6px 0 0;font-size:.82rem;color:#6b6077;font-style:italic}
+@media (max-width:760px){
+  dialog.dialogo-sesion-ed{
+    width:min(88vw, 390px);
+    max-width:88vw;
+    max-height:74vh;
+    margin:auto;
+    padding:.95rem 1rem .85rem;
+    border-radius:14px;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  dialog.dialogo-sesion-ed .dialogo-cerrar,
+  dialog.dialogo-sesion-ed .modal-cerrar{top:.45rem;right:.55rem;font-size:1.45rem}
+  .ses-ed-head{padding:0 1.8rem 8px 0}
+  .ses-ed-eyebrow{font-size:.64rem;margin-bottom:3px}
+  dialog.dialogo-sesion-ed h3{font-size:1.18rem;margin-bottom:6px}
+  .ses-ed-pill{font-size:.66rem;padding:2px 7px}
+  .ses-ed-cifras{gap:6px;margin:10px 0 2px}
+  .ses-ed-cifra{padding:7px 5px;border-radius:9px}
+  .ses-ed-cifra .n{font-size:1.32rem}
+  .ses-ed-cifra .t{font-size:.58rem;letter-spacing:0}
+  .ses-ed-instalacion{margin:10px 0 2px;padding:9px 10px}
+  .ses-ed-meta{gap:5px;margin-top:9px;padding:8px 10px}
+  .ses-ed-meta > div{font-size:.76rem;padding-bottom:4px}
+  .ses-ed-block{padding-top:8px;margin-top:9px}
+  .ses-ed-block h5{font-size:.67rem;margin-bottom:5px}
+  .ses-ed-prose{font-size:.81rem;line-height:1.48}
+  .ses-ed-docs{grid-template-columns:1fr;gap:6px}
+  .ses-ed-docs .ses-doc{padding:7px 9px}
+  .ses-doc-kind{font-size:.62rem}
+  .ses-doc-title{font-size:.78rem}
+  .ses-doc-cta{font-size:.68rem}
+  .ses-ed-int-n{font-size:.86rem}
+  .ses-ed-int-c{text-align:left;font-size:.76rem}
+  .ses-ed-integrantes li{grid-template-columns:1fr;gap:1px;padding:5px 0}
+}
 @media (max-width:560px){
-  dialog.dialogo-sesion-ed{padding:1.2rem 1.1rem 1rem}
-  dialog.dialogo-sesion-ed h3{font-size:1.38rem}
-  .ses-ed-cifras{gap:6px}
-  .ses-ed-cifra{padding:8px 6px}
-  .ses-ed-cifra .n{font-size:1.55rem}
-  .ses-ed-cifra .t{font-size:.6rem;letter-spacing:0}
   .chart-filtro-nota{padding-right:64px}
-  .ses-ed-docs{grid-template-columns:1fr}
-  .ses-ed-int-c{text-align:left}
-  .ses-ed-integrantes li{grid-template-columns:1fr;gap:1px}
   .chart-fuente-nota{text-align:left}
 }
 
