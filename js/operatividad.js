@@ -153,7 +153,7 @@
   ];
   function estadoInicial() {
     return {
-      paso: 1, corte: null, terminado: false,
+      paso: 0, via: null, corte: null, terminado: false,
       competencia: null, temporalidad: null,
       reinc: null, excl: [],
       supuesto: null,
@@ -172,7 +172,8 @@
       depsMen: [], depsMay: [],
       adReq: [], adRel: [],
       nuevoEstudio: false, nuevoEstudioA: [],
-      medios: [], titularidad: ""
+      medios: [], titularidad: "",
+      metInf: "", metNuevo: "", metAdVerif: ""
     };
   }
   var E = estadoInicial();
@@ -226,19 +227,46 @@
     return '<label class="ox-op' + (marcado ? " ox-op-on" : "") + '"><input type="' + (tipo || "radio") + '" name="' + nombre + '" value="' + valor + '"' + (marcado ? " checked" : "") + '><span class="ox-op-txt"><strong>' + titulo + "</strong>" + (desc ? "<small>" + desc + "</small>" : "") + "</span></label>";
   }
 
+  var PASOS_AD = [
+    "Análisis de la solicitud de Amnistía Directa (artículo 9)",
+    "Situación procesal actual y salida integral"
+  ];
   function progresoHTML() {
-    var actual = E.terminado || E.corte ? 6 : E.paso;
-    var items = PASOS.map(function (p, i) {
+    var via = E.via;
+    var lista_ = via === "directa" ? PASOS_AD : PASOS;
+    var total = lista_.length;
+    function idxDe(paso) { return via === "directa" ? (paso === 4 ? 1 : paso === 5 ? 2 : 0) : paso; }
+    var actualIdx = E.terminado || E.corte ? total + 1 : E.paso === 0 ? 0 : idxDe(E.paso);
+    var items = '<li class="ox-prog-item' + (E.paso === 0 && !E.terminado ? " ox-prog-act" : " ox-prog-ok") + '"' + (E.paso === 0 ? ' aria-current="step"' : "") + '><span>0</span><em>Tipo de procedimiento</em></li>';
+    items += lista_.map(function (p, i) {
       var n = i + 1, cls = "ox-prog-item";
-      if (E.corte && E.corte.paso === n) cls += " ox-prog-corte";
-      else if (n < actual || E.terminado) cls += " ox-prog-ok";
-      else if (n === actual) cls += " ox-prog-act";
-      if (E.corte && n > E.corte.paso) cls += " ox-prog-omit";
-      return '<li class="' + cls + '"' + (n === E.paso && !E.corte && !E.terminado ? ' aria-current="step"' : "") + '><span>' + n + "</span><em>" + esc(p) + "</em></li>";
+      var corteIdx = E.corte ? idxDe(E.corte.paso) : null;
+      if (E.corte && corteIdx === n) cls += " ox-prog-corte";
+      else if (n < actualIdx || E.terminado) cls += " ox-prog-ok";
+      else if (n === actualIdx) cls += " ox-prog-act";
+      if (E.corte && n > corteIdx) cls += " ox-prog-omit";
+      if (!via) cls += " ox-prog-omit";
+      return '<li class="' + cls + '"' + (n === actualIdx && !E.corte && !E.terminado && E.paso !== 0 ? ' aria-current="step"' : "") + '><span>' + n + "</span><em>" + esc(p) + "</em></li>";
     }).join("");
-    var pct = E.terminado ? 100 : E.corte ? Math.round((E.corte.paso / 5) * 100) : Math.round(((E.paso - 1) / 5) * 100);
-    var etiqueta = E.terminado ? "Recorrido completo · ficha integral" : E.corte ? "Recorrido detenido en el paso " + E.corte.paso + " · notoria improcedencia" : "Paso " + E.paso + " de 5 · " + PASOS[E.paso - 1];
-    return '<div class="ox-prog"><p class="ox-prog-lbl">' + esc(etiqueta) + '</p><div class="ox-prog-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Avance del recorrido"><span style="width:' + pct + '%"></span></div><ol class="ox-prog-lista">' + items + "</ol></div>";
+    var pct = E.terminado ? 100 : E.corte ? Math.round((idxDe(E.corte.paso) / total) * 100) : Math.round((Math.max(0, actualIdx - 1) / total) * 100);
+    var viaTxt = via === "directa" ? "Amnistía Directa (artículo 9) · " : via === "ordinaria" ? "Amnistía ordinaria (artículos 1, 2 y 3) · " : "";
+    var etiqueta = E.paso === 0 ? "Paso previo · Tipo de procedimiento" : E.terminado ? viaTxt + "Recorrido completo · ficha integral" : E.corte ? viaTxt + "Recorrido detenido en el paso " + E.corte.paso + " · notoria improcedencia" : viaTxt + "Paso " + actualIdx + " de " + total + " · " + lista_[actualIdx - 1];
+    return '<div class="ox-prog"><p class="ox-prog-lbl">' + esc(etiqueta) + '</p><div class="ox-prog-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Avance del recorrido"><span style="width:' + pct + '%"></span></div><ol class="ox-prog-lista ox-prog-n' + (total + 1) + '">' + items + "</ol></div>";
+  }
+
+  function pasoVia() {
+    return '<h4 class="ox-paso-t">Paso previo · Tipo de procedimiento</h4>' +
+      '<p>Antes de iniciar el análisis del caso hipotético, identifica la vía por la que se tramita la solicitud. La Ley de Amnistía prevé dos procedimientos distintos, con autoridades, requisitos y rutas de determinación propias, por lo que conviene separarlos desde el inicio.</p>' +
+      '<div class="ox-ops ox-via-ops" role="radiogroup" aria-label="Tipo de procedimiento">' +
+      opcion("ox-via", "ordinaria", "Amnistía ordinaria (artículos 1, 2 y 3 de la Ley de Amnistía)", "Trámite ante la Comisión de Amnistía. Comprende los filtros de competencia federal y temporalidad, la reincidencia y las causales de exclusión del artículo 2, la selección del supuesto aplicable (Fracciones I a VI del artículo 1), el análisis de fondo y la posterior Calificación judicial.", E.via === "ordinaria") +
+      opcion("ox-via", "directa", "Amnistía Directa (artículo 9 de la Ley de Amnistía)", "Facultad exclusiva de la persona titular del Poder Ejecutivo Federal, adicionada por la reforma publicada el 14 de junio de 2024, para otorgar de manera directa la Amnistía por cualquier delito a personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano. Sigue un trámite propio y no la ruta de Calificación judicial de las solicitudes ordinarias.", E.via === "directa") +
+      "</div>" +
+      '<p class="ox-nota"><strong>Naturaleza excepcional del artículo 9.</strong> Por su carácter excepcional y su trámite propio, la Amnistía Directa se analiza con sus propias variables (elementos comprobables, situación jurídica, comisiones especiales o grupos técnicos, información de autoridades competentes e indicadores de relevancia pública) y no se sujeta a la selección de las Fracciones I a VI del artículo 1.</p>';
+  }
+  function cambiarViaHTML(destino) {
+    return destino === "directa"
+      ? '<p class="ox-via-cambio">¿El caso hipotético corresponde a la Amnistía Directa? <button type="button" class="ox-btn ox-btn-sec ox-btn-mini" data-ox="via-directa">Cambiar a Amnistía Directa (artículo 9)</button></p>'
+      : '<p class="ox-via-cambio">¿El caso hipotético corresponde a la Amnistía ordinaria? <button type="button" class="ox-btn ox-btn-sec ox-btn-mini" data-ox="via-ordinaria">Cambiar a Amnistía ordinaria (artículos 1, 2 y 3)</button></p>';
   }
 
   function paso1() {
@@ -257,7 +285,7 @@
       opcion("ox-temp", "antes", "Los hechos ocurrieron antes de la entrada en vigor", "Delitos cometidos hasta el 22 de abril de 2020.", E.temporalidad === "antes") +
       opcion("ox-temp", "despues", "Los hechos son posteriores a la entrada en vigor", "Delitos cometidos a partir del 23 de abril de 2020.", E.temporalidad === "despues") +
       "</div>" +
-      '<p class="ox-nota"><strong>Nota sobre la Amnistía Directa.</strong> La reforma publicada el 14 de junio de 2024 adicionó el artículo 9 para facultar al titular del Poder Ejecutivo Federal a otorgar de manera directa la Amnistía por cualquier delito a personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano. Si el caso hipotético se plantea por esa vía, puede seleccionarse en el paso 4.</p>';
+      '<p class="ox-nota"><strong>Nota sobre la Amnistía Directa.</strong> La reforma publicada el 14 de junio de 2024 adicionó el artículo 9 para facultar al titular del Poder Ejecutivo Federal a otorgar de manera directa la Amnistía por cualquier delito a personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano. Si el caso hipotético se plantea por esa vía, se elige en el paso previo «Tipo de procedimiento».</p>';
   }
   var EXCLUSIONES = [
     { id: "vida", t: "Delitos contra la vida o la integridad corporal", d: "Salvo lo establecido en el artículo 1, fracciones I y II." },
@@ -1344,7 +1372,7 @@
   }
 
   function paso4() {
-    var ops = SUPUESTOS.map(function (s) { return opcion("ox-sup", s.id, esc(s.nombre), esc(s.desc), E.supuesto === s.id); }).join("");
+    var ops = SUPUESTOS.filter(function (s) { return s.id !== "AD"; }).map(function (s) { return opcion("ox-sup", s.id, esc(s.nombre), esc(s.desc), E.supuesto === s.id); }).join("");
     var extra = "";
     if (E.supuesto === "III") {
       extra = dosisHTML() + mediosHTML() + hipIIIHTML() + lgdsHTML();
@@ -1358,12 +1386,17 @@
       extra = adHTML() + '<p class="ox-nota"><strong>Trámite propio.</strong> La Amnistía Directa sigue el procedimiento previsto en la Ley de Amnistía con su reforma del 14 de junio de 2024 y en los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa, publicados el 4 de junio de 2024. La determinación favorable no sigue la ruta de Calificación judicial de las solicitudes ordinarias: se remite a la Consejería Jurídica y es suscrita por la persona titular del Ejecutivo Federal.</p>';
     }
     if (riesgoAplica()) extra += riesgoHTML();
-    return '<h4 class="ox-paso-t">Paso 4 · Selección de supuesto aplicable (artículo 1, fracciones I a VI, o artículo 9, Amnistía Directa)</h4>' +
+    if (E.via === "directa") {
+      return '<h4 class="ox-paso-t">Paso 1 · Análisis de la solicitud de Amnistía Directa (artículo 9)</h4>' +
+        '<p>La Amnistía Directa es una facultad exclusiva de la persona titular del Poder Ejecutivo Federal. Por su naturaleza excepcional y su trámite propio, este análisis se realiza con las variables específicas del artículo 9 y no con la selección de las Fracciones I a VI del artículo 1 ni con los cortes ordinarios de temporalidad o de causales de exclusión del artículo 2, sin perjuicio de la revisión integral del expediente.</p>' +
+        extra + cambiarViaHTML("ordinaria");
+    }
+    return '<h4 class="ox-paso-t">Paso 4 · Selección de supuesto aplicable (artículo 1, fracciones I a VI)</h4>' +
       '<p>El cuarto elemento de estudio son los supuestos de la Ley. Conviene analizarlos de manera individual, porque de cada uno se desprenden variables distintas para su determinación.</p>' +
-      '<div class="ox-ops" role="radiogroup" aria-label="Supuesto aplicable">' + ops + "</div>" + extra;
+      '<div class="ox-ops" role="radiogroup" aria-label="Supuesto aplicable">' + ops + "</div>" + extra + cambiarViaHTML("directa");
   }
   function paso5() {
-    return '<h4 class="ox-paso-t">Paso 5 · Situación procesal actual y salida integral</h4>' +
+    return '<h4 class="ox-paso-t">' + (E.via === "directa" ? "Paso 2" : "Paso 5") + ' · Situación procesal actual y salida integral</h4>' +
       '<p>La situación jurídica de la persona orienta el órgano competente, la ejecución y los efectos que deben ordenarse. ¿Cuál es la situación procesal actual en el caso hipotético?</p>' +
       '<div class="ox-ops" role="radiogroup" aria-label="Situación procesal actual">' +
       opcion("ox-sit", "privada", "a) Persona privada de la libertad (sentenciada o procesada)", "La consecuencia inmediata de la Amnistía es que debe recobrar su inmediata libertad.", E.situacion === "privada") +
@@ -1382,6 +1415,7 @@
   }
 
   function puedeContinuar() {
+    if (E.paso === 0) return !!E.via;
     if (E.paso === 1) return !!E.competencia;
     if (E.paso === 2) return !!E.temporalidad;
     if (E.paso === 3) return !!E.reinc;
@@ -1400,6 +1434,7 @@
 
   function avanzar() {
     if (!puedeContinuar()) return;
+    if (E.paso === 0) { E.paso = E.via === "directa" ? 4 : 1; if (E.via === "directa") E.supuesto = "AD"; renderFlujo(true); return; }
     var c = evaluarCorte();
     if (c) { E.corte = c; renderFlujo(true); return; }
     if (E.paso === 5) { E.terminado = true; renderFlujo(true); return; }
@@ -1409,7 +1444,9 @@
   function atras() {
     if (E.corte) { E.paso = E.corte.paso; E.corte = null; renderFlujo(true); return; }
     if (E.terminado) { E.terminado = false; E.paso = 5; renderFlujo(true); return; }
-    if (E.paso > 1) { E.paso -= 1; renderFlujo(true); }
+    if (E.via === "directa" && E.paso === 4) { E.paso = 0; renderFlujo(true); return; }
+    if (E.paso > 1) { E.paso -= 1; renderFlujo(true); return; }
+    if (E.paso === 1) { E.paso = 0; renderFlujo(true); }
   }
   function reiniciar() { E = estadoInicial(); renderFlujo(true); }
 
@@ -1664,14 +1701,425 @@
       grupos.forEach(function (g) { g.items.forEach(function (it, k) { tot++; if (E.cotejo.indexOf(g.id + "-" + k) >= 0) marc.push(g.t + ": " + it); }); });
       F.push(filaChk("Documentos de la lista de cotejo institucional", marc.length === tot ? EST.ok : EST.pend, marc.length ? "Revisadas " + marc.length + " de " + tot + " constancias: " + marc.join(" ") : "Ninguna constancia marcada como revisada (0 de " + tot + ")."));
     }
+    F.push(metricaFilaChk());
     return F;
   }
   function checklistHTML() {
     var filas = checklistFilas();
     return '<details class="ox-chk" id="ox-chk" open><summary>Checklist de verificación del caso hipotético</summary>' +
       '<div class="ox-chk-wrap"><table class="ox-chk-tabla"><thead><tr><th scope="col">Requisito / Criterio analizado</th><th scope="col">Estatus</th><th scope="col">Con qué se constató</th></tr></thead><tbody>' +
-      filas.map(function (f) { var cls = f.est === EST.ok ? "ok" : f.est === EST.no ? "no" : f.est === EST.pend ? "pend" : "na"; return '<tr><th scope="row">' + esc(f.req) + '</th><td class="ox-chk-' + cls + '">' + esc(f.est) + "</td><td>" + esc(f.con) + "</td></tr>"; }).join("") +
+      filas.map(function (f) { var cls = f.est === EST.ok ? "ok" : f.est === EST.no ? "no" : f.est === EST.pend ? "pend" : "na"; return '<tr><th scope="row">' + esc(f.req) + '</th><td class="ox-chk-' + cls + '">' + esc(f.estTxt ? f.est.charAt(0) + f.est.charAt(1) + f.est.charAt(2) + " " + f.estTxt : f.est) + "</td><td>" + esc(f.con) + "</td></tr>"; }).join("") +
       "</tbody></table></div></details>";
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Métrica analítica de probabilidad de determinación                  */
+  /* (Procedente vs. Improcedente) · cierre de la Ficha integral          */
+  /* ------------------------------------------------------------------ */
+  var MET_INF = [
+    { id: "pendiente", t: "Aún no se reciben o no se han contrastado" },
+    { id: "descarta", t: "Recibidos: no confirman las inconsistencias o los vínculos señalados" },
+    { id: "confirma", t: "Recibidos: confirman las inconsistencias o los vínculos señalados" }
+  ];
+  var MET_NUEVO = [
+    { id: "pendiente", t: "Aún no se practica" },
+    { id: "favorable", t: "Practicado: identifica las variables del artículo 36 de la LGDS y resulta coherente con la vulnerabilidad alegada" },
+    { id: "desfavorable", t: "Practicado: no respalda la vulnerabilidad alegada o confirma inconsistencias" }
+  ];
+  var MET_AD = [
+    { id: "pendiente", t: "Aún no concluyen o no se han recibido" },
+    { id: "verificados", t: "Concluidos: los elementos aportados resultaron comprobables y útiles para conocer la verdad de los hechos" },
+    { id: "no", t: "Concluidos: los elementos aportados no resultaron comprobables o útiles" }
+  ];
+  var MET_NOTA = "Nota metodológica: esta métrica es una ponderación analítica orientativa, construida con filtros normativos, suficiencia documental y consistencia probatoria del expediente, para apoyar el estudio del caso. Los porcentajes expresan el peso relativo de los elementos registrados en este recorrido y no constituyen una probabilidad estadística. No sustituye la valoración colegiada de la Comisión de Amnistía ni el control jurisdiccional, y se consulta únicamente al cierre de la Ficha integral, después de registrar y revisar las variables del expediente.";
+  var MET_ESTADOS = {
+    objetiva: "Improcedencia objetiva / notoria",
+    diferir: "Diferir / requerir constancias antes de determinar",
+    procedente: "Tendencia favorable a Procedencia",
+    improcedente: "Tendencia favorable a Improcedencia"
+  };
+
+  function metCot(id) { return E.cotejo.indexOf(id) >= 0; }
+  function metCotIV() { return E.supuesto === "IV" && metCot("pjf-3"); }
+  function metMinus(t) { return t ? t.charAt(0).toLowerCase() + t.slice(1) : ""; }
+  function metNum(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n) + " %"; }
+
+  /* Modelo aditivo: logit(p) = Σ pesos. Cada peso w equivale, desde el punto
+     neutral de 50 %, a un desplazamiento de 100·(σ(w) − 0.5) puntos. */
+  function metSig(x) { return 1 / (1 + Math.exp(-x)); }
+  function metProb(suma) { return Math.round(100 * metSig(suma)); }
+  function metPesoPP(w) { return Math.round(Math.abs(100 * (metSig(w) - 0.5))); }
+
+  function metAnalisis() {
+    var s = E.supuesto;
+    var F = [];      // factores {lado: "pro"|"imp", t, w}
+    var P = [];      // pendientes
+    var C = [];      // variables críticas {ok, critica}
+    var duras = [];  // filtros objetivos
+    var via = [];
+    var alertas = []; // alertas críticas abiertas
+    function pro(t, w) { if (w) F.push({ lado: "pro", t: t, w: Math.abs(w) }); }
+    function imp(t, w) { if (w) F.push({ lado: "imp", t: t, w: Math.abs(w) }); }
+    function crit(ok, critica) { C.push({ ok: !!ok, critica: critica !== false }); }
+    function pend(o) { P.push(o); }
+
+    // ---- Filtros objetivos de entrada (vía ordinaria) ----
+    if (s !== "AD" && E.competencia === "comun") { duras.push("la causa penal o la sentencia corresponde a tribunales de una entidad federativa (fuero común), fuera de la competencia federal del artículo 1"); via.push("Si las constancias muestran que la causa fue atraída o conocida por autoridades federales, puede corregirse la competencia registrada y rehacerse el recorrido."); }
+    if (s !== "AD" && E.competencia === "extranjero") { duras.push("se trata de una sentencia dictada en el extranjero y ejecutada en México por traslado internacional, fuera del supuesto del artículo 1"); }
+    if (s !== "AD" && E.temporalidad === "despues") { duras.push("los hechos son posteriores a la entrada en vigor de la Ley de Amnistía (a partir del 23 de abril de 2020; Registro digital 313614)"); }
+    if (s !== "AD" && E.reinc === "si") { duras.push("existe reincidencia respecto del delito por el que se solicita la Amnistía (artículo 1 y artículo 20 del Código Penal Federal)"); via.push("Si el informe de antecedentes penales del OADPRS muestra que no se reúnen las condiciones del artículo 20 del Código Penal Federal (por ejemplo, por haber transcurrido el término de prescripción de la pena), puede revisarse la respuesta sobre reincidencia."); }
+    if (s !== "AD" && E.excl.length) {
+      duras.push("se actualiza una causal de exclusión del artículo 2: " + listaDe(EXCLUSIONES, E.excl).map(metMinus).join("; "));
+      if (E.excl.indexOf("vida") >= 0) via.push("La exclusión por delitos contra la vida o la integridad corporal admite como salvedad los supuestos del artículo 1, fracciones I y II.");
+      if (E.excl.indexOf("art19") >= 0) via.push("La exclusión referida a delitos del artículo 19 constitucional no se aplica a los casos que la propia fracción III del artículo 1 comprende; si el delito es de los comprendidos en esa fracción, puede revisarse la causal marcada.");
+    }
+    if (!E.corte && s === "IV") { var dv = delitoIV(); if (dv && dv.ex) { duras.push("el delito seleccionado en el catálogo de la fracción IV («" + dv.t + "») está comprendido en las causales de exclusión del artículo 2"); via.push("La calidad indígena y la falta de intérprete o de defensa no tornan procedente la Amnistía cuando el delito está excluido (Registro digital 2025793, criterio orientador y comparativo). Si la clasificación jurídica del delito en las constancias es distinta, puede revisarse la selección del catálogo."); } }
+    if (!E.corte && s === "V") { var va = vAlertas(); if (va.length) { duras.push("no se reúnen los requisitos de fondo de la fracción V: " + va.join("; ")); via.push("Si las constancias de la causa penal acreditan que el robo fue simple y sin violencia y que la pena no excede de cuatro años, puede revisarse la respuesta; de lo contrario, puede valorarse si otro supuesto resulta aplicable."); } }
+    if (!E.corte && s === "VI" && E.viNeg.length) { duras.push("concurre una circunstancia que excluye la fracción VI: " + E.viNeg.map(function (i) { return metMinus(txtDe(NEG_VI, i)); }).join("; ")); }
+
+    var base = { F: F, P: P, C: C, duras: duras, via: via, alertas: alertas };
+    if (duras.length) return base;
+
+    // ---- Filtros comunes superados (vía ordinaria) ----
+    if (s !== "AD") {
+    if (E.competencia === "federal") pro("Competencia federal confirmada (artículo 1)", 0.15);
+    if (E.temporalidad === "antes") pro("Hechos anteriores a la entrada en vigor de la Ley", 0.1);
+    if (E.reinc === "no" && !E.excl.length) pro("Sin reincidencia ni causales de exclusión del artículo 2", 0.2);
+    crit(E.competencia === "federal"); crit(E.temporalidad === "antes"); crit(E.reinc === "no");
+    }
+
+    // ---- Constancias troncales (lista de cotejo institucional) ----
+    if (s !== "AD") {
+      var cSent = metCot("pjf-0"), cFirm = metCot("pjf-2"), cAnt = metCot("oadprs-0"), cEst = metCot("oadprs-1");
+      if (cSent) pro("Sentencia definitiva o auto de vinculación / situación jurídica en el expediente (cotejo)", 0.1);
+      else pend({ v: "Sentencia definitiva o auto de vinculación a proceso y situación jurídica actualizada", c: "Copia certificada del Poder Judicial de la Federación (se marca como revisada en la guía de cotejo documental)", fav: { t: "constancia que confirma la competencia federal y la situación jurídica", ap: [["pro", "Sentencia o auto de vinculación revisado en el cotejo", 0.1]] }, des: { t: "la constancia revela un fuero distinto o una situación no comprendida", ap: [["imp", "Constancia judicial con fuero o situación no comprendida", 0.9]] }, clave: true });
+      crit(cSent || cFirm);
+      if (cAnt) pro("Informe de antecedentes penales del OADPRS revisado (reincidencia)", 0.1);
+      else pend({ v: "Constancia de antecedentes penales federales (reincidencia)", c: "Informe de antecedentes penales del OADPRS (se marca como revisado en la guía de cotejo documental)", fav: { t: "sin reincidencia respecto del delito", ap: [["pro", "Antecedentes penales revisados en el cotejo", 0.1]] }, des: { t: "acredita reincidencia respecto del delito", ap: [["imp", "Reincidencia acreditada", 2.6]] }, clave: true });
+      crit(cAnt);
+      crit(cEst || !!E.situacion, false);
+    }
+
+    // ---- Fracción III ----
+    if (s === "III") {
+      var d = calcularDosis();
+      crit(!d.vacio || d.otro, false);
+      if (!d.vacio && !d.otro && !d.federal) { imp("Competencia federal no confirmada por cantidad en el verificador de dosis (artículo 474 de la Ley General de Salud)", 0.5); alertas.push("competencia federal por cantidad"); }
+      var hp = HIP_PRUEBA.filter(function (h) { return E.hipIII.indexOf(h.id) >= 0; });
+      var otrasHip = E.hipIII.filter(function (h) { return h !== "pobreza" && h !== "etnico"; });
+      var cl = clasificarLGDS();
+      var estudioOk = E.estudios.length > 0 && !E.nuevoEstudio;
+      var nuevoResuelto = E.nuevoEstudio && (E.metNuevo === "favorable" || E.metNuevo === "desfavorable");
+      var pobrezaAlegada = E.hipIII.indexOf("pobreza") >= 0 || E.hipIII.indexOf("etnico") >= 0 || cl.clave === "extrema" || cl.clave === "moderada" || cl.clave === "carencias" || cl.clave === "ingresos";
+
+      if (!E.hipIII.length) {
+        pend({ v: "Hipótesis de la fracción III aplicable (incisos a, b o c)", c: "Constancias de la causa penal y del expediente que ubiquen el caso en alguna hipótesis de la fracción III", fav: { t: "se identifica y acredita alguna hipótesis", ap: [["pro", "Hipótesis de la fracción III identificada", 0.5]] }, des: { t: "no se ubica el caso en ninguna hipótesis", ap: [["imp", "Sin hipótesis de la fracción III", 0.9]] } });
+        crit(false);
+      } else crit(true);
+
+      // pobreza / vulnerabilidad
+      if (pobrezaAlegada || !otrasHip.length) {
+        if (cl.clave === "extrema") pro("Pobreza extrema conforme a los indicadores del artículo 36 de la LGDS", 0.9);
+        else if (cl.clave === "moderada") pro("Pobreza multidimensional (moderada) conforme a los indicadores del artículo 36 de la LGDS", 0.65);
+        else if (cl.clave === "carencias") pro("Vulnerabilidad por carencias sociales (artículo 36 de la LGDS)", 0.35);
+        else if (cl.clave === "ingresos") pro("Vulnerabilidad por ingresos, con carencias sociales por documentar", 0.15);
+        else if (cl.clave === "nopobre" && E.lgdsIngreso === "sobre") imp("Ingreso superior a la LPI sin carencias sociales registradas", 0.45);
+        if (E.territorial.length) pro("Contexto territorial de marginación o aislamiento (indicadores VIII y IX)", 0.1);
+        var ni = E.ind.length; if (ni) pro("Factores de vulnerabilidad interseccional (" + ni + ")", Math.min(0.3, 0.1 * ni));
+        if (totalDep() > 0 && E.sustento) pro("Dependientes económicos y condición de principal sustento del hogar", 0.1);
+
+        if (E.nuevoEstudio) {
+          if (E.metNuevo === "favorable") pro("Nuevo estudio socioeconómico practicado y coherente con la vulnerabilidad alegada", 0.5);
+          else if (E.metNuevo === "desfavorable") { imp("Nuevo estudio socioeconómico que no respalda la vulnerabilidad alegada o confirma inconsistencias", 0.8); alertas.push("resultado del nuevo estudio socioeconómico"); }
+          else {
+            pend({ v: "Nuevo estudio socioeconómico (el actual no identifica las variables del artículo 36 de la LGDS o presenta inconsistencias)", c: "Nuevo estudio del " + (E.nuevoEstudioA.length ? listaDe(NUEVO_EST_A, E.nuevoEstudioA).join(" o ") : "IFDP, CEFERESO / CERESO o área de trabajo social"), fav: { t: "acredita vulnerabilidad y coherencia", ap: [["set", "metNuevo", "favorable"]] }, des: { t: "no respalda la vulnerabilidad o confirma inconsistencias", ap: [["set", "metNuevo", "desfavorable"]] }, clave: true });
+            crit(false);
+          }
+        } else if (!E.estudios.length) {
+          pend({ v: "Estudio socioeconómico completo con los indicadores del artículo 36 de la LGDS", c: "Estudio socioeconómico del IFDP o del CEFERESO / CERESO, o constancias de programas sociales o certificados de pobreza", fav: { t: "acredita vulnerabilidad", ap: [["push", "estudios", "ifdp"], ["set", "lgdsIngreso", E.lgdsIngreso && E.lgdsIngreso !== "sindato" ? E.lgdsIngreso : "lpi"], ["union", "carencias", E.carencias.length ? [] : ["segsoc"]]] }, des: { t: "acredita solvencia o inconsistencia", ap: [["push", "estudios", "ifdp"], ["set", "lgdsIngreso", "sobre"], ["set", "carencias", []]] }, clave: true });
+          crit(false);
+        } else {
+          if (E.estudios.length >= 2) pro("Indicadores socioeconómicos corroborados por estudios de fuentes distintas", 0.3);
+          else pro("Indicadores socioeconómicos acreditados por un estudio socioeconómico", 0.15);
+          crit(true);
+        }
+        if (E.nuevoEstudio && !nuevoResuelto) { /* ya pendiente */ }
+        if (!E.nuevoEstudio && E.estudios.length && (cl.clave === "sin" || E.lgdsIngreso === "sindato" || !E.lgdsIngreso)) {
+          pend({ v: "Dato de ingreso y carencias sociales del artículo 36 de la LGDS", c: "Ampliación del estudio socioeconómico o constancias de ingreso y condiciones del hogar", fav: { t: "ubica a la persona en pobreza o vulnerabilidad", ap: [["set", "lgdsIngreso", "lpi"], ["union", "carencias", ["segsoc"]]] }, des: { t: "ubica a la persona fuera de la pobreza y sin carencias", ap: [["set", "lgdsIngreso", "sobre"], ["set", "carencias", []]] } });
+          crit(false, false);
+        }
+      } else if (E.estudios.length) { pro("Estudio socioeconómico en el expediente", 0.1); }
+
+      // hipótesis de coacción / indicación
+      hp.forEach(function (h) {
+        var v = E.prueba[h.id];
+        if (v === "acreditado") pro(h.t + ": acreditada sin discrepancia ni ambigüedad", 0.55);
+        else if (v === "discrepancia") { imp(h.t + ": con discrepancia, ambigüedad o sin elementos comprobables suficientes", 0.35); }
+        if (v !== "acreditado") {
+          pend({ v: "Estatus probatorio: " + metMinus(h.t), c: "Declaraciones, constancias ministeriales y judiciales de la causa penal, o información complementaria", fav: { t: "queda acreditada sin discrepancia", ap: [["obj", "prueba", h.id, "acreditado"]] }, des: { t: "persiste la discrepancia o no hay elementos comprobables", ap: v === "discrepancia" ? [["imp", "Discrepancia confirmada: " + metMinus(h.t), 0.3]] : [["obj", "prueba", h.id, "discrepancia"]] }, clave: v !== "discrepancia" });
+        }
+        crit(v === "acreditado" || v === "discrepancia");
+      });
+
+      // inciso b
+      if (E.hipIII.indexOf("etnico") >= 0 || E.ind.indexOf("indigena") >= 0) {
+        if (E.autoConst.length) pro("Autoadscripción indígena con respaldo documental en el expediente", 0.15);
+        crit(true, false);
+      }
+      // inciso c
+      if (E.hipIII.indexOf("consumidor") >= 0) {
+        if (d.otro || d.vacio) pend({ v: "Cantidad y tipo de narcótico para el inciso c) (personas consumidoras)", c: "Dictamen pericial de cantidad y tipo de narcótico (artículos 474 y 479 de la Ley General de Salud)", fav: { t: "cantidad dentro de hasta dos tantos de la dosis", ap: [["pro", "Cantidad compatible con el inciso c)", 0.4]] }, des: { t: "cantidad superior a dos tantos", ap: [["imp", "Cantidad fuera del límite del inciso c)", 0.4]] } });
+        else if (d.doble) pro("Cantidad dentro del límite de hasta dos tantos de la dosis (inciso c, personas consumidoras)", 0.45);
+        else if (d.sobreDoble) imp("Cantidad superior al doble de la dosis del artículo 479, fuera del límite del inciso c)", 0.3);
+        crit(!d.vacio || d.otro);
+      }
+
+      // contexto material e infraestructura
+      var infra = mediosInfra();
+      var vol = volumenMedios();
+      var volAlto = vol.capturado && vol.federal;
+      if (mediosSinInfra()) { pro("Sin medio de transporte ni infraestructura logística (posesión o traslado personal)", volAlto ? 0.1 : 0.25); crit(true); }
+      else if (!infra.length) {
+        pend({ v: "Contexto material e infraestructura del hecho (medio de transporte, almacén, embarcación o posesión personal)", c: "Constancias de aseguramiento, cadena de custodia y dictámenes de la causa penal", fav: { t: "posesión o traslado personal sin infraestructura logística", ap: [["push", "medios", "ninguno"]] }, des: { t: "infraestructura logística a nombre de la persona solicitante", ap: [["push", "medios", "vehiculo"], ["set", "titularidad", "propia"]] } });
+        crit(false, false);
+      } else if (E.titularidad === "propia") {
+        imp("Medio o inmueble a nombre de la persona solicitante (" + mediosListaTxt() + "), sujeto a contraste con los estudios socioeconómicos", volAlto ? 0.6 : 0.3);
+        if (volAlto && (cl.clave === "extrema" || cl.clave === "moderada")) imp("Titularidad propia combinada con cantidad igual o superior al umbral del artículo 474 de la Ley General de Salud, frente a la pobreza registrada", 0.3);
+        crit(true);
+      } else if (E.titularidad === "tercero") { pro("Medio o inmueble de un tercero, empresa, arrendado o prestado (participación subordinada por revisar)", 0.2); crit(true); }
+      else {
+        pend({ v: "Titularidad del medio o inmueble identificado (" + mediosListaTxt() + ")", c: "Constancia registral o de aseguramiento, y registros de propiedad, posesión, arrendamiento o uso", fav: { t: "pertenece a un tercero, con participación subordinada", ap: [["set", "titularidad", "tercero"]] }, des: { t: "está a nombre de la persona solicitante sin coherencia socioeconómica", ap: [["set", "titularidad", "propia"]] }, clave: true });
+        crit(false);
+      }
+      if (volAlto && mediosSinInfra()) { /* nota contextual, sin peso adicional */ }
+    }
+
+    // ---- Fracciones I y II ----
+    if (s === "I" || s === "II") {
+      pro("Supuesto de la " + (s === "I" ? "fracción I" : "fracción II") + " dentro de los filtros superados", 0.3);
+      pend({ v: "Constancias que acrediten la calidad de la persona (madre, personal de salud o familiar que auxilió) y las circunstancias del hecho", c: "Constancias de la causa penal y de la solicitud", fav: { t: "acreditan la calidad y las circunstancias del supuesto", ap: [["pro", "Calidad y circunstancias del supuesto acreditadas", 0.4]] }, des: { t: "no acreditan la calidad exigida por el supuesto", ap: [["imp", "Calidad exigida por el supuesto no acreditada", 0.7]] } });
+      crit(metCot("pjf-0"), false);
+    }
+
+    // ---- Fracción IV ----
+    if (s === "IV") {
+      var d4 = delitoIV();
+      if (d4) { pro("Delito no comprendido en las causales de exclusión del artículo 2", 0.3); crit(true); }
+      else { pend({ v: "Delito federal del caso y su verificación frente al artículo 2", c: "Constancias de la causa penal (clasificación jurídica del delito)", fav: { t: "delito no excluido", ap: [["set", "ivDelito", "otro"]] }, des: { t: "delito comprendido en el artículo 2", ap: [["set", "ivDelito", "graves"]] }, clave: true }); crit(false); }
+      if (E.ivAuto === "si") { pro("Autoadscripción indígena acreditada o manifestada", 0.3); if (E.autoConst.length) pro("Autoadscripción con respaldo documental", 0.1); crit(true); }
+      else if (E.ivAuto === "no") { imp("Autoadscripción indígena no identificada", 0.6); crit(true); }
+      else { pend({ v: "Autoadscripción indígena", c: "Manifestación en la solicitud, actuaciones de la causa penal o entrevista de trabajo social", fav: { t: "se reconoce la pertenencia indígena", ap: [["set", "ivAuto", "si"]] }, des: { t: "no se identifica pertenencia indígena", ap: [["set", "ivAuto", "no"]] }, clave: true }); crit(false); }
+      if (E.ivMotivos.length) { pro("Motivos de falta de acceso pleno a la jurisdicción (" + E.ivMotivos.length + " de 3)", 0.2 + 0.1 * Math.min(2, E.ivMotivos.length - 1)); }
+      if (E.ivAfectacion === "si") pro("Afectación sustancial al derecho de defensa y al acceso pleno a la jurisdicción", 0.5);
+      else if (E.ivAfectacion === "no") { imp("La omisión no afectó sustancialmente el derecho de defensa", 0.9); alertas.push("afectación a la defensa no acreditada"); }
+      if (metCotIV()) pro("Actas y constancias del proceso sobre intérprete y defensa revisadas (cotejo)", 0.15);
+      if (!E.ivMotivos.length || !E.ivAfectacion || !metCotIV()) {
+        var faltaAf = !E.ivAfectacion;
+        pend({ v: "Constancia de acceso a la jurisdicción: intérprete o traductor y persona defensora con conocimiento de la lengua y cultura", c: "Actas y constancias del juzgado sobre la asistencia de intérprete o traductor y de persona defensora, y su efecto en la defensa", fav: { t: "acredita la omisión y su afectación sustancial a la defensa", ap: (E.ivMotivos.length ? [] : [["push", "ivMotivos", "interprete"]]).concat(faltaAf ? [["set", "ivAfectacion", "si"]] : [["pro", "Constancias procesales revisadas", 0.15]]).concat(metCotIV() ? [] : [["push", "cotejo", "pjf-3"]]) }, des: { t: "muestra que sí se garantizó intérprete y defensa, o que la omisión no afectó la defensa", ap: [["set", "ivAfectacion", "no"]] }, clave: true });
+        crit(false);
+      } else crit(true);
+    }
+
+    // ---- Fracción V ----
+    if (s === "V") {
+      if (E.vViolencia === "si-simple") pro("Robo simple y sin violencia", 0.45); 
+      else if (!E.vViolencia) { pend({ v: "Carácter simple y sin violencia del robo", c: "Constancias de la causa penal sobre la modalidad del robo", fav: { t: "robo simple y sin violencia", ap: [["set", "vViolencia", "si-simple"]] }, des: { t: "robo con violencia o modalidad agravada", ap: [["set", "vViolencia", "si"]] }, clave: true }); }
+      crit(!!E.vViolencia);
+      if (E.vPena === "noexcede") pro("Pena privativa de libertad que no excede de cuatro años", 0.4);
+      else if (!E.vPena) { pend({ v: "Pena privativa de libertad que amerita el robo", c: "Sentencia o constancias que precisen la pena prevista o impuesta", fav: { t: "pena no mayor de cuatro años", ap: [["set", "vPena", "noexcede"]] }, des: { t: "pena mayor de cuatro años", ap: [["set", "vPena", "excede"]] }, clave: true }); }
+      crit(!!E.vPena);
+    }
+
+    // ---- Fracción VI ----
+    if (s === "VI") {
+      if (E.viNinguno) { pro("Requisitos negativos de la fracción VI satisfechos", 0.6); crit(true); }
+      else { pend({ v: "Requisitos negativos de la fracción VI (terrorismo, privación de la vida, lesiones graves o armas de fuego)", c: "Constancias de la causa penal sobre las circunstancias de los hechos", fav: { t: "no concurre ninguna circunstancia negativa", ap: [["set", "viNinguno", true]] }, des: { t: "concurre alguna circunstancia negativa", ap: [["push", "viNeg", "armas"]] }, clave: true }); crit(false); }
+    }
+
+    // ---- Amnistía Directa ----
+    if (s === "AD") {
+      if (E.adReq.indexOf("elementos") >= 0) pro("Aportación de elementos comprobables útiles para conocer la verdad de los hechos (artículo 9, fracción I)", 0.7);
+      else { pend({ v: "Aportación de elementos comprobables útiles para conocer la verdad de los hechos (artículo 9, fracción I)", c: "Escrito de solicitud y elementos aportados por la persona interesada o peticionaria", fav: { t: "se aportan elementos comprobables", ap: [["push", "adReq", "elementos"]] }, des: { t: "no se aportan elementos comprobables", ap: [["imp", "Sin elementos comprobables aportados", 0.9]] }, clave: true }); }
+      crit(E.adReq.indexOf("elementos") >= 0);
+      if (E.adReq.indexOf("situacion") >= 0) pro("Situación jurídica de la persona confirmada (artículo 9, fracción II)", 0.3);
+      else { pend({ v: "Confirmación de la situación jurídica de la persona (artículo 9, fracción II)", c: "Constancia de la autoridad judicial o ministerial sobre la acción penal, el proceso o la sentencia", fav: { t: "situación jurídica confirmada", ap: [["push", "adReq", "situacion"]] }, des: { t: "situación jurídica no comprendida", ap: [["imp", "Situación jurídica no confirmada", 0.4]] }, clave: true }); }
+      crit(E.adReq.indexOf("situacion") >= 0);
+      if (E.adRel.length) pro("Indicadores de relevancia pública e interés para el Estado Mexicano (" + E.adRel.length + ")", Math.min(0.6, 0.25 * E.adRel.length));
+      else { pend({ v: "Relevancia del caso para el Estado Mexicano", c: "Constancias de contexto: cobertura pública, referencias oficiales o carácter esclarecedor del caso", fav: { t: "se acredita la relevancia", ap: [["push", "adRel", "trascendente"]] }, des: { t: "no se acredita relevancia para el Estado Mexicano", ap: [["imp", "Relevancia no acreditada", 0.6]] } }); }
+      crit(E.adRel.length > 0, false);
+      if (E.adReq.indexOf("comisiones") >= 0 || E.adReq.indexOf("informacion") >= 0) {
+        if (E.metAdVerif === "verificados") pro("Verificación concluida: elementos comprobables y útiles", 0.5);
+        else if (E.metAdVerif === "no") { imp("Verificación concluida: elementos no comprobables o no útiles", 1.8); alertas.push("verificación de los elementos aportados"); }
+        else { pend({ v: "Resultado de las comisiones especiales, grupos técnicos o informes solicitados a autoridades competentes", c: "Informe de la comisión o grupo técnico, o respuesta de la autoridad competente (FGR, PJF, SSPC, comisiones de búsqueda o de la verdad, CNDH, CEAV o fiscalías estatales)", fav: { t: "los elementos resultan comprobables y útiles", ap: [["set", "metAdVerif", "verificados"]] }, des: { t: "los elementos no resultan comprobables o útiles", ap: [["set", "metAdVerif", "no"]] }, clave: true }); crit(false); }
+      }
+    }
+
+    // ---- Variables de riesgo penal y financiero ----
+    if (riesgoAplica()) {
+      var ind = riesgoIndicios();
+      if (ind.length) {
+        imp("Inconsistencias o indicios de riesgo penal o financiero por contrastar (" + ind.length + ")", 0.35 + (E.riesgo.indexOf("prensa") >= 0 ? 0.05 : 0));
+        if (E.metInf === "descarta") pro("Informes complementarios recibidos que no confirman las inconsistencias o los vínculos señalados", 0.6);
+        else if (E.metInf === "confirma") { imp("Informes complementarios que confirman las inconsistencias o los vínculos señalados", 1.2); alertas.push("inconsistencias confirmadas por informes"); }
+        else {
+          pend({ v: "Informes complementarios ante inconsistencias (" + (E.informes.length ? listaDe(INFORMES, E.informes).map(function (x) { return x.replace(/\s*\(.*$/, ""); }).join(" / ") : "SSPC / SSC, FGR o SHCP / UIF") + ")", c: "Oficio de respuesta institucional y contraste con las constancias de la causa penal", fav: { t: "descarta vínculos o inconsistencias", ap: [["set", "metInf", "descarta"]] }, des: { t: "confirma estructura financiera o delictiva", ap: [["set", "metInf", "confirma"]] }, clave: true });
+          crit(false);
+        }
+      } else if (E.riesgo.indexOf("ninguno") >= 0) { pro("Sin variables de riesgo penal o financiero detectadas en el expediente", 0.2); crit(true, false); }
+      else {
+        pend({ v: "Revisión de variables de riesgo penal y financiero e inconsistencias", c: "Contraste de la solicitud y los estudios socioeconómicos con la causa penal", fav: { t: "sin inconsistencias detectadas", ap: [["push", "riesgo", "ninguno"]] }, des: { t: "se detectan inconsistencias", ap: [["push", "riesgo", "patrimonio"]] } });
+        crit(false, false);
+      }
+    }
+    if (s !== "AD") crit(!!E.situacion, false);
+    return base;
+  }
+
+  function metSuma(F) { return F.reduce(function (a, f) { return a + (f.lado === "pro" ? f.w : -f.w); }, 0); }
+
+  function metAplicar(ap) {
+    ap.forEach(function (a) {
+      if (a[0] === "set") E[a[1]] = Array.isArray(a[2]) ? a[2].slice() : a[2];
+      else if (a[0] === "push") { if (E[a[1]].indexOf(a[2]) < 0) E[a[1]] = E[a[1]].concat([a[2]]); }
+      else if (a[0] === "union") { a[2].forEach(function (x) { if (E[a[1]].indexOf(x) < 0) E[a[1]] = E[a[1]].concat([x]); }); }
+      else if (a[0] === "obj") { E[a[1]] = Object.assign({}, E[a[1]]); E[a[1]][a[2]] = a[3]; }
+    });
+  }
+  function metSimular(ap) {
+    var guarda = E;
+    E = JSON.parse(JSON.stringify(guarda));
+    try {
+      metAplicar(ap);
+      var extra = ap.filter(function (a) { return a[0] === "pro" || a[0] === "imp"; }).reduce(function (acc, a) { return acc + (a[0] === "pro" ? a[2] : -a[2]); }, 0);
+      var an = metAnalisis();
+      if (an.duras.length) return 4;
+      return metProb(metSuma(an.F) + extra);
+    } finally { E = guarda; }
+  }
+
+  function computeDecisionMetric(state) {
+    var guarda = E;
+    if (state && state !== E) E = state;
+    try {
+      var an = metAnalisis();
+      var suma = metSuma(an.F);
+      var p = metProb(suma);
+      var totalC = an.C.length, okC = an.C.filter(function (c) { return c.ok; }).length;
+      var suf = totalC ? Math.round(100 * okC / totalC) : 0;
+      var clavePend = an.P.filter(function (x) { return x.clave; }).length;
+      var estado, recom;
+      var sentido = p >= 50 ? "procedente" : "improcedente";
+      if (an.duras.length) {
+        estado = "objetiva";
+        p = Math.max(2, Math.min(8, p));
+        if (p > 8) p = 8;
+        suf = Math.max(suf, 0);
+        recom = "Improcedencia objetiva / notoria: " + an.duras.join("; ") + ". La probabilidad estimada de improcedencia es alta porque un filtro objetivo cierra la procedencia de plano." + (an.via.length ? " Vía excepcional o de revisión: " + an.via.join(" ") : "");
+      } else {
+        if (suf < 65 || clavePend > 0) {
+          estado = "diferir";
+          var n = an.P.length;
+          recom = "Hasta en tanto no se obtengan constancias o información que despejen " + n + " variable" + (n === 1 ? "" : "s") + " pendiente" + (n === 1 ? "" : "s") + ", se recomienda diferir la determinación y requerir integración documental (sentido preliminar actual: " + sentido + ", " + (sentido === "procedente" ? p : 100 - p) + " %).";
+        } else if (p >= 65 && !an.alertas.length) {
+          estado = "procedente";
+          recom = "Listo para determinación: con suficiencia documental suficiente y peso favorable dominante, la tendencia es favorable a la procedencia (" + p + " %). La determinación corresponde a " + (E.supuesto === "AD" ? "la persona titular del Ejecutivo Federal, a propuesta de la Comisión de Amnistía" : "la Comisión de Amnistía") + ".";
+        } else if (p < 50) {
+          estado = "improcedente";
+          recom = "Listo para determinación: con suficiencia documental suficiente, el peso desfavorable o las inconsistencias no despejadas orientan una tendencia favorable a la improcedencia (" + (100 - p) + " %)." + (an.alertas.length ? " Alertas abiertas: " + an.alertas.join("; ") + "." : "");
+        } else {
+          estado = "diferir";
+          recom = "Hasta en tanto no se obtengan constancias o información que despejen " + (an.P.length ? an.P.length + " variable" + (an.P.length === 1 ? "" : "s") + " pendiente" + (an.P.length === 1 ? "" : "s") : "los elementos que mantienen el resultado en zona intermedia") + ", se recomienda diferir la determinación y profundizar el análisis (sentido preliminar actual: " + sentido + ", " + (sentido === "procedente" ? p : 100 - p) + " %).";
+        }
+      }
+      var whatIf = estado === "objetiva" ? [] : an.P.map(function (x) {
+        var pf = metSimular(x.fav.ap), pd = metSimular(x.des.ap);
+        return { variable: x.v, constancia: x.c, favTxt: x.fav.t, desTxt: x.des.t, fav: pf - p, des: p - pd, clave: !!x.clave };
+      });
+      return {
+        probProcedente: p,
+        probImprocedente: 100 - p,
+        suficiencia: suf,
+        estado: estado,
+        estadoDeterminacion: MET_ESTADOS[estado],
+        recomendacion: recom,
+        factoresProcedencia: an.F.filter(function (f) { return f.lado === "pro"; }).map(function (f) { return { etiqueta: f.t, peso: metPesoPP(f.w) }; }),
+        factoresImprocedencia: an.F.filter(function (f) { return f.lado === "imp"; }).map(function (f) { return { etiqueta: f.t, peso: metPesoPP(f.w) }; }),
+        pendientes: whatIf,
+        alertas: an.alertas,
+        duras: an.duras
+      };
+    } finally { E = guarda; }
+  }
+
+  function metComplementosHTML() {
+    var h = "";
+    function grupo(nombre, titulo, ops, val) {
+      return '<div class="ox-met-comp-g"><p class="ox-desag-t">' + esc(titulo) + '</p><div class="ox-ops" role="radiogroup" aria-label="' + esc(titulo) + '">' +
+        ops.map(function (o) { return opcion(nombre, o.id, esc(o.t), "", (val || "pendiente") === o.id); }).join("") + "</div></div>";
+    }
+    if (!E.corte && riesgoAplica() && riesgoIndicios().length) h += grupo("ox-met-inf", "Resultado de los informes complementarios ante inconsistencias (SSPC / SSC, FGR, SHCP / UIF)", MET_INF, E.metInf);
+    if (!E.corte && E.supuesto === "III" && E.nuevoEstudio) h += grupo("ox-met-nuevo", "Resultado del nuevo estudio socioeconómico", MET_NUEVO, E.metNuevo);
+    if (!E.corte && E.supuesto === "AD" && (E.adReq.indexOf("comisiones") >= 0 || E.adReq.indexOf("informacion") >= 0)) h += grupo("ox-met-ad", "Resultado de las comisiones especiales o de la información solicitada a autoridades competentes", MET_AD, E.metAdVerif);
+    if (!h) return "";
+    return '<div class="ox-met-comp" id="ox-met-comp"><p class="ox-sub">Despeje de variables complementarias <span>(registra el resultado cuando la constancia o el informe ya obra en el expediente)</span></p>' + h + "</div>";
+  }
+
+  function metImpactoTxt(w) {
+    var a = [];
+    if (w.fav > 0) a.push("+" + w.fav + " % a Procedencia"); else if (w.fav < 0) a.push(Math.abs(w.fav) + " % hacia Improcedencia"); else a.push("sin cambio relevante");
+    var b;
+    if (w.des > 0) b = "+" + w.des + " % a Improcedencia"; else if (w.des < 0) b = Math.abs(w.des) + " % hacia Procedencia"; else b = "sin cambio relevante";
+    return { fav: w.favTxt + ": " + a[0], des: w.desTxt + ": " + b };
+  }
+
+  function metricaHTML() {
+    var m = computeDecisionMetric(E);
+    var h = '<section class="ox-metrica ox-met-' + m.estado + '" id="ox-metrica" aria-labelledby="ox-met-t">';
+    h += '<p class="ox-ficha-kicker">Cierre de la Ficha integral</p><h5 id="ox-met-t">Métrica analítica de probabilidad de determinación (Procedente vs. Improcedente)</h5>';
+    h += '<div class="ox-met-barras">' +
+      '<div class="ox-met-fila"><p class="ox-met-lbl"><span>Procedente <strong>' + m.probProcedente + ' %</strong></span><span>Improcedente <strong>' + m.probImprocedente + ' %</strong></span></p>' +
+      '<div class="ox-met-doble" role="img" aria-label="Procedente ' + m.probProcedente + ' %, Improcedente ' + m.probImprocedente + ' %"><span class="ox-met-pro" style="width:' + m.probProcedente + '%"></span><span class="ox-met-imp" style="width:' + m.probImprocedente + '%"></span></div></div>' +
+      '<div class="ox-met-fila"><p class="ox-met-lbl"><span>Suficiencia documental / despeje de variables</span><span class="ox-met-suf-badge">' + m.suficiencia + ' %</span></p>' +
+      '<div class="ox-met-suf" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + m.suficiencia + '" aria-label="Suficiencia documental"><span style="width:' + m.suficiencia + '%"></span></div></div>' +
+      "</div>";
+    h += '<div class="ox-met-callout" role="status"><p class="ox-met-estado"><strong>Recomendación de sentido:</strong> <span class="ox-met-estado-badge">' + esc(m.estadoDeterminacion) + "</span></p><p>" + esc(m.recomendacion) + "</p></div>";
+    h += metComplementosHTML();
+    h += '<div class="ox-met-cols">' +
+      '<div class="ox-met-col ox-met-col-pro"><p class="ox-met-col-t">Elementos que fortalecen Procedencia</p>' + (m.factoresProcedencia.length ? "<ul>" + m.factoresProcedencia.map(function (f) { return "<li><span>" + esc(f.etiqueta) + '</span> <strong class="ox-met-w-pro">+' + f.peso + " %</strong></li>"; }).join("") + "</ul>" : "<p>Sin elementos favorables registrados.</p>") + "</div>" +
+      '<div class="ox-met-col ox-met-col-imp"><p class="ox-met-col-t">Elementos de riesgo / Improcedencia</p>' + (m.factoresImprocedencia.length ? "<ul>" + m.factoresImprocedencia.map(function (f) { return "<li><span>" + esc(f.etiqueta) + '</span> <strong class="ox-met-w-imp">+' + f.peso + " % hacia improcedencia</strong></li>"; }).join("") + "</ul>" : (m.duras.length ? "<ul>" + m.duras.map(function (x) { return "<li><span>Filtro objetivo: " + esc(x) + "</span></li>"; }).join("") + "</ul>" : "<p>Sin elementos de riesgo registrados.</p>")) + "</div>" +
+      "</div>";
+    if (m.estado !== "objetiva") {
+      h += '<p class="ox-met-col-t ox-met-pend-t">Variables pendientes de despejar e impacto estimado</p>';
+      if (m.pendientes.length) {
+        h += '<div class="ox-met-tabla-wrap"><table class="ox-met-tabla"><thead><tr><th scope="col">Variable pendiente</th><th scope="col">Constancia / información requerida</th><th scope="col">Impacto si se despeja a favor / en contra</th></tr></thead><tbody>' +
+          m.pendientes.map(function (w) { var t = metImpactoTxt(w); return '<tr><th scope="row">' + esc(w.variable) + (w.clave ? ' <em class="ox-met-clave">clave</em>' : "") + "</th><td>" + esc(w.constancia) + '</td><td><span class="ox-met-w-pro">' + esc(t.fav) + '</span><br><span class="ox-met-w-imp">' + esc(t.des) + "</span></td></tr>"; }).join("") +
+          "</tbody></table></div>";
+      } else h += "<p>No quedan variables pendientes registradas para este supuesto.</p>";
+      h += '<p class="ox-ref">Los impactos se calculan con el mismo modelo de pesos: cada uno es la diferencia entre la probabilidad actual y la que resultaría al registrar el desenlace favorable o desfavorable de esa variable. El peso de cada elemento (+X %) es su efecto sobre la probabilidad desde el punto neutral de 50 %.</p>';
+    }
+    h += '<p class="ox-met-nota">' + esc(MET_NOTA) + "</p>";
+    h += "</section>";
+    return h;
+  }
+  function refrescarMetrica() {
+    var el = document.getElementById("ox-metrica"); if (!el) return;
+    var ab = document.activeElement;
+    var foco = ab && ab.name && ab.name.indexOf("ox-met-") === 0 ? { n: ab.name, v: ab.value } : null;
+    el.outerHTML = metricaHTML();
+    var chkEl = document.getElementById("ox-chk"); if (chkEl) { var abierto = chkEl.open; chkEl.outerHTML = checklistHTML(); document.getElementById("ox-chk").open = abierto; }
+    if (foco) { var f = panelFlujo.querySelector('input[name="' + foco.n + '"][value="' + foco.v + '"]'); if (f) f.focus({ preventScroll: true }); }
+  }
+  function metricaFilaChk() {
+    var m = computeDecisionMetric(E);
+    var est = (m.estado === "objetiva" || m.estado === "improcedente") ? EST.no : m.estado === "procedente" ? EST.ok : EST.pend;
+    var etq = m.estado === "objetiva" ? "Improcedencia objetiva" : m.estado === "diferir" ? "Diferir hasta despejar " + m.pendientes.length + " variable" + (m.pendientes.length === 1 ? "" : "s") : m.estado === "improcedente" ? "Listo para determinación · tendencia a Improcedencia" : "Listo para determinación";
+    var con = "Procedente " + m.probProcedente + " % · Improcedente " + m.probImprocedente + " % · Suficiencia documental " + m.suficiencia + " %. " + m.estadoDeterminacion + ". ";
+    if (m.pendientes.length && m.estado !== "objetiva") con += "Constancias faltantes: " + m.pendientes.map(function (w) { var t = metImpactoTxt(w); return w.variable + " (" + w.constancia + "; " + t.fav + " / " + t.des + ")"; }).join("; ") + ".";
+    else if (m.estado === "objetiva") con += m.duras.join("; ") + ".";
+    else con += "Sin constancias faltantes registradas.";
+    var f = filaChk("Métrica analítica de determinación y suficiencia documental", est, con);
+    f.estTxt = etq;
+    return f;
   }
 
   function fichaHTML() {
@@ -1680,7 +2128,7 @@
     var sup = SUPUESTOS.filter(function (s) { return s.id === E.supuesto; })[0];
     var ad = !corte && E.supuesto === "AD";
     var h = '<div class="ox-ficha" id="ox-ficha">';
-    h += '<div class="ox-ficha-cab"><p class="ox-ficha-kicker">Ficha integral del recorrido</p><h4>' + (corte ? "Caso hipotético detenido en el paso " + E.corte.paso : "Caso hipotético completo") + "</h4></div>";
+    h += '<div class="ox-ficha-cab"><p class="ox-ficha-kicker">Ficha integral del recorrido</p><h4>' + (corte ? "Caso hipotético detenido en el paso " + E.corte.paso : "Caso hipotético completo") + '</h4><p class="ox-ficha-via"><strong>Tipo de procedimiento:</strong> ' + (E.via === "directa" || E.supuesto === "AD" ? "Amnistía Directa (artículo 9 de la Ley de Amnistía)" : "Amnistía ordinaria (artículos 1, 2 y 3 de la Ley de Amnistía)") + "</p></div>";
     h += checklistHTML();
 
     // 1 dictamen
@@ -1748,6 +2196,8 @@
     var c6 = corte ? "<p>La reinserción social del artículo 8 de la Ley de Amnistía se coordina respecto de las personas beneficiarias; en un caso notoriamente improcedente no se activa por esta vía.</p>" : "<p>Conforme al artículo 8 de la Ley de Amnistía, la Secretaría de Gobernación coordina las acciones para facilitar la reinserción social de las personas beneficiarias. El proceso comprende siete etapas:</p><ol class=\"ox-lista ox-ol\">" + REINSERCION.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol><p class=\"ox-ref\">Marco normativo: artículo 8 de la Ley de Amnistía, artículo 18 constitucional y artículos 4 y 207 de la Ley Nacional de Ejecución Penal.</p>";
     h += bloque(6, "Reinserción social", c6);
 
+    h += metricaHTML();
+
     h += '<div class="ox-ficha-acc"><button type="button" class="ox-btn ox-btn-pri" data-ox="copiar">Copiar resumen</button><button type="button" class="ox-btn ox-btn-sec" data-ox="imprimir">Imprimir ficha</button><span class="ox-copiado" id="ox-copiado" role="status" aria-live="polite"></span></div>';
     h += "</div>";
     return h;
@@ -1806,8 +2256,8 @@
       html += fichaHTML();
       html += navHTML({ continuar: false });
     } else {
-      html += '<div class="ox-paso">' + [paso1, paso2, paso3, paso4, paso5][E.paso - 1]() + "</div>";
-      html += navHTML({ atrasOff: E.paso === 1, continuar: true, contOff: !puedeContinuar(), contTxt: E.paso === 5 ? "Ver ficha integral →" : "Continuar →" });
+      html += '<div class="ox-paso">' + (E.paso === 0 ? pasoVia() : [paso1, paso2, paso3, paso4, paso5][E.paso - 1]()) + "</div>";
+      html += navHTML({ atrasOff: E.paso === 0, continuar: true, contOff: !puedeContinuar(), contTxt: E.paso === 5 ? "Ver ficha integral →" : "Continuar →" });
     }
     panelFlujo.innerHTML = html;
     if (foco) { var t = panelFlujo.querySelector(".ox-paso-t, .ox-corte-t, .ox-ficha-cab h4"); if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); } }
@@ -1974,8 +2424,13 @@
       panelFlujo.querySelectorAll('input[name="ox-cot"]').forEach(function (x) { var st = x.closest("li").querySelector(".ox-cot-est"); if (st) st.textContent = x.checked ? "Revisada" : "Pendiente"; });
       var pg = document.getElementById("ox-cot-prog"); if (pg) pg.textContent = "Constancias revisadas: " + E.cotejo.length + " de " + panelFlujo.querySelectorAll('input[name="ox-cot"]').length + ".";
       var chkEl = document.getElementById("ox-chk"); if (chkEl) { var abierto = chkEl.open; chkEl.outerHTML = checklistHTML(); document.getElementById("ox-chk").open = abierto; }
+      refrescarMetrica();
       return;
     }
+    else if (el.name === "ox-met-inf") { E.metInf = el.value; refrescarMetrica(); return; }
+    else if (el.name === "ox-met-nuevo") { E.metNuevo = el.value; refrescarMetrica(); return; }
+    else if (el.name === "ox-met-ad") { E.metAdVerif = el.value; refrescarMetrica(); return; }
+    else if (el.name === "ox-via") { if (E.via !== el.value) { var nv = el.value; E = estadoInicial(); E.via = nv; } renderFlujo(false); var vv = panelFlujo.querySelector('input[name="ox-via"][value="' + el.value + '"]'); if (vv) vv.focus({ preventScroll: true }); return; }
     else if (el.name === "ox-sit") E.situacion = el.value;
     else if (el.id === "ox-narc") { E.narc = el.value; E.forma = "polvo"; renderFlujo(false); var n = document.getElementById("ox-narc"); if (n) n.focus({ preventScroll: true }); return; }
     else if (el.id === "ox-forma") { E.forma = el.value; }
@@ -2012,6 +2467,7 @@
     var b = ev.target.closest("[data-ox]"); if (!b) return;
     var a = b.getAttribute("data-ox");
     if (a === "dep") { cambiarDep(b.getAttribute("data-clave"), parseInt(b.getAttribute("data-delta"), 10)); return; }
+    if (a === "via-directa" || a === "via-ordinaria") { var vd = a === "via-directa" ? "directa" : "ordinaria"; E = estadoInicial(); E.via = vd; E.paso = vd === "directa" ? 4 : 1; if (vd === "directa") E.supuesto = "AD"; renderFlujo(true); return; }
     if (a === "continuar") avanzar();
     else if (a === "atras") atras();
     else if (a === "reiniciar") reiniciar();

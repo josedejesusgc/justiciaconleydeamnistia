@@ -3114,3 +3114,72 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
 #fed-operatividad-explorador .ox-medios-ficha .ox-sub{margin-top:0!important}
 #fed-operatividad-explorador .ox-medios-ficha p{margin:.3em 0}
 #fed-operatividad-explorador .ox-medios-ficha .ox-medios-badge-fila{margin:4px 0}
+
+/* 3.3 · Métrica analítica de probabilidad de determinación (cierre de la Ficha integral) */
+#fed-operatividad-explorador .ox-metrica{margin:14px 18px 4px;padding:14px 16px;border:1px solid rgba(123,44,191,.28);border-radius:12px;background:#fbf8fe}
+#fed-operatividad-explorador .ox-metrica h5{margin:2px 0 10px;color:var(--p1);font-size:1.02rem}
+#fed-operatividad-explorador .ox-metrica p{text-align:justify;hyphens:auto}
+#fed-operatividad-explorador .ox-met-barras{display:grid;gap:10px;margin-bottom:10px}
+#fed-operatividad-explorador .ox-met-lbl{display:flex;justify-content:space-between;gap:10px;margin:0 0 4px;font-size:.88rem;text-align:left!important}
+#fed-operatividad-explorador .ox-met-doble{display:flex;height:18px;border-radius:9px;overflow:hidden;background:#eee;border:1px solid rgba(0,0,0,.08)}
+#fed-operatividad-explorador .ox-met-pro{background:#2e7d4f;transition:width .25s}
+#fed-operatividad-explorador .ox-met-imp{background:#a33a3a;transition:width .25s}
+#fed-operatividad-explorador .ox-met-suf{height:10px;border-radius:5px;background:#e8e1ef;overflow:hidden}
+#fed-operatividad-explorador .ox-met-suf span{display:block;height:100%;background:#5b2a86}
+#fed-operatividad-explorador .ox-met-suf-badge{font-weight:700;color:#3d0058}
+#fed-operatividad-explorador .ox-met-callout{border-left:4px solid #5b2a86;background:#fff;padding:8px 12px;border-radius:6px;margin:8px 0}
+#fed-operatividad-explorador .ox-met-diferir .ox-met-callout{border-left-color:#b7791f;background:#fffaf0}
+#fed-operatividad-explorador .ox-met-procedente .ox-met-callout{border-left-color:#2e7d4f;background:#f3faf5}
+#fed-operatividad-explorador .ox-met-improcedente .ox-met-callout, #fed-operatividad-explorador .ox-met-objetiva .ox-met-callout{border-left-color:#a33a3a;background:#fdf5f5}
+#fed-operatividad-explorador .ox-met-callout p{margin:4px 0}
+#fed-operatividad-explorador .ox-met-estado-badge{display:inline-block;padding:1px 8px;border-radius:999px;background:#efe6f7;font-weight:700;color:#2a0d3d}
+#fed-operatividad-explorador .ox-met-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+#fed-operatividad-explorador .ox-met-col{background:#fff;border:1px solid rgba(123,44,191,.18);border-radius:8px;padding:8px 10px}
+#fed-operatividad-explorador .ox-met-col ul{margin:4px 0 0;padding-left:18px}
+#fed-operatividad-explorador .ox-met-col li{margin:3px 0;font-size:.86rem}
+#fed-operatividad-explorador .ox-met-col-t, #fed-operatividad-explorador .ox-met-pend-t{font-weight:700;color:#2a0d3d;margin:6px 0 4px;text-align:left!important}
+#fed-operatividad-explorador .ox-met-w-pro{color:#1f6b3f}
+#fed-operatividad-explorador .ox-met-w-imp{color:#8f2f2f}
+#fed-operatividad-explorador .ox-met-tabla-wrap{overflow-x:auto}
+#fed-operatividad-explorador .ox-met-tabla{width:100%;border-collapse:collapse;font-size:.84rem;background:#fff}
+#fed-operatividad-explorador .ox-met-tabla th, #fed-operatividad-explorador .ox-met-tabla td{border:1px solid rgba(123,44,191,.22);padding:6px 8px;vertical-align:top;text-align:left}
+#fed-operatividad-explorador .ox-met-tabla thead th{background:#f3e9fb;color:#2a0d3d}
+#fed-operatividad-explorador .ox-met-tabla tbody th{font-weight:600;width:28%}
+#fed-operatividad-explorador .ox-met-clave{font-style:normal;font-size:.72rem;padding:0 6px;border-radius:999px;background:#fbe9c8;color:#6b4408;white-space:nowrap}
+#fed-operatividad-explorador .ox-met-comp{margin:10px 0;padding:8px 10px;border:1px dashed rgba(123,44,191,.35);border-radius:8px;background:#fff}
+#fed-operatividad-explorador .ox-met-nota{font-size:.82rem;color:#4a3a55;margin-top:10px}
+@media (max-width:720px){
+  #fed-operatividad-explorador .ox-metrica{margin:10px 8px 4px;padding:10px}
+  #fed-operatividad-explorador .ox-met-cols{grid-template-columns:1fr}
+  #fed-operatividad-explorador .ox-met-tabla{font-size:.8rem}
+  #fed-operatividad-explorador .ox-met-tabla tbody th{width:auto}
+}
+@media print{
+  body.ox-imprimiendo #ox-ficha .ox-metrica{margin:10px 0;border-color:#666;background:#fff!important;break-inside:auto}
+  body.ox-imprimiendo #ox-ficha .ox-metrica *{color:#000!important}
+  body.ox-imprimiendo #ox-ficha .ox-met-pro{background:#555!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.ox-imprimiendo #ox-ficha .ox-met-imp{background:#bbb!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.ox-imprimiendo #ox-ficha .ox-met-suf span{background:#777!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.ox-imprimiendo #ox-ficha .ox-met-comp input{visibility:visible!important}
+  body.ox-imprimiendo #ox-ficha .ox-met-tabla tr{break-inside:avoid}
+  body.ox-imprimiendo #ox-ficha .ox-met-tabla-wrap{overflow:visible}
+}
+
+#fed-operatividad-explorador .ox-prog-lista.ox-prog-n6{grid-template-columns:repeat(6,minmax(0,1fr))}
+#fed-operatividad-explorador .ox-prog-lista.ox-prog-n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#fed-operatividad-explorador .ox-via-cambio{margin-top:12px;font-size:.88rem;color:#4a3a55;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#fed-operatividad-explorador .ox-btn-mini{padding:4px 10px;font-size:.82rem}
+#fed-operatividad-explorador .ox-ficha-via{margin:4px 0 0;font-size:.9rem}
+@media (max-width:720px){
+  #fed-operatividad-explorador .ox-prog-lista.ox-prog-n6{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  #fed-operatividad-explorador .ox-met-tabla, #fed-operatividad-explorador .ox-met-tabla tbody, #fed-operatividad-explorador .ox-met-tabla tr, #fed-operatividad-explorador .ox-met-tabla th, #fed-operatividad-explorador .ox-met-tabla td{display:block;width:auto!important}
+  #fed-operatividad-explorador .ox-met-tabla thead{display:none}
+  #fed-operatividad-explorador .ox-met-tabla tr{border:1px solid rgba(123,44,191,.25);border-radius:8px;margin:0 0 8px;overflow:hidden}
+  #fed-operatividad-explorador .ox-met-tabla td, #fed-operatividad-explorador .ox-met-tabla tbody th{border:0;border-top:1px solid rgba(123,44,191,.12)}
+  #fed-operatividad-explorador .ox-met-tabla tbody th{border-top:0;background:#f6effb}
+  #fed-operatividad-explorador .ox-met-tabla td::before{display:block;font-weight:700;color:#2a0d3d;font-size:.74rem;margin-bottom:2px}
+  #fed-operatividad-explorador .ox-met-tabla td:nth-child(2)::before{content:"Constancia / información requerida"}
+  #fed-operatividad-explorador .ox-met-tabla td:nth-child(3)::before{content:"Impacto si se despeja a favor / en contra"}
+}
