@@ -60,12 +60,49 @@
     { id: "cannabis", nombre: "Cannabis sativa, índica o mariguana", dosis: 5, u: "g", dosisTxt: "5 g", dobleTxt: "10 g", fedTxt: "≥ 5 kg (5,000 g)" },
     { id: "cocaina", nombre: "Cocaína", dosis: 500, u: "mg", dosisTxt: "500 mg", dobleTxt: "1 g (1,000 mg)", fedTxt: "≥ 500 g (500,000 mg)" },
     { id: "lsd", nombre: "Lisergida (LSD)", dosis: 0.015, u: "mg", dosisTxt: "0.015 mg (15 µg)", dobleTxt: "0.030 mg (30 µg)", fedTxt: "≥ 15 mg (15,000 µg)" },
-    { id: "mda", nombre: "MDA, metilendioxianfetamina", dosis: 40, u: "mg", dosisTxt: "40 mg en polvo, granulado o cristal", dobleTxt: "80 mg", fedTxt: "≥ 40 g (40,000 mg)", tabletas: true },
-    { id: "mdma", nombre: "MDMA, dl-34-metilendioxi-n-dimetilfeniletilamina", dosis: 40, u: "mg", dosisTxt: "40 mg en polvo, granulado o cristal", dobleTxt: "80 mg", fedTxt: "≥ 40 g (40,000 mg)", tabletas: true },
-    { id: "meta", nombre: "Metanfetamina", dosis: 40, u: "mg", dosisTxt: "40 mg en polvo, granulado o cristal", dobleTxt: "80 mg", fedTxt: "≥ 40 g (40,000 mg)", tabletas: true },
-    { id: "otro", nombre: "Narcótico no contemplado en la tabla del artículo 479", otro: true }
+    { id: "mda", nombre: "MDA, metilendioxianfetamina (polvo, granulado o cristal: 40 mg; tabletas o cápsulas: una unidad con peso no mayor a 200 mg)", dosis: 40, u: "mg", dosisTxt: "40 mg en polvo, granulado o cristal", dobleTxt: "80 mg", fedTxt: "≥ 40 g (40,000 mg)", tabletas: true },
+    { id: "mdma", nombre: "MDMA, dl-34-metilendioxi-n-dimetilfeniletilamina (polvo, granulado o cristal: 40 mg; tabletas o cápsulas: una unidad con peso no mayor a 200 mg)", dosis: 40, u: "mg", dosisTxt: "40 mg en polvo, granulado o cristal", dobleTxt: "80 mg", fedTxt: "≥ 40 g (40,000 mg)", tabletas: true },
+    { id: "meta", nombre: "Metanfetamina (polvo, granulado o cristal: 40 mg; tabletas o cápsulas: una unidad con peso no mayor a 200 mg)", dosis: 40, u: "mg", dosisTxt: "40 mg en polvo, granulado o cristal", dobleTxt: "80 mg", fedTxt: "≥ 40 g (40,000 mg)", tabletas: true },
+    /* Narcóticos y sustancias controladas de la LGS no contemplados en la tabla del art. 479: competencia federal por el art. 474, fracción III, LGS */
+    { id: "fentanilo", nombre: "Fentanilo y análogos de fentanilo (estupefacientes, artículo 234)", otro: true },
+    { id: "morfina", nombre: "Morfina (estupefaciente, artículo 234)", otro: true },
+    { id: "codeina", nombre: "Codeína (estupefaciente, artículo 234)", otro: true },
+    { id: "hidrocodona", nombre: "Hidrocodona (estupefaciente, artículo 234)", otro: true },
+    { id: "oxicodona", nombre: "Oxicodona (estupefaciente, artículo 234)", otro: true },
+    { id: "metadona", nombre: "Metadona (estupefaciente, artículo 234)", otro: true },
+    { id: "amapola", nombre: "Amapola o adormidera (Papaver somniferum) y paja de adormidera (estupefacientes, artículo 234)", otro: true },
+    { id: "benzodiacepinas", nombre: "Clonazepam, diazepam o alprazolam (benzodiacepinas; psicotrópicos, artículo 245)", otro: true },
+    { id: "anfetamina", nombre: "Anfetamina (psicotrópico, artículo 245)", otro: true },
+    { id: "ketamina", nombre: "Ketamina (psicotrópico, artículo 245)", otro: true },
+    { id: "psilocibina", nombre: "Psilocibina u hongos alucinógenos (psicotrópicos, artículo 245)", otro: true },
+    { id: "peyote", nombre: "Peyote (mescalina; psicotrópico, artículo 245)", otro: true },
+    { id: "otro", nombre: "Otro narcótico o psicotrópico de la Ley General de Salud no contemplado en la tabla del artículo 479", otro: true }
   ];
-  var UNIDADES = { ug: 0.001, mg: 1, g: 1000, kg: 1000000 };
+  var UNIDADES = { ug: 0.001, mg: 1, g: 1000, kg: 1000000, t: 1000000000 };
+  var ORDEN_UNIDADES = ["ug", "mg", "g", "kg", "t"];
+  var NOMBRE_UNIDAD = { ug: "µg", mg: "mg", g: "g", kg: "kg", t: "t" };
+  function nombreUnidad(u, v) { return u === "t" ? (Math.abs(v - 1) < 1e-9 ? "tonelada" : "toneladas") : NOMBRE_UNIDAD[u]; }
+  function numTxt(v, dec) { return v.toLocaleString("es-MX", { maximumFractionDigits: dec == null ? 6 : dec }); }
+  /* Normaliza a la unidad superior mientras el valor sea igual o mayor a 1,000 (µg → mg → g → kg → t) */
+  function normalizarCantidad(v, u) {
+    var i = ORDEN_UNIDADES.indexOf(u);
+    if (i < 0 || !(v >= 0)) return { v: v, u: u };
+    while (v >= 1000 && i < ORDEN_UNIDADES.length - 1) { v = Math.round((v / 1000) * 1e9) / 1e9; i++; }
+    return { v: v, u: ORDEN_UNIDADES[i] };
+  }
+  /* Expresa la cantidad en la unidad mayor que corresponda cuando es igual o mayor a 1,000 y conserva entre paréntesis la captura original */
+  function formatCantidadAuto(valor, unidad) {
+    var v = typeof valor === "number" ? valor : parseFloat(String(valor).replace(",", "."));
+    if (!(v >= 0) || !UNIDADES[unidad]) return "";
+    var n = normalizarCantidad(v, unidad);
+    var t = numTxt(n.v) + " " + nombreUnidad(n.u, n.v);
+    if (n.u !== unidad) t += " (" + numTxt(v) + " " + nombreUnidad(unidad, v) + ")";
+    return t;
+  }
+  function cantidadCapturadaTxt() {
+    if (E.cantidad === "" || E.cantidad == null) return "";
+    return formatCantidadAuto(E.cantidad, E.unidad);
+  }
 
   var SUPUESTOS = [
     { id: "I", corto: "Fracción I", deshab: true, nombre: "Fracción I · Aborto", desc: "Delito de aborto, en cualquiera de sus modalidades, previsto en el Código Penal Federal, imputado a la madre del producto del embarazo interrumpido; al personal de servicios de la salud que auxilió en la interrupción, sin violencia y con el consentimiento de la madre; o a los familiares de la madre que auxiliaron. No se documentan casos en materia federal por estos delitos." },
@@ -135,6 +172,7 @@
     return keys.map(function (k) { var c = CRIT[k]; return "- " + c.clave + " · " + c.tipo + ": " + (c.cita === false ? c.rubro : "«" + c.rubro + "»") + ". " + c.uso; }).join("\n");
   }
   function fmtMg(mg) {
+    if (mg >= 1000000000) { var tt = mg / 1000000000; return numTxt(tt) + (Math.abs(tt - 1) < 1e-9 ? " tonelada" : " toneladas"); }
     if (mg >= 1000000) return (mg / 1000000).toLocaleString("es-MX", { maximumFractionDigits: 4 }) + " kg";
     if (mg >= 1000) return (mg / 1000).toLocaleString("es-MX", { maximumFractionDigits: 4 }) + " g";
     if (mg < 1) return mg.toLocaleString("es-MX", { maximumFractionDigits: 5 }) + " mg (" + (mg * 1000).toLocaleString("es-MX", { maximumFractionDigits: 3 }) + " µg)";
@@ -174,7 +212,7 @@
       adComp: null, adAccion: null, adFecha: null, adReinc: null, adAtrib: [], adRep: null,
       nuevoEstudio: false, nuevoEstudioA: [],
       contrasteOn: false, ns: nsInicial(), contrasteSnap: null,
-      infRes: {}, pluralidad: "", compurgada: false, victimas: "",
+      infRes: {}, pluralidad: "", compurgada: false,
       medios: [], titularidad: "",
       iModalidad: "", iConst: false, iiModalidad: "", iiConst: false, viPolitico: "",
       volverFicha: false, autoDismissed: {},
@@ -315,14 +353,16 @@
 
   function dosisHTML() {
     var n = NARCOTICOS.filter(function (x) { return x.id === E.narc; })[0] || NARCOTICOS[0];
-    var opts = NARCOTICOS.map(function (x) { return '<option value="' + x.id + '"' + (x.id === E.narc ? " selected" : "") + ">" + esc(x.nombre) + "</option>"; }).join("");
-    var unis = [["ug", "µg"], ["mg", "mg"], ["g", "g"], ["kg", "kg"]].map(function (u) { return '<option value="' + u[0] + '"' + (u[0] === E.unidad ? " selected" : "") + ">" + u[1] + "</option>"; }).join("");
+    var opN = function (x) { return '<option value="' + x.id + '"' + (x.id === E.narc ? " selected" : "") + ">" + esc(x.nombre) + "</option>"; };
+    var opts = '<optgroup label="Tabla de Orientación de Dosis Máximas de Consumo Personal e Inmediato (artículo 479 de la Ley General de Salud)">' + NARCOTICOS.filter(function (x) { return !x.otro; }).map(opN).join("") + "</optgroup>" +
+      '<optgroup label="Narcóticos y sustancias controladas de la Ley General de Salud no contemplados en la tabla del artículo 479 (competencia federal, artículo 474, fracción III)">' + NARCOTICOS.filter(function (x) { return x.otro; }).map(opN).join("") + "</optgroup>";
+    var unis = [["ug", "µg"], ["mg", "mg"], ["g", "g"], ["kg", "kg"], ["t", "t (toneladas)"]].map(function (u) { return '<option value="' + u[0] + '"' + (u[0] === E.unidad ? " selected" : "") + ">" + u[1] + "</option>"; }).join("");
     var forma = n.tabletas ? '<label class="ox-campo"><span>Presentación</span><select id="ox-forma"><option value="polvo"' + (E.forma === "polvo" ? " selected" : "") + '>Polvo, granulado o cristal</option><option value="tabletas"' + (E.forma === "tabletas" ? " selected" : "") + ">Tabletas o cápsulas (peso por unidad)</option></select></label>" : "";
     return '<div class="ox-dosis" id="ox-dosis">' +
       '<p class="ox-sub">Mini-verificador de dosis <span>(artículos 479 y 474 de la Ley General de Salud)</span></p>' +
       '<div class="ox-dosis-form">' +
         '<label class="ox-campo ox-campo-ancho"><span>Narcótico</span><select id="ox-narc">' + opts + "</select></label>" + forma +
-        (n.otro ? "" : '<label class="ox-campo"><span>Cantidad</span><input type="number" id="ox-cant" min="0" step="any" inputmode="decimal" value="' + esc(E.cantidad) + '" placeholder="Ej. 7"></label><label class="ox-campo"><span>Unidad</span><select id="ox-unidad">' + unis + "</select></label>") +
+        ('<label class="ox-campo"><span>Cantidad</span><input type="number" id="ox-cant" min="0" step="any" inputmode="decimal" value="' + esc(E.cantidad) + '" placeholder="Ej. 7"></label><label class="ox-campo"><span>Unidad</span><select id="ox-unidad">' + unis + "</select></label>") +
       "</div>" +
       '<label class="ox-check ox-check-mpf"><input type="checkbox" id="ox-mpf"' + (E.mpf ? " checked" : "") + '><span><strong>El Ministerio Público de la Federación previno o atrajo el asunto</strong><small>Independientemente de la cantidad, también conocen las autoridades federales cuando el Ministerio Público de la Federación previene o solicita la remisión de la investigación.</small></span></label>' +
       '<div class="ox-dosis-res" id="ox-dosis-res" aria-live="polite">' + resultadoDosisHTML() + "</div>" +
@@ -330,7 +370,12 @@
   }
   function calcularDosis() {
     var n = NARCOTICOS.filter(function (x) { return x.id === E.narc; })[0] || NARCOTICOS[0];
-    if (n.otro) return { n: n, otro: true };
+    if (n.otro) {
+      var vo = parseFloat(String(E.cantidad).replace(",", "."));
+      var ro = { n: n, otro: true, vacio: !(vo >= 0) || E.cantidad === "", federal: true };
+      if (!ro.vacio) ro.mg = vo * UNIDADES[E.unidad];
+      return ro;
+    }
     var v = parseFloat(String(E.cantidad).replace(",", "."));
     if (!(v >= 0) || E.cantidad === "") return { n: n, vacio: true };
     var mg = v * UNIDADES[E.unidad];
@@ -351,10 +396,15 @@
   }
   function resultadoDosisHTML() {
     var r = calcularDosis();
-    if (r.otro) return '<p class="ox-res ox-res-info"><strong>Narcótico no contemplado en la tabla.</strong> Conforme al artículo 474 de la Ley General de Salud, cuando el narcótico no está contemplado en la tabla del artículo 479, el conocimiento del delito corresponde a las autoridades federales.</p>';
+    if (r.otro) {
+      var nomO = r.n.id === "otro" ? "El narcótico o psicotrópico seleccionado" : "«" + r.n.nombre.replace(/ \(.*$/, "") + "»";
+      return (r.vacio ? "" : '<p class="ox-res"><strong>Cantidad capturada:</strong> ' + esc(cantidadCapturadaTxt()) + ".</p>") +
+        '<p class="ox-res ox-res-info"><strong>Narcótico no contemplado en la tabla del artículo 479.</strong> ' + esc(nomO) + ' no figura en la Tabla de Orientación de Dosis Máximas de Consumo Personal e Inmediato del artículo 479 de la Ley General de Salud. Por ello, el conocimiento del delito corresponde a las autoridades federales cualquiera que sea la cantidad, conforme al artículo 474, fracción III, de la Ley General de Salud' + (E.mpf ? ", y también porque el Ministerio Público de la Federación previno o atrajo el asunto (artículo 474, fracción IV)" : "") + '.</p>' +
+        '<p class="ox-res">Al no existir dosis máxima de referencia en la tabla, no aplica el cálculo de hasta dos tantos del inciso c) de la fracción III del artículo 1 de la Ley de Amnistía, relativo a personas consumidoras. En su caso, deben valorarse las hipótesis de los incisos a) o b) de esa fracción y las variables de contexto y riesgo.</p>';
+    }
     var ref = '<p class="ox-ref">Referencia de la tabla: consumo personal máximo ' + esc(r.tabletas ? "una unidad con peso no mayor a 200 mg" : r.n.dosisTxt) + " · límite de la Ley de Amnistía (hasta ×2, art. 1, fr. III, inc. c) " + esc(r.tabletas ? "una unidad con peso no mayor a 400 mg" : r.n.dobleTxt) + " · competencia federal (≥ ×1,000, art. 474) " + esc(r.tabletas ? "una unidad con peso no mayor a 200 g" : r.n.fedTxt) + ".</p>";
     if (r.vacio) return '<p class="ox-res">Captura la cantidad asegurada para comparar con la tabla.</p>' + ref;
-    var out = '<p class="ox-res"><strong>Cantidad capturada:</strong> ' + esc(fmtMg(r.mg)) + (r.tabletas ? " por unidad" : "") + ".</p>";
+    var out = '<p class="ox-res"><strong>Cantidad capturada:</strong> ' + esc(cantidadCapturadaTxt() || fmtMg(r.mg)) + (r.tabletas ? " por unidad" : "") + ".</p>";
     if (r.federal) out += '<p class="ox-res ox-res-ok"><strong>Competencia federal:</strong> ' + (r.mg >= (r.tabletas ? 200000 : r.n.dosis * 1000) ? "la cantidad es igual o superior al umbral de mil veces la dosis máxima de consumo personal e inmediato (artículo 474 de la Ley General de Salud)." : "se actualiza porque el Ministerio Público de la Federación previno o atrajo el asunto (artículo 474 de la Ley General de Salud).") + "</p>";
     else out += '<p class="ox-res ox-res-warn"><strong>Competencia federal no confirmada por cantidad:</strong> la cantidad es inferior al umbral de mil veces la dosis (artículo 474 de la Ley General de Salud). Revisa si el Ministerio Público de la Federación previno o atrajo el asunto; de lo contrario, el caso podría corresponder al fuero común.</p>';
     if (r.tabletas) {
@@ -568,10 +618,9 @@
     { id: "patrimonio", t: "Inconsistencias patrimoniales o financieras incompatibles con la condición de pobreza o vulnerabilidad alegada" },
     { id: "prensa", t: "Se localizaron en datos abiertos públicos o en comunicados de prensa datos que relacionan a la persona solicitante con miembros de la delincuencia organizada, ORPI o grupos generadores de violencia" }
   ];
-  var NOTA_PRENSA = "Los datos abiertos públicos y los comunicados de prensa son indicios de contexto que no constituyen prueba plena por sí solos, pero justifican solicitar y contrastar informes oficiales (SSPC / SSC, FGR o SHCP / UIF) y revisar las constancias de la causa penal.";
+  var NOTA_PRENSA = "Los datos abiertos públicos y los comunicados de prensa son indicios de contexto que no constituyen prueba plena por sí solos, pero justifican solicitar y contrastar informes oficiales (SSPC / SSC y Fiscalía (FGR), o SHCP / UIF) y revisar las constancias de la causa penal.";
   var INFORMES = [
-    { id: "sspc", t: "Secretaría de Seguridad y Protección Ciudadana / Secretaría de Seguridad Ciudadana (SSPC / SSC)", d: "Informe de contexto, inteligencia o vinculación con grupos delictivos." },
-    { id: "fgr", t: "Fiscalía General de la República (FGR)", d: "Informe sobre carpetas de investigación, antecedentes o vínculos con delincuencia organizada o delitos conexos." },
+    { id: "sspc", t: "SSPC / SSC y Fiscalía (FGR)", d: "Informe de inteligencia, seguridad pública y causas o antecedentes ministeriales sobre vinculación con grupos delictivos." },
     { id: "shcp", t: "Secretaría de Hacienda y Crédito Público (SHCP / UIF)", d: "Informe financiero o fiscal ante posibles indicios de lavado de dinero / ORPI." }
   ];
   var AUTO_CONST = [
@@ -793,6 +842,8 @@
     if (E.depsMen.length > (E.depMen || 0)) E.depsMen.length = E.depMen || 0;
     while (E.depsMay.length < (E.depMay || 0)) E.depsMay.push(nuevoDep());
     if (E.depsMay.length > (E.depMay || 0)) E.depsMay.length = E.depMay || 0;
+    /* Los dependientes menores de edad no reportan ingresos propios: se limpia cualquier dato previo */
+    E.depsMen.forEach(function (d) { d.ing = ""; d.monto = ""; d.tieneIng = false; });
   }
   function listaDeps() {
     ajustarDeps();
@@ -802,18 +853,19 @@
   function montoNum(d) { if (d.ing !== "si") return null; var n = numO(String(d.monto).replace(/[^0-9.]/g, "")); return n != null && n >= 0 ? n : null; }
   function resumenDeps() {
     var L = listaDeps();
-    var conIng = L.filter(function (x) { return x.d.ing === "si"; });
+    var conIng = L.filter(function (x) { return x.tipo === "may" && x.d.ing === "si"; });
     var suma = 0, sinMonto = 0;
     conIng.forEach(function (x) { var m = montoNum(x.d); if (m == null) sinMonto++; else suma += m; });
     var noAsisten = E.depsMen.filter(function (d) { return d.esc === "noasiste"; }).length;
     var sinEsc = L.filter(function (x) { return !x.d.esc; }).length;
-    var sinResp = L.filter(function (x) { return !x.d.ing; }).length;
+    var sinResp = L.filter(function (x) { return x.tipo === "may" && !x.d.ing; }).length;
     return { total: L.length, men: E.depsMen.length, may: E.depsMay.length, conIng: conIng.length, suma: suma, sinMonto: sinMonto, noAsisten: noAsisten, sinEsc: sinEsc, sinResp: sinResp };
   }
   function depEtiqueta(x, n) { return "Dependiente " + n + " · " + (x.tipo === "men" ? "Menor de edad" : "Mayor de edad"); }
   function depTexto(x) {
     var ops = x.tipo === "men" ? ESC_DEP_MEN : ESC_DEP_MAY;
     var t = "nivel de estudios: " + (x.d.esc ? txtDe(ops, x.d.esc).toLowerCase() : "sin registrar");
+    if (x.tipo === "men") return t;
     if (x.d.ing === "si") { var m = montoNum(x.d); t += "; reporta ingresos propios" + (m != null ? " por " + fmtMXN(m) + " mensuales" : " (monto mensual sin registrar)"); }
     else if (x.d.ing === "no") t += "; no reporta ingresos propios";
     else t += "; ingresos propios sin registrar";
@@ -843,15 +895,15 @@
       '<div class="ox-dep-grid">' +
         '<label class="ox-campo"><span>Nivel de estudios / situación escolar</span><select class="ox-dep-esc" data-tipo="' + x.tipo + '" data-k="' + x.k + '" aria-label="Nivel de estudios: ' + depEtiqueta(x, n) + '"><option value="">Sin registrar</option>' +
           ops.map(function (o) { return '<option value="' + o.id + '"' + (x.d.esc === o.id ? " selected" : "") + ">" + esc(o.t) + "</option>"; }).join("") + "</select></label>" +
-        '<div class="ox-dep-ing"><span class="ox-dep-preg" id="ox-dep-preg-' + id + '">¿Reporta ingresos propios?</span><div class="ox-seg" role="radiogroup" aria-labelledby="ox-dep-preg-' + id + '">' +
-          seg("ox-dep-ing-" + id, "no", "No", x.d.ing === "no") + seg("ox-dep-ing-" + id, "si", "Sí", x.d.ing === "si") + "</div></div>" +
-        (x.d.ing === "si" ? '<label class="ox-campo ox-dep-monto"><span>Monto mensual estimado (MXN)</span><input type="number" class="ox-dep-monto-in" data-tipo="' + x.tipo + '" data-k="' + x.k + '" min="0" step="1" inputmode="decimal" placeholder="$ 3,500" value="' + esc(x.d.monto) + '" aria-label="Monto mensual estimado: ' + depEtiqueta(x, n) + '"></label>' : "") +
+        (x.tipo === "men" ? "" : '<div class="ox-dep-ing"><span class="ox-dep-preg" id="ox-dep-preg-' + id + '">¿Reporta ingresos propios?</span><div class="ox-seg" role="radiogroup" aria-labelledby="ox-dep-preg-' + id + '">' +
+          seg("ox-dep-ing-" + id, "no", "No", x.d.ing === "no") + seg("ox-dep-ing-" + id, "si", "Sí", x.d.ing === "si") + "</div></div>") +
+        (x.tipo !== "men" && x.d.ing === "si" ? '<label class="ox-campo ox-dep-monto"><span>Monto mensual estimado (MXN)</span><input type="number" class="ox-dep-monto-in" data-tipo="' + x.tipo + '" data-k="' + x.k + '" min="0" step="1" inputmode="decimal" placeholder="$ 3,500" value="' + esc(x.d.monto) + '" aria-label="Monto mensual estimado: ' + depEtiqueta(x, n) + '"></label>' : "") +
       "</div></div>";
   }
   function depsListaHTML() {
     var L = listaDeps();
     if (!L.length) return "";
-    return '<div class="ox-deps" id="ox-deps"><p class="ox-desag-t ox-edad-t">Desglose por dependiente económico <span>(nivel de estudios e ingresos propios de cada uno)</span></p>' +
+    return '<div class="ox-deps" id="ox-deps"><p class="ox-desag-t ox-edad-t">Desglose por dependiente económico <span>(nivel de estudios de cada uno e ingresos propios solo de los dependientes mayores de edad)</span></p>' +
       L.map(function (x, i) { return depCardHTML(x, i + 1); }).join("") + "</div>";
   }
   function depsResHTML() {
@@ -993,7 +1045,7 @@
   function riesgoResHTML() {
     if (riesgoIndicios().length) {
       var inf = E.informes.length ? " Informes marcados para corroboración: " + listaDe(INFORMES, E.informes).join("; ") + "." : " Todavía no se ha marcado ningún informe interinstitucional para corroboración.";
-      return '<p class="ox-res ox-res-riesgo"><strong>Variables de riesgo detectadas: concatenar antes de resolver el fondo.</strong> Se detectaron en el expediente, en la causa penal o en fuentes de contexto: ' + esc(listaDe(RIESGOS, riesgoIndicios()).map(function (t) { return t.charAt(0).toLowerCase() + t.slice(1); }).join("; ")) + ". Estas variables deben concatenarse con los estudios socioeconómicos, con los informes que se soliciten a la SSPC / SSC, a la FGR o a la SHCP / UIF, y con las causales de exclusión del artículo 2 (en particular, delincuencia organizada) antes de resolver el fondo." + esc(inf) + "</p>" +
+      return '<p class="ox-res ox-res-riesgo"><strong>Variables de riesgo detectadas: concatenar antes de resolver el fondo.</strong> Se detectaron en el expediente, en la causa penal o en fuentes de contexto: ' + esc(listaDe(RIESGOS, riesgoIndicios()).map(function (t) { return t.charAt(0).toLowerCase() + t.slice(1); }).join("; ")) + ". Estas variables deben concatenarse con los estudios socioeconómicos, con los informes que se soliciten a la SSPC / SSC y Fiscalía (FGR) o a la SHCP / UIF, y con las causales de exclusión del artículo 2 (en particular, delincuencia organizada) antes de resolver el fondo." + esc(inf) + "</p>" +
         (E.riesgo.indexOf("prensa") >= 0 ? '<p class="ox-res ox-res-warn ox-prensa-nota"><strong>Datos abiertos públicos o comunicados de prensa:</strong> ' + esc(NOTA_PRENSA) + "</p>" : "");
     }
     if (E.riesgo.indexOf("ninguno") >= 0) return '<p class="ox-res ox-estudio-linea"><span class="ox-estudio-badge ox-estudio-ok">Sin variables de riesgo penal o financiero detectadas</span> El expediente y la causa penal no muestran indicios que deban concatenarse con el resto del análisis.</p>';
@@ -1001,7 +1053,7 @@
   }
   /* Motor inteligente de alertas y preselecciones por correlación / cohorte */
   function computeAutoRecs() {
-    var recs = { sspc: [], fgr: [], shcp: [], nuevoEstudio: [], edu: [], mayor: [], ivAcceso: [], indigena: [] };
+    var recs = { sspc: [], shcp: [], nuevoEstudio: [], edu: [], mayor: [], ivAcceso: [], indigena: [] };
     var alertas = [];
     function add(clave, disparador, accion, razon) {
       if (recs[clave].indexOf(razon) < 0) recs[clave].push(razon);
@@ -1014,14 +1066,12 @@
     if (rDO || rPrensa) {
       var dispDO = rDO && rPrensa ? "Indicios de delincuencia organizada / grupos delictivos y notas en datos abiertos o prensa" : rDO ? "Indicios de relación con delincuencia organizada o grupos generadores de violencia" : "Datos abiertos públicos o comunicados de prensa con presuntos vínculos delictivos";
       var razDO = "Preseleccionado como recomendación por indicios de delincuencia organizada o grupos generadores de violencia.";
-      add("sspc", dispDO, "Informe a SSPC / SSC (inteligencia y seguridad pública)", razDO);
-      add("fgr", dispDO, "Informe a FGR (carpetas de investigación y vínculos)", razDO);
+      add("sspc", dispDO, "Informe a SSPC / SSC y Fiscalía (FGR) (inteligencia, seguridad pública y antecedentes ministeriales)", razDO);
     }
     if (rOrpi || rPat || rPrensa) {
       var dispOrpi = rOrpi ? "Indicios de ORPI (lavado de dinero)" : rPat ? "Inconsistencias patrimoniales o financieras frente a la pobreza alegada" : "Datos abiertos públicos o comunicados de prensa con mención de ORPI";
       var razOrpi = "Preseleccionado como recomendación por indicios de ORPI (lavado de dinero) o inconsistencias patrimoniales.";
       add("shcp", dispOrpi, "Informe a SHCP / UIF (inteligencia financiera / ORPI)", razOrpi);
-      if (rOrpi) add("fgr", dispOrpi, "Informe a FGR (carpetas de investigación por delitos conexos / ORPI)", razOrpi);
     }
     if (E.supuesto === "III") {
       var cl = clasificarLGDS();
@@ -1037,7 +1087,6 @@
       if (volAlto && infra.length) {
         var razVol = "Preseleccionado como recomendación por cantidad igual o superior al umbral federal del artículo 474 de la LGS con infraestructura logística.";
         add("shcp", "Cantidad ≥ umbral federal (art. 474 LGS) + infraestructura logística", "Informe a SHCP / UIF (verificación financiera)", razVol);
-        add("fgr", "Cantidad ≥ umbral federal (art. 474 LGS) + infraestructura logística", "Informe a FGR (posible estructura logística o delitos conexos)", razVol);
       }
       if (pob && (rPat || rOrpi)) {
         add("nuevoEstudio", "Inconsistencias patrimoniales / ORPI + pobreza o vulnerabilidad alegada", "Practicar un nuevo estudio socioeconómico en contraste", "Preseleccionado como recomendación para subsanar inconsistencias patrimoniales o financieras frente al estudio socioeconómico inicial.");
@@ -1065,7 +1114,7 @@
     var ar = computeAutoRecs();
     var recs = ar.recs;
     var cambioInf = false, cambioNuevo = false;
-    ["sspc", "fgr", "shcp"].forEach(function (id) {
+    ["sspc", "shcp"].forEach(function (id) {
       if (recs[id].length && !E.autoDismissed["inf_" + id] && E.informes.indexOf(id) < 0) {
         E.informes.push(id);
         cambioInf = true;
@@ -1123,7 +1172,7 @@
     if (!ar.alertas.length) return "";
     return '<aside class="ox-auto-alertas" role="alert"><div class="ox-auto-al-cab"><span class="ox-auto-al-ico" aria-hidden="true">!</span><div><p class="ox-auto-al-t">Alertas de preselecciones inteligentes activas (' + ar.alertas.length + ')</p><p class="ox-auto-al-sub">El explorador detectó variables correlacionadas y activó o recomendó automáticamente las siguientes diligencias para evitar un análisis incompleto. Puedes desmarcar una casilla si justificadamente no aplica en el expediente.</p></div></div><ul class="ox-auto-al-lista">' +
       ar.alertas.map(function (a) {
-        var desm = (a.clave === "sspc" || a.clave === "fgr" || a.clave === "shcp") ? !!E.autoDismissed["inf_" + a.clave] : a.clave === "nuevoEstudio" ? !!E.autoDismissed.nuevoEstudio : false;
+        var desm = (a.clave === "sspc" || a.clave === "shcp") ? !!E.autoDismissed["inf_" + a.clave] : a.clave === "nuevoEstudio" ? !!E.autoDismissed.nuevoEstudio : false;
         return '<li><span class="ox-rec-badge">' + (desm ? "Desmarcada manualmente" : "Preseleccionada") + '</span> <strong>' + esc(a.accion) + '</strong> — <em>Disparador:</em> ' + esc(a.disparador) + '. <span class="ox-auto-al-raz">' + esc(a.razon) + "</span></li>";
       }).join("") + "</ul></aside>";
   }
@@ -1142,7 +1191,7 @@
 
   function riesgoHTML() {
     return '<div class="ox-guia ox-riesgo" id="ox-riesgo"><p class="ox-sub">Variables de riesgo penal y financiero <span>(concatenación con el expediente y la causa penal · verificación obligatoria)</span></p>' +
-      '<p class="ox-lgds-intro">Este bloque responde a los casos en que, durante el análisis del expediente de la solicitud de Amnistía, se detectan inconsistencias en la solicitud y en los estudios socioeconómicos. Cuando ello ocurre, es necesario contrastar esas inconsistencias con las constancias de la causa penal, con datos abiertos públicos o comunicados de prensa y, en su caso, con los informes que se soliciten a la SSPC / SSC, a la FGR y a la SHCP / UIF, antes de concatenarlas con el resto del análisis.</p>' +
+      '<p class="ox-lgds-intro">Este bloque responde a los casos en que, durante el análisis del expediente de la solicitud de Amnistía, se detectan inconsistencias en la solicitud y en los estudios socioeconómicos. Cuando ello ocurre, es necesario contrastar esas inconsistencias con las constancias de la causa penal, con datos abiertos públicos o comunicados de prensa y, en su caso, con los informes que se soliciten a la SSPC / SSC y Fiscalía (FGR) y a la SHCP / UIF, antes de concatenarlas con el resto del análisis.</p>' +
       '<div class="ox-checks ox-checks-1">' + RIESGOS.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-riesgo" value="' + x.id + '"' + (E.riesgo.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong></span></label>"; }).join("") +
       '<label class="ox-check"><input type="checkbox" name="ox-riesgo" value="ninguno"' + (E.riesgo.indexOf("ninguno") >= 0 ? " checked" : "") + '><span><strong>Sin variables de riesgo penal o financiero detectadas en el expediente</strong></span></label></div>' +
       '<details class="ox-desag ox-informes" id="ox-informes"' + (E.informes.length || riesgoIndicios().length ? " open" : "") + '><summary>Informes interinstitucionales para corroboración y concatenación</summary>' +
@@ -1452,8 +1501,7 @@
   var NUEVO_EST_TXT = "Es necesario practicar un nuevo estudio socioeconómico porque el actual no identifica las variables necesarias del artículo 36 de la LGDS o presenta inconsistencias";
   var NUEVO_EST_A = [
     { id: "ifdp", t: "Instituto Federal de Defensoría Pública (IFDP)" },
-    { id: "cereso", t: "CEFERESO / CERESO (centro penitenciario)" },
-    { id: "social", t: "Área de trabajo social" }
+    { id: "cereso", t: "CEFERESO / CERESO (centro penitenciario)" }
   ];
   function nuevoEstudioTexto() {
     if (!E.nuevoEstudio) return "";
@@ -1667,7 +1715,7 @@
   }
   function volumenFrase(vol) {
     if (!vol.capturado || !vol.federal) return "";
-    var t = "la cantidad capturada en el verificador de dosis (" + fmtMg(vol.mg) + (vol.tabletas ? " por unidad" : "") + ") es igual o superior al umbral de competencia federal por cantidad del artículo 474 de la Ley General de Salud";
+    var t = "la cantidad capturada en el verificador de dosis (" + (cantidadCapturadaTxt() || fmtMg(vol.mg)) + (vol.tabletas ? " por unidad" : "") + ") es igual o superior al umbral de competencia federal por cantidad del artículo 474 de la Ley General de Salud";
     if (vol.multiple) t += " (equivale a " + vecesTxt(vol.veces) + " veces ese umbral)";
     return t;
   }
@@ -1914,11 +1962,10 @@
     var loc = ["Información complementaria, constancias de programas sociales o registros locales, cuando sea necesario."];
     if (s === "III") loc.push("Certificados de pobreza emitidos por autoridades municipales o estatales.");
     if (s === "III" && E.nuevoEstudio) {
-      var inst = E.nuevoEstudioA.length ? listaDe(NUEVO_EST_A, E.nuevoEstudioA).join("; ") : "IFDP, CEFERESO / CERESO o área de trabajo social";
+      var inst = E.nuevoEstudioA.length ? listaDe(NUEVO_EST_A, E.nuevoEstudioA).join("; ") : "IFDP o CEFERESO / CERESO";
       var nuevo = "Nuevo estudio socioeconómico, por practicarse porque el actual no identifica las variables necesarias del artículo 36 de la LGDS o presenta inconsistencias. Instancia: " + inst + ".";
       if (E.nuevoEstudioA.indexOf("ifdp") >= 0 && E.nuevoEstudioA.length === 1) ifdp.push(nuevo);
-      else if (E.nuevoEstudioA.indexOf("cereso") >= 0 && E.nuevoEstudioA.indexOf("ifdp") < 0 && E.nuevoEstudioA.indexOf("social") < 0) cereso.push(nuevo);
-      else if (E.nuevoEstudioA.indexOf("social") >= 0 && E.nuevoEstudioA.indexOf("ifdp") < 0 && E.nuevoEstudioA.indexOf("cereso") < 0) loc.push(nuevo);
+      else if (E.nuevoEstudioA.indexOf("cereso") >= 0 && E.nuevoEstudioA.indexOf("ifdp") < 0) cereso.push(nuevo);
       else if (E.nuevoEstudioA.indexOf("ifdp") >= 0) ifdp.push(nuevo);
       else if (E.nuevoEstudioA.indexOf("cereso") >= 0) cereso.push(nuevo);
       else loc.push(nuevo);
@@ -1933,8 +1980,7 @@
     ];
     if (autoAplica()) grupos.push({ id: "auto", t: "Constancias de autoadscripción indígena", items: ["Actuaciones de la causa penal donde conste la autoadscripción (declaraciones, actas de audiencia, sentencia o dictamen).", "Constancia remitida por la entidad federativa (gobierno estatal, instituto estatal de pueblos indígenas o autoridad municipal).", "Constancia comunitaria, de autoridad tradicional o asamblea comunitaria, o constancia del INPI."] });
     if (riesgoAplica() && riesgoIndicios().length) {
-      grupos.push({ id: "sspc", t: "SSPC / SSC (Secretaría de Seguridad y Protección Ciudadana / Secretaría de Seguridad Ciudadana)", items: ["Informe de contexto, inteligencia o vinculación con grupos delictivos."] });
-      grupos.push({ id: "fgr", t: "FGR (Fiscalía General de la República)", items: ["Informe sobre carpetas de investigación, antecedentes o vínculos con delincuencia organizada o delitos conexos."] });
+      grupos.push({ id: "sspc", t: "SSPC / SSC y Fiscalía (FGR)", items: ["Informe de inteligencia, seguridad pública y causas o antecedentes ministeriales sobre vinculación con grupos delictivos."] });
       grupos.push({ id: "shcp", t: "SHCP / UIF (Secretaría de Hacienda y Crédito Público)", items: ["Informe financiero o fiscal ante posibles indicios de lavado de dinero / ORPI."] });
     }
     return grupos;
@@ -1989,7 +2035,7 @@
       var est = EST.ok, con = sup.nombre + ".";
       if (E.supuesto === "III") {
         var d = calcularDosis();
-        con += d.otro ? " Narcótico no contemplado en la tabla del artículo 479 de la Ley General de Salud (competencia federal, artículo 474)." : d.vacio ? " Sin cantidad capturada en el verificador de dosis." : " Verificador de dosis (artículos 474 y 479 de la Ley General de Salud): cantidad capturada " + fmtMg(d.mg) + (d.tabletas ? " por unidad" : "") + ".";
+        con += d.otro ? " Narcótico no contemplado en la tabla del artículo 479 de la Ley General de Salud (competencia federal cualquiera que sea la cantidad, artículo 474, fracción III; no aplica el cálculo de dos tantos del inciso c)." + (d.vacio ? "" : " Cantidad capturada: " + cantidadCapturadaTxt() + ".") : d.vacio ? " Sin cantidad capturada en el verificador de dosis." : " Verificador de dosis (artículos 474 y 479 de la Ley General de Salud): cantidad capturada " + (cantidadCapturadaTxt() || fmtMg(d.mg)) + (d.tabletas ? " por unidad" : "") + ".";
         if (E.hipIII.length) con += " Hipótesis marcadas: " + E.hipIII.map(function (i) { var x = HIPIII.filter(function (y) { return y.id === i; })[0]; return x.g + ") " + x.t.toLowerCase(); }).join("; ") + ".";
       }
       if (E.supuesto === "IV") {
@@ -2058,7 +2104,7 @@
     if (!corte && riesgoAplica()) {
       var er = riesgoIndicios().length ? EST.pend : E.riesgo.indexOf("ninguno") >= 0 ? EST.ok : EST.pend;
       var cr = riesgoTexto().charAt(0).toUpperCase() + riesgoTexto().slice(1) + ".";
-      if (riesgoIndicios().length) cr += " Deben concatenarse con los estudios socioeconómicos, los informes de SSPC / SSC, FGR o SHCP / UIF y las causales de exclusión del artículo 2 (en particular, delincuencia organizada) antes de resolver el fondo.";
+      if (riesgoIndicios().length) cr += " Deben concatenarse con los estudios socioeconómicos, los informes de SSPC / SSC y Fiscalía (FGR), o de SHCP / UIF y las causales de exclusión del artículo 2 (en particular, delincuencia organizada) antes de resolver el fondo.";
       if (E.riesgo.indexOf("prensa") >= 0 && cr.indexOf(NOTA_PRENSA) < 0) cr += " " + NOTA_PRENSA;
       if (infSeleccionados().length) {
         var sels = infSeleccionados();
@@ -2112,7 +2158,6 @@
     var ep = E.pluralidad === "sinconst" ? EST.pend : E.pluralidad ? EST.ok : EST.pend;
     F.push(filaChk("Pluralidad de causas / concurso de delitos", ep, (E.pluralidad ? txtDe(PLURAL, E.pluralidad) : "Sin respuesta.") + (E.pluralidad && !/\.$/.test(txtDe(PLURAL, E.pluralidad)) ? "." : "") + (E.pluralidad === "otras" ? " " + NOTA_PLURAL_OTRAS : E.pluralidad === "sinconst" ? " " + NOTA_PLURAL_SINCONST : "") + " Constatación: informe del OADPRS y constancias del Poder Judicial de la Federación."));
     F.push(filaChk("Cambio de situación jurídica (libertad anticipada / pena compurgada)", cambioSJ() ? EST.ok : EST.na, cambioSJ() ? (E.situacion === "anticipada" ? "Libertad anticipada ya obtenida. " : "") + (E.compurgada ? "Pena compurgada. " : "") + NOTA_CAMBIO_SJ : "No se registró libertad anticipada ni pena compurgada."));
-    if (ordinaria) F.push(filaChk("Víctimas identificables y responsabilidad civil (artículo 6 de la Ley de Amnistía)", E.victimas === "verificar" || !E.victimas ? EST.pend : EST.ok, (E.victimas ? txtDe(VICTIMAS, E.victimas) : "Sin respuesta") + ". " + NOTA_VICTIMAS));
   }
   function checklistFilasAD(F) {
     var corte = !!E.corte;
@@ -2167,7 +2212,6 @@
   var NS_INST = [
     { id: "ifdp", t: "Instituto Federal de Defensoría Pública (IFDP)" },
     { id: "cereso", t: "CEFERESO / CERESO (centro penitenciario)" },
-    { id: "social", t: "Área de trabajo social" },
     { id: "otra", t: "Otra autoridad competente" }
   ];
   var NS_DEP = [
@@ -2195,29 +2239,18 @@
     sspc: [
       { id: "pendiente", t: "Pendiente de respuesta" },
       { id: "descarta", t: "Sin hallazgos / descarta vínculos con grupos generadores de violencia o delincuencia organizada" },
-      { id: "reporta", t: "Reporta vínculos con grupos generadores de violencia o delincuencia organizada" }
-    ],
-    fgr: [
-      { id: "pendiente", t: "Pendiente de respuesta" },
-      { id: "descarta", t: "Sin hallazgos / descarta vínculos con delincuencia organizada u ORPI" },
-      { id: "reporta", t: "Reporta vínculos o investigaciones por delincuencia organizada, ORPI o grupos generadores de violencia" }
+      { id: "reporta", t: "Reporta vínculos, investigaciones o antecedentes ministeriales por delincuencia organizada o grupos generadores de violencia" }
     ]
   };
-  var INF_CORTO = { sspc: "SSPC / SSC (inteligencia / seguridad pública)", fgr: "FGR", shcp: "SHCP / UIF" };
+  var INF_CORTO = { sspc: "SSPC / SSC y Fiscalía (FGR)", shcp: "SHCP / UIF" };
   var PLURAL = [
     { id: "unica", t: "Causa penal única (solo el delito analizado)", d: "No se identifican otras causas penales ni delitos en concurso." },
     { id: "otras", t: "Existen otras causas penales (fuero común o federal, por delito distinto) o concurso con delitos no comprendidos", d: "No constituye reincidencia respecto del delito por el que se solicita la Amnistía ni vuelve improcedente la solicitud sobre la causa analizada; sí delimita el alcance práctico de la resolución." },
     { id: "sinconst", t: "Sin constancia de causas paralelas (por verificar en OADPRS / PJF)", d: "Falta constancia para conocer si existen otras causas vigentes." }
   ];
-  var VICTIMAS = [
-    { id: "sin", t: "Sin víctima directa identificable" },
-    { id: "identificable", t: "Víctima identificable: dejar a salvo derechos y responsabilidad civil conforme al artículo 6" },
-    { id: "verificar", t: "Por verificar en la causa penal" }
-  ];
   var NOTA_PLURAL_OTRAS = "Tener otra causa penal en el fuero común o en el fuero federal por un delito distinto no constituye reincidencia respecto del delito por el que se solicita la Amnistía, por lo que no vuelve improcedente la solicitud sobre la causa analizada. Sí determina el alcance práctico de la resolución: la Amnistía únicamente surte efectos respecto de los delitos comprendidos en los supuestos previstos por la Ley de Amnistía y no se extiende a las demás causas penales (del fuero común o federal) ni a otros delitos en concurso no comprendidos; por ello, extingue la acción penal o la sanción únicamente respecto de la causa amnistiada y no implica necesariamente la libertad inmediata si persiste la privación de la libertad por la otra causa.";
   var NOTA_PLURAL_SINCONST = "Mientras no se cuente con constancia del OADPRS o del Poder Judicial de la Federación sobre causas paralelas, queda por verificar si existen otras causas vigentes; esa falta de constancia delimita el alcance de los efectos, pero no incide por sí sola en la procedencia de la causa analizada.";
   var NOTA_CAMBIO_SJ = "El cambio de situación jurídica (libertad anticipada obtenida o pena compurgada) no hace improcedente la solicitud de Amnistía, pues subsiste el interés jurídico para la eliminación de los antecedentes penales (Amparo en Revisión 637/2023, Registro digital 34038, SCJN, y tesis con Registro digital 330276 sobre la naturaleza jurídica y los efectos de la Amnistía).";
-  var NOTA_VICTIMAS = "Cuando exista víctima identificable, la determinación debe dejar a salvo sus derechos y la responsabilidad civil, conforme al artículo 6 de la Ley de Amnistía; esta variable no bloquea la procedencia legal de la solicitud.";
 
   function contrasteAplica() { return E.supuesto === "III" && E.via !== "directa" && E.nuevoEstudio; }
   function contrasteActivo() { return contrasteAplica() && !!E.contrasteOn; }
@@ -2389,24 +2422,19 @@
   /* Variables de cierre procesal */
   function cambioSJ() { return E.situacion === "anticipada" || !!E.compurgada; }
   function cierreHTML() {
-    var ordinaria = E.via !== "directa" && E.supuesto !== "AD";
     var h = '<div class="ox-cierre" id="ox-cierre"><p class="ox-sub">Variables de cierre del análisis <span>(alcance de los efectos · no modifican por sí solas la procedencia)</span></p>';
     h += nsRadios("ox-plural", PLURAL, E.pluralidad, "Pluralidad de causas / concurso de delitos");
     if (E.pluralidad === "otras") h += '<p class="ox-res ox-res-info ox-plural-nota"><strong>Nota jurídica:</strong> ' + esc(NOTA_PLURAL_OTRAS) + "</p>";
     else if (E.pluralidad === "sinconst") h += '<p class="ox-res ox-res-warn ox-plural-nota"><strong>Nota jurídica:</strong> ' + esc(NOTA_PLURAL_SINCONST) + "</p>";
     h += '<label class="ox-check ox-compurgada"><input type="checkbox" id="ox-compurgada"' + (E.compurgada ? " checked" : "") + '><span><strong>Cambio de situación jurídica: la pena ya fue compurgada</strong><small>Márcala si la persona ya compurgó la pena, aunque no haya obtenido libertad anticipada.</small></span></label>';
     if (cambioSJ()) h += '<p class="ox-res ox-res-info ox-cambio-nota"><strong>Cambio de situación jurídica:</strong> ' + esc(NOTA_CAMBIO_SJ) + "</p>";
-    if (ordinaria) h += nsRadios("ox-victimas", VICTIMAS, E.victimas, "Víctimas identificables y responsabilidad civil (artículo 6 de la Ley de Amnistía)") +
-      (E.victimas === "identificable" ? '<p class="ox-res ox-res-info ox-vict-nota">' + esc(NOTA_VICTIMAS) + "</p>" : "");
     h += "</div>";
     return h;
   }
   function cierreTexto() {
-    var ordinaria = E.via !== "directa" && E.supuesto !== "AD";
     var t = [];
     t.push("Pluralidad de causas / concurso de delitos: " + (E.pluralidad ? txtDe(PLURAL, E.pluralidad) : "sin respuesta") + "." + (E.pluralidad === "otras" ? " " + NOTA_PLURAL_OTRAS : E.pluralidad === "sinconst" ? " " + NOTA_PLURAL_SINCONST : ""));
     t.push("Pena compurgada: " + (E.compurgada ? "sí" : "no marcada") + "." + (cambioSJ() ? " " + NOTA_CAMBIO_SJ : ""));
-    if (ordinaria) t.push("Víctimas identificables y responsabilidad civil (artículo 6): " + (E.victimas ? txtDe(VICTIMAS, E.victimas) : "sin respuesta") + "." + (E.victimas === "identificable" ? " " + NOTA_VICTIMAS : ""));
     return t;
   }
   function cierreFichaHTML() {
@@ -2575,7 +2603,7 @@
           if (!MET_MODO_ANTES && E.metNuevo === "favorable") pro("Nuevo estudio socioeconómico practicado y coherente con la vulnerabilidad alegada", 0.5);
           else if (!MET_MODO_ANTES && E.metNuevo === "desfavorable") { imp("Nuevo estudio socioeconómico que no respalda la vulnerabilidad alegada o confirma inconsistencias", 0.8); alertas.push("resultado del nuevo estudio socioeconómico"); }
           else {
-            pend({ v: "Nuevo estudio socioeconómico (el actual no identifica las variables del artículo 36 de la LGDS o presenta inconsistencias)", c: "Nuevo estudio del " + (E.nuevoEstudioA.length ? listaDe(NUEVO_EST_A, E.nuevoEstudioA).join(" o ") : "IFDP, CEFERESO / CERESO o área de trabajo social"), fav: { t: "acredita vulnerabilidad y coherencia", ap: [["set", "metNuevo", "favorable"]] }, des: { t: "no respalda la vulnerabilidad o confirma inconsistencias", ap: [["set", "metNuevo", "desfavorable"]] }, clave: true });
+            pend({ v: "Nuevo estudio socioeconómico (el actual no identifica las variables del artículo 36 de la LGDS o presenta inconsistencias)", c: "Nuevo estudio del " + (E.nuevoEstudioA.length ? listaDe(NUEVO_EST_A, E.nuevoEstudioA).join(" o ") : "IFDP o CEFERESO / CERESO"), fav: { t: "acredita vulnerabilidad y coherencia", ap: [["set", "metNuevo", "favorable"]] }, des: { t: "no respalda la vulnerabilidad o confirma inconsistencias", ap: [["set", "metNuevo", "desfavorable"]] }, clave: true });
             crit(false);
           }
         } else if (!E.estudios.length) {
@@ -2611,7 +2639,8 @@
       }
       // inciso c
       if (E.hipIII.indexOf("consumidor") >= 0) {
-        if (d.otro || d.vacio) pend({ v: "Cantidad y tipo de narcótico para el inciso c) (personas consumidoras)", c: "Dictamen pericial de cantidad y tipo de narcótico (artículos 474 y 479 de la Ley General de Salud)", fav: { t: "cantidad dentro de hasta dos tantos de la dosis", ap: [["pro", "Cantidad compatible con el inciso c)", 0.4]] }, des: { t: "cantidad superior a dos tantos", ap: [["imp", "Cantidad fuera del límite del inciso c)", 0.4]] } });
+        if (d.otro) { imp("Inciso c) no aplicable: el narcótico no está contemplado en la tabla del artículo 479 de la Ley General de Salud, por lo que no hay dosis de referencia para el límite de dos tantos; valora los incisos a) o b)", 0.3); alertas.push("inciso c) no aplicable por narcótico fuera de la tabla del artículo 479"); }
+        else if (d.vacio) pend({ v: "Cantidad y tipo de narcótico para el inciso c) (personas consumidoras)", c: "Dictamen pericial de cantidad y tipo de narcótico (artículos 474 y 479 de la Ley General de Salud)", fav: { t: "cantidad dentro de hasta dos tantos de la dosis", ap: [["pro", "Cantidad compatible con el inciso c)", 0.4]] }, des: { t: "cantidad superior a dos tantos", ap: [["imp", "Cantidad fuera del límite del inciso c)", 0.4]] } });
         else if (d.doble) pro("Cantidad dentro del límite de hasta dos tantos de la dosis (inciso c, personas consumidoras)", 0.45);
         else if (d.sobreDoble) imp("Cantidad superior al doble de la dosis del artículo 479, fuera del límite del inciso c)", 0.3);
         crit(!d.vacio || d.otro);
@@ -2751,7 +2780,7 @@
         } else if (!MET_MODO_ANTES && E.metInf === "descarta") pro("Informes complementarios recibidos que no confirman las inconsistencias o los vínculos señalados", 0.6);
         else if (!MET_MODO_ANTES && E.metInf === "confirma") { imp("Informes complementarios que confirman las inconsistencias o los vínculos señalados", 1.2); alertas.push("inconsistencias confirmadas por informes"); }
         else {
-          pend({ v: "Informes complementarios ante inconsistencias (SSPC / SSC, FGR o SHCP / UIF)", c: "Solicitud y oficio de respuesta institucional, con contraste frente a las constancias de la causa penal", fav: { t: "descarta vínculos o inconsistencias", ap: [["set", "metInf", "descarta"]] }, des: { t: "confirma estructura financiera o delictiva", ap: [["set", "metInf", "confirma"]] }, clave: true });
+          pend({ v: "Informes complementarios ante inconsistencias (SSPC / SSC y Fiscalía (FGR), o SHCP / UIF)", c: "Solicitud y oficio de respuesta institucional, con contraste frente a las constancias de la causa penal", fav: { t: "descarta vínculos o inconsistencias", ap: [["set", "metInf", "descarta"]] }, des: { t: "confirma estructura financiera o delictiva", ap: [["set", "metInf", "confirma"]] }, clave: true });
           crit(false);
         }
       } else if (E.riesgo.indexOf("ninguno") >= 0) { pro("Sin variables de riesgo penal o financiero detectadas en el expediente", 0.2); crit(true, false); }
@@ -2902,7 +2931,7 @@
           req(E.metInf === "descarta" || E.metInf === "confirma", {
             id: "met-inf",
             v: "Resultado de informes complementarios ante inconsistencias detectadas",
-            c: "Respuesta de SSPC / SSC, FGR o SHCP / UIF o contraste con la causa penal.",
+            c: "Respuesta de SSPC / SSC y Fiscalía (FGR), o de SHCP / UIF, o contraste con la causa penal.",
             accion: { tipo: "metInf" }
           });
         }
@@ -2991,7 +3020,7 @@
           req(contrasteCargado(), {
             id: "iii-nuevo-est",
             v: "Carga del nuevo estudio socioeconómico en contraste (registro inicial en gris vs. nuevas variables)",
-            c: "Nuevo estudio socioeconómico (IFDP, CEFERESO / CERESO o trabajo social) con ingreso y carencias del artículo 36 de la LGDS.",
+            c: "Nuevo estudio socioeconómico (IFDP o CEFERESO / CERESO) con ingreso y carencias del artículo 36 de la LGDS.",
             accion: { tipo: "contraste" },
             autoMotivo: recs.nuevoEstudio.length ? recs.nuevoEstudio[0] : ""
           });
@@ -3260,8 +3289,8 @@
         ops.map(function (o) { return opcion(nombre, o.id, esc(o.t), "", (val || "pendiente") === o.id); }).join("") + "</div></div>";
     }
     if (!E.corte && riesgoAplica() && riesgoIndicios().length) {
-      if (infSeleccionados().length) h += '<div class="ox-met-comp-g ox-met-comp-ref"><p class="ox-desag-t">Resultado de los informes complementarios por autoridad</p><p class="ox-res ox-res-info">' + esc(infResultadosTexto()) + '</p><button type="button" class="ox-btn ox-btn-sec ox-btn-mini" data-ox="ir-informes">Ir al Paso 4 para registrar el resultado de cada informe (SSPC / SSC, FGR, SHCP / UIF)</button></div>';
-      else h += grupo("ox-met-inf", "Resultado de los informes complementarios ante inconsistencias (SSPC / SSC, FGR, SHCP / UIF)", MET_INF, E.metInf);
+      if (infSeleccionados().length) h += '<div class="ox-met-comp-g ox-met-comp-ref"><p class="ox-desag-t">Resultado de los informes complementarios por autoridad</p><p class="ox-res ox-res-info">' + esc(infResultadosTexto()) + '</p><button type="button" class="ox-btn ox-btn-sec ox-btn-mini" data-ox="ir-informes">Ir al Paso 4 para registrar el resultado de cada informe (SSPC / SSC y Fiscalía (FGR), o SHCP / UIF)</button></div>';
+      else h += grupo("ox-met-inf", "Resultado de los informes complementarios ante inconsistencias (SSPC / SSC y Fiscalía (FGR), o SHCP / UIF)", MET_INF, E.metInf);
     }
     if (!E.corte && E.supuesto === "III" && E.nuevoEstudio) {
       if (contrasteCargado()) h += '<div class="ox-met-comp-g ox-met-comp-ref"><p class="ox-desag-t">Nuevo estudio socioeconómico en contraste</p><p class="ox-res ox-res-ok">Cargado: la métrica toma directamente las variables del nuevo estudio socioeconómico (' + esc(nsInstTxt()) + '), por lo que no se usa el control simple de resultado.</p></div>';
@@ -3479,15 +3508,9 @@
       if (E.pluralidad === "otras") c5 += '<p class="ox-destacado ox-destacado-alerta"><strong>Pluralidad de causas / concurso de delitos:</strong> ' + esc(NOTA_PLURAL_OTRAS) + "</p>";
       else if (E.pluralidad === "sinconst") c5 += '<p class="ox-destacado"><strong>Pluralidad de causas / concurso de delitos:</strong> ' + esc(NOTA_PLURAL_SINCONST) + "</p>";
       if (E.compurgada && E.situacion !== "anticipada") c5 += '<p class="ox-destacado ox-destacado-alerta"><strong>Cambio de situación jurídica por pena compurgada:</strong> ' + esc(NOTA_CAMBIO_SJ) + "</p>";
-      if (E.via !== "directa" && E.supuesto !== "AD" && E.victimas) c5 += '<p class="ox-destacado"><strong>Víctimas identificables y responsabilidad civil (artículo 6):</strong> ' + esc(txtDe(VICTIMAS, E.victimas)) + ". " + esc(NOTA_VICTIMAS) + "</p>";
     } else c5 = "<p>Si la Comisión de Amnistía determina la notoria improcedencia o no resuelve, la persona puede controvertir esa negativa.</p>" + c5;
     h += bloque(5, favMayor ? "Efectos plenos de la Amnistía" : "Vías de impugnación y efectos plenos", c5);
 
-    // 6 reinserción (resumen breve de dos líneas)
-    var c6 = corte
-      ? "<p>La reinserción social del artículo 8 de la Ley de Amnistía solo se coordina para personas beneficiarias; en un caso notoriamente improcedente no se activa por esta vía.</p>"
-      : "<p>Conforme al artículo 8 de la Ley de Amnistía, la Secretaría de Gobernación coordina con instituciones federales y locales el acompañamiento posterior a la liberación —salud, educación, vivienda, empleo y atención psicosocial— para facilitar la reinserción social efectiva de las personas beneficiarias.</p>";
-    h += bloque(6, "Reinserción social", c6);
 
     h += metricaHTML();
 
@@ -3652,7 +3675,7 @@
     else if (el.name && el.name.indexOf("ox-dep-ing-") === 0) {
       var partes = el.name.slice(11).split("-");
       var arrD = partes[0] === "men" ? E.depsMen : E.depsMay;
-      var dep = arrD[parseInt(partes[1], 10)];
+      var dep = partes[0] === "men" ? null : arrD[parseInt(partes[1], 10)];
       if (dep) { dep.ing = el.value; if (el.value !== "si") dep.monto = ""; }
       refrescarDeps(true); actualizarHogar(); actualizarLGDS();
       var foco = panelFlujo.querySelector('.ox-dep-monto-in[data-tipo="' + partes[0] + '"][data-k="' + partes[1] + '"]'); if (foco) foco.focus({ preventScroll: true });
@@ -3709,7 +3732,6 @@
       refrescarContraste(); return;
     }
     else if (el.name === "ox-plural") { E.pluralidad = el.value; refrescarCierre(); return; }
-    else if (el.name === "ox-victimas") { E.victimas = el.value; refrescarCierre(); return; }
     else if (el.id === "ox-compurgada") { E.compurgada = el.checked; refrescarCierre(); return; }
     else if (el.name === "ox-lgds-ing") { E.lgdsIngreso = el.value; refrescarDeps(false); panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); }); actualizarLGDS(); applyAutoRecommendations(); return; }
     else if (el.name === "ox-estudio") { E.estudios = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-estudio"]:checked'), function (x) { return x.value; }); var er = document.getElementById("ox-estudios-res"); if (er) er.innerHTML = estudiosResHTML(); return; }
@@ -3781,9 +3803,9 @@
     else if (el.name === "ox-sit") { E.situacion = el.value; refrescarCierre(); }
     else if (el.id === "ox-narc") { E.narc = el.value; E.forma = "polvo"; renderFlujo(false); var n = document.getElementById("ox-narc"); if (n) n.focus({ preventScroll: true }); return; }
     else if (el.id === "ox-forma") { E.forma = el.value; }
-    else if (el.id === "ox-unidad") { E.unidad = el.value; }
+    else if (el.id === "ox-unidad") { E.unidad = el.value; normalizarCapturaCantidad(); }
     else if (el.id === "ox-mpf") { E.mpf = el.checked; }
-    else if (el.id === "ox-cant") { E.cantidad = el.value; }
+    else if (el.id === "ox-cant") { E.cantidad = el.value; normalizarCapturaCantidad(); }
     if (el.closest(".ox-dosis")) { var r = document.getElementById("ox-dosis-res"); if (r) r.innerHTML = resultadoDosisHTML(); actualizarMedios(); applyAutoRecommendations(); }
     panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); });
     var c = panelFlujo.querySelector('[data-ox="continuar"]'); if (c) c.disabled = !puedeContinuar();
@@ -3805,10 +3827,31 @@
     var ef = edadEfectiva(); if (!(ef != null && ef < 16)) E.noAsiste = false;
     refrescarCoherencia(); actualizarLGDS(); actualizarHogar();
   }
+  /* Al terminar la captura (change) o salir del campo, si el valor es ≥ 1,000 pasa a la unidad superior */
+  function normalizarCapturaCantidad() {
+    var v = parseFloat(String(E.cantidad).replace(",", "."));
+    if (!(v >= 1000)) return false;
+    var n = normalizarCantidad(v, E.unidad);
+    if (n.u === E.unidad) return false;
+    E.cantidad = String(n.v); E.unidad = n.u;
+    var inp = document.getElementById("ox-cant"); if (inp && inp.value !== E.cantidad) inp.value = E.cantidad;
+    var sel = document.getElementById("ox-unidad"); if (sel) sel.value = E.unidad;
+    return true;
+  }
+  panelFlujo.addEventListener("focusout", function (ev) {
+    if (ev.target && ev.target.id === "ox-cant") {
+      E.cantidad = ev.target.value;
+      normalizarCapturaCantidad();
+      var r = document.getElementById("ox-dosis-res"); if (r) r.innerHTML = resultadoDosisHTML(); actualizarMedios(); applyAutoRecommendations();
+    }
+  });
+  panelFlujo.addEventListener("keydown", function (ev) {
+    if (ev.target && ev.target.id === "ox-cant" && ev.key === "Enter") { ev.preventDefault(); ev.target.blur(); }
+  });
   panelFlujo.addEventListener("input", function (ev) {
     if (ev.target.id === "ox-cant") { E.cantidad = ev.target.value; var r = document.getElementById("ox-dosis-res"); if (r) r.innerHTML = resultadoDosisHTML(); actualizarMedios(); }
     else if (ev.target.id === "ox-edad" || ev.target.id === "ox-anio") { aplicarEdad(ev.target); }
-    else if (ev.target.classList && ev.target.classList.contains("ox-dep-monto-in")) { var dm = depDe(ev.target); if (dm) dm.monto = ev.target.value; refrescarDeps(false); actualizarLGDS(); }
+    else if (ev.target.classList && ev.target.classList.contains("ox-dep-monto-in")) { var dm = ev.target.getAttribute("data-tipo") === "men" ? null : depDe(ev.target); if (dm) dm.monto = ev.target.value; refrescarDeps(false); actualizarLGDS(); }
   });
   panelFlujo.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-ox]"); if (!b) return;
