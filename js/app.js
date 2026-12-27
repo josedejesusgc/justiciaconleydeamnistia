@@ -891,7 +891,7 @@ function silFiltradas() {
   );
 }
 function silEscudoSrc(r) {
-  return r.escudo_local || ("assets/escudos/" + r.cve_ent + ".svg");
+  return r.escudo_local || ("assets/escudos/" + r.cve_ent + ".webp");
 }
 function syncMapaSil() {
   const filtradas = silFiltradas();
@@ -929,7 +929,7 @@ function renderDialogoSil(cve) {
         const nom = titulo(r.entidad_federativa);
         const modPill = r.modelo_etiqueta ? '<span class="sil-mod-pill ' + esc(r.modelo_catalogo) + '">' + esc(r.modelo_etiqueta) + '</span>' : "";
         return '<li><button type="button" class="sil-ed-row" data-cve="' + esc(r.cve_ent) + '">' +
-          '<img class="sil-escudo-mini" src="' + esc(silEscudoSrc(r)) + '" alt="" width="22" height="24" loading="lazy">' +
+          '<img class="sil-escudo-mini" src="' + esc(silEscudoSrc(r)) + '" alt="" width="22" height="24" >' +
           '<span class="sil-ed-row-name">' + esc(nom) + '</span>' +
           '<span class="sil-ed-row-meta">' + modPill + '<span class="tag ' + esc(r.estatus_legislativo) + '">' + EST_CORTO[r.estatus_legislativo] + '</span></span>' +
           '</button></li>';
@@ -1073,7 +1073,7 @@ function renderAnalisisSil() {
       '</div>';
     return '<tr>' +
       '<td><button type="button" class="sil-tbl-ent" data-cve="' + esc(r.cve_ent) + '">' +
-        '<img class="sil-escudo-mini" src="' + esc(silEscudoSrc(r)) + '" alt="" width="20" height="22" loading="lazy">' +
+        '<img class="sil-escudo-mini" src="' + esc(silEscudoSrc(r)) + '" alt="" width="20" height="22" >' +
         '<span>' + esc(nom) + '</span>' +
       '</button></td>' +
       '<td style="white-space:nowrap">' + (r.fecha_publicacion_ley ? fecha(r.fecha_publicacion_ley) : "—") + '</td>' +
