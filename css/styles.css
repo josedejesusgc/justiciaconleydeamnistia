@@ -3205,3 +3205,65 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
   #fed-operatividad-explorador .ox-prog-lista.ox-prog-n4{grid-template-columns:repeat(2,minmax(0,1fr))}
   #fed-operatividad-explorador .ox-ad-filtro{padding:8px 10px 10px}
 }
+
+/* 3.3 · Contraste del nuevo estudio socioeconómico, resultados por informe, mejoras de la métrica y variables de cierre */
+#fed-operatividad-explorador .ox-ref-gris{filter:grayscale(1);opacity:.68;background:#f1f1f1!important;border-color:#bdbdbd!important;position:relative}
+#fed-operatividad-explorador .ox-ref-gris *{color:#4a4a4a!important;border-color:#c4c4c4}
+#fed-operatividad-explorador .ox-ref-etiqueta{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:#5f5f5f;color:#fff!important;font-size:.78rem;font-weight:700;letter-spacing:.01em}
+#fed-operatividad-explorador .ox-contraste-zona{margin:14px 0 4px}
+#fed-operatividad-explorador .ox-ct-cargar{white-space:normal;text-align:left}
+#fed-operatividad-explorador .ox-ct-barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+#fed-operatividad-explorador .ox-ct-barra .ox-ref-etiqueta{margin:0}
+#fed-operatividad-explorador .ox-ns{border:2px solid var(--p2);border-radius:12px;padding:12px 14px 14px;background:#fff;box-shadow:0 2px 10px rgba(61,0,88,.08)}
+#fed-operatividad-explorador .ox-ns h5{margin:2px 0 6px;color:var(--p1);font-size:1.02rem}
+#fed-operatividad-explorador .ox-ns-g{margin:10px 0 0;padding:8px 10px;border:1px solid rgba(123,44,191,.18);border-radius:10px;background:rgba(123,44,191,.03)}
+#fed-operatividad-explorador .ox-ns-g .ox-seg{margin:4px 0 8px}
+#fed-operatividad-explorador .ox-ns .ox-lgds-intro,#fed-operatividad-explorador .ox-contraste-zona .ox-lgds-intro,#fed-operatividad-explorador .ox-inf-res .ox-lgds-intro{text-align:justify;hyphens:auto}
+#fed-operatividad-explorador .ox-ns-clas{margin-top:10px}
+#fed-operatividad-explorador .ox-ct-tabla-wrap{overflow-x:auto;margin-top:10px}
+#fed-operatividad-explorador .ox-ct-tabla{width:100%;border-collapse:collapse;font-size:.84rem}
+#fed-operatividad-explorador .ox-ct-tabla caption{text-align:left;font-weight:700;color:var(--p1);margin:0 0 6px}
+#fed-operatividad-explorador .ox-ct-tabla th,#fed-operatividad-explorador .ox-ct-tabla td{border:1px solid rgba(123,44,191,.2);padding:5px 8px;vertical-align:top;text-align:left}
+#fed-operatividad-explorador .ox-ct-tabla thead th{background:#f3eafa}
+#fed-operatividad-explorador .ox-ct-ini{color:#6b6b6b;background:#f1f1f1}
+#fed-operatividad-explorador .ox-ct-nue{background:#fff}
+#fed-operatividad-explorador .ox-ct-det th{font-weight:500;padding-left:18px}
+#fed-operatividad-explorador .ox-ct-badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap}
+#fed-operatividad-explorador .ox-ct-sub{background:#e3f4e8;color:#1f5a38}
+#fed-operatividad-explorador .ox-ct-conf{background:#ececec;color:#444}
+#fed-operatividad-explorador .ox-ct-camb{background:#fff3d6;color:#7a4e0d}
+#fed-operatividad-explorador .ox-ct-pend{background:#f4f1f7;color:#5a4a66}
+#fed-operatividad-explorador .ox-ct-nosub{background:#fde7e5;color:#7a1a14}
+#fed-operatividad-explorador .ox-inf-res{margin-top:10px;padding:10px;border:1px solid rgba(123,44,191,.22);border-radius:10px;background:#fff}
+#fed-operatividad-explorador .ox-inf-ref{background:#6b6b6b}
+#fed-operatividad-explorador .ox-inf-aut{margin-top:8px;padding:6px 8px;border-left:3px solid var(--p2);background:rgba(123,44,191,.04)}
+#fed-operatividad-explorador .ox-inf-aut-t{margin:0 0 4px;font-weight:700;color:#2a0d3d;font-size:.88rem}
+#fed-operatividad-explorador .ox-cierre{margin-top:14px;padding:10px 12px;border:1px solid rgba(123,44,191,.22);border-radius:12px}
+#fed-operatividad-explorador .ox-cierre .ox-ns-g{margin-top:8px}
+#fed-operatividad-explorador .ox-cierre p,#fed-operatividad-explorador .ox-cierre-ficha p,#fed-operatividad-explorador .ox-met-rango-t,#fed-operatividad-explorador .ox-met-evol p,#fed-operatividad-explorador .ox-ct-ficha p{text-align:justify;hyphens:auto}
+#fed-operatividad-explorador .ox-compurgada{margin-top:10px}
+#fed-operatividad-explorador .ox-met-cons span{background:#3d7ea6}
+#fed-operatividad-explorador .ox-met-contr{margin:6px 0 0;padding-left:18px;font-size:.82rem}
+#fed-operatividad-explorador .ox-met-contr li{text-align:justify}
+#fed-operatividad-explorador .ox-met-contr-ok{margin:4px 0 0;font-size:.82rem;color:#1f5a38}
+#fed-operatividad-explorador .ox-met-rango-t{margin:4px 0 0;font-size:.86rem}
+#fed-operatividad-explorador .ox-met-evol{margin:10px 0;padding:9px 12px;border-radius:10px;border-left:4px solid var(--p2);background:rgba(123,44,191,.07)}
+#fed-operatividad-explorador .ox-met-evol p{margin:.2em 0}
+#fed-operatividad-explorador .ox-met-prio{display:inline-block;min-width:1.8em;padding:0 5px;border-radius:6px;background:var(--p1);color:#fff;font-weight:700;font-size:.78rem;text-align:center}
+#fed-operatividad-explorador .ox-met-comp-ref .ox-btn{margin-top:6px;white-space:normal}
+@media (max-width:720px){
+  #fed-operatividad-explorador .ox-ct-tabla,#fed-operatividad-explorador .ox-ct-tabla tbody,#fed-operatividad-explorador .ox-ct-tabla tr,#fed-operatividad-explorador .ox-ct-tabla th,#fed-operatividad-explorador .ox-ct-tabla td{display:block}
+  #fed-operatividad-explorador .ox-ct-tabla thead{display:none}
+  #fed-operatividad-explorador .ox-ct-tabla tr{border:1px solid rgba(123,44,191,.22);border-radius:8px;margin:0 0 8px;overflow:hidden}
+  #fed-operatividad-explorador .ox-ct-tabla td{border:0;border-top:1px solid rgba(123,44,191,.1)}
+  #fed-operatividad-explorador .ox-ct-tabla tbody th{border:0;background:#f6effb}
+  #fed-operatividad-explorador .ox-ct-tabla td::before{display:block;font-weight:700;font-size:.72rem;color:#2a0d3d}
+  #fed-operatividad-explorador .ox-ct-tabla td:nth-child(2)::before{content:"Estudio inicial"}
+  #fed-operatividad-explorador .ox-ct-tabla td:nth-child(3)::before{content:"Nuevo estudio"}
+  #fed-operatividad-explorador .ox-ct-tabla td:nth-child(4)::before{content:"Estado"}
+}
+@media print{
+  body.ox-imprimiendo #ox-ficha .ox-ct-tabla-wrap{overflow:visible}
+  body.ox-imprimiendo #ox-ficha .ox-ct-ini{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.ox-imprimiendo #ox-ficha .ox-met-evol{border-color:#666;background:#fff!important}
+}

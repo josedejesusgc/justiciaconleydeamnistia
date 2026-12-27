@@ -173,6 +173,8 @@
       adReq: [], adRel: [],
       adComp: null, adAccion: null, adFecha: null, adReinc: null, adAtrib: [], adRep: null,
       nuevoEstudio: false, nuevoEstudioA: [],
+      contrasteOn: false, ns: nsInicial(), contrasteSnap: null,
+      infRes: {}, pluralidad: "", compurgada: false, victimas: "",
       medios: [], titularidad: "",
       metInf: "", metNuevo: "", metAdVerif: ""
     };
@@ -990,7 +992,7 @@
       '<div class="ox-checks ox-checks-1">' + RIESGOS.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-riesgo" value="' + x.id + '"' + (E.riesgo.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong></span></label>"; }).join("") +
       '<label class="ox-check"><input type="checkbox" name="ox-riesgo" value="ninguno"' + (E.riesgo.indexOf("ninguno") >= 0 ? " checked" : "") + '><span><strong>Sin variables de riesgo penal o financiero detectadas en el expediente</strong></span></label></div>' +
       '<details class="ox-desag ox-informes" id="ox-informes"' + (E.informes.length || riesgoIndicios().length ? " open" : "") + '><summary>Informes interinstitucionales para corroboración y concatenación</summary>' +
-      '<div class="ox-checks ox-checks-1">' + INFORMES.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-informe" value="' + x.id + '"' + (E.informes.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div></details>" +
+      '<div class="ox-checks ox-checks-1">' + INFORMES.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-informe" value="' + x.id + '"' + (E.informes.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>" + infResultadosHTML() + "</details>" +
       '<div class="ox-guia-res" id="ox-riesgo-res" aria-live="polite">' + riesgoResHTML() + "</div></div>";
   }
   function riesgoTexto() {
@@ -999,6 +1001,7 @@
     else if (E.riesgo.indexOf("ninguno") >= 0) t = "sin variables de riesgo penal o financiero detectadas en el expediente";
     else t = "sin revisión registrada";
     t += ". Informes interinstitucionales marcados: " + (E.informes.length ? listaDe(INFORMES, E.informes).join("; ") : "ninguno");
+    var irt = infResultadosTexto(); if (irt) t += ". " + irt;
     return t;
   }
   function riesgoFichaHTML() {
@@ -1294,7 +1297,7 @@
       '<div class="ox-guia-res" id="ox-estudios-res" aria-live="polite">' + estudiosResHTML() + "</div></div>";
   }
   function estudiosFichaHTML() {
-    return '<div class="ox-estudios-ficha" id="ox-estudios-ficha"><p><strong>Constatación del estudio socioeconómico en el expediente:</strong> ' + (E.estudios.length ? esc(E.estudios.map(function (i) { return ESTUDIOS.filter(function (x) { return x.id === i; })[0].t; }).join("; ")) + "." : "ningún estudio marcado.") + "</p>" + (E.nuevoEstudio ? "<p><strong>Nuevo estudio socioeconómico:</strong> " + esc(nuevoEstudioTexto()) + "</p>" : "") + estudiosResHTML() + "</div>";
+    return '<div class="ox-estudios-ficha" id="ox-estudios-ficha"><p><strong>Constatación del estudio socioeconómico en el expediente:</strong> ' + (E.estudios.length ? esc(E.estudios.map(function (i) { return ESTUDIOS.filter(function (x) { return x.id === i; })[0].t; }).join("; ")) + "." : "ningún estudio marcado.") + "</p>" + (E.nuevoEstudio ? "<p><strong>Nuevo estudio socioeconómico:</strong> " + esc(nuevoEstudioTexto()) + "</p>" : "") + estudiosResHTML() + contrasteResumenHTML() + "</div>";
   }
 
   /* Fracción IV · catálogo de delitos federales y motivos de falta de acceso pleno */
@@ -1527,7 +1530,7 @@
     var ops = SUPUESTOS.filter(function (s) { return s.id !== "AD"; }).map(function (s) { return opcion("ox-sup", s.id, esc(s.nombre), esc(s.desc), E.supuesto === s.id); }).join("");
     var extra = "";
     if (E.supuesto === "III") {
-      extra = dosisHTML() + mediosHTML() + hipIIIHTML() + lgdsHTML();
+      extra = dosisHTML() + mediosHTML() + hipIIIHTML() + lgdsHTML() + contrasteZonaHTML();
     } else if (E.supuesto === "IV") {
       extra = ivHTML();
     } else if (E.supuesto === "V") {
@@ -1554,7 +1557,7 @@
       opcion("ox-sit", "privada", "a) Persona privada de la libertad (sentenciada o procesada)", "La consecuencia inmediata de la Amnistía es que debe recobrar su inmediata libertad.", E.situacion === "privada") +
       opcion("ox-sit", "profuga", "b) Persona sujeta a proceso o indiciada, pero prófuga (artículo 3, fracción I)", "Conocen los Juzgados de Distrito de Procesos Penales Federales o las y los jueces de control o de enjuiciamiento (Acuerdo General 21/2020, artículo 37).", E.situacion === "profuga") +
       opcion("ox-sit", "anticipada", "c) Cambio de situación jurídica: libertad anticipada ya obtenida", "La Calificación podría declararse sin materia en lo relativo a la excarcelación, pero no debe omitirse el pronunciamiento sobre los antecedentes penales.", E.situacion === "anticipada") +
-      "</div>";
+      "</div>" + cierreHTML();
   }
 
   function navHTML(opts) {
@@ -1797,10 +1800,12 @@
     else {
       var cl = clasificarLGDS();
       var e1 = (cl.clave === "extrema" || cl.clave === "moderada") && !E.nuevoEstudio ? EST.ok : EST.pend;
+      if (E.nuevoEstudio && contrasteCargado()) { e1 = EST.ok; }
       var c1 = lgdsResumenTexto();
       if (E.estudios.length) c1 += " Estudios socioeconómicos: " + E.estudios.map(function (i) { return ESTUDIOS.filter(function (x) { return x.id === i; })[0].t.replace("Estudio socioeconómico ", "estudio socioeconómico "); }).join("; ") + " (" + estudiosEstatus().etq + ").";
       else c1 += " " + estudiosEstatus().etq + ".";
       if (E.nuevoEstudio) c1 += " " + nuevoEstudioTexto();
+      if (E.nuevoEstudio) c1 += contrasteActivo() ? " " + contrasteTexto() + (contrasteCargado() ? " Nuevo estudio socioeconómico: cumplido." : " Nuevo estudio socioeconómico: pendiente de cargar variables.") : " Contraste con el nuevo estudio socioeconómico: pendiente de cargar.";
       if (E.ind.length) c1 += " Factores interseccionales: " + intersecTxt().join("; ") + ".";
       if (E.territorial.length) c1 += " Contexto territorial: " + E.territorial.length + " de 2 indicadores.";
       var idg = ingresoDesagTexto();
@@ -1831,6 +1836,11 @@
       var cr = riesgoTexto().charAt(0).toUpperCase() + riesgoTexto().slice(1) + ".";
       if (riesgoIndicios().length) cr += " Deben concatenarse con los estudios socioeconómicos, los informes de SSPC / SSC, FGR o SHCP / UIF y las causales de exclusión del artículo 2 (en particular, delincuencia organizada) antes de resolver el fondo.";
       if (E.riesgo.indexOf("prensa") >= 0 && cr.indexOf(NOTA_PRENSA) < 0) cr += " " + NOTA_PRENSA;
+      if (infSeleccionados().length) {
+        var sels = infSeleccionados();
+        if (sels.some(function (x) { return infResDe(x.id) === "reporta"; })) er = EST.no;
+        else if (sels.every(function (x) { return infResDe(x.id) === "descarta"; })) er = EST.ok;
+      }
       F.push(filaChk("Variables de riesgo penal y financiero (concatenación con el expediente)", er, cr));
     }
     // control probatorio
@@ -1856,6 +1866,7 @@
     // situación procesal
     if (corte) F.push(filaChk("Situación procesal actual", EST.na, "El recorrido se detuvo por notoria improcedencia."));
     else F.push(filaChk("Situación procesal actual", E.situacion ? EST.ok : EST.pend, E.situacion === "privada" ? "Persona privada de la libertad: debe recobrar su inmediata libertad y aplicarse todos los efectos de la Amnistía." : E.situacion === "profuga" ? "Persona sujeta a proceso o indiciada, pero prófuga (artículo 3, fracción I)." : E.situacion === "anticipada" ? "Libertad anticipada ya obtenida: la Calificación no debe omitir la cancelación de los antecedentes penales (Amparo en Revisión 637/2023, Registro digital 34038)." : "Sin respuesta."));
+    if (!corte) filasCierre(F);
     // Amnistía Directa
     if (!corte && E.supuesto === "AD") {
       var adBase = E.adReq.indexOf("elementos") >= 0 && E.adReq.indexOf("situacion") >= 0;
@@ -1871,6 +1882,13 @@
     }
     F.push(metricaFilaChk());
     return F;
+  }
+  function filasCierre(F) {
+    var ordinaria = E.via !== "directa" && E.supuesto !== "AD";
+    var ep = E.pluralidad === "sinconst" ? EST.pend : E.pluralidad ? EST.ok : EST.pend;
+    F.push(filaChk("Pluralidad de causas / concurso de delitos", ep, (E.pluralidad ? txtDe(PLURAL, E.pluralidad) : "Sin respuesta.") + (E.pluralidad && !/\.$/.test(txtDe(PLURAL, E.pluralidad)) ? "." : "") + (E.pluralidad === "otras" ? " " + NOTA_PLURAL_OTRAS : E.pluralidad === "sinconst" ? " " + NOTA_PLURAL_SINCONST : "") + " Constatación: informe del OADPRS y constancias del Poder Judicial de la Federación."));
+    F.push(filaChk("Cambio de situación jurídica (libertad anticipada / pena compurgada)", cambioSJ() ? EST.ok : EST.na, cambioSJ() ? (E.situacion === "anticipada" ? "Libertad anticipada ya obtenida. " : "") + (E.compurgada ? "Pena compurgada. " : "") + NOTA_CAMBIO_SJ : "No se registró libertad anticipada ni pena compurgada."));
+    if (ordinaria) F.push(filaChk("Víctimas identificables y responsabilidad civil (artículo 6 de la Ley de Amnistía)", E.victimas === "verificar" || !E.victimas ? EST.pend : EST.ok, (E.victimas ? txtDe(VICTIMAS, E.victimas) : "Sin respuesta") + ". " + NOTA_VICTIMAS));
   }
   function checklistFilasAD(F) {
     var corte = !!E.corte;
@@ -1901,6 +1919,7 @@
       var er = E.adRep === "si" ? EST.ok : E.adRep === "no" ? EST.no : EST.pend;
       F.push(filaChk("Derechos de las víctimas, reparación del daño y garantías de no repetición (Lineamientos Cuarto y Vigésimo, fracción V)", er, "Registro: " + adRepTxt() + ". Constatación: constancias sobre la víctima u ofendido y, en su caso, medidas de reparación del daño y garantías de no repetición previstas en la resolución."));
       F.push(filaChk("Situación procesal actual", E.situacion ? EST.ok : EST.pend, E.situacion === "privada" ? "Persona privada de la libertad: debe recobrar su inmediata libertad y aplicarse todos los efectos de la Amnistía." : E.situacion === "profuga" ? "Persona sujeta a proceso o indiciada, pero prófuga." : E.situacion === "anticipada" ? "Libertad anticipada ya obtenida: no debe omitirse el pronunciamiento sobre los antecedentes penales." : "Sin respuesta."));
+      filasCierre(F);
     }
     F.push(filaChk("Documentos de la lista de cotejo institucional", EST.na, corte ? "La integración se limita a constatar el filtro de entrada." : "La Amnistía Directa sigue su propio trámite de integración."));
     F.push(metricaFilaChk());
@@ -1913,6 +1932,268 @@
       '<div class="ox-chk-wrap"><table class="ox-chk-tabla"><thead><tr><th scope="col">Requisito / Criterio analizado</th><th scope="col">Estatus</th><th scope="col">Con qué se constató</th></tr></thead><tbody>' +
       filas.map(function (f) { var cls = f.est === EST.ok ? "ok" : f.est === EST.no ? "no" : f.est === EST.pend ? "pend" : "na"; return '<tr><th scope="row">' + esc(f.req) + '</th><td class="ox-chk-' + cls + '">' + esc(f.estTxt ? f.est.charAt(0) + f.est.charAt(1) + f.est.charAt(2) + " " + f.estTxt : f.est) + "</td><td>" + esc(f.con) + "</td></tr>"; }).join("") +
       "</tbody></table></div></details>";
+  }
+
+
+  /* ------------------------------------------------------------------ */
+  /* GEN-37 · Contraste del nuevo estudio socioeconómico, resultados por  */
+  /* informe complementario y variables de cierre procesal                */
+  /* ------------------------------------------------------------------ */
+  function nsInicial() { return { instancia: "", ambito: "", ingreso: "", carencias: [], territorial: [], dep: "", sustento: "", inconsistencias: "" }; }
+  var NS_INST = [
+    { id: "ifdp", t: "Instituto Federal de Defensoría Pública (IFDP)" },
+    { id: "cereso", t: "CEFERESO / CERESO (centro penitenciario)" },
+    { id: "social", t: "Área de trabajo social" },
+    { id: "otra", t: "Otra autoridad competente" }
+  ];
+  var NS_DEP = [
+    { id: "si", t: "Sí confirma dependientes económicos" },
+    { id: "no", t: "No confirma dependientes económicos" },
+    { id: "sindato", t: "Sin dato en el nuevo estudio" }
+  ];
+  var NS_SUST = [
+    { id: "si", t: "Sí, era principal o único sustento" },
+    { id: "no", t: "No era principal ni único sustento" },
+    { id: "sindato", t: "Sin dato en el nuevo estudio" }
+  ];
+  var NS_INC = [
+    { id: "si", t: "Sí, subsanó las inconsistencias previas" },
+    { id: "parcial", t: "Las subsanó solo parcialmente" },
+    { id: "no", t: "No subsanó las inconsistencias previas" },
+    { id: "na", t: "No se habían detectado inconsistencias previas" }
+  ];
+  var INF_RES = {
+    shcp: [
+      { id: "pendiente", t: "Pendiente de respuesta" },
+      { id: "descarta", t: "Sin hallazgos / descarta ORPI y movimientos incompatibles" },
+      { id: "reporta", t: "Reporta indicios de ORPI (operaciones con recursos de procedencia ilícita) o movimientos financieros incompatibles" }
+    ],
+    sspc: [
+      { id: "pendiente", t: "Pendiente de respuesta" },
+      { id: "descarta", t: "Sin hallazgos / descarta vínculos con grupos generadores de violencia o delincuencia organizada" },
+      { id: "reporta", t: "Reporta vínculos con grupos generadores de violencia o delincuencia organizada" }
+    ],
+    fgr: [
+      { id: "pendiente", t: "Pendiente de respuesta" },
+      { id: "descarta", t: "Sin hallazgos / descarta vínculos con delincuencia organizada u ORPI" },
+      { id: "reporta", t: "Reporta vínculos o investigaciones por delincuencia organizada, ORPI o grupos generadores de violencia" }
+    ]
+  };
+  var INF_CORTO = { sspc: "SSPC / SSC (inteligencia / seguridad pública)", fgr: "FGR", shcp: "SHCP / UIF" };
+  var PLURAL = [
+    { id: "unica", t: "Causa penal única (solo el delito analizado)", d: "No se identifican otras causas penales ni delitos en concurso." },
+    { id: "otras", t: "Existen otras causas penales (fuero común o federal, por delito distinto) o concurso con delitos no comprendidos", d: "No constituye reincidencia respecto del delito por el que se solicita la Amnistía ni vuelve improcedente la solicitud sobre la causa analizada; sí delimita el alcance práctico de la resolución." },
+    { id: "sinconst", t: "Sin constancia de causas paralelas (por verificar en OADPRS / PJF)", d: "Falta constancia para conocer si existen otras causas vigentes." }
+  ];
+  var VICTIMAS = [
+    { id: "sin", t: "Sin víctima directa identificable" },
+    { id: "identificable", t: "Víctima identificable: dejar a salvo derechos y responsabilidad civil conforme al artículo 6" },
+    { id: "verificar", t: "Por verificar en la causa penal" }
+  ];
+  var NOTA_PLURAL_OTRAS = "Tener otra causa penal en el fuero común o en el fuero federal por un delito distinto no constituye reincidencia respecto del delito por el que se solicita la Amnistía, por lo que no vuelve improcedente la solicitud sobre la causa analizada. Sí determina el alcance práctico de la resolución: la Amnistía únicamente surte efectos respecto de los delitos comprendidos en los supuestos previstos por la Ley de Amnistía y no se extiende a las demás causas penales (del fuero común o federal) ni a otros delitos en concurso no comprendidos; por ello, extingue la acción penal o la sanción únicamente respecto de la causa amnistiada y no implica necesariamente la libertad inmediata si persiste la privación de la libertad por la otra causa.";
+  var NOTA_PLURAL_SINCONST = "Mientras no se cuente con constancia del OADPRS o del Poder Judicial de la Federación sobre causas paralelas, queda por verificar si existen otras causas vigentes; esa falta de constancia delimita el alcance de los efectos, pero no incide por sí sola en la procedencia de la causa analizada.";
+  var NOTA_CAMBIO_SJ = "El cambio de situación jurídica (libertad anticipada obtenida o pena compurgada) no hace improcedente la solicitud de Amnistía, pues subsiste el interés jurídico para la eliminación de los antecedentes penales (Amparo en Revisión 637/2023, Registro digital 34038, SCJN, y tesis con Registro digital 330276 sobre la naturaleza jurídica y los efectos de la Amnistía).";
+  var NOTA_VICTIMAS = "Cuando exista víctima identificable, la determinación debe dejar a salvo sus derechos y la responsabilidad civil, conforme al artículo 6 de la Ley de Amnistía; esta variable no bloquea la procedencia legal de la solicitud.";
+
+  function contrasteAplica() { return E.supuesto === "III" && E.via !== "directa" && E.nuevoEstudio; }
+  function contrasteActivo() { return contrasteAplica() && !!E.contrasteOn; }
+  function contrasteCargado() {
+    if (!contrasteActivo() || MET_MODO_ANTES) return false;
+    var n = E.ns || {};
+    return !!(n.instancia || n.ingreso || (n.carencias && n.carencias.length) || n.inconsistencias || n.dep || n.sustento || n.ambito || (n.territorial && n.territorial.length));
+  }
+  var MET_MODO_ANTES = false;
+
+  function claveClas(ing, n) {
+    var bajo = ing === "lpei" || ing === "lpi";
+    if (!ing && n === 0) return "sin";
+    if (ing === "lpei" && n >= 3) return "extrema";
+    if (bajo && n >= 1) return "moderada";
+    if (bajo && n === 0) return "ingresos";
+    if (n >= 1) return "carencias";
+    return "nopobre";
+  }
+  function etiquetaCortaClas(k) {
+    return { extrema: "Pobreza extrema", moderada: "Pobreza moderada", carencias: "Vulnerable por carencias", ingresos: "Vulnerable por ingresos", nopobre: "No pobre ni vulnerable", sin: "Sin datos suficientes" }[k] || k;
+  }
+  function rangoVuln(k) { return { extrema: 5, moderada: 4, carencias: 3, ingresos: 2, nopobre: 1, sin: 0 }[k] || 0; }
+  function ingresoCorto(id) {
+    return { lpei: "Inferior a la LPEI", lpi: "Inferior a la LPI (sin ubicarse bajo la LPEI)", sobre: "Superior a la LPI", sindato: "Sin dato de ingreso" }[id] || "Sin selección";
+  }
+  function nombresCar(arr) { return arr.length ? arr.map(function (i) { return txtDe(CARENCIAS, i); }).join("; ") : "ninguna"; }
+  function nsInstTxt() { return E.ns.instancia ? txtDe(NS_INST, E.ns.instancia) : "sin instancia registrada"; }
+
+  function contrasteFilas() {
+    var n = E.ns;
+    var ki = claveClas(E.lgdsIngreso, E.carencias.length);
+    var kn = claveClas(n.ingreso, n.carencias.length);
+    function badge(igual, subsanado) { return igual ? "Confirmado" : subsanado ? "Subsanado" : "Cambió"; }
+    var filas = [];
+    filas.push({ c: "Clasificación", i: etiquetaCortaClas(ki), n: etiquetaCortaClas(kn), b: badge(ki === kn, (ki === "sin" || ki === "ingresos") && rangoVuln(kn) > rangoVuln(ki)) });
+    var ingN = n.ingreso ? ingresoCorto(n.ingreso) + (n.ambito ? " · ámbito " + txtDe(AMBITOS, n.ambito).toLowerCase() : "") : "Sin selección";
+    var ingI = ingresoCorto(E.lgdsIngreso) + (E.ambito ? " · ámbito " + txtDe(AMBITOS, E.ambito).toLowerCase() : "");
+    filas.push({ c: "Ingreso / línea de bienestar (Indicador 1)", i: ingI, n: ingN, b: !n.ingreso ? "Pendiente" : badge(n.ingreso === E.lgdsIngreso && (!n.ambito || n.ambito === E.ambito), (!E.lgdsIngreso || E.lgdsIngreso === "sindato") && n.ingreso !== "sindato") });
+    var mismas = E.carencias.length === n.carencias.length && E.carencias.every(function (x) { return n.carencias.indexOf(x) >= 0; });
+    filas.push({ c: "Total de carencias sociales (Indicadores II a VII)", i: E.carencias.length + " de 6: " + nombresCar(E.carencias), n: n.carencias.length + " de 6: " + nombresCar(n.carencias), b: badge(mismas, E.carencias.length === 0 && n.carencias.length > 0) });
+    CARENCIAS.forEach(function (x) {
+      var a = E.carencias.indexOf(x.id) >= 0, b = n.carencias.indexOf(x.id) >= 0;
+      filas.push({ c: "Carencia · " + x.n + " · " + x.t, i: a ? "Acreditada" : "No acreditada", n: b ? "Acreditada" : "No acreditada", b: badge(a === b, false), det: true });
+    });
+    var ti = E.territorial.length ? listaDe(TERRITORIALES, E.territorial).join("; ") : "ninguno";
+    var tn = n.territorial.length ? listaDe(TERRITORIALES, n.territorial).join("; ") : "ninguno";
+    filas.push({ c: "Contexto territorial (Indicadores VIII y IX)", i: ti, n: tn, b: badge(ti === tn, E.territorial.length === 0 && n.territorial.length > 0) });
+    var di = (totalDep() > 0 ? plural(totalDep(), "dependiente económico", "dependientes económicos") : "sin dependientes registrados") + (E.sustento ? "; principal o único sustento" : "; sin marca de principal sustento");
+    var dn = (n.dep ? txtDe(NS_DEP, n.dep) : "sin respuesta") + (n.sustento ? "; " + txtDe(NS_SUST, n.sustento).toLowerCase() : "");
+    var depIgual = (n.dep === "si") === (totalDep() > 0) && (n.sustento === "si") === !!E.sustento;
+    filas.push({ c: "Dependientes económicos y sustento", i: di, n: dn, b: (!n.dep && !n.sustento) ? "Pendiente" : badge(depIgual, false) });
+    var incI = riesgoIndicios().length ? "Inconsistencias o indicios registrados: " + listaDe(RIESGOS, riesgoIndicios()).length : E.nuevoEstudio ? "Variables del artículo 36 de la LGDS no identificadas o inconsistencias por contrastar" : "Sin inconsistencias registradas";
+    filas.push({ c: "Inconsistencias previas", i: incI, n: n.inconsistencias ? txtDe(NS_INC, n.inconsistencias) : "sin respuesta", b: !n.inconsistencias ? "Pendiente" : n.inconsistencias === "si" || n.inconsistencias === "na" ? "Subsanado" : n.inconsistencias === "parcial" ? "Cambió" : "No subsanado" });
+    return filas;
+  }
+  function badgeCls(b) { return b === "Subsanado" ? "sub" : b === "Confirmado" ? "conf" : b === "Pendiente" ? "pend" : b === "No subsanado" ? "nosub" : "camb"; }
+  function contrasteTablaHTML() {
+    var filas = contrasteFilas();
+    return '<div class="ox-ct-tabla-wrap"><table class="ox-ct-tabla" id="ox-ct-tabla"><caption>Contraste: registro inicial en gris vs. nuevo estudio socioeconómico</caption>' +
+      '<thead><tr><th scope="col">Variable</th><th scope="col">Estudio inicial</th><th scope="col">Nuevo estudio</th><th scope="col">Estado</th></tr></thead><tbody>' +
+      filas.map(function (f) { return '<tr' + (f.det ? ' class="ox-ct-det"' : "") + '><th scope="row">' + esc(f.c) + '</th><td class="ox-ct-ini">' + esc(f.i) + '</td><td class="ox-ct-nue">' + esc(f.n) + '</td><td><span class="ox-ct-badge ox-ct-' + badgeCls(f.b) + '">' + esc(f.b) + "</span></td></tr>"; }).join("") +
+      "</tbody></table></div>";
+  }
+  function contrasteTexto() {
+    if (!contrasteActivo()) return "";
+    var f = contrasteFilas();
+    var t = "Contraste entre registro inicial y nuevo estudio socioeconómico. Instancia que practicó el nuevo estudio: " + nsInstTxt() + ". ";
+    t += f.filter(function (x) { return !x.det; }).map(function (x) { return x.c + ": estudio inicial «" + x.i + "» vs. nuevo estudio «" + x.n + "» (" + x.b + ")"; }).join(". ") + ".";
+    t += " Detalle de carencias en el nuevo estudio: " + nombresCar(E.ns.carencias) + ".";
+    if (contrasteCargado()) t += " La métrica al cierre calcula el porcentaje definitivo con las variables del nuevo estudio socioeconómico.";
+    else t += " El nuevo estudio aún no registra variables; la métrica mantiene pendiente su resultado.";
+    return t;
+  }
+  function contrasteResumenHTML() {
+    if (!E.nuevoEstudio || E.supuesto !== "III") return "";
+    if (!contrasteActivo()) return '<p class="ox-res ox-res-warn"><strong>Contraste con nuevo estudio socioeconómico:</strong> todavía no se han cargado los resultados del nuevo estudio en contraste.</p>';
+    return '<div class="ox-ct-ficha" id="ox-ct-ficha"><p><strong>Contraste entre registro inicial y nuevo estudio socioeconómico:</strong> ' + esc(contrasteTexto().replace(/^Contraste entre registro inicial y nuevo estudio socioeconómico\.\s*/, "")) + "</p>" + contrasteTablaHTML() + "</div>";
+  }
+  function nsRadios(nombre, arr, val, titulo) {
+    return '<div class="ox-ns-g"><p class="ox-desag-t">' + esc(titulo) + '</p><div class="ox-ops" role="radiogroup" aria-label="' + esc(titulo) + '">' + arr.map(function (x) { return opcion(nombre, x.id, esc(x.t), x.d ? esc(x.d) : "", val === x.id); }).join("") + "</div></div>";
+  }
+  function nsClasHTML() {
+    var n = E.ns;
+    var k = claveClas(n.ingreso, n.carencias.length);
+    return '<p class="ox-res ox-ns-clas"><strong>Clasificación resultante automática del nuevo estudio:</strong> <span class="ox-lgds-badge">' + esc(etiquetaCortaClas(k)) + "</span> Ingreso: " + esc(ingresoCorto(n.ingreso)) + ". Carencias sociales acreditadas: " + n.carencias.length + " de 6. Calculada con la misma lógica multidimensional derivada del artículo 36 de la LGDS.</p>";
+  }
+  function contrasteZonaHTML() {
+    if (E.supuesto !== "III" || E.via === "directa") return "";
+    if (!E.nuevoEstudio) return "";
+    var h = '<div class="ox-contraste-zona" id="ox-contraste-zona">';
+    if (!E.contrasteOn) {
+      h += '<button type="button" class="ox-btn ox-btn-pri ox-ct-cargar" data-ox="ct-cargar">Cargar resultados del nuevo estudio socioeconómico en contraste</button>' +
+        '<p class="ox-lgds-intro">Al cargarlos, el registro inicial queda en gris como referencia de solo lectura y se abre la captura de las nuevas variables obtenidas, que se contrastan fila por fila con las iniciales.</p></div>';
+      return h;
+    }
+    var n = E.ns;
+    h += '<div class="ox-ct-barra"><span class="ox-ref-etiqueta">Registro inicial (referencia · solo lectura)</span><button type="button" class="ox-btn ox-btn-sec ox-btn-mini" data-ox="ct-editar">Volver a editar registro inicial</button></div>';
+    h += '<section class="ox-ns" id="ox-ns" aria-labelledby="ox-ns-t"><p class="ox-ficha-kicker">Segunda valoración</p><h5 id="ox-ns-t">Nuevo estudio socioeconómico (segunda valoración en contraste)</h5>' +
+      '<p class="ox-lgds-intro">Captura las variables tal como resulten del nuevo estudio socioeconómico practicado. Estas variables sustituyen a las del registro inicial para calcular el porcentaje definitivo de procedencia en la métrica al cierre de la Ficha integral.</p>' +
+      nsRadios("ox-ns-inst", NS_INST, n.instancia, "Instancia que practicó el nuevo estudio") +
+      '<div class="ox-ns-g"><p class="ox-desag-t">Nuevo ingreso y línea de bienestar (Indicador 1)</p><div class="ox-seg" role="radiogroup" aria-label="Ámbito rural o urbano del nuevo estudio">' + AMBITOS.map(function (x) { return seg("ox-ns-ambito", x.id, esc(x.t), n.ambito === x.id); }).join("") + "</div>" +
+      '<div class="ox-ops" role="radiogroup" aria-label="Nuevo ingreso y línea de bienestar">' + INGRESOS.map(function (x) { return opcion("ox-ns-ing", x.id, esc(x.t), "", n.ingreso === x.id); }).join("") + "</div></div>" +
+      '<div class="ox-ns-g"><p class="ox-desag-t">Las 6 carencias sociales del artículo 36 de la LGDS (Indicadores II a VII) acreditadas en el nuevo estudio</p><div class="ox-checks ox-checks-1">' +
+        CARENCIAS.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-ns-car" value="' + x.id + '"' + (n.carencias.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong><i class="ox-lgds-n">' + x.n + "</i> " + esc(x.t) + "</strong></span></label>"; }).join("") + "</div></div>" +
+      '<div class="ox-ns-g"><p class="ox-desag-t">Contexto territorial / cohesión social (Indicadores VIII y IX)</p><div class="ox-checks ox-checks-1">' +
+        TERRITORIALES.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-ns-terr" value="' + x.id + '"' + (n.territorial.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong><i class="ox-lgds-n">' + x.n + "</i> " + esc(x.t) + "</strong></span></label>"; }).join("") + "</div></div>" +
+      nsRadios("ox-ns-dep", NS_DEP, n.dep, "Dependientes económicos confirmados") +
+      nsRadios("ox-ns-sust", NS_SUST, n.sustento, "Principal o único sustento confirmado") +
+      nsRadios("ox-ns-inc", NS_INC, n.inconsistencias, "Resolución de inconsistencias previas") +
+      '<div id="ox-ns-clas" aria-live="polite">' + nsClasHTML() + "</div>" +
+      '<div id="ox-ct-tabla-wrap" aria-live="polite">' + contrasteTablaHTML() + "</div>" +
+      "</section></div>";
+    return h;
+  }
+  function aplicarReferenciaGris() {
+    var on = contrasteActivo() && E.paso === 4 && !E.terminado && !E.corte;
+    ["ox-hogar", "ox-lgds"].forEach(function (id) {
+      var box = document.getElementById(id);
+      if (!box) return;
+      box.classList.toggle("ox-ref-gris", on);
+      var et = box.querySelector(":scope > .ox-ref-etiqueta");
+      if (on && !et) { var p = document.createElement("p"); p.className = "ox-ref-etiqueta"; p.textContent = "Registro inicial (referencia · solo lectura)"; box.insertBefore(p, box.firstChild); }
+      if (!on && et) et.remove();
+      box.querySelectorAll("input, select, textarea, button").forEach(function (c) {
+        if (on) { if (!c.disabled) { c.disabled = true; c.setAttribute("data-ct-dis", "1"); } }
+        else if (c.getAttribute("data-ct-dis")) { c.disabled = false; c.removeAttribute("data-ct-dis"); }
+      });
+      if (on) box.setAttribute("aria-disabled", "true"); else box.removeAttribute("aria-disabled");
+    });
+  }
+  function refrescarContraste() {
+    var c = document.getElementById("ox-ns-clas"); if (c) c.innerHTML = nsClasHTML();
+    var t = document.getElementById("ox-ct-tabla-wrap"); if (t) t.innerHTML = contrasteTablaHTML();
+    panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); });
+    panelFlujo.querySelectorAll(".ox-seg-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-seg-on", i && i.checked); });
+  }
+
+  /* Resultados por informe complementario */
+  function infSeleccionados() { return INFORMES.filter(function (x) { return E.informes.indexOf(x.id) >= 0; }); }
+  function infResDe(id) { return (E.infRes && E.infRes[id]) || "pendiente"; }
+  function infConResultado() { return infSeleccionados().some(function (x) { var r = infResDe(x.id); return r === "descarta" || r === "reporta"; }); }
+  function infResTxt(id) { return txtDe(INF_RES[id], infResDe(id), "Pendiente de respuesta"); }
+  function infResultadosHTML() {
+    var sel = infSeleccionados();
+    if (!sel.length) return "";
+    return '<div class="ox-inf-res" id="ox-inf-res"><p class="ox-ref-etiqueta ox-inf-ref">Solicitud registrada (referencia): ' + esc(sel.map(function (x) { return INF_CORTO[x.id]; }).join("; ")) + "</p>" +
+      '<p class="ox-desag-t">Resultado específico de cada informe recibido</p>' +
+      '<p class="ox-lgds-intro">Cuando se reciba el oficio de respuesta, registra su resultado por autoridad. Cada informe pendiente sigue como variable por despejar en la métrica al cierre; el resultado registrado se refleja en la Ficha integral, el resumen copiable y el checklist.</p>' +
+      sel.map(function (x) {
+        return '<div class="ox-inf-aut" data-aut="' + x.id + '"><p class="ox-inf-aut-t">' + esc(x.t) + '</p><div class="ox-ops" role="radiogroup" aria-label="Resultado del informe: ' + esc(INF_CORTO[x.id]) + '">' +
+          INF_RES[x.id].map(function (o) { return opcion("ox-inf-res-" + x.id, o.id, esc(o.t), "", infResDe(x.id) === o.id); }).join("") + "</div></div>";
+      }).join("") + "</div>";
+  }
+  function infResultadosTexto() {
+    var sel = infSeleccionados();
+    if (!sel.length) return "";
+    return "Resultado de los informes complementarios: " + sel.map(function (x) { return INF_CORTO[x.id] + ": " + infResTxt(x.id); }).join("; ") + ".";
+  }
+  function refrescarInfRes() {
+    var cont = document.getElementById("ox-informes");
+    if (!cont) return;
+    var prev = document.getElementById("ox-inf-res");
+    var html = infResultadosHTML();
+    if (prev) { if (html) prev.outerHTML = html; else prev.remove(); }
+    else if (html) cont.insertAdjacentHTML("beforeend", html);
+  }
+
+  /* Variables de cierre procesal */
+  function cambioSJ() { return E.situacion === "anticipada" || !!E.compurgada; }
+  function cierreHTML() {
+    var ordinaria = E.via !== "directa" && E.supuesto !== "AD";
+    var h = '<div class="ox-cierre" id="ox-cierre"><p class="ox-sub">Variables de cierre del análisis <span>(alcance de los efectos · no modifican por sí solas la procedencia)</span></p>';
+    h += nsRadios("ox-plural", PLURAL, E.pluralidad, "Pluralidad de causas / concurso de delitos");
+    if (E.pluralidad === "otras") h += '<p class="ox-res ox-res-info ox-plural-nota"><strong>Nota jurídica:</strong> ' + esc(NOTA_PLURAL_OTRAS) + "</p>";
+    else if (E.pluralidad === "sinconst") h += '<p class="ox-res ox-res-warn ox-plural-nota"><strong>Nota jurídica:</strong> ' + esc(NOTA_PLURAL_SINCONST) + "</p>";
+    h += '<label class="ox-check ox-compurgada"><input type="checkbox" id="ox-compurgada"' + (E.compurgada ? " checked" : "") + '><span><strong>Cambio de situación jurídica: la pena ya fue compurgada</strong><small>Márcala si la persona ya compurgó la pena, aunque no haya obtenido libertad anticipada.</small></span></label>';
+    if (cambioSJ()) h += '<p class="ox-res ox-res-info ox-cambio-nota"><strong>Cambio de situación jurídica:</strong> ' + esc(NOTA_CAMBIO_SJ) + "</p>";
+    if (ordinaria) h += nsRadios("ox-victimas", VICTIMAS, E.victimas, "Víctimas identificables y responsabilidad civil (artículo 6 de la Ley de Amnistía)") +
+      (E.victimas === "identificable" ? '<p class="ox-res ox-res-info ox-vict-nota">' + esc(NOTA_VICTIMAS) + "</p>" : "");
+    h += "</div>";
+    return h;
+  }
+  function cierreTexto() {
+    var ordinaria = E.via !== "directa" && E.supuesto !== "AD";
+    var t = [];
+    t.push("Pluralidad de causas / concurso de delitos: " + (E.pluralidad ? txtDe(PLURAL, E.pluralidad) : "sin respuesta") + "." + (E.pluralidad === "otras" ? " " + NOTA_PLURAL_OTRAS : E.pluralidad === "sinconst" ? " " + NOTA_PLURAL_SINCONST : ""));
+    t.push("Pena compurgada: " + (E.compurgada ? "sí" : "no marcada") + "." + (cambioSJ() ? " " + NOTA_CAMBIO_SJ : ""));
+    if (ordinaria) t.push("Víctimas identificables y responsabilidad civil (artículo 6): " + (E.victimas ? txtDe(VICTIMAS, E.victimas) : "sin respuesta") + "." + (E.victimas === "identificable" ? " " + NOTA_VICTIMAS : ""));
+    return t;
+  }
+  function cierreFichaHTML() {
+    if (E.corte) return "";
+    return '<div class="ox-cierre-ficha" id="ox-cierre-ficha">' + cierreTexto().map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div>";
+  }
+  function refrescarCierre() {
+    var c = document.getElementById("ox-cierre");
+    if (!c) return;
+    c.outerHTML = cierreHTML();
+    panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); });
   }
 
   /* ------------------------------------------------------------------ */
@@ -1954,7 +2235,24 @@
   function metPesoPP(w) { return Math.round(Math.abs(100 * (metSig(w) - 0.5))); }
 
   function metAnalisis() {
+    var ovBak = null, ovOn = contrasteCargado();
+    if (ovOn) {
+      ovBak = { lgdsIngreso: E.lgdsIngreso, carencias: E.carencias, territorial: E.territorial, ambito: E.ambito, depMen: E.depMen, depMay: E.depMay, sustento: E.sustento };
+      var nn = E.ns;
+      if (nn.ingreso) E.lgdsIngreso = nn.ingreso;
+      E.carencias = (nn.carencias || []).slice();
+      E.territorial = (nn.territorial || []).slice();
+      if (nn.ambito) E.ambito = nn.ambito;
+      if (nn.dep === "no") { E.depMen = 0; E.depMay = 0; }
+      else if (nn.dep === "si" && ((E.depMen || 0) + (E.depMay || 0)) === 0) E.depMen = 1;
+      if (nn.sustento === "si") E.sustento = true; else if (nn.sustento === "no") E.sustento = false;
+    }
+    try { return metAnalisisNucleo(ovOn); }
+    finally { if (ovBak) { Object.keys(ovBak).forEach(function (k) { E[k] = ovBak[k]; }); } }
+  }
+  function metAnalisisNucleo(ovOn) {
     var s = E.supuesto;
+    var pre = ovOn ? "Nuevo estudio socioeconómico · " : "";
     var F = [];      // factores {lado: "pro"|"imp", t, w}
     var P = [];      // pendientes
     var C = [];      // variables críticas {ok, critica}
@@ -2031,18 +2329,24 @@
 
       // pobreza / vulnerabilidad
       if (pobrezaAlegada || !otrasHip.length) {
-        if (cl.clave === "extrema") pro("Pobreza extrema conforme a los indicadores del artículo 36 de la LGDS", 0.9);
-        else if (cl.clave === "moderada") pro("Pobreza multidimensional (moderada) conforme a los indicadores del artículo 36 de la LGDS", 0.65);
-        else if (cl.clave === "carencias") pro("Vulnerabilidad por carencias sociales (artículo 36 de la LGDS)", 0.35);
-        else if (cl.clave === "ingresos") pro("Vulnerabilidad por ingresos, con carencias sociales por documentar", 0.15);
-        else if (cl.clave === "nopobre" && E.lgdsIngreso === "sobre") imp("Ingreso superior a la LPI sin carencias sociales registradas", 0.45);
+        if (cl.clave === "extrema") pro(pre + "Pobreza extrema conforme a los indicadores del artículo 36 de la LGDS", 0.9);
+        else if (cl.clave === "moderada") pro(pre + "Pobreza multidimensional (moderada) conforme a los indicadores del artículo 36 de la LGDS", 0.65);
+        else if (cl.clave === "carencias") pro(pre + "Vulnerabilidad por carencias sociales (artículo 36 de la LGDS)", 0.35);
+        else if (cl.clave === "ingresos") pro(pre + "Vulnerabilidad por ingresos, con carencias sociales por documentar", 0.15);
+        else if (cl.clave === "nopobre" && E.lgdsIngreso === "sobre") imp(pre + "Ingreso superior a la LPI sin carencias sociales registradas", 0.45);
         if (E.territorial.length) pro("Contexto territorial de marginación o aislamiento (indicadores VIII y IX)", 0.1);
         var ni = E.ind.length; if (ni) pro("Factores de vulnerabilidad interseccional (" + ni + ")", Math.min(0.3, 0.1 * ni));
         if (totalDep() > 0 && E.sustento) pro("Dependientes económicos y condición de principal sustento del hogar", 0.1);
 
-        if (E.nuevoEstudio) {
-          if (E.metNuevo === "favorable") pro("Nuevo estudio socioeconómico practicado y coherente con la vulnerabilidad alegada", 0.5);
-          else if (E.metNuevo === "desfavorable") { imp("Nuevo estudio socioeconómico que no respalda la vulnerabilidad alegada o confirma inconsistencias", 0.8); alertas.push("resultado del nuevo estudio socioeconómico"); }
+        if (E.nuevoEstudio && ovOn) {
+          pro("Nuevo estudio socioeconómico cargado en contraste (" + nsInstTxt() + "): la ponderación socioeconómica proviene de sus variables, con lo que se agota el filtro y la sugerencia de nuevo estudio", 0.2);
+          if (E.ns.inconsistencias === "si") pro("Nuevo estudio socioeconómico: subsanó las inconsistencias detectadas en la solicitud y el estudio anterior", 0.25);
+          else if (E.ns.inconsistencias === "parcial") { imp("Nuevo estudio socioeconómico: subsanó solo parcialmente las inconsistencias previas", 0.3); }
+          else if (E.ns.inconsistencias === "no") { imp("Nuevo estudio socioeconómico: no subsanó las inconsistencias detectadas en la solicitud y el estudio anterior", 0.7); alertas.push("inconsistencias previas no subsanadas por el nuevo estudio socioeconómico"); }
+          crit(true);
+        } else if (E.nuevoEstudio) {
+          if (!MET_MODO_ANTES && E.metNuevo === "favorable") pro("Nuevo estudio socioeconómico practicado y coherente con la vulnerabilidad alegada", 0.5);
+          else if (!MET_MODO_ANTES && E.metNuevo === "desfavorable") { imp("Nuevo estudio socioeconómico que no respalda la vulnerabilidad alegada o confirma inconsistencias", 0.8); alertas.push("resultado del nuevo estudio socioeconómico"); }
           else {
             pend({ v: "Nuevo estudio socioeconómico (el actual no identifica las variables del artículo 36 de la LGDS o presenta inconsistencias)", c: "Nuevo estudio del " + (E.nuevoEstudioA.length ? listaDe(NUEVO_EST_A, E.nuevoEstudioA).join(" o ") : "IFDP, CEFERESO / CERESO o área de trabajo social"), fav: { t: "acredita vulnerabilidad y coherencia", ap: [["set", "metNuevo", "favorable"]] }, des: { t: "no respalda la vulnerabilidad o confirma inconsistencias", ap: [["set", "metNuevo", "desfavorable"]] }, clave: true });
             crit(false);
@@ -2195,10 +2499,23 @@
       var ind = riesgoIndicios();
       if (ind.length) {
         imp("Inconsistencias o indicios de riesgo penal o financiero por contrastar (" + ind.length + ")", 0.35 + (E.riesgo.indexOf("prensa") >= 0 ? 0.05 : 0));
-        if (E.metInf === "descarta") pro("Informes complementarios recibidos que no confirman las inconsistencias o los vínculos señalados", 0.6);
-        else if (E.metInf === "confirma") { imp("Informes complementarios que confirman las inconsistencias o los vínculos señalados", 1.2); alertas.push("inconsistencias confirmadas por informes"); }
+        var authsM = infSeleccionados();
+        if (ovOn && E.ns.inconsistencias === "si") pro("Inconsistencias previas subsanadas por el nuevo estudio socioeconómico", 0.2);
+        if (authsM.length) {
+          authsM.forEach(function (a) {
+            var rr = MET_MODO_ANTES ? "pendiente" : infResDe(a.id);
+            var corto = INF_CORTO[a.id];
+            if (rr === "descarta") { pro("Informe de " + corto + ": sin hallazgos, descarta los vínculos o indicios señalados", 0.45); crit(true); }
+            else if (rr === "reporta") { imp("Informe de " + corto + ": " + metMinus(txtDe(INF_RES[a.id], "reporta")), a.id === "shcp" ? 1.1 : 1.2); alertas.push("informe de " + corto + " con hallazgos"); crit(true); }
+            else {
+              pend({ v: "Resultado del informe de " + corto, c: "Oficio de respuesta de " + corto + " y contraste con las constancias de la causa penal", fav: { t: "sin hallazgos / descarta", ap: [["obj", "infRes", a.id, "descarta"]] }, des: { t: a.id === "shcp" ? "reporta ORPI o movimientos incompatibles" : "reporta vínculos con grupos generadores de violencia o delincuencia organizada", ap: [["obj", "infRes", a.id, "reporta"]] }, clave: true });
+              crit(false);
+            }
+          });
+        } else if (!MET_MODO_ANTES && E.metInf === "descarta") pro("Informes complementarios recibidos que no confirman las inconsistencias o los vínculos señalados", 0.6);
+        else if (!MET_MODO_ANTES && E.metInf === "confirma") { imp("Informes complementarios que confirman las inconsistencias o los vínculos señalados", 1.2); alertas.push("inconsistencias confirmadas por informes"); }
         else {
-          pend({ v: "Informes complementarios ante inconsistencias (" + (E.informes.length ? listaDe(INFORMES, E.informes).map(function (x) { return x.replace(/\s*\(.*$/, ""); }).join(" / ") : "SSPC / SSC, FGR o SHCP / UIF") + ")", c: "Oficio de respuesta institucional y contraste con las constancias de la causa penal", fav: { t: "descarta vínculos o inconsistencias", ap: [["set", "metInf", "descarta"]] }, des: { t: "confirma estructura financiera o delictiva", ap: [["set", "metInf", "confirma"]] }, clave: true });
+          pend({ v: "Informes complementarios ante inconsistencias (SSPC / SSC, FGR o SHCP / UIF)", c: "Solicitud y oficio de respuesta institucional, con contraste frente a las constancias de la causa penal", fav: { t: "descarta vínculos o inconsistencias", ap: [["set", "metInf", "descarta"]] }, des: { t: "confirma estructura financiera o delictiva", ap: [["set", "metInf", "confirma"]] }, clave: true });
           crit(false);
         }
       } else if (E.riesgo.indexOf("ninguno") >= 0) { pro("Sin variables de riesgo penal o financiero detectadas en el expediente", 0.2); crit(true, false); }
@@ -2208,6 +2525,10 @@
       }
     }
     if (s !== "AD") crit(!!E.situacion, false);
+    // ---- Variables de cierre procesal (no penalizan la procedencia) ----
+    if (E.pluralidad === "sinconst") {
+      pend({ v: "Constancia de causas paralelas o concurso de delitos (OADPRS / PJF)", c: "Informe del OADPRS y constancias del Poder Judicial de la Federación sobre otras causas penales vigentes", fav: { t: "causa penal única", ap: [["set", "pluralidad", "unica"]] }, des: { t: "existen otras causas por delito distinto (no es reincidencia; solo delimita los efectos y no implica necesariamente libertad inmediata)", ap: [["set", "pluralidad", "otras"]] } });
+    }
     return base;
   }
 
@@ -2233,6 +2554,76 @@
     } finally { E = guarda; }
   }
 
+
+  function metEscenarioTodos(lista, lado) {
+    var guarda = E;
+    E = JSON.parse(JSON.stringify(guarda));
+    try {
+      lista.forEach(function (x) { metAplicar(lado === "fav" ? x.fav.ap : x.des.ap); });
+      var extra = 0;
+      lista.forEach(function (x) { (lado === "fav" ? x.fav.ap : x.des.ap).forEach(function (a) { if (a[0] === "pro") extra += a[2]; if (a[0] === "imp") extra -= a[2]; }); });
+      var an = metAnalisis();
+      if (an.duras.length) return 4;
+      return metProb(metSuma(an.F) + extra);
+    } finally { E = guarda; }
+  }
+  function conOverlayNS(fn) {
+    if (!contrasteCargado()) return fn(false);
+    var bak = { lgdsIngreso: E.lgdsIngreso, carencias: E.carencias, territorial: E.territorial, depMen: E.depMen, depMay: E.depMay, sustento: E.sustento };
+    var ini = { lgdsIngreso: E.lgdsIngreso, carencias: E.carencias.slice() };
+    var nn = E.ns;
+    if (nn.ingreso) E.lgdsIngreso = nn.ingreso;
+    E.carencias = (nn.carencias || []).slice();
+    E.territorial = (nn.territorial || []).slice();
+    if (nn.dep === "no") { E.depMen = 0; E.depMay = 0; }
+    else if (nn.dep === "si" && ((E.depMen || 0) + (E.depMay || 0)) === 0) E.depMen = 1;
+    if (nn.sustento === "si") E.sustento = true; else if (nn.sustento === "no") E.sustento = false;
+    try { return fn(true, ini); } finally { Object.keys(bak).forEach(function (k) { E[k] = bak[k]; }); }
+  }
+  function metConsistencia() {
+    return conOverlayNS(function (cargado, ini) {
+      var c = [], v = 100;
+      function baja(t, pts) { c.push({ t: t, pts: pts }); v -= pts; }
+      var cl = clasificarLGDS();
+      if (E.supuesto === "III") {
+        var infra = mediosInfra();
+        if (E.titularidad === "propia" && infra.length && (cl.clave === "extrema" || cl.clave === "moderada")) baja("pobreza registrada (" + etiquetaCortaClas(cl.clave).toLowerCase() + ") frente a " + mediosListaTxt() + " a nombre de la persona solicitante", 20);
+        var rd = resumenDeps();
+        if (E.sustento && rd.conIng > 0) baja("dependientes económicos con ingresos propios frente a la marca de principal o único sustento", 12);
+        var ev = evalRezago();
+        var edu = E.carencias.indexOf("edu") >= 0;
+        if ((ev.estado === "si" && !edu && !E.noAsiste) || (ev.estado === "no" && edu)) baja("alerta de coherencia entre rezago educativo y cohorte de nacimiento / escolaridad", 8);
+      }
+      var subs = cargado && E.ns.inconsistencias === "si";
+      if (riesgoAplica() && riesgoIndicios().length) {
+        var auths = infSeleccionados();
+        var reporta = auths.some(function (a) { return infResDe(a.id) === "reporta"; }) || (!auths.length && E.metInf === "confirma");
+        var todosDesc = (auths.length > 0 && auths.every(function (a) { return infResDe(a.id) === "descarta"; })) || (!auths.length && E.metInf === "descarta");
+        if (reporta) baja("informe complementario que reporta ORPI, delincuencia organizada o grupos generadores de violencia", 25);
+        else if (!todosDesc && !subs) baja("inconsistencias en la solicitud o en los estudios socioeconómicos sin subsanar", 15);
+      }
+      if (cargado && E.ns.inconsistencias === "no") baja("el nuevo estudio socioeconómico no subsanó las inconsistencias previas", 12);
+      else if (cargado && E.ns.inconsistencias === "parcial") baja("el nuevo estudio socioeconómico subsanó solo parcialmente las inconsistencias previas", 6);
+      if (cargado && ini) {
+        var ki = claveClas(ini.lgdsIngreso, ini.carencias.length);
+        if (Math.abs(rangoVuln(ki) - rangoVuln(cl.clave)) >= 3) baja("diferencia amplia entre la clasificación del estudio inicial (" + etiquetaCortaClas(ki).toLowerCase() + ") y la del nuevo estudio (" + etiquetaCortaClas(cl.clave).toLowerCase() + "), que conviene motivar", 8);
+      }
+      if (!c.length) v = 100;
+      v = Math.max(10, Math.min(100, v));
+      return { valor: v, contradicciones: c };
+    });
+  }
+  function metAntes() {
+    var guardaC = E.contrasteOn, guardaM = E.metNuevo, guardaI = E.metInf, guardaR = E.infRes;
+    MET_MODO_ANTES = true;
+    E.contrasteOn = false; E.metNuevo = ""; E.metInf = ""; E.infRes = {};
+    try {
+      var an = metAnalisis();
+      if (an.duras.length) return null;
+      return metProb(metSuma(an.F));
+    } finally { MET_MODO_ANTES = false; E.contrasteOn = guardaC; E.metNuevo = guardaM; E.metInf = guardaI; E.infRes = guardaR; }
+  }
+
   function computeDecisionMetric(state) {
     var guarda = E;
     if (state && state !== E) E = state;
@@ -2247,8 +2638,7 @@
       var sentido = p >= 50 ? "procedente" : "improcedente";
       if (an.duras.length) {
         estado = "objetiva";
-        p = Math.max(2, Math.min(8, p));
-        if (p > 8) p = 8;
+        p = 0; // notoria improcedencia / improcedencia objetiva: 0 % Procedente / 100 % Improcedente
         suf = Math.max(suf, 0);
         recom = "Improcedencia objetiva / notoria: " + an.duras.join("; ") + ". La probabilidad estimada de improcedencia es alta porque un filtro objetivo cierra la procedencia de plano." + (an.via.length ? " Vía excepcional o de revisión: " + an.via.join(" ") : "");
       } else {
@@ -2271,11 +2661,45 @@
         }
       }
       if (estado !== "objetiva" && an.alertas.indexOf("franja intermedia de vigencia (23/04/2020 al 14/06/2024): motivación reforzada y riesgo de impugnación") >= 0) recom += " Alerta jurídica: los hechos se ubican en la franja intermedia (del 23 de abril de 2020, inclusive, al 14 de junio de 2024), por lo que la determinación exige motivación reforzada sobre la fecha de corte aplicable y presenta riesgo de impugnación.";
+      if (estado !== "objetiva" && E.pluralidad === "otras") recom += " Alcance de los efectos: " + NOTA_PLURAL_OTRAS;
+      if (estado !== "objetiva" && E.pluralidad === "sinconst") recom += " " + NOTA_PLURAL_SINCONST;
+      if (estado !== "objetiva" && cambioSJ()) recom += " " + NOTA_CAMBIO_SJ;
       var whatIf = estado === "objetiva" ? [] : an.P.map(function (x) {
         var pf = metSimular(x.fav.ap), pd = metSimular(x.des.ap);
         return { variable: x.v, constancia: x.c, favTxt: x.fav.t, desTxt: x.des.t, fav: pf - p, des: p - pd, clave: !!x.clave };
       });
+      whatIf.forEach(function (w) { w.amplitud = Math.abs(w.fav) + Math.abs(w.des); });
+      whatIf.sort(function (a, b) { return b.amplitud - a.amplitud; });
+      whatIf.forEach(function (w, i) { w.prioridad = i + 1; });
+      var rango;
+      if (estado === "objetiva") rango = { min: 0, max: 0, cerrado: true, texto: "Intervalo cerrado en 0 %: un filtro objetivo de notoria improcedencia determina la improcedencia de plano, sin margen ni brecha (0 % Procedente / 100 % Improcedente)." };
+      else if (!an.P.length) rango = { min: p, max: p, cerrado: true, texto: "Intervalo cerrado / estabilizado: no quedan variables pendientes que puedan mover la estimación (" + p + " % Procedente)." };
+      else {
+        var pF = metEscenarioTodos(an.P, "fav"), pD = metEscenarioTodos(an.P, "des");
+        var mn = Math.min(p, pF, pD), mx = Math.max(p, pF, pD);
+        rango = { min: mn, max: mx, cerrado: false, texto: "Con " + an.P.length + " variable" + (an.P.length === 1 ? "" : "s") + " pendiente" + (an.P.length === 1 ? "" : "s") + ", la procedencia puede moverse entre " + mn + " % y " + mx + " % (si todas se despejaran en contra vs. todas a favor)." };
+      }
+      var consist = metConsistencia();
+      var evolucion = null;
+      if (!MET_MODO_ANTES && estado !== "objetiva") {
+        var fuentes = [];
+        if (contrasteCargado()) fuentes.push("nuevo estudio socioeconómico");
+        if (riesgoAplica() && infConResultado()) fuentes.push("informes complementarios");
+        if (!fuentes.length && E.supuesto === "III" && E.nuevoEstudio && (E.metNuevo === "favorable" || E.metNuevo === "desfavorable")) fuentes.push("resultado del nuevo estudio socioeconómico");
+        if (!fuentes.length && riesgoAplica() && riesgoIndicios().length && !infSeleccionados().length && (E.metInf === "descarta" || E.metInf === "confirma")) fuentes.push("informes complementarios");
+        if (fuentes.length) {
+          var pa = metAntes();
+          if (pa != null) {
+            var dl = p - pa;
+            evolucion = { antes: pa, despues: p, delta: dl, fuentes: fuentes, texto: "Valoración inicial: " + pa + " % Procedente → Valoración tras " + fuentes.join(" e ") + ": " + p + " % Procedente (" + (dl > 0 ? "+" : dl < 0 ? "−" : "") + Math.abs(dl) + " punto" + (Math.abs(dl) === 1 ? "" : "s") + ")." };
+          }
+        }
+      }
       return {
+        rango: rango,
+        consistencia: consist.valor,
+        contradicciones: consist.contradicciones,
+        evolucion: evolucion,
         probProcedente: p,
         probImprocedente: 100 - p,
         suficiencia: suf,
@@ -2297,8 +2721,17 @@
       return '<div class="ox-met-comp-g"><p class="ox-desag-t">' + esc(titulo) + '</p><div class="ox-ops" role="radiogroup" aria-label="' + esc(titulo) + '">' +
         ops.map(function (o) { return opcion(nombre, o.id, esc(o.t), "", (val || "pendiente") === o.id); }).join("") + "</div></div>";
     }
-    if (!E.corte && riesgoAplica() && riesgoIndicios().length) h += grupo("ox-met-inf", "Resultado de los informes complementarios ante inconsistencias (SSPC / SSC, FGR, SHCP / UIF)", MET_INF, E.metInf);
-    if (!E.corte && E.supuesto === "III" && E.nuevoEstudio) h += grupo("ox-met-nuevo", "Resultado del nuevo estudio socioeconómico", MET_NUEVO, E.metNuevo);
+    if (!E.corte && riesgoAplica() && riesgoIndicios().length) {
+      if (infSeleccionados().length) h += '<div class="ox-met-comp-g ox-met-comp-ref"><p class="ox-desag-t">Resultado de los informes complementarios por autoridad</p><p class="ox-res ox-res-info">' + esc(infResultadosTexto()) + '</p><button type="button" class="ox-btn ox-btn-sec ox-btn-mini" data-ox="ir-informes">Ir al Paso 4 para registrar el resultado de cada informe (SSPC / SSC, FGR, SHCP / UIF)</button></div>';
+      else h += grupo("ox-met-inf", "Resultado de los informes complementarios ante inconsistencias (SSPC / SSC, FGR, SHCP / UIF)", MET_INF, E.metInf);
+    }
+    if (!E.corte && E.supuesto === "III" && E.nuevoEstudio) {
+      if (contrasteCargado()) h += '<div class="ox-met-comp-g ox-met-comp-ref"><p class="ox-desag-t">Nuevo estudio socioeconómico en contraste</p><p class="ox-res ox-res-ok">Cargado: la métrica toma directamente las variables del nuevo estudio socioeconómico (' + esc(nsInstTxt()) + '), por lo que no se usa el control simple de resultado.</p></div>';
+      else {
+        h += '<div class="ox-met-comp-g"><button type="button" class="ox-btn ox-btn-sec ox-btn-mini" data-ox="ir-contraste">Ir al Paso 4 para cargar el contraste del nuevo estudio socioeconómico</button></div>';
+        h += grupo("ox-met-nuevo", "Resultado del nuevo estudio socioeconómico (control simple de respaldo, si no se carga el contraste estructurado)", MET_NUEVO, E.metNuevo);
+      }
+    }
     if (!E.corte && E.supuesto === "AD" && (E.adReq.indexOf("comisiones") >= 0 || E.adReq.indexOf("informacion") >= 0)) h += grupo("ox-met-ad", "Resultado de las comisiones especiales o de la información solicitada a autoridades competentes", MET_AD, E.metAdVerif);
     if (!h) return "";
     return '<div class="ox-met-comp" id="ox-met-comp"><p class="ox-sub">Despeje de variables complementarias <span>(registra el resultado cuando la constancia o el informe ya obra en el expediente)</span></p>' + h + "</div>";
@@ -2321,7 +2754,12 @@
       '<div class="ox-met-doble" role="img" aria-label="Procedente ' + m.probProcedente + ' %, Improcedente ' + m.probImprocedente + ' %"><span class="ox-met-pro" style="width:' + m.probProcedente + '%"></span><span class="ox-met-imp" style="width:' + m.probImprocedente + '%"></span></div></div>' +
       '<div class="ox-met-fila"><p class="ox-met-lbl"><span>Suficiencia documental / despeje de variables</span><span class="ox-met-suf-badge">' + m.suficiencia + ' %</span></p>' +
       '<div class="ox-met-suf" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + m.suficiencia + '" aria-label="Suficiencia documental"><span style="width:' + m.suficiencia + '%"></span></div></div>' +
+      '<div class="ox-met-fila"><p class="ox-met-lbl"><span>Consistencia probatoria <small>(contradicciones internas del expediente)</small></span><span class="ox-met-suf-badge ox-met-cons-badge">' + m.consistencia + ' %</span></p>' +
+      '<div class="ox-met-suf ox-met-cons" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + m.consistencia + '" aria-label="Consistencia probatoria"><span style="width:' + m.consistencia + '%"></span></div>' +
+      (m.contradicciones.length ? '<ul class="ox-met-contr">' + m.contradicciones.map(function (c) { return "<li>" + esc(c.t.charAt(0).toUpperCase() + c.t.slice(1)) + " (−" + c.pts + " puntos)</li>"; }).join("") + "</ul>" : '<p class="ox-met-contr-ok">Sin contradicciones internas abiertas registradas.</p>') + "</div>" +
+      '<div class="ox-met-fila ox-met-rango" id="ox-met-rango"><p class="ox-met-lbl"><span>Rango de incertidumbre de la procedencia</span><span class="ox-met-suf-badge">' + (m.rango.cerrado ? "Cerrado" : m.rango.min + " % – " + m.rango.max + " %") + '</span></p><p class="ox-met-rango-t">' + esc(m.rango.texto) + "</p></div>" +
       "</div>";
+    if (m.evolucion) h += '<div class="ox-met-evol" id="ox-met-evol"><p class="ox-met-col-t">Evolución del análisis (Antes vs. Después)</p><p>' + esc(m.evolucion.texto) + "</p></div>";
     h += '<div class="ox-met-callout" role="status"><p class="ox-met-estado"><strong>Recomendación de sentido:</strong> <span class="ox-met-estado-badge">' + esc(m.estadoDeterminacion) + "</span></p><p>" + esc(m.recomendacion) + "</p></div>";
     h += metComplementosHTML();
     h += '<div class="ox-met-cols">' +
@@ -2329,10 +2767,10 @@
       '<div class="ox-met-col ox-met-col-imp"><p class="ox-met-col-t">Elementos de riesgo / Improcedencia</p>' + (m.factoresImprocedencia.length ? "<ul>" + m.factoresImprocedencia.map(function (f) { return "<li><span>" + esc(f.etiqueta) + '</span> <strong class="ox-met-w-imp">+' + f.peso + " % hacia improcedencia</strong></li>"; }).join("") + "</ul>" : (m.duras.length ? "<ul>" + m.duras.map(function (x) { return "<li><span>Filtro objetivo: " + esc(x) + "</span></li>"; }).join("") + "</ul>" : "<p>Sin elementos de riesgo registrados.</p>")) + "</div>" +
       "</div>";
     if (m.estado !== "objetiva") {
-      h += '<p class="ox-met-col-t ox-met-pend-t">Variables pendientes de despejar e impacto estimado</p>';
+      h += '<p class="ox-met-col-t ox-met-pend-t">Variables pendientes de despejar e impacto estimado <small>(ordenadas por prioridad de diligencia: mayor amplitud de impacto primero)</small></p>';
       if (m.pendientes.length) {
         h += '<div class="ox-met-tabla-wrap"><table class="ox-met-tabla"><thead><tr><th scope="col">Variable pendiente</th><th scope="col">Constancia / información requerida</th><th scope="col">Impacto si se despeja a favor / en contra</th></tr></thead><tbody>' +
-          m.pendientes.map(function (w) { var t = metImpactoTxt(w); return '<tr><th scope="row">' + esc(w.variable) + (w.clave ? ' <em class="ox-met-clave">clave</em>' : "") + "</th><td>" + esc(w.constancia) + '</td><td><span class="ox-met-w-pro">' + esc(t.fav) + '</span><br><span class="ox-met-w-imp">' + esc(t.des) + "</span></td></tr>"; }).join("") +
+          m.pendientes.map(function (w) { var t = metImpactoTxt(w); return '<tr><th scope="row"><span class="ox-met-prio">#' + w.prioridad + "</span> " + esc(w.variable) + (w.clave ? ' <em class="ox-met-clave">clave</em>' : "") + "</th><td>" + esc(w.constancia) + '</td><td><span class="ox-met-w-pro">' + esc(t.fav) + '</span><br><span class="ox-met-w-imp">' + esc(t.des) + "</span></td></tr>"; }).join("") +
           "</tbody></table></div>";
       } else h += "<p>No quedan variables pendientes registradas para este supuesto.</p>";
       h += '<p class="ox-ref">Los impactos se calculan con el mismo modelo de pesos: cada uno es la diferencia entre la probabilidad actual y la que resultaría al registrar el desenlace favorable o desfavorable de esa variable. El peso de cada elemento (+X %) es su efecto sobre la probabilidad desde el punto neutral de 50 %.</p>';
@@ -2353,8 +2791,8 @@
     var m = computeDecisionMetric(E);
     var est = (m.estado === "objetiva" || m.estado === "improcedente") ? EST.no : m.estado === "procedente" ? EST.ok : EST.pend;
     var etq = m.estado === "objetiva" ? "Improcedencia objetiva" : m.estado === "diferir" ? "Diferir hasta despejar " + m.pendientes.length + " variable" + (m.pendientes.length === 1 ? "" : "s") : m.estado === "improcedente" ? "Listo para determinación · tendencia a Improcedencia" : "Listo para determinación";
-    var con = "Procedente " + m.probProcedente + " % · Improcedente " + m.probImprocedente + " % · Suficiencia documental " + m.suficiencia + " %. " + m.estadoDeterminacion + ". ";
-    if (m.pendientes.length && m.estado !== "objetiva") con += "Constancias faltantes: " + m.pendientes.map(function (w) { var t = metImpactoTxt(w); return w.variable + " (" + w.constancia + "; " + t.fav + " / " + t.des + ")"; }).join("; ") + ".";
+    var con = "Procedente " + m.probProcedente + " % · Improcedente " + m.probImprocedente + " % · Suficiencia documental " + m.suficiencia + " % · Consistencia probatoria " + m.consistencia + " %. " + m.rango.texto + " " + (m.evolucion ? m.evolucion.texto + " " : "") + m.estadoDeterminacion + ". ";
+    if (m.pendientes.length && m.estado !== "objetiva") con += "Constancias faltantes por prioridad de diligencia: " + m.pendientes.map(function (w) { var t = metImpactoTxt(w); return "#" + w.prioridad + " " + w.variable + " (" + w.constancia + "; " + t.fav + " / " + t.des + ")"; }).join("; ") + ".";
     else if (m.estado === "objetiva") con += m.duras.join("; ") + ".";
     else con += "Sin constancias faltantes registradas.";
     var f = filaChk("Métrica analítica de determinación y suficiencia documental", est, con);
@@ -2401,6 +2839,7 @@
     if (!corte && E.supuesto === "V") d += '<div class="ox-guia-res" id="ox-v-ficha"><p><strong>Guía de determinación de la fracción V:</strong> robo simple sin violencia: ' + esc(E.vViolencia === "si-simple" ? "sí" : E.vViolencia === "si" ? "no, hubo violencia" : E.vViolencia === "agravado" ? "no, modalidad agravada" : "sin respuesta") + "; pena privativa de libertad no mayor de cuatro años: " + esc(E.vPena === "noexcede" ? "sí" : E.vPena === "excede" ? "no, excede de 4 años" : "sin respuesta") + ".</p>" + vResultadoHTML() + "</div>";
     if (!corte && E.supuesto === "VI") d += '<div class="ox-guia-res" id="ox-vi-ficha"><p><strong>Guía de determinación de la fracción VI (sedición):</strong> ' + (E.viNeg.length ? "circunstancias concurrentes: " + esc(E.viNeg.map(function (i) { return NEG_VI.filter(function (y) { return y.id === i; })[0].t.toLowerCase(); }).join("; ")) + "." : E.viNinguno ? "no concurre ninguna circunstancia negativa." : "sin respuesta.") + "</p>" + viResultadoHTML() + "</div>";
     if (!corte) d += riesgoFichaHTML();
+    if (!corte && E.pluralidad === "otras") d += '<p class="ox-destacado ox-destacado-alerta"><strong>Alcance de los efectos por otras causas penales o concurso:</strong> ' + esc(NOTA_PLURAL_OTRAS) + "</p>";
     h += bloque(1, "Dictamen orientador", d);
 
     // 2 expediente
@@ -2430,6 +2869,10 @@
       if (E.situacion === "privada") c5 += '<p class="ox-destacado"><strong>Persona privada de la libertad:</strong> la acción inmediata es que debe recobrar su inmediata libertad, y el órgano jurisdiccional debe ordenar que se apliquen todos los efectos de la Amnistía, entre ellos la eliminación de los antecedentes penales.</p>';
       if (E.situacion === "profuga") c5 += '<p class="ox-destacado"><strong>Persona sujeta a proceso o indiciada, pero prófuga:</strong> si la persona está sujeta a proceso, se ordena a la Fiscalía General de la República el desistimiento de la acción penal, y deben aplicarse todos los efectos de la Amnistía, entre ellos la eliminación de los antecedentes penales.</p>';
       if (E.situacion === "anticipada") c5 += '<p class="ox-destacado ox-destacado-alerta"><strong>Cambio de situación jurídica por libertad anticipada:</strong> la Calificación de la Amnistía podría declararse sin materia en lo relativo a la excarcelación. Sin embargo, ello no es óbice para que el órgano jurisdiccional califique la Amnistía con todos sus efectos y no omita pronunciarse sobre la cancelación de los antecedentes penales. Esta cuestión cobra total relevancia, especialmente en delitos contra la salud, ante el precedente obligatorio del <strong>Amparo en Revisión 637/2023 (Registro digital 34038, SCJN)</strong>, que considera constitucional mantener los registros de antecedentes penales por delitos graves aun después de compurgada la pena. Si no se solicita y ordena la aplicación integral de la Amnistía con todos sus efectos, esos antecedentes seguirían vigentes.</p>' + critHTML(["ar637"]);
+      if (E.pluralidad === "otras") c5 += '<p class="ox-destacado ox-destacado-alerta"><strong>Pluralidad de causas / concurso de delitos:</strong> ' + esc(NOTA_PLURAL_OTRAS) + "</p>";
+      else if (E.pluralidad === "sinconst") c5 += '<p class="ox-destacado"><strong>Pluralidad de causas / concurso de delitos:</strong> ' + esc(NOTA_PLURAL_SINCONST) + "</p>";
+      if (E.compurgada && E.situacion !== "anticipada") c5 += '<p class="ox-destacado ox-destacado-alerta"><strong>Cambio de situación jurídica por pena compurgada:</strong> ' + esc(NOTA_CAMBIO_SJ) + "</p>";
+      if (E.via !== "directa" && E.supuesto !== "AD" && E.victimas) c5 += '<p class="ox-destacado"><strong>Víctimas identificables y responsabilidad civil (artículo 6):</strong> ' + esc(txtDe(VICTIMAS, E.victimas)) + ". " + esc(NOTA_VICTIMAS) + "</p>";
     } else c5 = "<p>Si la Comisión de Amnistía determina la notoria improcedencia o no resuelve, la persona puede controvertir esa negativa.</p>" + c5;
     h += bloque(5, "Vías de impugnación y efectos plenos", c5);
 
@@ -2501,6 +2944,7 @@
       html += navHTML({ atrasOff: E.paso === 0, continuar: true, contOff: !puedeContinuar(), contTxt: E.paso === 5 ? "Ver ficha integral →" : "Continuar →" });
     }
     panelFlujo.innerHTML = html;
+    aplicarReferenciaGris();
     if (foco) { var t = panelFlujo.querySelector(".ox-paso-t, .ox-corte-t, .ox-ficha-cab h4"); if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); } }
   }
 
@@ -2631,10 +3075,25 @@
       refrescarDeps(false);
       return;
     }
-    else if (el.name === "ox-informe") { E.informes = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-informe"]:checked'), function (x) { return x.value; }); var rgi = document.getElementById("ox-riesgo-res"); if (rgi) rgi.innerHTML = riesgoResHTML(); return; }
+    else if (el.name === "ox-informe") { E.informes = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-informe"]:checked'), function (x) { return x.value; }); if (E.infRes[el.value] && E.informes.indexOf(el.value) < 0) delete E.infRes[el.value]; refrescarInfRes(); var rgi = document.getElementById("ox-riesgo-res"); if (rgi) rgi.innerHTML = riesgoResHTML(); return; }
+    else if (el.name && el.name.indexOf("ox-inf-res-") === 0) { E.infRes[el.name.slice(11)] = el.value; panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); }); var rgi2 = document.getElementById("ox-riesgo-res"); if (rgi2) rgi2.innerHTML = riesgoResHTML(); return; }
+    else if (el.name && el.name.indexOf("ox-ns-") === 0) {
+      if (el.name === "ox-ns-inst") E.ns.instancia = el.value;
+      else if (el.name === "ox-ns-ambito") E.ns.ambito = el.value;
+      else if (el.name === "ox-ns-ing") E.ns.ingreso = el.value;
+      else if (el.name === "ox-ns-car") E.ns.carencias = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-ns-car"]:checked'), function (x) { return x.value; });
+      else if (el.name === "ox-ns-terr") E.ns.territorial = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-ns-terr"]:checked'), function (x) { return x.value; });
+      else if (el.name === "ox-ns-dep") E.ns.dep = el.value;
+      else if (el.name === "ox-ns-sust") E.ns.sustento = el.value;
+      else if (el.name === "ox-ns-inc") E.ns.inconsistencias = el.value;
+      refrescarContraste(); return;
+    }
+    else if (el.name === "ox-plural") { E.pluralidad = el.value; refrescarCierre(); return; }
+    else if (el.name === "ox-victimas") { E.victimas = el.value; refrescarCierre(); return; }
+    else if (el.id === "ox-compurgada") { E.compurgada = el.checked; refrescarCierre(); return; }
     else if (el.name === "ox-lgds-ing") { E.lgdsIngreso = el.value; refrescarDeps(false); panelFlujo.querySelectorAll(".ox-op").forEach(function (l) { var i = l.querySelector("input"); l.classList.toggle("ox-op-on", i && i.checked); }); actualizarLGDS(); return; }
     else if (el.name === "ox-estudio") { E.estudios = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-estudio"]:checked'), function (x) { return x.value; }); var er = document.getElementById("ox-estudios-res"); if (er) er.innerHTML = estudiosResHTML(); return; }
-    else if (el.id === "ox-nuevo-estudio") { E.nuevoEstudio = el.checked; if (!el.checked) E.nuevoEstudioA = []; var ns = document.getElementById("ox-nuevo-est-sub"); if (ns) { ns.hidden = !el.checked; ns.querySelectorAll("input").forEach(function (x) { x.checked = false; }); } var er2 = document.getElementById("ox-estudios-res"); if (er2) er2.innerHTML = estudiosResHTML(); return; }
+    else if (el.id === "ox-nuevo-estudio") { E.nuevoEstudio = el.checked; if (!el.checked) { E.nuevoEstudioA = []; E.contrasteOn = false; } renderFlujo(false); var ne = document.getElementById("ox-nuevo-estudio"); if (ne) ne.focus({ preventScroll: true }); return; }
     else if (el.name === "ox-nuevo-est-a") { E.nuevoEstudioA = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-nuevo-est-a"]:checked'), function (x) { return x.value; }); var er3 = document.getElementById("ox-estudios-res"); if (er3) er3.innerHTML = estudiosResHTML(); return; }
     else if (el.name === "ox-medio") {
       var mm = Array.prototype.map.call(panelFlujo.querySelectorAll('input[name="ox-medio"]:checked'), function (x) { return x.value; });
@@ -2682,7 +3141,7 @@
     else if (el.name === "ox-met-nuevo") { E.metNuevo = el.value; refrescarMetrica(); return; }
     else if (el.name === "ox-met-ad") { E.metAdVerif = el.value; refrescarMetrica(); return; }
     else if (el.name === "ox-via") { if (E.via !== el.value) { var nv = el.value; E = estadoInicial(); E.via = nv; } renderFlujo(false); var vv = panelFlujo.querySelector('input[name="ox-via"][value="' + el.value + '"]'); if (vv) vv.focus({ preventScroll: true }); return; }
-    else if (el.name === "ox-sit") E.situacion = el.value;
+    else if (el.name === "ox-sit") { E.situacion = el.value; refrescarCierre(); }
     else if (el.id === "ox-narc") { E.narc = el.value; E.forma = "polvo"; renderFlujo(false); var n = document.getElementById("ox-narc"); if (n) n.focus({ preventScroll: true }); return; }
     else if (el.id === "ox-forma") { E.forma = el.value; }
     else if (el.id === "ox-unidad") { E.unidad = el.value; }
@@ -2717,6 +3176,9 @@
   panelFlujo.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-ox]"); if (!b) return;
     var a = b.getAttribute("data-ox");
+    if (a === "ct-cargar") { E.contrasteOn = true; E.contrasteSnap = JSON.parse(JSON.stringify({ lgdsIngreso: E.lgdsIngreso, carencias: E.carencias, territorial: E.territorial, ambito: E.ambito, depMen: E.depMen, depMay: E.depMay, sustento: E.sustento, estudios: E.estudios })); renderFlujo(false); var z = document.getElementById("ox-ns"); if (z) z.scrollIntoView({ block: "start" }); return; }
+    if (a === "ct-editar") { E.contrasteOn = false; renderFlujo(false); var zb = document.getElementById("ox-contraste-zona"); if (zb) zb.scrollIntoView({ block: "center" }); return; }
+    if (a === "ir-contraste" || a === "ir-informes") { E.terminado = false; E.paso = 4; renderFlujo(false); var zt = document.getElementById(a === "ir-contraste" ? "ox-contraste-zona" : "ox-informes"); if (zt) { if (zt.tagName === "DETAILS") zt.open = true; zt.scrollIntoView({ block: "start" }); } return; }
     if (a === "dep") { cambiarDep(b.getAttribute("data-clave"), parseInt(b.getAttribute("data-delta"), 10)); return; }
     if (a === "via-directa" || a === "via-ordinaria") { var vd = a === "via-directa" ? "directa" : "ordinaria"; E = estadoInicial(); E.via = vd; E.paso = vd === "directa" ? 6 : 1; if (vd === "directa") E.supuesto = "AD"; renderFlujo(true); return; }
     if (a === "continuar") avanzar();
