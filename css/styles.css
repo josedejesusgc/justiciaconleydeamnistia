@@ -2397,3 +2397,23 @@ img,svg{max-width:100%}
 .descargas-acerca{margin-top:2rem;padding-top:.4rem;border-top:1px solid rgba(123,44,191,.16)}
 .descargas-acerca .section-head{scroll-margin-top:96px}
 
+
+/* Comisión de Amnistía (Federal): cinco secciones contraídas (mismo acordeón editorial que ¿Qué es la Amnistía? y Acerca del sitio) */
+#seguimiento > details.fed-sec{margin:14px 0;scroll-margin-top:96px}
+#seguimiento > .plegar-bar{margin:4px 0 2px}
+#seguimiento > details.fed-sec > .ped-body > :first-child{margin-top:0}
+#seguimiento > details.fed-sec .kpis{margin-top:4px}
+#seguimiento > details.fed-sec .card{margin-top:14px}
+#seguimiento > details.fed-sec .kpis + .card,
+#seguimiento > details.fed-sec .card:first-child{margin-top:0}
+#seguimiento > details.fed-sec .ped-body p{text-align:justify}
+#fed-desagregar .ejercicio-desag{margin:0}
+#fed-hallazgos .audit-grupos{margin-top:12px}
+#fed-documentos .subtabs{margin-top:0}
+#descargas{scroll-margin-top:96px}
+#descargas > .ped-body > p{text-align:justify}
+details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
+@media (max-width:760px){
+  #seguimiento > details.fed-sec > summary{padding:14px 46px 14px 14px;gap:10px}
+  #seguimiento > details.fed-sec > .ped-body{padding:12px 12px 14px}
+}

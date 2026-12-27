@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z52";
+const DATA_VER = "20261227z53";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -118,7 +118,14 @@ function activarTab(nombre, actualizarHash = true) {
   window.dispatchEvent(new Event("resize"));
   if (alias && ANCLAS_FUSION[alias]) {
     const destino = document.getElementById(ANCLAS_FUSION[alias]);
-    if (destino) requestAnimationFrame(() => destino.scrollIntoView({ block: "start" }));
+    if (destino) {
+      /* «Datos abiertos» (antes Centro de Descargas) está contraído: abrirlo al llegar por #descargas, #blog, etc. */
+      if (destino instanceof HTMLDetailsElement) destino.open = true;
+      for (let padre = destino.parentElement; padre; padre = padre.parentElement) {
+        if (padre instanceof HTMLDetailsElement) padre.open = true;
+      }
+      requestAnimationFrame(() => destino.scrollIntoView({ block: "start" }));
+    }
   }
 }
 $$(".tab").forEach((t) => t.addEventListener("click", () => { activarTab(t.dataset.tab); window.scrollTo({ top: 0 }); }));
@@ -1641,6 +1648,32 @@ function initBlog() {
   ];
   $("#lista-descargas").innerHTML = grupos.map(([t, items]) => '<details class="dl-group plegable"><summary><h3>' + t + "</h3></summary><ul>" + items.map(([u, n, f]) => '<li><a href="' + u + '" ' + (f === "GitHub" ? 'target="_blank" rel="noopener"' : "download") + ">" + n + '</a><span class="fmt">' + f + "</span></li>").join("") + "</ul></details>").join("");
 }
+
+/* Secciones contraídas: al abrir un <details> se recalculan gráficas (Chart.js) y se muestran los contadores */
+function refrescarAlAbrir(det) {
+  if (!det || !det.open) return;
+  const ajustar = () => {
+    if (!det.open) return;
+    if (window.Chart && typeof Chart.getChart === "function") {
+      det.querySelectorAll("canvas").forEach((cv) => {
+        const ch = Chart.getChart(cv);
+        if (ch) { ch.resize(); ch.update("none"); }
+      });
+    }
+    /* Contadores que quedaron en 0 o a medias por estar ocultos dentro del <details> cerrado */
+    det.querySelectorAll(".kpi .v[data-meta], .sil-akpi-v[data-meta]").forEach((el) => {
+      const meta = Number(el.dataset.meta);
+      if (!isFinite(meta)) return;
+      const actual = Number(String(el.textContent).replace(/[^\d.-]/g, ""));
+      if (!el._rafConteo && actual !== meta) animarConteo(el.closest(".kpis") || det, 900);
+    });
+  };
+  requestAnimationFrame(() => { ajustar(); setTimeout(ajustar, 120); setTimeout(ajustar, 450); });
+}
+document.addEventListener("toggle", (e) => {
+  const d = e.target;
+  if (d instanceof HTMLDetailsElement && d.open) refrescarAlAbrir(d);
+}, true);
 
 /* ---------------- Desplegar / contraer todo ---------------- */
 function initPlegado() {

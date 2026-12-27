@@ -6,16 +6,16 @@
 <title>Justicia con Ley de Amnistía · Estados Unidos Mexicanos</title>
 <meta name="description" content="Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en los Estados Unidos Mexicanos: sesiones de la Comisión de Amnistía, Calificaciones judiciales y leyes locales.">
 <meta name="author" content="José de Jesús González Cruz">
-<link rel="icon" href="assets/favicon.svg?v=20261227z52" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png?v=20261227z52" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261227z52">
-<link rel="preload" href="assets/logo-dark.svg?v=20261227z52" as="image" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=20261227z53" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png?v=20261227z53" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261227z53">
+<link rel="preload" href="assets/logo-dark.svg?v=20261227z53" as="image" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261227z52">
+<link rel="stylesheet" href="css/styles.css?v=20261227z53">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261227z52" defer></script>
+<script src="js/app.js?v=20261227z53" defer></script>
 </head>
 <body>
 <div id="barra-lectura" aria-hidden="true"></div>
@@ -185,7 +185,7 @@ fill="#000000" stroke="none">
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio" aria-label="Justicia con Ley de Amnistía, inicio">
-      <img src="assets/logo-dark.svg?v=20261227z52" alt="Justicia con Ley de Amnistía" width="1864" height="657">
+      <img src="assets/logo-dark.svg?v=20261227z53" alt="Justicia con Ley de Amnistía" width="1864" height="657">
     </a>
     <p class="brand-sub">Observatorio de datos abiertos sobre la aplicación de la Ley de Amnistía</p>
   </div>
@@ -325,11 +325,15 @@ fill="#000000" stroke="none">
 
   <!-- ===================== 1. COMISIÓN DE AMNISTÍA (FEDERAL) ===================== -->
   <section id="seguimiento" class="panel" role="tabpanel" aria-labelledby="tab-seguimiento">
-    <!-- Bloque 1 · Seguimiento de casos de la Comisión de Amnistía -->
-    <div class="section-head">
-      <h2>Seguimiento de casos de la Comisión de Amnistía</h2>
+    <!-- Cinco secciones contraídas por defecto -->
+    <div class="plegar-bar" role="group" aria-label="Desplegar o contraer los bloques de este apartado">
+      <button type="button" class="btn btn-plegar" data-plegar="abrir">⊞ Desplegar todo</button>
+      <button type="button" class="btn btn-plegar" data-plegar="cerrar">⊟ Contraer todo</button>
     </div>
 
+    <details class="ped ped-ancho fed-sec" id="fed-seguimiento">
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span><span class="ped-t">1. Seguimiento de casos de la Comisión de Amnistía</span></summary>
+      <div class="ped-body">
     <div class="kpis" id="kpis-federal"></div>
 
     <article class="card">
@@ -346,7 +350,12 @@ fill="#000000" stroke="none">
       </div>
       <p class="chart-filtro-nota" id="chart-sesiones-filtro"><span class="chart-filtro-ico" aria-hidden="true">◉</span> <span><strong>Acotaciones interactivas:</strong> haz clic en <span class="chart-filtro-sw" style="--c:#55007a"></span>Procedentes o en <span class="chart-filtro-sw" style="--c:#b79ad1"></span>Improcedentes, debajo de la gráfica, para filtrar y mostrar sólo esa serie; vuelve a hacer clic para restaurarla.</span></p>
     </article>
+      </div>
+    </details>
 
+    <details class="ped ped-ancho fed-sec" id="fed-calificaciones">
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 6h6Z"/><path d="m19 7-3 6h6Z"/><path d="M8 21h8"/></svg></span><span class="ped-t">2. Calificaciones de Amnistía</span></summary>
+      <div class="ped-body">
     <!-- Bloque 2 · Acumulado de Calificaciones judiciales -->
     <article class="card cal-acumulado-2026" id="bloque-calificaciones" aria-labelledby="cal-acumulado-t">
       <div class="cal-acumulado-head">
@@ -387,12 +396,13 @@ fill="#000000" stroke="none">
         </article>
       </div>
     </article>
-
-    <!-- Bloque 4 · Ejercicio de desagregación mediante solicitud de información pública -->
-    <section class="ejercicio-desag" id="ejercicio-desagregacion" aria-labelledby="ejercicio-desag-t">
-      <div class="section-head ejercicio-head">
-        <h2 id="ejercicio-desag-t">¿Cómo visualizar y desagregar los datos? Ejercicio con solicitud de información pública</h2>
       </div>
+    </details>
+
+    <details class="ped ped-ancho fed-sec" id="fed-desagregar">
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="M8 10.5h5"/><path d="M10.5 8v5"/></svg></span><span class="ped-t">3. Desagregar datos de Amnistía para evaluación</span></summary>
+      <div class="ped-body">
+    <section class="ejercicio-desag" id="ejercicio-desagregacion" aria-label="Ejercicio con solicitud de información pública">
       <article class="card ejercicio-intro">
         <p>Los informes anuales publican las Calificaciones judiciales únicamente como totales agregados, sin permitir conocer las características de cada caso. Para mostrar cómo pueden visualizarse y desagregarse esos datos, se realizó como ejercicio analítico una solicitud de acceso a la información pública ante la Plataforma Nacional de Transparencia, con el folio <strong>330026222000999</strong>, cuya respuesta tiene corte al 17 de junio de 2022. Gracias a ese ejercicio es posible desagregar y visualizar, caso por caso, variables que los informes anuales no publican de forma abierta —como la entidad federativa, el juzgado o centro penitenciario, el sexo, el delito y el sentido de la Calificación—, tomando como muestra <strong>152 Calificaciones judiciales</strong>. El tablero interactivo, el mapa, las gráficas y la tabla que siguen permiten explorar esa muestra y combinar sus filtros. <button type="button" class="info-btn" data-dialogo="dialogo-desagregacion" aria-haspopup="dialog" aria-label="Ver las variables de la máxima desagregación">i</button></p>
       </article>
@@ -566,15 +576,12 @@ fill="#000000" stroke="none">
       </div>
     </article>
     </section>
+      </div>
+    </details>
 
-    <!-- Bloque 5 · Auditoría, hallazgos y datos relevantes unificados + Documentos de referencia -->
-    <div class="plegar-bar" role="group" aria-label="Desplegar o contraer los bloques de este apartado">
-      <button type="button" class="btn btn-plegar" data-plegar="abrir">⊞ Desplegar todo</button>
-      <button type="button" class="btn btn-plegar" data-plegar="cerrar">⊟ Contraer todo</button>
-    </div>
-
-    <details class="card audit plegable">
-      <summary><h3>Auditoría de inconsistencias, hallazgos y datos relevantes</h3></summary>
+    <details class="ped ped-ancho fed-sec audit" id="fed-hallazgos">
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M9 5.5H6.5A1.5 1.5 0 0 0 5 7v12a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V7a1.5 1.5 0 0 0-1.5-1.5H15"/><path d="m8.5 13 2.2 2.2 4.8-4.8"/></svg></span><span class="ped-t">4. Hallazgos</span></summary>
+      <div class="ped-body">
       <p class="muted">Hallazgos obtenidos al sistematizar y contrastar las solicitudes de acceso a la información pública (PNT) y los recursos de revisión ante el INAI, las minutas y anexos de las sesiones de la Comisión de Amnistía, los informes anuales oficiales (2021–2026) y la base de 152 Calificaciones judiciales desagregadas caso por caso. Se documentan tal como aparecen en esos documentos, sin corregirlos.</p>
       <div class="audit-grupos">
         <details class="audit-grupo audit-grupo-plegable">
@@ -663,10 +670,12 @@ fill="#000000" stroke="none">
       </details>
     </details>
       </div>
+      </div>
     </details>
 
-    <details class="card plegable">
-      <summary class="solo-plegado">Documentos de referencia: marco normativo, informes y solicitudes de transparencia</summary>
+    <details class="ped ped-ancho fed-sec" id="fed-documentos">
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z"/></svg></span><span class="ped-t">5. Documentos de referencia</span></summary>
+      <div class="ped-body">
       <div class="subtabs" role="tablist" aria-label="Documentos de referencia">
         <button class="subtab active" data-sub="marco" role="tab" aria-selected="true">Marco normativo</button>
         <button class="subtab" data-sub="informes" role="tab" aria-selected="false">Informes</button>
@@ -688,6 +697,7 @@ fill="#000000" stroke="none">
         </div>
         <div class="table-scroll"><table class="data" id="tabla-pnt"><thead><tr><th>Tipo</th><th>Folio / expediente</th><th>Institución</th><th>Presentación</th><th>Respuesta / resolución</th><th>Estatus</th><th>Qué se solicitó o se impugnó</th><th>Documentos en GitHub</th></tr></thead><tbody></tbody></table></div>
         <p class="small muted">Sistematización a partir de los acuses, respuestas, anexos y resoluciones del INAI obtenidos mediante transparencia (PNT e INAI). Los documentos están alojados en la carpeta <a href="https://github.com/josedejesusgc/justiciaconleydeamnistia/tree/main/transparencia" target="_blank" rel="noopener">transparencia/</a> del repositorio. Cuando no se localizó el acuse o la respuesta original, las fechas y el contenido se tomaron de la resolución del INAI del recurso correspondiente.</p>
+      </div>
       </div>
     </details>
   </section>
@@ -922,10 +932,10 @@ fill="#000000" stroke="none">
     </details>
 
     <div class="descargas-acerca" id="bloque-descargas">
-    <div class="section-head" id="descargas">
-      <h2>Centro de Descargas Abiertas</h2>
+    <details class="ped ped-ancho datos-abiertos" id="descargas">
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6"/><path d="M4.5 11.5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6"/></svg></span><span class="ped-t">Datos abiertos</span></summary>
+      <div class="ped-body">
       <p>Archivos alojados en este repositorio de GitHub, listos para manipularse y reutilizarse bajo licencia <strong>CC BY 4.0</strong>. Los CSV están codificados en UTF-8 con BOM para abrirse correctamente en hojas de cálculo.</p>
-    </div>
     <details class="ped ped-ancho datos-abiertos-explica">
       <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6"/><path d="M4.5 11.5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6"/></svg></span><span class="ped-t">¿Por qué se publican estas bases de datos abiertos?</span></summary>
       <div class="ped-body">
@@ -939,6 +949,8 @@ fill="#000000" stroke="none">
       </div>
     </details>
     <div class="downloads" id="lista-descargas"></div>
+      </div>
+    </details>
     </div>
   </section>
 
@@ -947,7 +959,7 @@ fill="#000000" stroke="none">
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-brand">
-      <img src="assets/logo-dark.svg?v=20261227z52" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
+      <img src="assets/logo-dark.svg?v=20261227z53" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
       <p class="small">Datos abiertos para la investigación jurídica sobre la Ley de Amnistía en los Estados Unidos Mexicanos.</p>
     </div>
     <div class="footer-credit">
