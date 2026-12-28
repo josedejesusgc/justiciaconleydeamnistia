@@ -1577,6 +1577,8 @@ table,.kpi .v,.mini-tabla,time{font-variant-numeric:tabular-nums}
   padding:14px 20px 14px 22px;
   line-height:1.6;
   font-size:1.08rem;
+  text-align:justify;
+  text-justify:inter-word;
 }
 .hallazgos-cal{border-left:3px solid #c9a24a}
 
