@@ -109,7 +109,7 @@ function activarTab(nombre, actualizarHash = true) {
   nombre = String(nombre || "").trim();
   const alias = Object.prototype.hasOwnProperty.call(TAB_ALIAS, nombre) ? nombre : null;
   if (alias) nombre = TAB_ALIAS[alias];
-  if (!TABS.includes(nombre)) nombre = "seguimiento";
+  if (!TABS.includes(nombre)) nombre = "amnistia"; /* inicio (sin hash o #inicio): ¿Qué es la Amnistía? */
   $$(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === nombre ? "true" : "false"));
   $$(".panel").forEach((p) => { p.hidden = p.id !== nombre; });
   const pan = $("#" + nombre); if (pan) { animarConteo(pan, 900); if (nombre === "seguimiento") prepararConteoCalificaciones(); if (window._refrescarRevelado) window._refrescarRevelado(pan); } if (window._actualizarBarraLectura) window._actualizarBarraLectura();
