@@ -1,4 +1,4 @@
-/* 3.3 Explorador interactivo de operatividad de la Ley de Amnistía.
+/* 3.3 Explorador interactivo de Operatividad de la Ley de Amnistía.
    Datos tomados exclusivamente del manual pedagógico (3.1, bloques A–D y C.1–C.9)
    y de los diagramas de flujo y macroprocesos (3.2). */
 (function () {
@@ -3665,7 +3665,7 @@
     var f = tmp.querySelector("#ox-ficha");
     var acc = f.querySelector(".ox-ficha-acc"); if (acc) acc.remove();
     f.querySelectorAll(".ox-despeje-acc").forEach(function (x) { x.remove(); });
-    var lineas = ["FICHA INTEGRAL DEL RECORRIDO · 3.3 Explorador interactivo de operatividad", "JUSTICIACONLEYDEAMNISTÍA · carácter pedagógico y orientador; no sustituye un dictamen oficial ni una resolución de la Comisión de Amnistía o del Poder Judicial Federal.", ""];
+    var lineas = ["FICHA INTEGRAL DEL RECORRIDO · 3.3 Explorador interactivo de Operatividad", "JUSTICIACONLEYDEAMNISTÍA · carácter pedagógico y orientador; no sustituye un dictamen oficial ni una resolución de la Comisión de Amnistía o del Poder Judicial Federal.", ""];
     Array.prototype.forEach.call(f.children, function (el) {
       if (el.classList.contains("ox-ficha-cab")) { lineas.push(el.querySelector("h4").textContent.trim(), ""); return; }
       Array.prototype.forEach.call(el.querySelectorAll("h5, h6, p, li, tr"), function (n) {
@@ -4136,7 +4136,7 @@
       f1: { q: "Revisar los requisitos formales mínimos en la evaluación preliminar. Si aplica, se previene por única vez y la persona debe contestar en 5 días hábiles; si no contesta o no cumple lo prevenido, se desecha la solicitud.", a: ["Persona interesada, familiar, representante legal u organismo público de derechos humanos.", "Secretaría Técnica de la Comisión de Amnistía."], f: ["Artículo 9 de la Ley de Amnistía (reforma del 14 de junio de 2024).", "Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa (4 de junio de 2024)."], s: "Si se cumplen los requisitos de procedencia, se emite el acuerdo de admisión y se notifica." },
       f2: { q: "Valorar si la persona aporta elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano; la Amnistía Directa puede otorgarse por cualquier delito.", a: ["Elementos aportados por la persona interesada o peticionaria.", "Información de autoridades competentes, en vía de colaboración."], f: ["Artículo 9 de la Ley de Amnistía.", "Criterios para el análisis de fondo de los Lineamientos de Amnistía Directa."], s: "La Secretaría Técnica elabora el proyecto de resolución y lo turna a la Comisión de Amnistía." },
       f3: { q: "Integrar un expediente por cada solicitud; pueden crearse grupos de trabajo.", a: EXPEDIENTE_AD, f: ["Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa."], s: "Con el expediente integrado se realiza el análisis de fondo." },
-      f4: { q: "La Comisión de Amnistía delibera y vota. Si aprueba el proyecto favorable, lo remite a la Consejería Jurídica, que lo valida y lo remite al Ejecutivo Federal para su suscripción; no sigue la ruta de Calificación judicial de las solicitudes ordinarias.", a: ["Comisión de Amnistía.", "Consejería Jurídica.", "Persona titular del Poder Ejecutivo Federal.", "Poder Judicial Federal, para el cumplimiento y la ejecución."], f: ["Artículo 9 de la Ley de Amnistía.", "Diagrama de flujo de Amnistía Directa (3.2)."], s: "La autoridad judicial ejecuta lo resuelto (liberación, cierre del proceso, entre otros efectos)." },
+      f4: { q: "La Comisión de Amnistía delibera y vota. Si aprueba el proyecto favorable, lo remite a la Consejería Jurídica, que lo valida y lo remite al Ejecutivo Federal para su suscripción; no sigue la ruta de Calificación judicial de las solicitudes ordinarias.", a: ["Comisión de Amnistía.", "Consejería Jurídica.", "Persona titular del Poder Ejecutivo Federal.", "Poder Judicial Federal, para el cumplimiento y la ejecución."], f: ["Artículo 9 de la Ley de Amnistía.", "Diagrama de flujo de Ley de Amnistía Directa (Reforma 2024) (3.2.2)."], s: "La autoridad judicial ejecuta lo resuelto (liberación, cierre del proceso, entre otros efectos)." },
       f5: { q: "Revisar los efectos de la Amnistía y las vías para controvertir una determinación negativa.", a: ["Persona interesada.", "Autoridad judicial."], f: ["c330276"].concat(IMPUG), s: "Efectos plenos: inmediata libertad, en su caso, y eliminación de los antecedentes penales." },
       f6: { q: "Ubicar a la persona beneficiaria en las siete etapas del proceso de reinserción social.", a: ["Secretaría de Gobernación (UASJ)."], f: ["Artículo 8 de la Ley de Amnistía."], s: "Vinculación interinstitucional y acompañamiento postpenal." }
     }
