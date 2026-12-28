@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261228z140";
+const DATA_VER = "20261228z141";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -2588,4 +2588,51 @@ function renderPnt() {
   // Respaldo: si la ilustración está en pantalla y no se reveló, mostrarla igualmente
   setTimeout(() => { if (!visible() && enPantalla()) revelar(); }, 2500);
   revisar();
+})();
+
+/* ---------------- GEN-45: micro-animaciones de los íconos de los cajones principales ---------------- */
+(() => {
+  const SEL = "#amnistia details.ped > summary > .ped-ico-anim, #seguimiento > details.fed-sec > summary > .ped-ico-anim";
+  const iconos = Array.from(document.querySelectorAll(SEL));
+  if (!iconos.length) return;
+  const mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  if ((mq && mq.matches) || !("IntersectionObserver" in window)) return; // estado final estático
+  const raiz = document.documentElement;
+  raiz.classList.add("ped-ico-js");
+  iconos.forEach((el) => el.classList.add("ped-ico-arm"));
+  const hechos = new WeakSet();
+  const enPanelVisible = (el) => {
+    const panel = el.closest(".panel");
+    return !panel || !panel.hidden;
+  };
+  const reproducir = (lista) => {
+    lista.sort((a, b) => iconos.indexOf(a) - iconos.indexOf(b));
+    lista.forEach((el, i) => {
+      if (hechos.has(el)) return;
+      hechos.add(el);
+      el.style.setProperty("--ico-delay", Math.min(i, 5) * 110 + "ms");
+      el.classList.add("ped-ico-play");
+      io.unobserve(el);
+    });
+  };
+  const io = new IntersectionObserver((entradas) => {
+    reproducir(entradas.filter((en) => en.isIntersecting && enPanelVisible(en.target)).map((en) => en.target));
+  }, { threshold: 0.3, rootMargin: "0px 0px -10px 0px" });
+  iconos.forEach((el) => io.observe(el));
+  // Al cambiar de pestaña: revisar los íconos visibles del panel recién mostrado
+  const revisar = () => {
+    const pend = iconos.filter((el) => {
+      if (hechos.has(el) || !enPanelVisible(el)) return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.top < window.innerHeight * 0.95 && r.bottom > 0;
+    });
+    if (pend.length) reproducir(pend);
+  };
+  window.addEventListener("hashchange", () => setTimeout(revisar, 120));
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.closest && e.target.closest(".tab, [role=\"tab\"]")) setTimeout(revisar, 160);
+  }, true);
+  window.addEventListener("load", () => setTimeout(revisar, 200));
+  if (mq && mq.addEventListener) mq.addEventListener("change", (e) => { if (e.matches) { raiz.classList.remove("ped-ico-js"); } });
+  setTimeout(revisar, 250);
 })();

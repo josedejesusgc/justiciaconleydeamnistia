@@ -5017,3 +5017,148 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   color:#2a0d3d;
   box-shadow:0 0 0 2px rgba(85,0,122,.22);
 }
+
+
+/* ===== GEN-45: micro-animaciones vectoriales de los íconos de los cajones principales =====
+   Estado base = estado final (nítido y estático). Solo cuando JS arma el ícono
+   (html.ped-ico-js + .ped-ico-arm) se adopta la pose inicial; al entrar en pantalla
+   se añade .ped-ico-play y la animación corre una sola vez (forwards). */
+.ped-ico-anim svg.ped-svg{display:block;overflow:visible}
+.ped-ico-anim svg.ped-svg .trazo{stroke-dasharray:1;stroke-dashoffset:0}
+.ped-ico-anim svg.ped-svg g,
+.ped-ico-anim svg.ped-svg .tl-n,
+.ped-ico-anim svg.ped-svg .nd,
+.ped-ico-anim svg.ped-svg .mq,
+.ped-ico-anim svg.ped-svg .br,
+.ped-ico-anim svg.ped-svg .br-tope,
+.ped-ico-anim svg.ped-svg .sl-int,
+.ped-ico-anim svg.ped-svg .sl-destello,
+.ped-ico-anim svg.ped-svg .gb-pto,
+.ped-ico-anim svg.ped-svg .lp-base{transform-box:view-box}
+
+/* --- Poses iniciales (solo con JS y antes de reproducir) --- */
+html.ped-ico-js .ped-ico-arm .trazo{stroke-dashoffset:1}
+html.ped-ico-js .ped-ico-arm .lp-mov{opacity:0;transform:translate(5px,-4px) scale(.42)}
+html.ped-ico-js .ped-ico-arm .lp-base{opacity:0}
+html.ped-ico-js .ped-ico-arm .bz-brazo{transform-origin:12px 7px;transform:rotate(-11deg)}
+html.ped-ico-js .ped-ico-arm .tl-n{opacity:0;transform:scale(.2);transform-origin:center;transform-box:fill-box}
+html.ped-ico-js .ped-ico-arm .pluma{opacity:0}
+html.ped-ico-js .ped-ico-arm .gb-giro{transform-origin:12px 12px;transform:rotate(-28deg);opacity:0}
+html.ped-ico-js .ped-ico-arm .gb-pto{opacity:0}
+html.ped-ico-js .ped-ico-arm .br{transform:scaleY(0)}
+html.ped-ico-js .ped-ico-arm .br1{transform-origin:5.5px 20px}
+html.ped-ico-js .ped-ico-arm .br2{transform-origin:12px 20px}
+html.ped-ico-js .ped-ico-arm .br3{transform-origin:18.5px 20px}
+html.ped-ico-js .ped-ico-arm .br-tope{opacity:0}
+html.ped-ico-js .ped-ico-arm .sl-int{opacity:0;transform-origin:12px 12px;transform:scale(.6)}
+html.ped-ico-js .ped-ico-arm .sl-destello{opacity:0}
+html.ped-ico-js .ped-ico-arm .nd{opacity:0;transform:scale(.2);transform-origin:center;transform-box:fill-box}
+html.ped-ico-js .ped-ico-arm .mq{opacity:0}
+html.ped-ico-js .ped-ico-arm .ev-lupa{opacity:0;transform:translate(-3px,-3px) scale(.55);transform-origin:11px 11px}
+
+/* --- Reproducción (una sola vez) --- */
+html.ped-ico-js .ped-ico-play .lp-mov{animation:g45-lupa 1.45s cubic-bezier(.22,.8,.3,1) var(--ico-delay,0ms) 1 both}
+html.ped-ico-js .ped-ico-play .lp-base{animation:g45-aparece .5s ease-out calc(var(--ico-delay,0ms) + 900ms) 1 both}
+html.ped-ico-js .ped-ico-play .bz-brazo{transform-origin:12px 7px;animation:g45-balanza 1.4s ease-in-out var(--ico-delay,0ms) 1 both}
+html.ped-ico-js .ped-ico-play .tl-linea{animation:g45-trazo .7s ease-out var(--ico-delay,0ms) 1 both}
+html.ped-ico-js .ped-ico-play .tl-n{transform-box:fill-box;transform-origin:center;animation:g45-punto .38s ease-out 1 both}
+html.ped-ico-js .ped-ico-play .tl-n1{animation-delay:calc(var(--ico-delay,0ms) + 180ms)}
+html.ped-ico-js .ped-ico-play .tl-n2{animation-delay:calc(var(--ico-delay,0ms) + 400ms)}
+html.ped-ico-js .ped-ico-play .tl-n3{animation-delay:calc(var(--ico-delay,0ms) + 620ms)}
+html.ped-ico-js .ped-ico-play .tl-m1{animation:g45-trazo .3s ease-out calc(var(--ico-delay,0ms) + 420ms) 1 both}
+html.ped-ico-js .ped-ico-play .tl-m2{animation:g45-trazo .3s ease-out calc(var(--ico-delay,0ms) + 640ms) 1 both}
+html.ped-ico-js .ped-ico-play .tl-m3{animation:g45-trazo .3s ease-out calc(var(--ico-delay,0ms) + 860ms) 1 both}
+html.ped-ico-js .ped-ico-play .rg{animation:g45-trazo .34s ease-out 1 both}
+html.ped-ico-js .ped-ico-play .rg1{animation-delay:calc(var(--ico-delay,0ms) + 120ms)}
+html.ped-ico-js .ped-ico-play .rg2{animation-delay:calc(var(--ico-delay,0ms) + 440ms)}
+html.ped-ico-js .ped-ico-play .rg3{animation-delay:calc(var(--ico-delay,0ms) + 760ms)}
+html.ped-ico-js .ped-ico-play .pluma{animation:g45-pluma 1.25s ease-in-out var(--ico-delay,0ms) 1 both}
+html.ped-ico-js .ped-ico-play .gb-aro{animation:g45-trazo .7s ease-out var(--ico-delay,0ms) 1 both}
+html.ped-ico-js .ped-ico-play .gb-giro{transform-origin:12px 12px;animation:g45-globo 1.3s cubic-bezier(.22,.8,.3,1) calc(var(--ico-delay,0ms) + 150ms) 1 both}
+html.ped-ico-js .ped-ico-play .gb-m{animation:g45-trazo .55s ease-out 1 both}
+html.ped-ico-js .ped-ico-play .gb-m{animation-delay:calc(var(--ico-delay,0ms) + 250ms)}
+html.ped-ico-js .ped-ico-play .gb-m2{animation-delay:calc(var(--ico-delay,0ms) + 420ms)}
+html.ped-ico-js .ped-ico-play .gb-m3{animation-delay:calc(var(--ico-delay,0ms) + 560ms)}
+html.ped-ico-js .ped-ico-play .gb-pto{animation:g45-aparece .4s ease-out calc(var(--ico-delay,0ms) + 1000ms) 1 both}
+html.ped-ico-js .ped-ico-play .br{animation:g45-barra .6s cubic-bezier(.22,.8,.3,1) 1 both}
+html.ped-ico-js .ped-ico-play .br1{transform-origin:5.5px 20px;animation-delay:var(--ico-delay,0ms)}
+html.ped-ico-js .ped-ico-play .br2{transform-origin:12px 20px;animation-delay:calc(var(--ico-delay,0ms) + 160ms)}
+html.ped-ico-js .ped-ico-play .br3{transform-origin:18.5px 20px;animation-delay:calc(var(--ico-delay,0ms) + 320ms)}
+html.ped-ico-js .ped-ico-play .br-tope{animation:g45-aparece .35s ease-out calc(var(--ico-delay,0ms) + 850ms) 1 both}
+html.ped-ico-js .ped-ico-play .sl-aro{animation:g45-trazo .75s ease-out var(--ico-delay,0ms) 1 both}
+html.ped-ico-js .ped-ico-play .sl-int{transform-origin:12px 12px;animation:g45-sello .5s ease-out calc(var(--ico-delay,0ms) + 350ms) 1 both}
+html.ped-ico-js .ped-ico-play .sl-check{animation:g45-trazo .4s ease-out calc(var(--ico-delay,0ms) + 650ms) 1 both}
+html.ped-ico-js .ped-ico-play .sl-destello{animation:g45-destello .7s ease-in-out calc(var(--ico-delay,0ms) + 950ms) 1 both}
+html.ped-ico-js .ped-ico-play .nd{transform-box:fill-box;transform-origin:center;animation:g45-punto .36s ease-out 1 both}
+html.ped-ico-js .ped-ico-play .nd1{animation-delay:var(--ico-delay,0ms)}
+html.ped-ico-js .ped-ico-play .nd2{animation-delay:calc(var(--ico-delay,0ms) + 380ms)}
+html.ped-ico-js .ped-ico-play .nd3{animation-delay:calc(var(--ico-delay,0ms) + 760ms)}
+html.ped-ico-js .ped-ico-play .nd4{animation-delay:calc(var(--ico-delay,0ms) + 900ms)}
+html.ped-ico-js .ped-ico-play .nd-c1{animation:g45-trazo .32s ease-out calc(var(--ico-delay,0ms) + 200ms) 1 both}
+html.ped-ico-js .ped-ico-play .nd-c2{animation:g45-trazo .32s ease-out calc(var(--ico-delay,0ms) + 580ms) 1 both}
+html.ped-ico-js .ped-ico-play .nd-b{animation:g45-trazo .4s ease-out calc(var(--ico-delay,0ms) + 620ms) 1 both}
+html.ped-ico-js .ped-ico-play .ev-lupa{transform-origin:11px 11px;animation:g45-encuadra 1.2s cubic-bezier(.22,.8,.3,1) var(--ico-delay,0ms) 1 both}
+html.ped-ico-js .ped-ico-play .mq{animation:g45-esquina .45s ease-out 1 both}
+html.ped-ico-js .ped-ico-play .mq1{animation-delay:calc(var(--ico-delay,0ms) + 520ms)}
+html.ped-ico-js .ped-ico-play .mq2{animation-delay:calc(var(--ico-delay,0ms) + 620ms)}
+html.ped-ico-js .ped-ico-play .mq3{animation-delay:calc(var(--ico-delay,0ms) + 720ms)}
+html.ped-ico-js .ped-ico-play .mq4{animation-delay:calc(var(--ico-delay,0ms) + 820ms)}
+html.ped-ico-js .ped-ico-play .hz-l1{animation:g45-trazo .4s ease-out calc(var(--ico-delay,0ms) + 100ms) 1 both}
+html.ped-ico-js .ped-ico-play .hz-check{animation:g45-trazo .5s ease-out calc(var(--ico-delay,0ms) + 500ms) 1 both}
+html.ped-ico-js .ped-ico-play .lb-p{animation:g45-trazo .32s ease-out 1 both}
+html.ped-ico-js .ped-ico-play .lb-i1{animation-delay:calc(var(--ico-delay,0ms) + 80ms)}
+html.ped-ico-js .ped-ico-play .lb-d1{animation-delay:calc(var(--ico-delay,0ms) + 220ms)}
+html.ped-ico-js .ped-ico-play .lb-i2{animation-delay:calc(var(--ico-delay,0ms) + 380ms)}
+html.ped-ico-js .ped-ico-play .lb-d2{animation-delay:calc(var(--ico-delay,0ms) + 520ms)}
+html.ped-ico-js .ped-ico-play .lb-i3{animation-delay:calc(var(--ico-delay,0ms) + 680ms)}
+html.ped-ico-js .ped-ico-play .lb-d3{animation-delay:calc(var(--ico-delay,0ms) + 820ms)}
+
+@keyframes g45-aparece{from{opacity:0}to{opacity:1}}
+@keyframes g45-trazo{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes g45-punto{from{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.18)}to{opacity:1;transform:scale(1)}}
+@keyframes g45-barra{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes g45-sello{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes g45-destello{0%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes g45-esquina{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:scale(1)}}
+/* Lupa: se acerca desde lejos/derecha, barre izquierda → derecha → centro y se asienta */
+@keyframes g45-lupa{
+  0%{opacity:0;transform:translate(5px,-4px) scale(.42)}
+  28%{opacity:1;transform:translate(2px,-1.5px) scale(.92)}
+  50%{opacity:1;transform:translate(-3px,1px) scale(1.04)}
+  72%{opacity:1;transform:translate(2.4px,.4px) scale(1.02)}
+  100%{opacity:1;transform:translate(0,0) scale(1)}
+}
+@keyframes g45-balanza{
+  0%{transform:rotate(-11deg)}
+  35%{transform:rotate(7deg)}
+  62%{transform:rotate(-3.5deg)}
+  82%{transform:rotate(1.5deg)}
+  100%{transform:rotate(0deg)}
+}
+@keyframes g45-pluma{
+  0%{opacity:0;transform:translate(-7px,-3px)}
+  15%{opacity:1;transform:translate(-6.5px,-3px)}
+  38%{opacity:1;transform:translate(-.5px,-3px)}
+  45%{opacity:1;transform:translate(-6.5px,0)}
+  68%{opacity:1;transform:translate(-.5px,0)}
+  75%{opacity:1;transform:translate(-6.5px,3px)}
+  90%{opacity:1;transform:translate(-3.6px,3px)}
+  100%{opacity:1;transform:translate(0,0)}
+}
+@keyframes g45-globo{
+  0%{opacity:0;transform:rotate(-28deg) scale(.9)}
+  40%{opacity:1}
+  100%{opacity:1;transform:rotate(0deg) scale(1)}
+}
+@keyframes g45-encuadra{
+  0%{opacity:0;transform:translate(-3px,-3px) scale(.55)}
+  45%{opacity:1;transform:translate(1.2px,.8px) scale(1.06)}
+  75%{opacity:1;transform:translate(-.4px,-.3px) scale(.99)}
+  100%{opacity:1;transform:translate(0,0) scale(1)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html.ped-ico-js .ped-ico-anim *,
+  html.ped-ico-js .ped-ico-anim svg{animation:none!important;opacity:1!important;transform:none!important}
+  html.ped-ico-js .ped-ico-anim .trazo{stroke-dashoffset:0!important}
+}
