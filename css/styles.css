@@ -4935,7 +4935,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   background:rgba(255,255,255,.36);
 }
 #seguimiento #fed-desagregar .kpi{
-  background:rgba(255,255,255,.72);
+  background:rgba(255,255,255,.68);
 }
 #seguimiento #fed-desagregar .map-canvas-box{
   background:rgba(255,255,255,.14);
@@ -4954,31 +4954,66 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   background:rgba(255,255,255,.68);
 }
 #seguimiento #fed-desagregar #dialogo-cal{
-  background:rgba(255,255,255,.78);
+  background:rgba(255,255,255,.72);
+}
+/* Tablas vinculadas con el mapa de Calificaciones: translúcidas para dejar ver el fondo de partículas */
+#seguimiento #fed-desagregar .table-wrap,
+#seguimiento #fed-desagregar .table-scroll,
+#seguimiento #fed-desagregar .mini-tabla-wrap,
+#seguimiento #fed-desagregar table,
+#seguimiento #fed-desagregar table tbody,
+#seguimiento #fed-desagregar table tr,
+#seguimiento #fed-desagregar table td{
+  background:transparent;
+}
+#seguimiento #fed-desagregar .table-wrap,
+#seguimiento #fed-desagregar .table-scroll{
+  background:rgba(255,255,255,.24);
+  border-radius:10px;
+}
+#seguimiento #fed-desagregar table thead th{
+  background:rgba(248,244,253,.62);
+}
+#seguimiento #fed-desagregar table tbody tr:nth-child(even) td{
+  background:rgba(248,244,253,.26);
+}
+#seguimiento #fed-desagregar table tbody tr:hover td{
+  background:rgba(235,216,252,.38);
 }
 /* Botones de filtro debajo de Contraste de desagregación: nunca texto blanco al seleccionarlos */
+#seguimiento #fed-desagregar .cal-cat-btn.active,
 #seguimiento #fed-desagregar .cal-cat-btn[aria-pressed="true"],
+#seguimiento #fed-desagregar .cal-cat-btn.active .cal-cat-t,
+#seguimiento #fed-desagregar .cal-cat-btn.active .cal-cat-n,
 #seguimiento #fed-desagregar .cal-cat-btn[aria-pressed="true"] .cal-cat-t,
 #seguimiento #fed-desagregar .cal-cat-btn[aria-pressed="true"] .cal-cat-n{
   color:#2a0d3d;
 }
+#seguimiento #fed-desagregar .cal-cat-btn.sin_materia.active,
 #seguimiento #fed-desagregar .cal-cat-btn.sin_materia[aria-pressed="true"]{
-  background:rgba(235,216,252,.92);
-  border-color:#7b2cbf;
-  box-shadow:0 0 0 2px rgba(123,44,191,.22);
+  background:rgba(229,231,235,.92);
+  border-color:#4b5563;
+  color:#1f2937;
+  box-shadow:0 0 0 2px rgba(75,85,99,.22);
 }
+#seguimiento #fed-desagregar .cal-cat-btn.calificada_de_legal.active,
 #seguimiento #fed-desagregar .cal-cat-btn.calificada_de_legal[aria-pressed="true"]{
-  background:rgba(218,245,230,.92);
-  border-color:#1b7a4c;
-  box-shadow:0 0 0 2px rgba(27,122,76,.22);
+  background:rgba(221,214,254,.92);
+  border-color:#55007a;
+  color:#2a0d3d;
+  box-shadow:0 0 0 2px rgba(85,0,122,.22);
 }
+#seguimiento #fed-desagregar .cal-cat-btn.no_calificada_de_legal.active,
 #seguimiento #fed-desagregar .cal-cat-btn.no_calificada_de_legal[aria-pressed="true"]{
-  background:rgba(253,232,216,.94);
-  border-color:#b85a1c;
-  box-shadow:0 0 0 2px rgba(184,90,28,.22);
+  background:rgba(254,202,202,.92);
+  border-color:#b91c1c;
+  color:#7f1d1d;
+  box-shadow:0 0 0 2px rgba(185,28,28,.22);
 }
+#seguimiento #fed-desagregar .cal-cat-btn.cal-cat-todas.active,
 #seguimiento #fed-desagregar .cal-cat-btn.cal-cat-todas[aria-pressed="true"]{
   background:rgba(246,238,251,.95);
-  border-color:#5a189a;
-  box-shadow:0 0 0 2px rgba(90,24,154,.22);
+  border-color:#55007a;
+  color:#2a0d3d;
+  box-shadow:0 0 0 2px rgba(85,0,122,.22);
 }
