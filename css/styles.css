@@ -5593,3 +5593,99 @@ body main p.qa-kicker:not(.small):not(.eyebrow){font-size:.72rem!important;line-
 @media (max-width:768px){body main p.lgds-fuente:not(.small):not(.eyebrow):not(.lgds-cita):not(.cita){font-size:.8rem!important;line-height:1.5!important}}
 
 @media (max-width:768px){body main p.lgds-fuente:not(.small):not(.eyebrow):not(.lgds-cita):not(.cita):not(.qa-kicker):not(.man-etq):not(.lgds-grupo-t):not(.qa-fuente):not(.ped-destacado){font-size:.8rem!important;line-height:1.5!important}}
+
+/* ===== Detalle de temporada: gorro navideño inclinado en la fecha y nieve ligera en fecha y footer ===== */
+.topbar-fecha-wrap{
+  position:relative;
+  margin:0 0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  padding:5px 10px 4px 12px;
+  border-radius:10px;
+  overflow:visible;
+}
+.topbar-fecha-wrap .topbar-fecha{
+  position:relative;
+  z-index:2;
+  margin:0;
+}
+.gorro-navidad{
+  position:absolute;
+  top:-10px;
+  left:-7px;
+  width:25px;
+  height:21px;
+  z-index:3;
+  pointer-events:none;
+  transform:rotate(-18deg);
+  transform-origin:50% 80%;
+  filter:drop-shadow(0 2px 3px rgba(30,5,48,.38));
+}
+.nieve-capa{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;
+}
+.nieve-fecha{
+  inset:-4px -6px;
+  border-radius:10px;
+}
+.footer{
+  position:relative;
+  overflow:hidden;
+}
+.footer > .footer-in,
+.footer > .footer-licencia{
+  position:relative;
+  z-index:2;
+}
+.nieve-capa .copo{
+  position:absolute;
+  top:-8px;
+  left:var(--x,50%);
+  width:var(--s,3px);
+  height:var(--s,3px);
+  border-radius:50%;
+  background:radial-gradient(circle,#fff 45%,rgba(255,255,255,.35) 100%);
+  opacity:0;
+  will-change:transform,opacity;
+}
+.nieve-fecha .copo{
+  animation:nieve-fecha-caer var(--d,4.5s) linear var(--dl,0s) infinite;
+}
+.nieve-footer .copo{
+  animation:nieve-footer-caer var(--d,7.5s) linear var(--dl,0s) infinite;
+  box-shadow:0 0 4px rgba(255,255,255,.45);
+}
+@keyframes nieve-fecha-caer{
+  0%{transform:translate3d(0,-6px,0);opacity:0}
+  15%{opacity:var(--o,.7)}
+  82%{opacity:var(--o,.7)}
+  100%{transform:translate3d(var(--dx,6px),36px,0);opacity:0}
+}
+@keyframes nieve-footer-caer{
+  0%{transform:translate3d(0,-8px,0);opacity:0}
+  12%{opacity:var(--o,.65)}
+  85%{opacity:var(--o,.65)}
+  100%{transform:translate3d(var(--dx,12px),150px,0);opacity:0}
+}
+@media (max-width:760px){
+  .topbar-fecha-wrap{
+    max-width:56%;
+    padding:4px 6px 3px 8px;
+  }
+  .topbar-fecha-wrap .topbar-fecha{
+    max-width:none;
+  }
+  .gorro-navidad{
+    width:20px;
+    height:17px;
+    top:-8px;
+    left:-5px;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .nieve-capa{display:none}
+}
