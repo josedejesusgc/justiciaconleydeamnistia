@@ -4213,7 +4213,7 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   color:#2a0d3d;
   margin:0;
 }
-#amnistia .qa-jt > p{margin:.4em 0 0;line-height:1.68}
+#amnistia .qa-jt > p,#amnistia .qa-jt .qa-sub-cuerpo > p{margin:.4em 0 0;line-height:1.68}
 #amnistia .qa-jt-ejes{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -4272,9 +4272,9 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
 #amnistia .qa-concepto-arte{
   position:absolute;
   right:-4px;
-  bottom:-10px;
+  bottom:-6px;
   z-index:0;
-  width:min(58%,520px);
+  width:min(50%,460px);
   margin:0;
   pointer-events:none;
   line-height:0;
@@ -4376,6 +4376,77 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
 #amnistia .qa-concepto-pie .hito-links .doc-link{display:inline-flex;align-items:center;gap:5px}
 #amnistia .qa-concepto-pie .hito-lupa{flex:0 0 auto;opacity:.88}
 
+/* Lupa junto a «Núcleo jurídico…» en el pie del concepto */
+#amnistia .qa-fuente .qa-fuente-lupa{
+  position:relative;
+  z-index:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:24px;height:24px;
+  margin:-3px 6px -5px 0;
+  border-radius:50%;
+  color:var(--p1);
+  background:rgba(246,238,251,.85);
+  border:1px solid rgba(201,162,74,.55);
+  vertical-align:middle;
+  text-decoration:none;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+#amnistia .qa-fuente .qa-fuente-lupa svg{display:block}
+#amnistia .qa-fuente .qa-fuente-lupa:hover{
+  background:var(--p1);
+  color:#fff;
+  box-shadow:0 2px 8px rgba(85,0,122,.22);
+  transform:translateY(-1px);
+}
+#amnistia .qa-fuente .qa-fuente-lupa:focus-visible{outline:3px solid var(--p3);outline-offset:2px}
+
+/* Subcajas contraíbles: Efectos principales y Dimensión de la figura */
+#amnistia details.qa-efectos > summary,
+#amnistia details.qa-jt > summary{
+  cursor:pointer;
+  list-style:none;
+  position:relative;
+  padding-right:44px;
+  border-radius:10px;
+}
+#amnistia details.qa-efectos > summary::-webkit-details-marker,
+#amnistia details.qa-jt > summary::-webkit-details-marker{display:none}
+#amnistia details.qa-efectos > summary::marker,
+#amnistia details.qa-jt > summary::marker{content:""}
+#amnistia details.qa-efectos > summary::after,
+#amnistia details.qa-jt > summary::after{
+  content:"+";
+  position:absolute;
+  right:0;top:50%;
+  transform:translateY(-50%);
+  width:28px;height:28px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  font:700 1.1rem/1 var(--sans);
+  color:var(--p1);
+  background:#fff;
+  border:1px solid rgba(201,162,74,.55);
+  box-shadow:0 1px 4px rgba(61,0,88,.08);
+  transition:background .18s ease,color .18s ease;
+}
+#amnistia details.qa-efectos[open] > summary::after,
+#amnistia details.qa-jt[open] > summary::after{content:"\2013"}
+#amnistia details.qa-efectos > summary:hover::after,
+#amnistia details.qa-jt > summary:hover::after{background:var(--p1);color:#fff}
+#amnistia details.qa-efectos > summary:focus-visible,
+#amnistia details.qa-jt > summary:focus-visible{outline:3px solid var(--p3);outline-offset:3px}
+#amnistia details.qa-efectos > summary h4{margin:0}
+#amnistia details.qa-jt > summary.qa-jt-cab{margin-bottom:0}
+#amnistia details.qa-jt[open] > summary.qa-jt-cab{margin-bottom:8px}
+#amnistia details.qa-efectos:not([open]),
+#amnistia details.qa-jt:not([open]){padding-top:14px;padding-bottom:14px}
+#amnistia .qa-sub-cuerpo{display:block}
+@media (prefers-reduced-motion:reduce){
+  #amnistia .qa-fuente .qa-fuente-lupa{transition:none}
+}
+
 /* Tabla comparativa del rubro 2 */
 #amnistia table.comparativa{
   border-collapse:separate;
@@ -4428,7 +4499,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   #amnistia .qa-concepto-texto p{font-size:1.02rem}
   #amnistia .qa-concepto::after{display:none}
   #amnistia .qa-concepto-texto p + p{text-indent:2em}
-  #amnistia .qa-concepto-arte{width:min(96%,380px);right:-4px;bottom:-6px;opacity:.4}
+  #amnistia .qa-concepto-arte{width:min(90%,350px);right:-4px;bottom:-4px;opacity:.4}
   html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible{opacity:.4}
   #amnistia .qa-concepto-pie{padding-bottom:6px}
   #amnistia table.comparativa th,
