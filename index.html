@@ -6,17 +6,18 @@
 <title>Justicia con Ley de Amnistía · Estados Unidos Mexicanos</title>
 <meta name="description" content="Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en los Estados Unidos Mexicanos: sesiones de la Comisión de Amnistía, Calificaciones judiciales y leyes locales.">
 <meta name="author" content="José de Jesús González Cruz">
-<link rel="icon" href="assets/favicon.svg?v=20261228z118" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png?v=20261228z118" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261228z118">
-<link rel="preload" href="assets/logo-dark.svg?v=20261228z118" as="image" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=20261228z119" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png?v=20261228z119" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261228z119">
+<link rel="preload" href="assets/logo-dark.svg?v=20261228z119" as="image" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261228z118">
+<link rel="stylesheet" href="css/styles.css?v=20261228z119">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261228z118" defer></script>
-<script src="js/operatividad.js?v=20261228z118" defer></script>
+<script src="js/app.js?v=20261228z119" defer></script>
+<script src="js/operatividad.js?v=20261228z119" defer></script>
+<script src="js/diagramas.js?v=20261228z119" defer></script>
 </head>
 <body>
 <div id="barra-lectura" aria-hidden="true"></div>
@@ -186,7 +187,7 @@ fill="#000000" stroke="none">
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio" aria-label="Justicia con Ley de Amnistía, inicio">
-      <img src="assets/logo-dark.svg?v=20261228z118" alt="Justicia con Ley de Amnistía" width="1864" height="657">
+      <img src="assets/logo-dark.svg?v=20261228z119" alt="Justicia con Ley de Amnistía" width="1864" height="657">
     </a>
     <p class="topbar-fecha" id="topbar-fecha" aria-live="polite"></p>
   </div>
@@ -419,9 +420,9 @@ fill="#000000" stroke="none">
       </div>
     </details>
     <details class="ped ped-ancho fed-sec" id="fed-determinaciones">
-      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="m9 13 2 2 4-4"/></svg></span><span class="ped-t">3. Operatividad de la Ley de Amnistía y macroprocesos</span></summary>
+      <summary><span class="ped-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="m9 13 2 2 4-4"/></svg></span><span class="ped-t">3. Operatividad de la Ley de Amnistía (2020)</span></summary>
       <div class="ped-body">
-        <p class="det-intro">Este apartado explica, paso a paso, cómo opera la Ley de Amnistía: cómo se analiza una solicitud de Amnistía y cómo recorren los macroprocesos de determinación de las solicitudes, de Amnistía Directa, de Calificaciones de Amnistía y de reinserción social. Se divide en tres partes: un manual pedagógico sobre la técnica jurídica para determinar el beneficio (3.1), los diagramas de flujo de los macroprocesos (3.2) y un explorador interactivo de operatividad (3.3), que permite recorrer un caso hipotético paso a paso o consultar la matriz de supuestos y fases.</p>
+        <p class="det-intro">Este apartado explica, paso a paso, cómo opera la Ley de Amnistía: cómo se analiza una solicitud de Amnistía y cómo recorren los macroprocesos de determinación de las solicitudes, de Amnistía Directa, de Calificaciones de Amnistía y de reinserción social. Se divide en tres partes: un manual pedagógico sobre la técnica jurídica para determinar el beneficio (3.1), los diagramas de flujo y macroprocesos (3.2) y un explorador interactivo de operatividad (3.3), que permite recorrer un caso hipotético paso a paso o consultar la matriz de supuestos y fases.</p>
 
         <details class="ped-sub det-sub" id="fed-manual">
           <summary><span class="det-sub-t">3.1 Manual pedagógico: ¿Cómo se analizan los casos de Amnistía?</span></summary>
@@ -1142,206 +1143,191 @@ fill="#000000" stroke="none">
         </details>
 
         <details class="ped-sub det-sub" id="fed-macroproceso">
-          <summary><span class="det-sub-t">3.2 Diagramas de flujo de los macroprocesos</span></summary>
+          <summary><span class="det-sub-t">3.2 Diagramas de flujo y macroprocesos</span></summary>
           <div class="det-sub-body">
             <details class="ped-sub det-sub det-directa" id="fed-macro-determinacion">
-              <summary><span class="det-sub-t">Macroproceso de determinación de solicitudes de Amnistía</span></summary>
+              <summary><span class="det-sub-t">Diagrama de flujo de Amnistía (2020)</span></summary>
               <div class="det-sub-body">
-            <p>El diagrama muestra el macroproceso de dictaminación de las solicitudes de Amnistía, organizado por responsable: la persona interesada o peticionaria, la Secretaría Técnica de la Comisión de Amnistía, la Comisión de Amnistía y las autoridades que intervienen en la integración del expediente y en la etapa judicial. Los rombos señalan las decisiones del procedimiento y las etiquetas «Sí» y «No» indican el camino que sigue cada solicitud.</p>
-            <figure class="mf" aria-labelledby="mf-titulo">
-              <figcaption id="mf-titulo" class="mf-titulo">Macroproceso de dictaminación de solicitudes de Amnistía</figcaption>
-
-              <div class="mf-carril">
-                <div class="mf-actor">Persona interesada o peticionaria</div>
-                <div class="mf-pasos">
-                  <div class="mf-nodo mf-inicio"><span class="mf-k">1</span><span class="mf-txt"><strong>Inicio del procedimiento</strong>Se habilita el trámite de solicitud de Amnistía.</span></div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-nodo"><span class="mf-k">2</span><span class="mf-txt"><strong>Presentación de la solicitud</strong>La persona interesada o peticionaria entrega la solicitud, que se recibe formalmente.</span></div>
+                <p>El diagrama muestra el proceso de dictaminación de las solicitudes de Amnistía, organizado por responsable: la persona interesada o peticionaria, la Secretaría Técnica de la Comisión de Amnistía, la Comisión de Amnistía y las autoridades que intervienen en la integración del expediente y en la etapa judicial. Los rombos señalan las decisiones del procedimiento y las etiquetas «Sí» y «No» indican el camino que sigue cada solicitud.</p>
+                <p>Tiene como marco normativo la Ley de Amnistía (22 de abril de 2020), los Lineamientos para el procedimiento de atención de las solicitudes de Amnistía (19 de agosto de 2020) y su modificación del 10 de marzo de 2022. Debajo del diagrama se presenta el macroproceso correspondiente, con la actividad, la decisión o condición, los resultados, el responsable y el fundamento de cada etapa.</p>
+                <figure class="dv" data-dv>
+                  <figcaption class="dv-titulo">Diagrama de flujo de Amnistía (2020)</figcaption>
+                  <div class="dv-barra" role="group" aria-label="Controles de zoom: Diagrama de flujo de Amnistía (2020)">
+                    <div class="dv-zoom">
+                      <button type="button" class="dv-btn" data-dv-out aria-label="Alejar: Diagrama de flujo de Amnistía (2020)" title="Alejar">−</button>
+                      <input type="range" class="dv-rango" data-dv-rango min="50" max="300" step="10" value="100" aria-label="Nivel de zoom: Diagrama de flujo de Amnistía (2020)">
+                      <button type="button" class="dv-btn" data-dv-in aria-label="Acercar: Diagrama de flujo de Amnistía (2020)" title="Acercar">+</button>
+                      <output class="dv-pct" data-dv-pct aria-live="polite">100 %</output>
+                    </div>
+                    <button type="button" class="dv-ajustar" data-dv-reset title="Ajustar el diagrama al ancho del visor">Ajustar</button>
+                    <a class="dv-pdf" href="assets/diagramas/diagrama_flujo_amnistia_2020.pdf" target="_blank" rel="noopener"><svg class="hito-lupa" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>Consultar PDF original</a>
+                  </div>
+                  <div class="dv-lienzo" data-dv-lienzo tabindex="0" role="region" aria-label="Diagrama de flujo de Amnistía (2020). Usa las barras desplazadoras para recorrer el diagrama.">
+                    <img class="dv-img" data-dv-img src="assets/diagramas/diagrama_flujo_amnistia_2020.svg" alt="Diagrama de flujo de Amnistía (2020): proceso de dictaminación de solicitudes de Amnistía, organizado por carriles de la persona interesada o peticionaria, la Secretaría Técnica de la Comisión de Amnistía, la Comisión de Amnistía y los juzgados, centros de reinserción social y el Poder Judicial Federal." width="533" height="522" loading="lazy" decoding="async" draggable="false">
+                  </div>
+                  <p class="dv-ayuda">Usa los botones − y + o el control deslizante para acercar o alejar el diagrama, y las barras desplazadoras para recorrerlo. «Ajustar» lo devuelve al ancho del visor.</p>
+                </figure>
+                <div class="man-tabla-wrap dv-tabla-wrap" tabindex="0" role="region" aria-label="Macroproceso de dictaminación de solicitudes de Amnistía">
+                  <table class="man-tabla dv-tabla dv-tabla-8">
+                    <caption>Macroproceso de dictaminación de solicitudes de Amnistía</caption>
+                    <thead><tr><th scope="col"><span aria-hidden="true">#</span></th><th scope="col">PROCESO</th><th scope="col">ACTIVIDAD</th><th scope="col">DECISIÓN / CONDICIÓN</th><th scope="col">RESULTADO SI CUMPLE</th><th scope="col">RESULTADO SI NO CUMPLE</th><th scope="col">RESPONSABLE</th><th scope="col">FUNDAMENTO (LEY DE AMNISTÍA Y LINEAMIENTOS)</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row" class="dv-num">1</th><td>Inicio del procedimiento</td><td>Se habilita el trámite de solicitud de Amnistía</td><td>—</td><td>Pasa a presentación</td><td>—</td><td>Persona interesada o peticionaria</td><td>Lineamiento PRIMERO fracción IV y V</td></tr>
+                      <tr><th scope="row" class="dv-num">2</th><td>Presentación de solicitud</td><td>Entrega de solicitud por persona interesada o peticionaria</td><td>—</td><td>Se recibe formalmente</td><td>—</td><td>Persona interesada o peticionaria</td><td>Lineamiento TERCERO y CUARTO</td></tr>
+                      <tr><th scope="row" class="dv-num">3</th><td>Evaluación preliminar</td><td>Revisión de requisitos formales</td><td>¿Cumple requisitos mínimos?</td><td>Pasa a admisión</td><td>Requiere prevención o bien SE DETERMINA COMO NOTORIAMENTE IMPROCEDENTE por no cumplir requisitos de ley (NOTIFICA)</td><td>Secretaría Técnica</td><td>Art. 1 y 2, Lineamiento TERCERO, QUINTO fracciones I, II y III</td></tr>
+                      <tr><th scope="row" class="dv-num">4</th><td>Prevención</td><td>Requiere subsanación formal en plazo de 5 días hábiles</td><td>¿Se subsana en tiempo?</td><td>Pasa a admisión</td><td>Se desecha solicitud</td><td>Secretaría Técnica</td><td>Lineamiento QUINTO fracción II</td></tr>
+                      <tr><th scope="row" class="dv-num">5</th><td>Admisión de solicitud</td><td>Verifica cumplimiento completo de requisitos de forma y fondo iniciales</td><td>¿Encuadra en Art. 1 y no se actualiza Art. 2?</td><td>Se admite la solicitud y se inicia trámite</td><td>SE DETERMINA COMO NOTORIA IMPROCEDENCIA.</td><td>Secretaría Técnica</td><td>Lineamiento QUINTO fracción I y IV</td></tr>
+                      <tr><th scope="row" class="dv-num">6</th><td>Integración del expediente</td><td>Se solicita más información (si aplica), se documenta el caso, se prepara expediente</td><td>¿Expediente completo?</td><td>Pasa a evaluación jurídica</td><td>SE AMPLÍA PLAZO (máx. 2 meses) y SOLICITA INFORMACIÓN PARA INTEGRAR A EXPEDIENTE</td><td>Secretaría Técnica</td><td>Lineamiento SEXTO, SÉPTIMO y OCTAVO</td></tr>
+                      <tr><th scope="row" class="dv-num">7</th><td>Evaluación jurídica de fondo</td><td>Se analizan supuestos de Art. 1 y exclusión del Art. 2</td><td>¿Cumple con la Ley?</td><td>Se elabora PROYECTO DE PROCEDENCIA DE AMNISTÍA</td><td>Se elabora PROYECTO DE IMPROCEDENCIA DE AMNISTÍA</td><td>Secretaría Técnica</td><td>Lineamiento SEXTO y SÉPTIMO</td></tr>
+                      <tr><th scope="row" class="dv-num">8</th><td>Elaboración del proyecto</td><td>Documento fundado y motivado (Procedente o improcedente de Amnistía)</td><td>—</td><td>Se turna a la Comisión</td><td>—</td><td>Secretaría Técnica</td><td>Lineamiento OCTAVO</td></tr>
+                      <tr><th scope="row" class="dv-num">9</th><td>Turno a la Comisión</td><td>Se remite proyecto con expediente y se convoca a sesión</td><td>—</td><td>Comisión recibe caso para resolver</td><td>—</td><td>Secretaría Técnica</td><td>Lineamiento OCTAVO</td></tr>
+                      <tr><th scope="row" class="dv-num">10</th><td>Sesión de la Comisión</td><td>Discute y delibera proyecto presentado</td><td>¿Resuelve favorablemente?</td><td>Se autoriza Amnistía, se genera minuta de resolución. NOTIFICA RESOLUCIÓN.</td><td>Se aprueba improcedencia y se genera minuta de resolución NOTIFICA RESOLUCIÓN.</td><td>Comisión</td><td>Lineamiento OCTAVO, DÉCIMO PRIMERO, DÉCIMO SEGUNDO y DÉCIMO TERCERO</td></tr>
+                      <tr><th scope="row" class="dv-num">11</th><td>Remisión judicial</td><td>Se remite resolución favorable al Juzgado Federal</td><td>—</td><td>Pasa a Calificación judicial</td><td>—</td><td>Secretaría Técnica</td><td>Lineamiento DÉCIMO SEGUNDO</td></tr>
+                      <tr><th scope="row" class="dv-num">12</th><td>Calificación judicial</td><td>El Juzgado Federal evalúa si procede conforme a la ley</td><td>¿Confirma procedencia?</td><td>Pasa a ejecución judicial</td><td>NOTIFICA RESOLUCIÓN.</td><td>Juzgado Federal</td><td>Art. 3 y 7, y Lineamiento DÉCIMO SEGUNDO</td></tr>
+                      <tr><th scope="row" class="dv-num">13</th><td>Ejecución judicial</td><td>Dependiendo del estado jurídico: en sentencia o sujeto a proceso penal</td><td>¿Sujeto a proceso o sentencia firme?</td><td>Desistimiento de acción penal o liberación</td><td>—</td><td>Juzgado Federal / FGR</td><td>Art. 3 y 7, y Lineamiento DÉCIMO SEGUNDO</td></tr>
+                      <tr><th scope="row" class="dv-num">14</th><td>Notificación final</td><td>NOTIFICA RESOLUCIÓN a la persona interesada y se informa a la Comisión de la resolución judicial</td><td>—</td><td>Cierra procedimiento</td><td>—</td><td>Secretaría Técnica</td><td>Art. 7 y Lineamiento DÉCIMO SEGUNDO</td></tr>
+                    </tbody>
+                  </table>
                 </div>
-              </div>
-              <div class="mf-flecha mf-flecha-carril" aria-hidden="true"><span>Pasa a la Secretaría Técnica</span></div>
-
-              <div class="mf-carril">
-                <div class="mf-actor">Secretaría Técnica de la Comisión de Amnistía</div>
-                <div class="mf-pasos">
-                  <div class="mf-nodo"><span class="mf-k">3</span><span class="mf-txt"><strong>Evaluación preliminar</strong>Revisión de los requisitos formales.</span></div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>¿Cumple los requisitos?</span></div>
-                  <div class="mf-ramas">
-                    <div class="mf-rama mf-si"><span class="mf-etiq">Sí</span><p>Pasa a la admisión de la solicitud (paso 5).</p></div>
-                    <div class="mf-rama mf-no"><span class="mf-etiq">No</span><p>Si faltan requisitos formales, se requiere su cumplimiento y pasa a prevención (paso 4). Si no cumple los requisitos de ley, se determina la <strong>notoria improcedencia</strong> y se notifica.</p></div>
-                  </div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-nodo"><span class="mf-k">4</span><span class="mf-txt"><strong>Prevención</strong>Se requiere subsanar los requisitos formales en un plazo de 5 días hábiles.</span></div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>¿Subsana la prevención en tiempo?</span></div>
-                  <div class="mf-ramas">
-                    <div class="mf-rama mf-si"><span class="mf-etiq">Sí</span><p>Pasa a la admisión de la solicitud (paso 5).</p></div>
-                    <div class="mf-rama mf-no"><span class="mf-etiq">No</span><p>Se desecha la solicitud.</p></div>
-                  </div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-nodo"><span class="mf-k">5</span><span class="mf-txt"><strong>Admisión de la solicitud</strong>Verifica el cumplimiento de los requisitos de forma y de fondo iniciales.</span></div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>¿Encuadra en el artículo 1 y no se actualiza el artículo 2?</span></div>
-                  <div class="mf-ramas">
-                    <div class="mf-rama mf-si"><span class="mf-etiq">Sí</span><p>Se admite la solicitud y se inicia el trámite.</p></div>
-                    <div class="mf-rama mf-no"><span class="mf-etiq">No</span><p>Se determina la <strong>notoria improcedencia</strong>.</p></div>
-                  </div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-nodo"><span class="mf-k">6</span><span class="mf-txt"><strong>Integración del expediente</strong>Se documenta el caso, se prepara el expediente y, si aplica, se solicita más información a la persona solicitante o a las autoridades competentes.</span></div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>¿El expediente está completo?</span></div>
-                  <div class="mf-ramas">
-                    <div class="mf-rama mf-si"><span class="mf-etiq">Sí</span><p>Pasa a la evaluación jurídica de fondo (paso 7).</p></div>
-                    <div class="mf-rama mf-no mf-info"><span class="mf-etiq">No</span><p>Se amplía el plazo, hasta por 2 meses, y se solicita información para integrar el expediente a la persona solicitante y a las autoridades competentes que pueden aportarla. Con la información recibida, se continúa la integración.</p>
-                      <div class="mf-fuentes"><span>Persona solicitante</span><span>Poder Judicial de la Federación y juzgados de la causa o de ejecución</span><span>OADPRS (antecedentes penales y estatus jurídico)</span><span>Centros de Reinserción Social (estatales)</span><span>Centros Federales de Readaptación Social</span><span>IFDP (ficha jurídica y estudios socioeconómicos)</span><span>Órganos de las entidades federativas</span><span>Fiscalía General de la República</span></div></div>
-                  </div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-nodo"><span class="mf-k">7</span><span class="mf-txt"><strong>Evaluación jurídica de fondo</strong>Se analizan los supuestos del artículo 1 y las exclusiones del artículo 2.</span></div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>¿Cumple con la Ley?</span></div>
-                  <div class="mf-ramas">
-                    <div class="mf-rama mf-si"><span class="mf-etiq">Sí</span><p>Se elabora el proyecto de <strong>procedencia</strong> de Amnistía.</p></div>
-                    <div class="mf-rama mf-no"><span class="mf-etiq">No</span><p>Se elabora el proyecto de <strong>improcedencia</strong> de Amnistía.</p></div>
-                  </div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-nodo"><span class="mf-k">8</span><span class="mf-txt"><strong>Elaboración del proyecto</strong>Proyecto fundado y motivado, procedente o improcedente.</span></div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-nodo"><span class="mf-k">9</span><span class="mf-txt"><strong>Turno a la Comisión</strong>Se remite el proyecto con el expediente y se convoca a sesión.</span></div>
-                </div>
-              </div>
-              <div class="mf-flecha mf-flecha-carril" aria-hidden="true"><span>Pasa a la Comisión de Amnistía</span></div>
-
-              <div class="mf-carril">
-                <div class="mf-actor">Comisión de Amnistía</div>
-                <div class="mf-pasos">
-                  <div class="mf-nodo"><span class="mf-k">10</span><span class="mf-txt"><strong>Sesión de la Comisión</strong>Discute y delibera el proyecto presentado.</span></div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>¿Aprueba la Amnistía?</span></div>
-                  <div class="mf-ramas">
-                    <div class="mf-rama mf-si"><span class="mf-etiq">Sí</span><p>Se autoriza la Amnistía, se genera la minuta de la resolución y ésta se notifica. Las solicitudes procedentes se remiten para su Calificación (paso 11).</p></div>
-                    <div class="mf-rama mf-no"><span class="mf-etiq">No</span><p>Se aprueba la improcedencia, se genera la minuta de la resolución y ésta se notifica.</p></div>
-                  </div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-nodo"><span class="mf-k">11</span><span class="mf-txt"><strong>Remisión judicial</strong>La Secretaría Técnica remite la resolución favorable al juzgado federal.</span></div>
-                </div>
-              </div>
-              <div class="mf-flecha mf-flecha-carril" aria-hidden="true"><span>Pasa a la autoridad jurisdiccional federal</span></div>
-
-              <div class="mf-carril">
-                <div class="mf-actor">Juzgado federal · Fiscalía General de la República · autoridades ejecutoras</div>
-                <div class="mf-pasos">
-                  <div class="mf-nodo"><span class="mf-k">12</span><span class="mf-txt"><strong>Calificación judicial</strong>El juzgado federal evalúa si la determinación procede conforme a la Ley.</span></div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>¿Califica de legal la Amnistía?</span></div>
-                  <div class="mf-ramas">
-                    <div class="mf-rama mf-si"><span class="mf-etiq">Sí</span><p>Pasa a la ejecución judicial (paso 13).</p></div>
-                    <div class="mf-rama mf-no"><span class="mf-etiq">No</span><p>Se notifica la resolución.</p></div>
-                  </div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-nodo"><span class="mf-k">13</span><span class="mf-txt"><strong>Ejecución judicial</strong>Según la situación jurídica: si la persona está sujeta a proceso, desistimiento de la acción penal; si tiene sentencia firme, liberación.</span></div>
-                  <div class="mf-flecha" aria-hidden="true"></div>
-                  <div class="mf-nodo mf-fin"><span class="mf-k">14</span><span class="mf-txt"><strong>Notificación final</strong>Se notifica la resolución a la persona interesada, se informa a la Comisión de Amnistía de la resolución judicial y se cierra el procedimiento.</span></div>
-                </div>
-              </div>
-              <p class="mf-pie">Marco normativo: Ley de Amnistía (22 de abril de 2020) y Lineamientos para el procedimiento de atención de las solicitudes de Amnistía (19 de agosto de 2020), con su modificación del 10 de marzo de 2022.</p>
-            </figure>
+                <p class="man-tabla-hint dv-tabla-hint" aria-hidden="true">↔ Desliza la tabla horizontalmente para ver todas las columnas.</p>
+                <p class="dv-fuente">Tabla de elaboración propia.</p>
               </div>
             </details>
 
             <details class="ped-sub det-sub det-directa" id="fed-macro-directa">
-              <summary><span class="det-sub-t">Macroproceso de las solicitudes de Amnistía Directa</span></summary>
+              <summary><span class="det-sub-t">Diagrama de flujo de Amnistía Directa</span></summary>
               <div class="det-sub-body">
                 <p>La Amnistía Directa sigue un procedimiento propio, previsto en la Ley de Amnistía con su reforma del 14 de junio de 2024 y en los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa, publicados el 4 de junio de 2024. Su diferencia principal está en la etapa final: la determinación favorable no sigue la ruta de Calificación judicial de las solicitudes ordinarias, sino que se remite a la Consejería Jurídica y es suscrita por la persona titular del Ejecutivo Federal.</p>
-                <ol class="md-lista">
-                  <li><span class="md-actor">Persona interesada o peticionaria</span><strong>Inicio y presentación de la solicitud.</strong> Puede presentarla la persona interesada, un familiar, su representante legal o un organismo público de derechos humanos.</li>
-                  <li><span class="md-actor">Secretaría Técnica</span><strong>Evaluación preliminar.</strong> Revisión de los requisitos formales mínimos.</li>
-                  <li><span class="md-actor">Secretaría Técnica</span><strong>Prevención, si aplica.</strong> Se previene por única vez; la persona debe contestar en 5 días hábiles. Si no contesta o no cumple lo prevenido, se desecha la solicitud.</li>
-                  <li><span class="md-actor">Secretaría Técnica</span><strong>Acuerdo de admisión.</strong> Se emite si se cumplen los requisitos de procedencia y se notifica.</li>
-                  <li><span class="md-actor">Secretaría Técnica</span><strong>Integración del expediente.</strong> Se integra un expediente por cada solicitud; puede solicitarse información, en vía de colaboración, a las autoridades competentes, así como información adicional a la persona interesada o peticionaria, y pueden crearse grupos de trabajo.</li>
-                  <li><span class="md-actor">Secretaría Técnica</span><strong>Análisis de fondo y proyecto de resolución.</strong> Conforme a los criterios para el análisis de fondo.</li>
-                  <li><span class="md-actor">Secretaría Técnica</span><strong>Turno a la Comisión.</strong> Se remite el proyecto con el expediente y se convoca a sesión.</li>
-                  <li><span class="md-actor">Comisión de Amnistía</span><strong>Sesión de la Comisión.</strong> Delibera y vota el sentido del proyecto, que se asienta en acta. Si determina la improcedencia, la resolución se notifica.</li>
-                  <li><span class="md-actor">Comisión de Amnistía · Consejería Jurídica</span><strong>Remisión y revisión legal.</strong> Si la Comisión aprueba el proyecto favorable, lo remite a la Consejería Jurídica, que lo valida y lo remite al Ejecutivo Federal para su suscripción.</li>
-                  <li><span class="md-actor">Ejecutivo Federal</span><strong>Suscripción de la Amnistía.</strong> Aprobación final y firma de la resolución por la persona titular del Poder Ejecutivo Federal.</li>
-                  <li><span class="md-actor">Secretaría Técnica</span><strong>Notificación.</strong> Se notifica la resolución a la persona interesada y se remite a la autoridad judicial.</li>
-                  <li><span class="md-actor">Poder Judicial Federal</span><strong>Cumplimiento y ejecución.</strong> La autoridad judicial ejecuta lo resuelto (liberación, cierre del proceso, entre otros efectos), según la situación jurídica de la persona, y se notifica la resolución a la persona interesada, informando a la Comisión.</li>
-                </ol>
+                <p>Debajo del diagrama se presenta el macroproceso correspondiente, con la condición para avanzar, el responsable y el fundamento de cada etapa.</p>
+                <figure class="dv" data-dv>
+                  <figcaption class="dv-titulo">Diagrama de flujo de Amnistía Directa</figcaption>
+                  <div class="dv-barra" role="group" aria-label="Controles de zoom: Diagrama de flujo de Amnistía Directa">
+                    <div class="dv-zoom">
+                      <button type="button" class="dv-btn" data-dv-out aria-label="Alejar: Diagrama de flujo de Amnistía Directa" title="Alejar">−</button>
+                      <input type="range" class="dv-rango" data-dv-rango min="50" max="300" step="10" value="100" aria-label="Nivel de zoom: Diagrama de flujo de Amnistía Directa">
+                      <button type="button" class="dv-btn" data-dv-in aria-label="Acercar: Diagrama de flujo de Amnistía Directa" title="Acercar">+</button>
+                      <output class="dv-pct" data-dv-pct aria-live="polite">100 %</output>
+                    </div>
+                    <button type="button" class="dv-ajustar" data-dv-reset title="Ajustar el diagrama al ancho del visor">Ajustar</button>
+                    <a class="dv-pdf" href="assets/diagramas/diagrama_flujo_amnistia_directa.pdf" target="_blank" rel="noopener"><svg class="hito-lupa" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>Consultar PDF original</a>
+                  </div>
+                  <div class="dv-lienzo" data-dv-lienzo tabindex="0" role="region" aria-label="Diagrama de flujo de Amnistía Directa. Usa las barras desplazadoras para recorrer el diagrama.">
+                    <img class="dv-img" data-dv-img src="assets/diagramas/diagrama_flujo_amnistia_directa.svg" alt="Diagrama de flujo de Amnistía Directa: proceso de dictaminación de solicitudes de Amnistía Directa, organizado por carriles de la persona interesada o peticionaria, la Secretaría Técnica de la Comisión de Amnistía, la Comisión de Amnistía, el Ejecutivo Federal y el Poder Judicial de la Federación y otras autoridades." width="523" height="593" loading="lazy" decoding="async" draggable="false">
+                  </div>
+                  <p class="dv-ayuda">Usa los botones − y + o el control deslizante para acercar o alejar el diagrama, y las barras desplazadoras para recorrerlo. «Ajustar» lo devuelve al ancho del visor.</p>
+                </figure>
+                <div class="man-tabla-wrap dv-tabla-wrap" tabindex="0" role="region" aria-label="Macroproceso de dictaminación de solicitudes de Amnistía Directa">
+                  <table class="man-tabla dv-tabla dv-tabla-5">
+                    <caption>Macroproceso de dictaminación de solicitudes de Amnistía Directa</caption>
+                    <thead><tr><th scope="col">#</th><th scope="col">PROCESO / ACTIVIDAD</th><th scope="col">CONDICIÓN PARA AVANZAR</th><th scope="col">RESPONSABLE</th><th scope="col">FUNDAMENTO (LINEAMIENTO)</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row" class="dv-num">1</th><td>Inicio del procedimiento</td><td>Se habilita el trámite de solicitud de Amnistía Directa</td><td>Persona interesada o peticionaria</td><td>Lineamiento DÉCIMO PRIMERO</td></tr>
+                      <tr><th scope="row" class="dv-num">2</th><td>Presentación de la solicitud</td><td>Presentación válida por persona interesada, familiar, representante legal u organismo público de DDHH</td><td>Secretaría Técnica</td><td>Lineamiento DÉCIMO PRIMERO, DÉCIMO SEGUNDO y DÉCIMO TERCERO</td></tr>
+                      <tr><th scope="row" class="dv-num">3</th><td>Evaluación preliminar, revisión de requisitos formales</td><td>Verificar si se cumplen requisitos mínimos del Lineamiento DÉCIMO SEGUNDO</td><td>Secretaría Técnica</td><td>Lineamiento DÉCIMO SEGUNDO, DÉCIMO SEXTO y DÉCIMO SÉPTIMO</td></tr>
+                      <tr><th scope="row" class="dv-num">4</th><td>Prevención (si aplica)</td><td>Si faltan requisitos, se previene por única vez al peticionario; debe contestar en 5 días hábiles; Si no se contesta o no se cumple con lo prevenido, se desecha</td><td>Secretaría Técnica</td><td>Lineamiento DÉCIMO SÉPTIMO</td></tr>
+                      <tr><th scope="row" class="dv-num">5</th><td>Acuerdo de admisión</td><td>Se emite si se cumplen requisitos de procedencia. NOTIFICA RESOLUCIÓN.</td><td>Secretaría Técnica</td><td>Lineamiento DÉCIMO OCTAVO</td></tr>
+                      <tr><th scope="row" class="dv-num">6</th><td>Integración del expediente</td><td>Integrará un expediente por cada solicitud que reciba; podrá solicitar en vía de colaboración a las autoridades competentes la información que requiera; podrá solicitar información adicional a la persona interesada o peticionaria; creación de grupos de trabajo.</td><td>Secretaría Técnica</td><td>Lineamiento DÉCIMO CUARTO, DÉCIMO QUINTO DÉCIMO NOVENO, fracción I, II y III</td></tr>
+                      <tr><th scope="row" class="dv-num">7</th><td>Análisis de fondo y proyecto de resolución</td><td>Criterios para el análisis de fondo; hechos de casos relevantes y comprobables para el Estado mexicano.</td><td>Secretaría Técnica</td><td>Lineamiento DÉCIMO NOVENO fracción I, II y III</td></tr>
+                      <tr><th scope="row" class="dv-num">8</th><td>Convoca a Sesión y turna proyectos de resolución</td><td>Se remite proyecto con expediente y se convoca a sesión</td><td>Secretaría Técnica</td><td>Lineamiento Noveno</td></tr>
+                      <tr><th scope="row" class="dv-num">9</th><td>Sesión de la Comisión</td><td>La Comisión delibera y vota el sentido del proyecto; se asienta en acta</td><td>Comisión de Amnistía</td><td>Lineamiento VIGÉSIMO</td></tr>
+                      <tr><th scope="row" class="dv-num">10</th><td>Notificación de improcedencia (si aplica)</td><td>Si la Comisión determina improcedencia, NOTIFICA RESOLUCIÓN.</td><td>Secretaría Técnica (por acuerdo de la Comisión)</td><td>Lineamiento VIGÉSIMO PRIMERO</td></tr>
+                      <tr><th scope="row" class="dv-num">11</th><td>Remisión del proyecto a Consejería Jurídica</td><td>Si la Comisión aprueba el proyecto favorable, se remite para su revisión legal</td><td>Comisión de Amnistía</td><td>Lineamiento VIGÉSIMO SEGUNDO</td></tr>
+                      <tr><th scope="row" class="dv-num">12</th><td>Análisis y validación por Consejería Jurídica</td><td>La Consejería valida y remite el proyecto al Ejecutivo para su suscripción</td><td>Consejería Jurídica</td><td>Lineamiento VIGÉSIMO SEGUNDO</td></tr>
+                      <tr><th scope="row" class="dv-num">13</th><td>Firma del Ejecutivo Federal</td><td>Aprobación final y firma de la resolución</td><td>Titular del Poder Ejecutivo Federal</td><td>Lineamiento VIGÉSIMO SEGUNDO</td></tr>
+                      <tr><th scope="row" class="dv-num">14</th><td>Notificación final a interesada y autoridad</td><td>NOTIFICA RESOLUCIÓN a la persona interesada y se remite a la autoridad judicial</td><td>Secretaría Técnica</td><td>Lineamiento VIGÉSIMO SEGUNDO</td></tr>
+                      <tr><th scope="row" class="dv-num">15</th><td>Cumplimiento de resolución judicial</td><td>La autoridad judicial ejecuta lo resuelto en el acuerdo de Amnistía (liberación, cierre de proceso, etc.)</td><td>Poder Judicial Federal</td><td>Art. 9 y Lineamiento VIGÉSIMO SEGUNDO</td></tr>
+                      <tr><th scope="row" class="dv-num">16</th><td>Ejecución judicial</td><td>Dependiendo del estado jurídico: en sentencia o sujeto a proceso penal</td><td>Poder Judicial Federal</td><td>Art. 9 y Lineamiento VIGÉSIMO SEGUNDO</td></tr>
+                      <tr><th scope="row" class="dv-num">17</th><td>Notificación final</td><td>NOTIFICA RESOLUCIÓN a la persona interesada y se informa a la Comisión de la resolución judicial</td><td>Poder Judicial Federal</td><td>Art. 9 y Lineamiento VIGÉSIMO SEGUNDO</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="man-tabla-hint dv-tabla-hint" aria-hidden="true">↔ Desliza la tabla horizontalmente para ver todas las columnas.</p>
+                <p class="dv-fuente">Tabla de elaboración propia.</p>
               </div>
             </details>
 
             <details class="ped-sub det-sub det-directa" id="fed-macro-calificaciones">
-              <summary><span class="det-sub-t">Macroproceso para las Calificaciones de Amnistía</span></summary>
+              <summary><span class="det-sub-t">Diagrama de flujo de Calificación de Amnistía</span></summary>
               <div class="det-sub-body">
-                <p>Este diagrama de proceso tiene como marco normativo la Ley Nacional de Ejecución Penal, específicamente en su apartado de controversias para la extinción de la sanción penal, aplicable únicamente para personas que se encuentran sentenciadas en el Sistema Penal Acusatorio. Conforme a los artículos 3 y 7 de la Ley de Amnistía, la Comisión de Amnistía determina la procedencia del beneficio y somete su decisión a la Calificación de un juez federal; los efectos de la Ley se producen a partir de que el juez federal resuelve sobre el otorgamiento de la Amnistía, o bien de la Calificación de la misma. El diagrama se organiza por carriles: la Secretaría Técnica de la Comisión de Amnistía, las partes procesales y el Juzgado de Ejecución de Sentencias (Poder Judicial Federal). El rombo señala el auto inicial del juez, cuyas ramas «Admite», «Previene» y «Desecha» indican el camino que sigue la solicitud. La actividad, los responsables y el fundamento de cada etapa corresponden al macroproceso de las Calificaciones de Amnistía.</p>
-                <figure class="mf" aria-labelledby="mf-calif-titulo">
-                  <figcaption id="mf-calif-titulo" class="mf-titulo">Macroproceso para las Calificaciones de Amnistía</figcaption>
-
-                  <div class="mf-carril">
-                    <div class="mf-actor">Secretaría Técnica de la Comisión de Amnistía</div>
-                    <div class="mf-pasos">
-                      <div class="mf-nodo mf-inicio"><span class="mf-k" aria-hidden="true">●</span><span class="mf-txt"><strong>Inicio del procedimiento</strong>El procedimiento inicia en el carril de la Secretaría Técnica de la Comisión de Amnistía, que presenta por escrito la solicitud de extinción de la pena.</span></div>
+                <p>Este diagrama de proceso tiene como marco normativo la Ley Nacional de Ejecución Penal, específicamente en su apartado de controversias para la extinción de la sanción penal, aplicable únicamente para personas que se encuentran sentenciadas en el Sistema Penal Acusatorio. Conforme a los artículos 3 y 7 de la Ley de Amnistía, la Comisión de Amnistía determina la procedencia del beneficio y somete su decisión a la Calificación de un juez federal; los efectos de la Ley se producen a partir de que el juez federal resuelve sobre el otorgamiento de la Amnistía, o bien de la Calificación de la misma. El diagrama se organiza por carriles: la Secretaría Técnica de la Comisión de Amnistía, las partes procesales y el Juzgado de Ejecución de Sentencias (Poder Judicial Federal). El rombo señala el auto inicial del juez, cuyas ramas «Admite», «Previene» y «Desecha» indican el camino que sigue la solicitud.</p>
+                <p>Debajo del diagrama se presenta el macroproceso correspondiente, con la actividad, los responsables o partes y el fundamento legal de cada etapa.</p>
+                <figure class="dv" data-dv>
+                  <figcaption class="dv-titulo">Diagrama de flujo de Calificación de Amnistía</figcaption>
+                  <div class="dv-barra" role="group" aria-label="Controles de zoom: Diagrama de flujo de Calificación de Amnistía">
+                    <div class="dv-zoom">
+                      <button type="button" class="dv-btn" data-dv-out aria-label="Alejar: Diagrama de flujo de Calificación de Amnistía" title="Alejar">−</button>
+                      <input type="range" class="dv-rango" data-dv-rango min="50" max="300" step="10" value="100" aria-label="Nivel de zoom: Diagrama de flujo de Calificación de Amnistía">
+                      <button type="button" class="dv-btn" data-dv-in aria-label="Acercar: Diagrama de flujo de Calificación de Amnistía" title="Acercar">+</button>
+                      <output class="dv-pct" data-dv-pct aria-live="polite">100 %</output>
                     </div>
+                    <button type="button" class="dv-ajustar" data-dv-reset title="Ajustar el diagrama al ancho del visor">Ajustar</button>
+                    <a class="dv-pdf" href="assets/diagramas/diagrama_flujo_calificacion_amnistia.pdf" target="_blank" rel="noopener"><svg class="hito-lupa" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>Consultar PDF original</a>
                   </div>
-                  <div class="mf-flecha mf-flecha-carril" aria-hidden="true"><span>Pasa al Juzgado de Ejecución de Sentencias</span></div>
-
-                  <div class="mf-carril">
-                    <div class="mf-actor">Juzgado de Ejecución de Sentencias (Poder Judicial Federal)</div>
-                    <div class="mf-pasos">
-                      <div class="mf-nodo"><span class="mf-k">1</span><span class="mf-txt"><strong>Presentación de solicitud de extinción de la pena</strong>Presentación por escrito de la solicitud de extinción de la pena.<span class="mf-meta"><span><b>Responsable:</b> Secretaría Técnica de la Comisión de Amnistía</span><span><b>Fundamento (LNEP):</b> Art. 122</span></span></span></div>
-                      <div class="mf-flecha" aria-hidden="true"></div>
-                      <div class="mf-nodo"><span class="mf-k">2</span><span class="mf-txt"><strong>Registro y turno al juez de ejecución</strong>Registro de la causa en el juzgado y turno al Juez de Ejecución.<span class="mf-meta"><span><b>Responsable:</b> Administración del Juzgado de Ejecución</span><span><b>Fundamento (LNEP):</b> Art. 123 párr. 1</span></span></span></div>
-                      <div class="mf-flecha" aria-hidden="true"></div>
-                      <div class="mf-decision"><span class="mf-rombo" aria-hidden="true"></span><span>3. Auto inicial: ¿Admite, previene o desecha?</span></div>
-                      <p class="mf-nota-dec">Emisión de auto de: admitir, prevenir o desechar la solicitud. <span class="mf-meta"><span><b>Responsable:</b> Juez de Ejecución</span><span><b>Fundamento (LNEP):</b> Art. 123 frac. I-III</span></span></p>
-                      <div class="mf-ramas mf-ramas-3">
-                        <div class="mf-rama mf-si"><span class="mf-etiq">Admite</span><p>Pasa al auto admisorio y a la sustanciación del procedimiento (paso 4).</p></div>
-                        <div class="mf-rama mf-prev"><span class="mf-etiq">Previene</span><p>Promovente subsana en 72 h; después pasa al paso 4.</p></div>
-                        <div class="mf-rama mf-no"><span class="mf-etiq">Desecha</span><p>Fin del procedimiento, solicitud desechada.</p></div>
-                      </div>
-                      <div class="mf-flecha" aria-hidden="true"></div>
-                      <div class="mf-nodo"><span class="mf-k">4</span><span class="mf-txt"><strong>Auto admisorio y sustanciación del procedimiento</strong>Traslado a las partes de la copia de la solicitud y anexos; contestación y ofrecimiento de pruebas, informe a la autoridad penitenciaria. Notificación inmediata al promovente.<span class="mf-meta"><span><b>Responsables:</b> Administración del juzgado · Partes procesales (incluye Autoridad Penitenciaria)</span><span><b>Fundamento (LNEP):</b> Art. 123 párr. 6, Art. 124</span></span></span></div>
-                      <div class="mf-flecha" aria-hidden="true"></div>
-                      <div class="mf-nodo"><span class="mf-k">5</span><span class="mf-txt"><strong>Contestada la acción, se fija fecha para celebración de audiencia</strong>Fijación de fecha para audiencia (mín. 3 y máx. 10 días después de la notificación).<span class="mf-meta"><span><b>Responsable:</b> Juez de Ejecución</span><span><b>Fundamento (LNEP):</b> Art. 124 párr. 4</span></span></span></div>
-                      <div class="mf-flecha" aria-hidden="true"></div>
-                      <div class="mf-nodo"><span class="mf-k">6</span><span class="mf-txt"><strong>Celebración de audiencia</strong>Celebración de audiencia bajo principios orales y adversariales.<span class="mf-meta"><span><b>Responsables:</b> Juez de Ejecución, partes procesales</span><span><b>Fundamento (LNEP):</b> Arts. 125 y 126</span></span></span></div>
-                      <div class="mf-flecha" aria-hidden="true"></div>
-                      <div class="mf-nodo"><span class="mf-k">7</span><span class="mf-txt"><strong>Resolución</strong>Emisión de resolución en la misma audiencia. Redacción por escrito, notificación y entrega de copia a las partes.<span class="mf-meta"><span><b>Responsable:</b> Juez de Ejecución</span><span><b>Fundamento (LNEP):</b> Art. 126 frac. VIII, 127</span></span></span></div>
-                      <div class="mf-flecha" aria-hidden="true"></div>
-                      <div class="mf-nodo mf-fin"><span class="mf-k">8</span><span class="mf-txt"><strong>Ejecución</strong>Cumplimiento de la resolución por la autoridad penitenciaria.<span class="mf-meta"><span><b>Responsables:</b> Autoridad Penitenciaria, Juez de Ejecución</span><span><b>Fundamento (LNEP):</b> Art. 129 párr. 1</span></span></span></div>
-                    </div>
+                  <div class="dv-lienzo" data-dv-lienzo tabindex="0" role="region" aria-label="Diagrama de flujo de Calificación de Amnistía. Usa las barras desplazadoras para recorrer el diagrama.">
+                    <img class="dv-img" data-dv-img src="assets/diagramas/diagrama_flujo_calificacion_amnistia.svg" alt="Diagrama de flujo de Calificación de Amnistía: controversia de extinción de la sanción penal, organizado por carriles de la Secretaría Técnica de la Comisión de Amnistía, las partes procesales y el Juzgado de Ejecución de Sentencias (Poder Judicial Federal)." width="518" height="727" loading="lazy" decoding="async" draggable="false">
                   </div>
-                  <p class="mf-pie">Marco normativo: Ley Nacional de Ejecución Penal, apartado de controversias para la extinción de la sanción penal (aplicable únicamente para personas sentenciadas en el Sistema Penal Acusatorio), y artículos 3 y 7 de la Ley de Amnistía.</p>
+                  <p class="dv-ayuda">Usa los botones − y + o el control deslizante para acercar o alejar el diagrama, y las barras desplazadoras para recorrerlo. «Ajustar» lo devuelve al ancho del visor.</p>
                 </figure>
+                <div class="man-tabla-wrap dv-tabla-wrap" tabindex="0" role="region" aria-label="Macroproceso de las Calificaciones de Amnistía">
+                  <table class="man-tabla dv-tabla dv-tabla-4">
+                    <caption>Macroproceso de las Calificaciones de Amnistía</caption>
+                    <thead><tr><th scope="col">ETAPA</th><th scope="col">ACTIVIDAD</th><th scope="col">RESPONSABLES / PARTES</th><th scope="col">FUNDAMENTO LEGAL (LNEP)</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row" class="dv-num">1. Presentación de solicitud de extinción de la pena</th><td>Presentación por escrito de la solicitud de extinción de la pena.</td><td>Secretaría Técnica de la Comisión de Amnistía</td><td>Art. 122</td></tr>
+                      <tr><th scope="row" class="dv-num">2. Registro y turno</th><td>Registro de la causa en el juzgado y turno al Juez de Ejecución.</td><td>Administración del Juzgado de Ejecución</td><td>Art. 123 párr. 1</td></tr>
+                      <tr><th scope="row" class="dv-num">3. Auto inicial del juez</th><td>Emisión de auto de: admitir, prevenir o desechar la solicitud.</td><td>Juez de Ejecución</td><td>Art. 123 frac. I-III</td></tr>
+                      <tr><th scope="row" class="dv-num">4. Admisión de controversia y Sustanciación del procedimiento</th><td>Notificación inmediata al promovente. Notificación y entrega de copia a las partes, contestación y ofrecimiento de pruebas.</td><td>Administración del juzgado Partes procesales (incluye Autoridad Penitenciaria)</td><td>Art. 123 párr. 6, Art. 124</td></tr>
+                      <tr><th scope="row" class="dv-num">5. Señalamiento de audiencia</th><td>Fijación de fecha para audiencia (mín. 3 y máx. 10 días después de la notificación).</td><td>Juez de Ejecución</td><td>Art. 124 párr. 4</td></tr>
+                      <tr><th scope="row" class="dv-num">6. Audiencia</th><td>Celebración de audiencia bajo principios orales y adversariales.</td><td>Juez de Ejecución, partes procesales</td><td>Arts. 125 y 126</td></tr>
+                      <tr><th scope="row" class="dv-num">7. Resolución en audiencia</th><td>Emisión de resolución en la misma audiencia. Redacción por escrito, notificación y entrega de copia a las partes.</td><td>Juez de Ejecución</td><td>Art. 126 frac. VIII, 127</td></tr>
+                      <tr><th scope="row" class="dv-num">8. Ejecución</th><td>Cumplimiento de la resolución por la autoridad penitenciaria.</td><td>Autoridad Penitenciaria, Juez de Ejecución</td><td>Art. 129 párr. 1</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="man-tabla-hint dv-tabla-hint" aria-hidden="true">↔ Desliza la tabla horizontalmente para ver todas las columnas.</p>
+                <p class="dv-fuente">Tabla de elaboración propia.</p>
               </div>
             </details>
 
             <details class="ped-sub det-sub det-directa" id="fed-macro-reinsercion">
-              <summary><span class="det-sub-t">Proceso de reinserción social</span></summary>
+              <summary><span class="det-sub-t">Diagrama de flujo de Reinserción Social</span></summary>
               <div class="det-sub-body">
-                <p>Conforme al artículo 8 de la Ley de Amnistía, las personas a quienes beneficie esta Ley no podrán ser en lo futuro detenidas ni procesadas por los mismos hechos, y la Secretaría de Gobernación coordinará las acciones para facilitar la reinserción social de las personas beneficiarias de esta Ley, en términos de la legislación aplicable. El diagrama ubica las siete etapas del proceso en el carril de la Secretaría de Gobernación, dentro de los procesos de reinserción, y señala a las autoridades de la Administración Pública Federal y locales a la altura de la vinculación con instituciones. La actividad, los responsables y el fundamento de cada etapa corresponden al macroproceso de reinserción social y servicios postpenales.</p>
-                <figure class="mf" aria-labelledby="mf-rein-titulo">
-                  <figcaption id="mf-rein-titulo" class="mf-titulo">Reinserción social, servicios postpenales</figcaption>
-                  <div class="mf-carril">
-                    <div class="mf-actor">Procesos de reinserción · Secretaría de Gobernación</div>
-                    <div class="mf-pasos">
-                      <div class="mf-nodo mf-inicio"><span class="mf-k">1</span><span class="mf-txt"><strong>Identificación de personas beneficiarias de Amnistía</strong>Integrar listado de personas beneficiarias de Amnistía con datos de contacto, lugar de residencia y situación jurídica actual.<span class="mf-meta"><span><b>Responsables:</b> Comisión de Amnistía / SEGOB - UASJ</span><span><b>Fundamento:</b> Art. 207 LNEP / Art. 4 LNEP</span></span></span></div>
-                      <div class="mf-flecha" aria-hidden="true"></div>
-                      <div class="mf-nodo"><span class="mf-k">2</span><span class="mf-txt"><strong>Notificación e invitación a participar en programas de reinserción</strong>Informar a las personas beneficiarias sobre su derecho a acceder a servicios postpenales.<span class="mf-meta"><span><b>Responsable:</b> SEGOB - UASJ</span><span><b>Fundamento:</b> Art. 207 LNEP</span></span></span></div>
-                      <div class="mf-flecha" aria-hidden="true"></div>
-                      <div class="mf-nodo"><span class="mf-k">3</span><span class="mf-txt"><strong>Evaluación diagnóstica de necesidades</strong>Realizar un diagnóstico personalizado de necesidades en trabajo, educación, salud, deporte y documentación.<span class="mf-meta"><span><b>Responsables:</b> UASJ / Sistemas Estatales de Reinserción</span><span><b>Fundamento:</b> Art. 4 y 207 LNEP / Art. 18 Const.</span></span></span></div>
-                      <div class="mf-flecha" aria-hidden="true"></div>
-                      <div class="mf-nodo"><span class="mf-k">4</span><span class="mf-txt"><strong>Vinculación con instituciones (Trabajo, Capacitación para el Trabajo, Educación, Salud y Deporte)</strong>Contacto con dependencias federales y estatales para canalizar apoyos (capacitación, empleo, educación, salud, etc.).<span class="mf-meta"><span><b>Responsables:</b> SEGOB (UASJ) + STPS, SNDIF, SEP, IMSS, SS, INEA, INJUVE, INMUJERES, etc.</span><span><b>Fundamento:</b> Art. 4 LNEP / Art. 18 Const.</span></span><span class="mf-lado">En el diagrama, a la altura de esta etapa: Autoridades de la Administración Pública Federal y locales.</span></span></div>
-                      <div class="mf-flecha" aria-hidden="true"></div>
-                      <div class="mf-nodo"><span class="mf-k">5</span><span class="mf-txt"><strong>Restitución de derechos civiles y políticos</strong>Apoyo jurídico para restauración de derechos y trámite de documentos de identidad (CURP, INE, acta de nacimiento).<span class="mf-meta"><span><b>Responsables:</b> UASJ / INE</span><span><b>Fundamento:</b> Art. 18 Const. / Principio de reinserción integral</span></span></span></div>
-                      <div class="mf-flecha" aria-hidden="true"></div>
-                      <div class="mf-nodo"><span class="mf-k">6</span><span class="mf-txt"><strong>Seguimiento y acompañamiento postpenal</strong>Establecer mecanismos de seguimiento, asesoría y evaluación periódica del proceso de reinserción.<span class="mf-meta"><span><b>Responsables:</b> UASJ / Sistemas Estatales de Reinserción</span><span><b>Fundamento:</b> Art. 207 LNEP / Políticas públicas de reinserción</span></span></span></div>
-                      <div class="mf-flecha" aria-hidden="true"></div>
-                      <div class="mf-nodo mf-fin"><span class="mf-k">7</span><span class="mf-txt"><strong>Evaluación de resultados e impacto social</strong>Monitorear indicadores de éxito, obstáculos y necesidades institucionales para retroalimentar políticas públicas.<span class="mf-meta"><span><b>Responsable:</b> SEGOB</span><span><b>Fundamento:</b> Art. 4 y 207 LNEP</span></span></span></div>
+                <p>Conforme al artículo 8 de la Ley de Amnistía, las personas a quienes beneficie esta Ley no podrán ser en lo futuro detenidas ni procesadas por los mismos hechos, y la Secretaría de Gobernación coordinará las acciones para facilitar la reinserción social de las personas beneficiarias de esta Ley, en términos de la legislación aplicable. El diagrama ubica las siete etapas del proceso en el carril de la Secretaría de Gobernación, dentro de los procesos de reinserción, y señala a las autoridades de la Administración Pública Federal y locales a la altura de la vinculación con instituciones.</p>
+                <p>Debajo del diagrama se presenta el macroproceso correspondiente, con la actividad principal, los responsables y el fundamento legal de cada etapa.</p>
+                <figure class="dv" data-dv>
+                  <figcaption class="dv-titulo">Diagrama de flujo de Reinserción Social</figcaption>
+                  <div class="dv-barra" role="group" aria-label="Controles de zoom: Diagrama de flujo de Reinserción Social">
+                    <div class="dv-zoom">
+                      <button type="button" class="dv-btn" data-dv-out aria-label="Alejar: Diagrama de flujo de Reinserción Social" title="Alejar">−</button>
+                      <input type="range" class="dv-rango" data-dv-rango min="50" max="300" step="10" value="100" aria-label="Nivel de zoom: Diagrama de flujo de Reinserción Social">
+                      <button type="button" class="dv-btn" data-dv-in aria-label="Acercar: Diagrama de flujo de Reinserción Social" title="Acercar">+</button>
+                      <output class="dv-pct" data-dv-pct aria-live="polite">100 %</output>
                     </div>
+                    <button type="button" class="dv-ajustar" data-dv-reset title="Ajustar el diagrama al ancho del visor">Ajustar</button>
+                    <a class="dv-pdf" href="assets/diagramas/diagrama_flujo_reinsercion_social.pdf" target="_blank" rel="noopener"><svg class="hito-lupa" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>Consultar PDF original</a>
                   </div>
-                  <p class="mf-pie">Marco normativo: artículo 8 de la Ley de Amnistía, artículo 18 constitucional y artículos 4 y 207 de la Ley Nacional de Ejecución Penal.</p>
+                  <div class="dv-lienzo" data-dv-lienzo tabindex="0" role="region" aria-label="Diagrama de flujo de Reinserción Social. Usa las barras desplazadoras para recorrer el diagrama.">
+                    <img class="dv-img" data-dv-img src="assets/diagramas/diagrama_flujo_reinsercion_social.svg" alt="Diagrama de flujo de Reinserción Social: siete etapas del proceso de reinserción de las personas beneficiarias de Amnistía, en el carril de la Secretaría de Gobernación, dentro de los procesos de reinserción, con las autoridades de la Administración Pública Federal y locales." width="498" height="717" loading="lazy" decoding="async" draggable="false">
+                  </div>
+                  <p class="dv-ayuda">Usa los botones − y + o el control deslizante para acercar o alejar el diagrama, y las barras desplazadoras para recorrerlo. «Ajustar» lo devuelve al ancho del visor.</p>
                 </figure>
+                <div class="man-tabla-wrap dv-tabla-wrap" tabindex="0" role="region" aria-label="Macroproceso de reinserción social y servicios postpenales">
+                  <table class="man-tabla dv-tabla dv-tabla-4">
+                    <caption>Macroproceso de reinserción social y servicios postpenales</caption>
+                    <thead><tr><th scope="col">ETAPA DEL PROCESO</th><th scope="col">ACTIVIDAD PRINCIPAL</th><th scope="col">RESPONSABLE(S)</th><th scope="col">FUNDAMENTO LEGAL</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row" class="dv-num">1. Identificación de beneficiarios</th><td>Integrar listado de personas beneficiarias de Amnistía con datos de contacto, lugar de residencia y situación jurídica actual</td><td>Comisión de Amnistía / SEGOB - UASJ</td><td>Art. 207 LNEP / Art. 4 LNEP</td></tr>
+                      <tr><th scope="row" class="dv-num">2. Notificación para fines de reinserción</th><td>Informar a las personas beneficiarias sobre su derecho a acceder a servicios postpenales</td><td>SEGOB - UASJ</td><td>Art. 207 LNEP</td></tr>
+                      <tr><th scope="row" class="dv-num">3. Evaluación diagnóstica inicial</th><td>Realizar un diagnóstico personalizado de necesidades en trabajo, educación, salud, deporte y documentación</td><td>UASJ / Sistemas Estatales de Reinserción</td><td>Art. 4 y 207 LNEP / Art. 18 Const.</td></tr>
+                      <tr><th scope="row" class="dv-num">4. Vinculación con programas sociales</th><td>Contacto con dependencias federales y estatales para canalizar apoyos (capacitación, empleo, educación, salud, etc.)</td><td>SEGOB (UASJ) + STPS, SNDIF, SEP, IMSS, SS, INEA, INJUVE, INMUJERES, etc.</td><td>Art. 4 LNEP / Art. 18 Const.</td></tr>
+                      <tr><th scope="row" class="dv-num">5. Rehabilitación de derechos civiles y políticos</th><td>Apoyo jurídico para restauración de derechos y trámite de documentos de identidad (CURP, INE, acta de nacimiento)</td><td>UASJ / INE /</td><td>Art. 18 Const. / Principio de reinserción integral</td></tr>
+                      <tr><th scope="row" class="dv-num">6. Seguimiento y acompañamiento</th><td>Establecer mecanismos de seguimiento, asesoría y evaluación periódica del proceso de reinserción</td><td>UASJ / Sistemas Estatales de Reinserción</td><td>Art. 207 LNEP / Políticas públicas de reinserción</td></tr>
+                      <tr><th scope="row" class="dv-num">7. Evaluación del impacto y mejora continua</th><td>Monitorear indicadores de éxito, obstáculos y necesidades institucionales para retroalimentar políticas públicas</td><td>SEGOB</td><td>Art. 4 y 207 LNEP</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="man-tabla-hint dv-tabla-hint" aria-hidden="true">↔ Desliza la tabla horizontalmente para ver todas las columnas.</p>
+                <p class="dv-fuente">Tabla de elaboración propia.</p>
               </div>
             </details>
           </div>
@@ -1349,7 +1335,7 @@ fill="#000000" stroke="none">
         <details class="ped-sub det-sub" id="fed-operatividad-explorador">
           <summary><span class="det-sub-t">3.3 Explorador interactivo de operatividad</span></summary>
           <div class="det-sub-body">
-            <noscript><p>El explorador interactivo requiere JavaScript. La misma información puede consultarse de forma tradicional en el manual pedagógico (3.1) y en los diagramas de flujo de los macroprocesos (3.2).</p></noscript>
+            <noscript><p>El explorador interactivo requiere JavaScript. La misma información puede consultarse de forma tradicional en el manual pedagógico (3.1) y en los diagramas de flujo y macroprocesos (3.2).</p></noscript>
           </div>
         </details>
       </div>
@@ -1906,7 +1892,7 @@ fill="#000000" stroke="none">
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-brand">
-      <img src="assets/logo-dark.svg?v=20261228z118" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
+      <img src="assets/logo-dark.svg?v=20261228z119" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
     </div>
     <div class="footer-credit">
       <p class="footer-nombre"><strong>José de Jesús González Cruz</strong> <span class="footer-rol">· Redes sociales y contacto</span></p>

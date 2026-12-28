@@ -3865,3 +3865,61 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
 #fed-operatividad-explorador .ox-dosis-tbl tr.ox-dt-no{background:var(--ox-red-bg);color:var(--ox-red)}
 #fed-operatividad-explorador .ox-res.ox-res-no{background:var(--ox-red-bg);border-color:var(--ox-red-border);border-left-color:var(--ox-red);color:var(--ox-red-text)}
 #fed-operatividad-explorador .ox-lgds-extrema{background:var(--ox-red-dark)}
+
+/* === 3.2 Diagramas de flujo y macroprocesos: visor con zoom y tablas de macroproceso === */
+#fed-macroproceso .dv{margin:16px 0 18px;border:1px solid rgba(123,44,191,.22);border-radius:14px;background:rgba(255,255,255,.62);overflow:hidden}
+#fed-macroproceso .dv-titulo{font-family:var(--serif);font-size:1.2rem;color:#2a0d3d;text-align:center;padding:12px 14px 8px;line-height:1.3}
+#fed-macroproceso .dv-barra{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px;padding:8px 12px;border-top:1px solid rgba(123,44,191,.14);border-bottom:1px solid rgba(123,44,191,.14);background:rgba(241,232,248,.55)}
+#fed-macroproceso .dv-zoom{display:inline-flex;align-items:center;gap:6px;background:rgba(123,44,191,.07);border:1px solid rgba(123,44,191,.22);border-radius:999px;padding:3px 8px 3px 4px}
+#fed-macroproceso .dv-btn{width:32px;height:32px;border-radius:50%;border:1px solid rgba(123,44,191,.25);background:rgba(255,255,255,.92);color:var(--p1);font-size:1.15rem;line-height:1;font-weight:700;cursor:pointer;display:inline-grid;place-items:center;padding:0;transition:background .15s ease}
+#fed-macroproceso .dv-btn:hover:not(:disabled){background:rgba(123,44,191,.14)}
+#fed-macroproceso .dv-btn:disabled{opacity:.35;cursor:default}
+#fed-macroproceso .dv-rango{width:120px;accent-color:var(--p1);cursor:pointer;margin:0 2px}
+#fed-macroproceso .dv-pct{min-width:52px;text-align:center;color:var(--p1);font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+#fed-macroproceso .dv-ajustar{height:32px;padding:0 14px;border-radius:999px;border:1px solid rgba(123,44,191,.3);background:rgba(255,255,255,.92);color:var(--p1);font-size:.82rem;font-weight:700;cursor:pointer;transition:background .15s ease}
+#fed-macroproceso .dv-ajustar:hover{background:rgba(123,44,191,.12)}
+#fed-macroproceso .dv-pdf{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(123,44,191,.3);background:rgba(255,255,255,.92);color:var(--p1);font-size:.82rem;font-weight:600;text-decoration:none}
+#fed-macroproceso .dv-pdf:hover{background:rgba(123,44,191,.12);text-decoration:underline}
+#fed-macroproceso .dv-pdf .hito-lupa{flex:0 0 auto;opacity:.9}
+#fed-macroproceso .dv-btn:focus-visible,#fed-macroproceso .dv-ajustar:focus-visible,#fed-macroproceso .dv-pdf:focus-visible,#fed-macroproceso .dv-rango:focus-visible,#fed-macroproceso .dv-lienzo:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+#fed-macroproceso .dv-lienzo{overflow:auto;max-height:min(78vh,860px);background:#fff;scrollbar-gutter:stable;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:auto;scrollbar-color:rgba(123,44,191,.5) rgba(239,230,246,.7)}
+#fed-macroproceso .dv-lienzo::-webkit-scrollbar{width:12px;height:12px}
+#fed-macroproceso .dv-lienzo::-webkit-scrollbar-track{background:rgba(239,230,246,.7)}
+#fed-macroproceso .dv-lienzo::-webkit-scrollbar-thumb{background:rgba(123,44,191,.5);border-radius:999px;border:3px solid rgba(239,230,246,.7)}
+#fed-macroproceso .dv-lienzo::-webkit-scrollbar-thumb:hover{background:rgba(85,0,122,.75)}
+#fed-macroproceso .dv-lienzo::-webkit-scrollbar-corner{background:rgba(239,230,246,.7)}
+#fed-macroproceso .dv-img{display:block;width:100%;max-width:none;height:auto;margin:0 auto;background:#fff;user-select:none;-webkit-user-drag:none}
+#fed-macroproceso .dv-lienzo.dv-arrastrable{cursor:grab}
+#fed-macroproceso .dv-lienzo.dv-arrastrando{cursor:grabbing}
+#fed-macroproceso .dv-ayuda{margin:0;padding:8px 14px 10px;font-size:.8rem;color:#4a3a55;text-align:center!important;border-top:1px solid rgba(123,44,191,.12)}
+#fed-macroproceso .dv-tabla-wrap{margin-top:6px;-webkit-overflow-scrolling:touch}
+#fed-macroproceso .dv-tabla{min-width:640px}
+#fed-macroproceso .dv-tabla caption{font-size:1.08rem;padding:12px 12px 8px}
+#fed-macroproceso .dv-tabla th,#fed-macroproceso .dv-tabla td{vertical-align:top;font-size:.86rem;line-height:1.45}
+#fed-macroproceso .dv-tabla thead th{font-size:.78rem;letter-spacing:.02em;white-space:normal}
+#fed-macroproceso .dv-tabla .dv-num{background:rgba(85,0,122,.05);color:#2a0d3d;font-weight:700;text-align:left;white-space:normal}
+#fed-macroproceso .dv-tabla td{text-align:left}
+#fed-macroproceso .dv-fuente{margin:6px 0 0;font-size:.8rem;color:#4a3a55;font-style:italic;text-align:right!important}
+@media (max-width:640px){
+  #fed-macroproceso .dv-titulo{font-size:1.05rem}
+  #fed-macroproceso .dv-rango{width:96px}
+  #fed-macroproceso .dv-lienzo{max-height:70vh}
+  #fed-macroproceso .dv-barra{padding:8px}
+}
+@media print{
+  #fed-macroproceso .dv-barra,#fed-macroproceso .dv-ayuda{display:none}
+  #fed-macroproceso .dv-lienzo{max-height:none;overflow:visible}
+  #fed-macroproceso .dv-img{width:100%!important}
+}
+
+/* Tablas de macroproceso: anchos legibles y desplazamiento horizontal en pantallas pequeñas */
+#fed-macroproceso .dv-tabla{table-layout:auto;width:100%}
+#fed-macroproceso .dv-tabla th:first-child,#fed-macroproceso .dv-tabla td:first-child,#fed-macroproceso .dv-tabla th:last-child,#fed-macroproceso .dv-tabla td:last-child{width:auto}
+#fed-macroproceso .dv-tabla .dv-num{min-width:44px}
+#fed-macroproceso .dv-tabla td,#fed-macroproceso .dv-tabla th{overflow-wrap:normal;word-break:normal;hyphens:manual}
+#fed-macroproceso .dv-tabla-8{min-width:1080px}
+#fed-macroproceso .dv-tabla-5{min-width:820px}
+#fed-macroproceso .dv-tabla-4{min-width:720px}
+#fed-macroproceso .dv-tabla-8 td:nth-child(3),#fed-macroproceso .dv-tabla-8 td:nth-child(6){min-width:170px}
+#fed-macroproceso .dv-tabla-5 td:nth-child(2),#fed-macroproceso .dv-tabla-5 td:nth-child(3){min-width:200px}
+#fed-macroproceso .dv-tabla-4 td:nth-child(2){min-width:220px}
