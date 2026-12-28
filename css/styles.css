@@ -3736,3 +3736,44 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   .btn-subir-grupo{right:12px;bottom:12px;gap:7px}
   .btn-subir-grupo .btn-subir{width:38px;height:38px;padding:0}
 }
+
+/* Etiqueta temporal de 3 segundos en botones flotantes de subir */
+.btn-subir-grupo{align-items:flex-end}
+.btn-subir-grupo .btn-subir{
+  width:auto;
+  min-width:42px;
+  height:42px;
+  padding:0 11px;
+  gap:0;
+  border-radius:999px;
+}
+.btn-subir-grupo .btn-subir svg{flex:0 0 auto}
+.btn-subir-lbl{
+  display:inline-block;
+  max-width:0;
+  opacity:0;
+  margin-left:0;
+  overflow:hidden;
+  white-space:nowrap;
+  font-size:.78rem;
+  font-weight:600;
+  line-height:1;
+  transition:max-width .24s ease,opacity .2s ease,margin-left .24s ease;
+}
+.btn-subir-grupo .btn-subir.con-etq .btn-subir-lbl{
+  max-width:170px;
+  opacity:1;
+  margin-left:7px;
+}
+@media (hover:hover){
+  .btn-subir-grupo .btn-subir:hover .btn-subir-lbl,
+  .btn-subir-grupo .btn-subir:focus-visible .btn-subir-lbl{
+    max-width:170px;
+    opacity:1;
+    margin-left:7px;
+  }
+}
+@media (max-width:760px){
+  .btn-subir-grupo .btn-subir{min-width:38px;height:38px;padding:0 9px}
+  .btn-subir-lbl{font-size:.72rem}
+}

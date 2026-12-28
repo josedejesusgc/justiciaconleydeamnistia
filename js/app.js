@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z113";
+const DATA_VER = "20261227z114";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -2132,11 +2132,27 @@ function renderPnt() {
       return null;
     };
 
+    const timersEtq = new WeakMap();
     const setVis = (btn, visible) => {
       if (!btn) return;
+      const estabaVisible = btn.classList.contains("visible");
       btn.classList.toggle("visible", visible);
       btn.setAttribute("aria-hidden", visible ? "false" : "true");
       btn.tabIndex = visible ? 0 : -1;
+      if (visible && !estabaVisible) {
+        btn.classList.add("con-etq");
+        const prevT = timersEtq.get(btn);
+        if (prevT) window.clearTimeout(prevT);
+        timersEtq.set(btn, window.setTimeout(() => {
+          btn.classList.remove("con-etq");
+          timersEtq.delete(btn);
+        }, 3000));
+      } else if (!visible && estabaVisible) {
+        const prevT = timersEtq.get(btn);
+        if (prevT) window.clearTimeout(prevT);
+        timersEtq.delete(btn);
+        btn.classList.remove("con-etq");
+      }
     };
 
     const actualizar = () => {
