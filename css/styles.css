@@ -3632,3 +3632,21 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
     max-width:52%;
   }
 }
+
+/* Pie de página compacto y proporcionado al alto del logotipo en escritorio */
+.footer-credit{gap:4px}
+.footer-nombre{font-size:.78rem!important;line-height:1.2!important}
+.footer-rol{font-size:.72rem!important}
+.footer-links{gap:5px}
+.footer-link{width:24px;height:24px}
+.footer-ico{width:13px;height:13px}
+.footer-ico-outlook{width:14px;height:14px}
+@media (max-width:760px){
+  .footer-credit{gap:6px;align-items:center}
+  .footer-nombre{font-size:.80rem!important}
+  .footer-rol{font-size:.74rem!important}
+  .footer-links{justify-content:center;gap:6px}
+  .footer-link{width:30px;height:30px}
+  .footer-ico{width:16px;height:16px}
+  .footer-ico-outlook{width:17px;height:17px}
+}
