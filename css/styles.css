@@ -5162,3 +5162,73 @@ html.ped-ico-js .ped-ico-play .lb-d3{animation-delay:calc(var(--ico-delay,0ms) +
   html.ped-ico-js .ped-ico-anim svg{animation:none!important;opacity:1!important;transform:none!important}
   html.ped-ico-js .ped-ico-anim .trazo{stroke-dashoffset:0!important}
 }
+
+
+/* ===== GEN-45b: micro-animaciones vectoriales de los íconos de los cajones principales de Acerca del sitio ===== */
+.ped-ico-anim svg.ped-svg .ob-centro,
+.ped-ico-anim svg.ped-svg .ob-flecha,
+.ped-ico-anim svg.ped-svg .pb-pto,
+.ped-ico-anim svg.ped-svg .al-aguja,
+.ped-ico-anim svg.ped-svg .al-marca,
+.ped-ico-anim svg.ped-svg .fu-col,
+.ped-ico-anim svg.ped-svg .fu-pto,
+.ped-ico-anim svg.ped-svg .md-estrella,
+.ped-ico-anim svg.ped-svg .da-capa,
+.ped-ico-anim svg.ped-svg .da-flujo{transform-box:view-box}
+
+/* Poses iniciales */
+html.ped-ico-js .ped-ico-arm .ob-centro,
+html.ped-ico-js .ped-ico-arm .pb-pto,
+html.ped-ico-js .ped-ico-arm .al-marca,
+html.ped-ico-js .ped-ico-arm .fu-pto,
+html.ped-ico-js .ped-ico-arm .md-estrella{opacity:0}
+html.ped-ico-js .ped-ico-arm .ob-flecha{opacity:0;transform:translate(5px,-5px)}
+html.ped-ico-js .ped-ico-arm .pb-lupa{opacity:0;transform:translate(3px,3px) scale(.7);transform-origin:11px 11px}
+html.ped-ico-js .ped-ico-arm .al-aguja{opacity:0;transform-origin:12px 12px;transform:rotate(-140deg)}
+html.ped-ico-js .ped-ico-arm .fu-col{transform:scaleY(0);transform-origin:center 18px}
+html.ped-ico-js .ped-ico-arm .da-capa{opacity:0;transform:translateY(-4px)}
+html.ped-ico-js .ped-ico-arm .da-flujo{opacity:0}
+
+/* Reproducción (una sola vez) */
+html.ped-ico-js .ped-ico-play .ob-ext{animation:g45-trazo .6s ease-out var(--ico-delay,0ms) 1 both}
+html.ped-ico-js .ped-ico-play .ob-med{animation:g45-trazo .5s ease-out calc(var(--ico-delay,0ms) + 300ms) 1 both}
+html.ped-ico-js .ped-ico-play .ob-flecha{animation:g45-flecha .6s cubic-bezier(.22,.8,.3,1) calc(var(--ico-delay,0ms) + 650ms) 1 both}
+html.ped-ico-js .ped-ico-play .ob-centro{transform-origin:12px 12px;animation:g45-punto .4s ease-out calc(var(--ico-delay,0ms) + 1100ms) 1 both}
+html.ped-ico-js .ped-ico-play .pb-lupa{transform-origin:11px 11px;animation:g45-examinar 1.3s cubic-bezier(.22,.8,.3,1) var(--ico-delay,0ms) 1 both}
+html.ped-ico-js .ped-ico-play .pb-sig{animation:g45-trazo .5s ease-out calc(var(--ico-delay,0ms) + 550ms) 1 both}
+html.ped-ico-js .ped-ico-play .pb-pto{animation:g45-aparece .35s ease-out calc(var(--ico-delay,0ms) + 1000ms) 1 both}
+html.ped-ico-js .ped-ico-play .al-aro{animation:g45-trazo .6s ease-out var(--ico-delay,0ms) 1 both}
+html.ped-ico-js .ped-ico-play .al-aguja{transform-origin:12px 12px;animation:g45-brujula 1.35s cubic-bezier(.3,.7,.3,1) calc(var(--ico-delay,0ms) + 150ms) 1 both}
+html.ped-ico-js .ped-ico-play .al-marca{animation:g45-aparece .4s ease-out calc(var(--ico-delay,0ms) + 1050ms) 1 both}
+html.ped-ico-js .ped-ico-play .fu-base{animation:g45-trazo .45s ease-out var(--ico-delay,0ms) 1 both}
+html.ped-ico-js .ped-ico-play .fu-col{transform-origin:center 18px;animation:g45-barra .45s cubic-bezier(.22,.8,.3,1) 1 both}
+html.ped-ico-js .ped-ico-play .fu-c1{animation-delay:calc(var(--ico-delay,0ms) + 200ms)}
+html.ped-ico-js .ped-ico-play .fu-c2{animation-delay:calc(var(--ico-delay,0ms) + 300ms)}
+html.ped-ico-js .ped-ico-play .fu-c3{animation-delay:calc(var(--ico-delay,0ms) + 400ms)}
+html.ped-ico-js .ped-ico-play .fu-c4{animation-delay:calc(var(--ico-delay,0ms) + 500ms)}
+html.ped-ico-js .ped-ico-play .fu-techo{animation:g45-trazo .5s ease-out calc(var(--ico-delay,0ms) + 700ms) 1 both}
+html.ped-ico-js .ped-ico-play .fu-pto{animation:g45-aparece .35s ease-out calc(var(--ico-delay,0ms) + 1100ms) 1 both}
+html.ped-ico-js .ped-ico-play .md-ci{animation:g45-trazo .55s ease-out var(--ico-delay,0ms) 1 both}
+html.ped-ico-js .ped-ico-play .md-aro{animation:g45-trazo .6s ease-out calc(var(--ico-delay,0ms) + 300ms) 1 both}
+html.ped-ico-js .ped-ico-play .md-estrella{transform-origin:12px 9px;animation:g45-estrella .6s cubic-bezier(.22,.8,.3,1) calc(var(--ico-delay,0ms) + 800ms) 1 both}
+html.ped-ico-js .ped-ico-play .da-c3{animation:g45-capa .45s ease-out var(--ico-delay,0ms) 1 both}
+html.ped-ico-js .ped-ico-play .da-c2{animation:g45-capa .45s ease-out calc(var(--ico-delay,0ms) + 220ms) 1 both}
+html.ped-ico-js .ped-ico-play .da-top{animation:g45-trazo .5s ease-out calc(var(--ico-delay,0ms) + 480ms) 1 both}
+html.ped-ico-js .ped-ico-play .da-flujo{animation:g45-flujo .6s ease-out calc(var(--ico-delay,0ms) + 850ms) 1 both}
+
+@keyframes g45-flecha{0%{opacity:0;transform:translate(5px,-5px)}100%{opacity:1;transform:translate(0,0)}}
+@keyframes g45-examinar{
+  0%{opacity:0;transform:translate(3px,3px) scale(.7)}
+  35%{opacity:1;transform:translate(-1.2px,-.8px) scale(1.03)}
+  65%{opacity:1;transform:translate(1px,.6px) scale(1.01)}
+  100%{opacity:1;transform:translate(0,0) scale(1)}
+}
+@keyframes g45-brujula{
+  0%{opacity:0;transform:rotate(-140deg)}
+  25%{opacity:1}
+  70%{transform:rotate(14deg)}
+  100%{opacity:1;transform:rotate(0deg)}
+}
+@keyframes g45-estrella{0%{opacity:0;transform:scale(.3) rotate(-40deg)}70%{opacity:1;transform:scale(1.15) rotate(4deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+@keyframes g45-capa{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes g45-flujo{0%{opacity:0;transform:translateY(-2px)}60%{opacity:1}100%{opacity:1;transform:translateY(0)}}
