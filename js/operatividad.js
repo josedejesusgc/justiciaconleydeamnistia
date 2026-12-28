@@ -111,7 +111,7 @@
     { id: "IV", corto: "Fracción IV", nombre: "Fracción IV · Personas indígenas", desc: "Por cualquier delito, a personas pertenecientes a los pueblos y comunidades indígenas que durante su proceso no hayan accedido plenamente a la jurisdicción del Estado, por no haber sido garantizado el derecho a contar con intérpretes o defensores que tuvieran conocimiento de su lengua y cultura." },
     { id: "V", corto: "Fracción V", nombre: "Fracción V · Robo simple sin violencia", desc: "Por el delito de robo simple y sin violencia, siempre que no amerite pena privativa de la libertad de más de cuatro años." },
     { id: "VI", corto: "Fracción VI", deshab: true, nombre: "Fracción VI · Sedición", desc: "Por el delito de sedición, o porque hayan invitado, instigado o incitado a la comisión de este delito formando parte de grupos impulsados por razones políticas con el propósito de alterar la vida institucional, siempre que no se trate de terrorismo, y que en los hechos no se haya producido la privación de la vida, lesiones graves a otra persona o se hayan empleado o utilizado armas de fuego. No se documentan casos en materia federal por estos delitos." },
-    { id: "AD", corto: "Art. 9", nombre: "Art. 9 · Amnistía Directa", desc: "Facultad exclusiva del titular del Poder Ejecutivo Federal, adicionada por la reforma publicada el 14 de junio de 2024, para otorgar de manera directa la Amnistía por cualquier delito a personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano." }
+    { id: "AD", corto: "Art. 9", nombre: "Art. 9 · Amnistía Directa (Reforma 2024)", desc: "Facultad exclusiva del titular del Poder Ejecutivo Federal, adicionada por la reforma publicada el 14 de junio de 2024, para otorgar de manera directa la Amnistía por cualquier delito a personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano." }
   ];
 
   var FASES = [
@@ -314,7 +314,7 @@
       return '<li class="' + cls + '"' + (n === actualIdx && !E.corte && !E.terminado && E.paso !== 0 ? ' aria-current="step"' : "") + '><span>' + n + "</span><em>" + esc(p) + "</em></li>";
     }).join("");
     var pct = E.terminado ? 100 : E.corte ? Math.round((idxDe(E.corte.paso) / total) * 100) : Math.round((Math.max(0, actualIdx - 1) / total) * 100);
-    var viaTxt = via === "directa" ? "Amnistía Directa (artículo 9) · " : via === "ordinaria" ? "Amnistía (2020) · " : "";
+    var viaTxt = via === "directa" ? "Amnistía Directa (Reforma 2024, artículo 9) · " : via === "ordinaria" ? "Amnistía (2020) · " : "";
     var etiqueta = E.paso === 0 ? "Paso previo · Tipo de procedimiento" : E.terminado ? viaTxt + "Recorrido completo · ficha integral" : E.corte ? viaTxt + "Recorrido detenido en el paso " + idxDe(E.corte.paso) + " · notoria improcedencia" : viaTxt + "Paso " + actualIdx + " de " + total + " · " + lista_[actualIdx - 1];
     return '<div class="ox-prog"><p class="ox-prog-lbl">' + esc(etiqueta) + '</p><div class="ox-prog-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Avance del recorrido"><span style="width:' + pct + '%"></span></div><ol class="ox-prog-lista ox-prog-n' + (total + 1) + '">' + items + "</ol></div>";
   }
@@ -324,12 +324,12 @@
       '<p>Antes de iniciar el análisis del caso hipotético, identifica la vía por la que se tramita la solicitud. La Ley de Amnistía prevé dos procedimientos distintos, con autoridades, requisitos y rutas de determinación propias, por lo que conviene separarlos desde el inicio.</p>' +
       '<div class="ox-ops ox-via-ops" role="radiogroup" aria-label="Tipo de procedimiento">' +
       opcion("ox-via", "ordinaria", "Amnistía (2020)", "Analiza los seis supuestos de delitos federales del artículo 1 de la Ley de Amnistía: (...) delitos contra la salud en situación de pobreza, extrema vulnerabilidad o discapacidad (Fracción III), delitos cometidos por personas indígenas sin acceso pleno a la jurisdicción (Fracción IV), robo simple y sin violencia (Fracción V) (...).", E.via === "ordinaria") +
-      opcion("ox-via", "directa", "Amnistía Directa (artículo 9 de la Ley de Amnistía)", "Amnistía otorgada de manera directa por la persona titular del Ejecutivo Federal por cualquier delito, sin las restricciones del artículo 2, a personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano.", E.via === "directa") +
+      opcion("ox-via", "directa", "Amnistía Directa (Reforma 2024, artículo 9 de la Ley de Amnistía)", "Amnistía otorgada de manera directa por la persona titular del Ejecutivo Federal por cualquier delito, sin las restricciones del artículo 2, a personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano.", E.via === "directa") +
       "</div>";
   }
   function cambiarViaHTML(destino) {
     return destino === "directa"
-      ? '<p class="ox-via-cambio">¿El caso hipotético corresponde a la Amnistía Directa? <button type="button" class="ox-btn ox-btn-sec ox-btn-mini" data-ox="via-directa">Cambiar a Amnistía Directa (artículo 9)</button></p>'
+      ? '<p class="ox-via-cambio">¿El caso hipotético corresponde a la Amnistía Directa (Reforma 2024)? <button type="button" class="ox-btn ox-btn-sec ox-btn-mini" data-ox="via-directa">Cambiar a Amnistía Directa (Reforma 2024, artículo 9)</button></p>'
       : '<p class="ox-via-cambio">¿El caso hipotético corresponde a la Amnistía (2020)? <button type="button" class="ox-btn ox-btn-sec ox-btn-mini" data-ox="via-ordinaria">Cambiar a Amnistía (2020)</button></p>';
   }
 
@@ -1364,13 +1364,13 @@
     { id: "no", t: "No se contemplaron", d: "No consta que se hayan previsto medidas de reparación del daño ni garantías de no repetición." },
     { id: "pendiente", t: "Sin constancia aún / por verificar", d: "Todavía no obra información suficiente sobre las víctimas u ofendidos y la reparación del daño." }
   ];
-  var AD_NOTA_ART2 = "En Amnistía Directa no aplica el artículo 2 de la Ley de Amnistía por disposición expresa del artículo 9, pero por técnica jurídica y competencia constitucional sí deben verificarse los siguientes filtros previos.";
+  var AD_NOTA_ART2 = "En Amnistía Directa (Reforma 2024) no aplica el artículo 2 de la Ley de Amnistía por disposición expresa del artículo 9, pero por técnica jurídica y competencia constitucional sí deben verificarse los siguientes filtros previos.";
   var AD_J = {
-    comun: "Por el artículo 73, fracción XXII, de la Constitución Política de los Estados Unidos Mexicanos, una ley federal de Amnistía solo abarca delitos de competencia de los tribunales de la Federación; además, el Lineamiento Décimo Segundo, fracción II, de los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa (DOF 04/06/2025) exige señalar la causa penal y el juzgado federal en que está radicada. Por ello, si el delito es exclusivo del fuero común, la solicitud de Amnistía Directa resulta notoriamente improcedente.",
-    accion: "El artículo 9, fracción II, de la Ley de Amnistía y el Lineamiento Décimo Sexto, fracción II, de los Lineamientos de Amnistía Directa (DOF 04/06/2025) exigen acreditar que se ha ejercido acción penal o que la persona se encuentra procesada o sentenciada. Si no existe acción penal, proceso ni sentencia, la solicitud de Amnistía Directa resulta notoriamente improcedente.",
+    comun: "Por el artículo 73, fracción XXII, de la Constitución Política de los Estados Unidos Mexicanos, una ley federal de Amnistía solo abarca delitos de competencia de los tribunales de la Federación; además, el Lineamiento Décimo Segundo, fracción II, de los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa (DOF 04/06/2025) exige señalar la causa penal y el juzgado federal en que está radicada. Por ello, si el delito es exclusivo del fuero común, la solicitud de Amnistía Directa (Reforma 2024) resulta notoriamente improcedente.",
+    accion: "El artículo 9, fracción II, de la Ley de Amnistía y el Lineamiento Décimo Sexto, fracción II, de los Lineamientos de Amnistía Directa (DOF 04/06/2025) exigen acreditar que se ha ejercido acción penal o que la persona se encuentra procesada o sentenciada. Si no existe acción penal, proceso ni sentencia, la solicitud de Amnistía Directa (Reforma 2024) resulta notoriamente improcedente.",
     vigor: "Los hechos cometidos el 15 de junio de 2024, misma fecha de entrada en vigor del artículo 9, o con posterioridad, son causal de notoria improcedencia. El artículo 1 de la Ley de Amnistía establece que solo comprende delitos cometidos antes de la fecha de entrada en vigor, por lo que el mismo día de inicio de vigencia y los posteriores quedan excluidos. La Suprema Corte de Justicia de la Nación ha sostenido que la Amnistía, por su naturaleza, no puede amparar delitos futuros ni operar como impunidad anticipada (tesis de Registro digital 313614, Primera Sala, 5a. Época). Además, el Lineamiento Décimo Noveno de los Lineamientos de Amnistía Directa (DOF 04/06/2025) prohíbe que la determinación sea incentivo para la impunidad.",
-    franja: "Franja intermedia (del 23 de abril de 2020, inclusive, al 14 de junio de 2024): existe una tensión interpretativa. Bajo la regla literal del artículo 1, que exige hechos anteriores al 23 de abril de 2020, incluso los cometidos el propio 23 de abril de 2020 quedarían fuera, por lo que habría causal de improcedencia. Bajo la vigencia de la adición del artículo 9 (15 de junio de 2024), se argumentaría que la Amnistía Directa abarca los hechos previos a esa reforma. Por tanto, esta franja no descarta automáticamente la solicitud, pero activa una alerta jurídica de motivación reforzada y riesgo de impugnación: la determinación debe explicar cuál de las dos lecturas adopta y por qué.",
-    reinc: "La reincidencia opera como causal de notoria improcedencia por técnica jurídica. El artículo 9 únicamente declaró inaplicable de forma expresa el artículo 2 de la Ley de Amnistía, sin excluir el artículo 1, cuyo párrafo primero exige «siempre que no sean reincidentes respecto del delito por el que están indiciadas o sentenciadas». Además, el Lineamiento Décimo Noveno (DOF 04/06/2025) prohíbe que la Amnistía Directa sea incentivo para la impunidad o genere un ambiente de inseguridad.",
+    franja: "Franja intermedia (del 23 de abril de 2020, inclusive, al 14 de junio de 2024): existe una tensión interpretativa. Bajo la regla literal del artículo 1, que exige hechos anteriores al 23 de abril de 2020, incluso los cometidos el propio 23 de abril de 2020 quedarían fuera, por lo que habría causal de improcedencia. Bajo la vigencia de la adición del artículo 9 (15 de junio de 2024), se argumentaría que la Amnistía Directa (Reforma 2024) abarca los hechos previos a esa reforma. Por tanto, esta franja no descarta automáticamente la solicitud, pero activa una alerta jurídica de motivación reforzada y riesgo de impugnación: la determinación debe explicar cuál de las dos lecturas adopta y por qué.",
+    reinc: "La reincidencia opera como causal de notoria improcedencia por técnica jurídica. El artículo 9 únicamente declaró inaplicable de forma expresa el artículo 2 de la Ley de Amnistía, sin excluir el artículo 1, cuyo párrafo primero exige «siempre que no sean reincidentes respecto del delito por el que están indiciadas o sentenciadas». Además, el Lineamiento Décimo Noveno (DOF 04/06/2025) prohíbe que la Amnistía Directa (Reforma 2024) sea incentivo para la impunidad o genere un ambiente de inseguridad.",
     reincDebate: "Nota técnica: como los Lineamientos de junio de 2025 (Décimo Sexto y Décimo Noveno) no enlistan literalmente la no reincidencia entre sus requisitos de procedencia, existe debate doctrinal y operativo sobre si, en casos excepcionales del artículo 9, la reincidencia debe operar como corte automático o como impedimento que exige motivación reforzada. En este explorador, marcar «Sí es reincidente respecto del delito» activa la improcedencia objetiva / notoria por lectura sistemática del artículo 1.",
     pendComp: "Sin constancia del fuero: la competencia federal queda como variable clave pendiente; se recomienda diferir la determinación hasta contar con las constancias de la causa penal y del juzgado en que está radicada.",
     pendAccion: "Sin constancia de la situación jurídica: la existencia de acción penal, proceso o sentencia queda como variable clave pendiente; se recomienda diferir la determinación hasta contar con el informe de situación jurídica actualizada.",
@@ -1420,8 +1420,8 @@
       '<div class="ox-ad-just" id="' + nombre + '-just" aria-live="polite">' + just() + "</div></fieldset>";
   }
   function pasoADFiltros() {
-    return '<div id="ox-ad-filtros"><h4 class="ox-paso-t">Paso 1 de 3 · Filtros de entrada y notoria improcedencia (Amnistía Directa, artículo 9)</h4>' +
-      '<p>Antes de pasar al análisis de fondo de la solicitud de Amnistía Directa, verifica los filtros previos de entrada. Registra lo que conste en el expediente; si alguna variable aún no tiene constancia, márcala como pendiente para que se refleje al cierre de la Ficha integral.</p>' +
+    return '<div id="ox-ad-filtros"><h4 class="ox-paso-t">Paso 1 de 3 · Filtros de entrada y notoria improcedencia (Amnistía Directa (Reforma 2024), artículo 9)</h4>' +
+      '<p>Antes de pasar al análisis de fondo de la solicitud de Amnistía Directa (Reforma 2024), verifica los filtros previos de entrada. Registra lo que conste en el expediente; si alguna variable aún no tiene constancia, márcala como pendiente para que se refleje al cierre de la Ficha integral.</p>' +
       '<p class="ox-nota ox-ad-nota-art2"><strong>Nota previa.</strong> ' + esc(AD_NOTA_ART2) + "</p>" +
       adGrupoHTML("a", "Competencia federal (tribunales del orden federal)", "ox-ad-comp", AD_COMP, E.adComp, adJustCompHTML) +
       adGrupoHTML("b", "Existencia de acción penal, proceso o sentencia (artículo 9, fracción II)", "ox-ad-accion", AD_ACCION, E.adAccion, adJustAccionHTML) +
@@ -1437,7 +1437,7 @@
       ["c) Vigencia / fecha de comisión de los hechos", txtDe(AD_FECHA, E.adFecha, "Sin respuesta")],
       ["d) Reincidencia respecto del delito", txtDe(AD_REINC, E.adReinc, "Sin respuesta")]
     ];
-    var h = '<div class="ox-ad-ficha" id="ox-ad-filtros-ficha"><p class="ox-sub">Filtros de entrada y notoria improcedencia aplicables a la Amnistía Directa <span>(artículo 9)</span></p>';
+    var h = '<div class="ox-ad-ficha" id="ox-ad-filtros-ficha"><p class="ox-sub">Filtros de entrada y notoria improcedencia aplicables a la Amnistía Directa (Reforma 2024) <span>(artículo 9)</span></p>';
     h += '<p class="ox-nota ox-ad-nota-art2">' + esc(AD_NOTA_ART2) + "</p>";
     h += '<ul class="ox-lista">' + filas.map(function (f) { return "<li><strong>" + esc(f[0]) + ":</strong> " + esc(f[1]) + ".</li>"; }).join("") + "</ul>";
     d.forEach(function (x) {
@@ -1481,11 +1481,11 @@
     var req = E.adReq, rel = E.adRel;
     var base = req.indexOf("elementos") >= 0 && req.indexOf("situacion") >= 0;
     var tono = base ? "ok" : "neutro";
-    var etq = base ? "Requisitos del artículo 9, fracciones I y II, marcados" : req.length || rel.length ? "Verificación de requisitos del artículo 9 en curso" : "Sin variables de Amnistía Directa marcadas";
+    var etq = base ? "Requisitos del artículo 9, fracciones I y II, marcados" : req.length || rel.length ? "Verificación de requisitos del artículo 9 en curso" : "Sin variables de Amnistía Directa (Reforma 2024) marcadas";
     var t = "";
     if (req.length) t += "Requisitos y ruta operativa marcados: " + listaDe(AD_REQ, req).map(function (x) { return x.charAt(0).toLowerCase() + x.slice(1); }).join("; ") + ". ";
     if (rel.length) t += "Indicadores de relevancia pública marcados: " + listaDe(AD_REL, rel).map(function (x) { return x.charAt(0).toLowerCase() + x.slice(1); }).join("; ") + ". ";
-    if (!req.length && !rel.length) t = "Marca los requisitos y los indicadores de relevancia pública que consten en el expediente de la solicitud de Amnistía Directa. ";
+    if (!req.length && !rel.length) t = "Marca los requisitos y los indicadores de relevancia pública que consten en el expediente de la solicitud de Amnistía Directa (Reforma 2024). ";
     if (!base) {
       var falt = [];
       if (req.indexOf("elementos") < 0) falt.push("la aportación de elementos comprobables útiles para conocer la verdad de los hechos (fracción I)");
@@ -1496,8 +1496,8 @@
     return '<p class="ox-res ox-estudio-linea"><span class="ox-estudio-badge ox-estudio-' + tono + '">' + esc(etq) + "</span> " + esc(t) + "</p>";
   }
   function adHTML() {
-    return '<div class="ox-guia ox-ad" id="ox-ad"><p class="ox-sub">Variables de análisis de Amnistía Directa <span>(artículo 9 · caso hipotético)</span></p>' +
-      '<p class="ox-lgds-intro">Registra los requisitos, la ruta operativa de verificación y los indicadores de relevancia pública e interés para el Estado Mexicano que consten en el expediente de la solicitud de Amnistía Directa.</p>' +
+    return '<div class="ox-guia ox-ad" id="ox-ad"><p class="ox-sub">Variables de análisis de Amnistía Directa (Reforma 2024) <span>(artículo 9 · caso hipotético)</span></p>' +
+      '<p class="ox-lgds-intro">Registra los requisitos, la ruta operativa de verificación y los indicadores de relevancia pública e interés para el Estado Mexicano que consten en el expediente de la solicitud de Amnistía Directa (Reforma 2024).</p>' +
       '<p class="ox-desag-t ox-edad-t">Requisitos y ruta operativa de verificación</p>' +
       '<div class="ox-checks ox-checks-1">' + AD_REQ.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-ad-req" value="' + x.id + '"' + (E.adReq.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>"; }).join("") + "</div>" +
       '<p class="ox-desag-t ox-edad-t">Indicadores de relevancia pública e interés para el Estado Mexicano</p>' +
@@ -1511,7 +1511,7 @@
     return t;
   }
   function adFichaHTML() {
-    return '<div class="ox-desag-ficha" id="ox-ad-ficha"><p><strong>Variables de análisis de Amnistía Directa (artículo 9):</strong> ' + esc(adTexto().charAt(0).toUpperCase() + adTexto().slice(1)) + ".</p>" + adResHTML() + '<p class="ox-ref">' + esc(AD_EJEMPLOS) + "</p></div>";
+    return '<div class="ox-desag-ficha" id="ox-ad-ficha"><p><strong>Variables de análisis de Amnistía Directa (Reforma 2024, artículo 9):</strong> ' + esc(adTexto().charAt(0).toUpperCase() + adTexto().slice(1)) + ".</p>" + adResHTML() + '<p class="ox-ref">' + esc(AD_EJEMPLOS) + "</p></div>";
   }
 
   var HIPIII_INCISOS = [
@@ -1909,12 +1909,12 @@
     } else if (E.supuesto === "VI") {
       extra = viHTML();
     } else if (E.supuesto === "AD") {
-      extra = adHTML() + '<p class="ox-nota"><strong>Trámite propio.</strong> La Amnistía Directa sigue el procedimiento previsto en la Ley de Amnistía con su reforma del 14 de junio de 2024 y en los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa, publicados en el Diario Oficial de la Federación el 4 de junio de 2025. La determinación favorable no sigue la ruta de Calificación judicial de las solicitudes ordinarias: se remite a la Consejería Jurídica y es suscrita por la persona titular del Ejecutivo Federal.</p>';
+      extra = adHTML() + '<p class="ox-nota"><strong>Trámite propio.</strong> La Amnistía Directa (Reforma 2024) sigue el procedimiento previsto en la Ley de Amnistía con su reforma del 14 de junio de 2024 y en los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa, publicados en el Diario Oficial de la Federación el 4 de junio de 2025. La determinación favorable no sigue la ruta de Calificación judicial de las solicitudes ordinarias: se remite a la Consejería Jurídica y es suscrita por la persona titular del Ejecutivo Federal.</p>';
     }
     if (riesgoAplica()) extra += riesgoHTML();
     if (E.via === "directa") {
       return '<h4 class="ox-paso-t">Paso 2 de 3 · Análisis de fondo, relevancia e información aportada (Lineamientos DOF 04/06/2025)</h4>' +
-        '<p>La Amnistía Directa es una facultad exclusiva de la persona titular del Poder Ejecutivo Federal. Por su naturaleza excepcional y su trámite propio, este análisis de fondo se realiza con las variables específicas del artículo 9 y con los criterios de los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa (DOF 04/06/2025), y no con la selección de las Fracciones I a VI del artículo 1. Los filtros previos de entrada se revisaron en el paso anterior.</p>' +
+        '<p>La Amnistía Directa (Reforma 2024) es una facultad exclusiva de la persona titular del Poder Ejecutivo Federal. Por su naturaleza excepcional y su trámite propio, este análisis de fondo se realiza con las variables específicas del artículo 9 y con los criterios de los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa (DOF 04/06/2025), y no con la selección de las Fracciones I a VI del artículo 1. Los filtros previos de entrada se revisaron en el paso anterior.</p>' +
         extra.replace('<p class="ox-nota"><strong>Trámite propio.</strong>', adLineamientosHTML() + '<p class="ox-nota"><strong>Trámite propio.</strong>') + cambiarViaHTML("ordinaria");
     }
     return '<h4 class="ox-paso-t">Paso 4 · Selección de supuesto aplicable (artículo 1, fracciones I a VI)</h4>' +
@@ -2008,8 +2008,8 @@
     if (c.tipo === "ad") {
       var dd = adDuras();
       return {
-        titulo: "Filtros de entrada de la Amnistía Directa: " + dd.map(function (x) { return x.t.charAt(0).toLowerCase() + x.t.slice(1); }).join("; "),
-        texto: "En el caso hipotético de Amnistía Directa se actualiza lo siguiente: " + dd.map(function (x) { return x.txt; }).join("; ") + ". Este filtro de entrada cierra la procedencia de plano, por lo que la solicitud se determina como notoriamente improcedente y no permite entrar al análisis de fondo del artículo 9.",
+        titulo: "Filtros de entrada de la Amnistía Directa (Reforma 2024): " + dd.map(function (x) { return x.t.charAt(0).toLowerCase() + x.t.slice(1); }).join("; "),
+        texto: "En el caso hipotético de Amnistía Directa (Reforma 2024) se actualiza lo siguiente: " + dd.map(function (x) { return x.txt; }).join("; ") + ". Este filtro de entrada cierra la procedencia de plano, por lo que la solicitud se determina como notoriamente improcedente y no permite entrar al análisis de fondo del artículo 9.",
         fund: dd.map(function (x) { return x.j; }).concat(dd.some(function (x) { return x.k === "reinc"; }) ? [AD_J.reincDebate] : []),
         crit: dd.some(function (x) { return x.k === "vigor"; }) ? ["c313614"] : dd.some(function (x) { return x.k === "reinc"; }) ? ["c2005042", "c2003736"] : []
       };
@@ -2194,7 +2194,7 @@
         else if (E.viNinguno) con += " No concurre terrorismo, privación de la vida, lesiones graves ni uso de armas de fuego.";
         else { est = EST.pend; con += " Requisitos negativos sin respuesta."; }
       }
-      if (E.supuesto === "AD") con += " Vía de Amnistía Directa, con trámite propio.";
+      if (E.supuesto === "AD") con += " Vía de Amnistía Directa (Reforma 2024), con trámite propio.";
       F.push(filaChk("Supuesto y elementos de fondo (artículo 1)", est, con));
     }
     // contexto material e infraestructura (fracción III)
@@ -2280,11 +2280,11 @@
     // Amnistía Directa
     if (!corte && E.supuesto === "AD") {
       var adBase = E.adReq.indexOf("elementos") >= 0 && E.adReq.indexOf("situacion") >= 0;
-      F.push(filaChk("Variables de análisis de Amnistía Directa (artículo 9)", adBase ? EST.ok : EST.pend, adTexto().charAt(0).toUpperCase() + adTexto().slice(1) + "."));
+      F.push(filaChk("Variables de análisis de Amnistía Directa (Reforma 2024, artículo 9)", adBase ? EST.ok : EST.pend, adTexto().charAt(0).toUpperCase() + adTexto().slice(1) + "."));
     }
     // cotejo
     if (corte) F.push(filaChk("Documentos de la lista de cotejo institucional", EST.na, "La integración se limita a constatar el filtro de entrada."));
-    else if (E.supuesto === "AD") F.push(filaChk("Documentos de la lista de cotejo institucional", EST.na, "La Amnistía Directa sigue su propio trámite de integración."));
+    else if (E.supuesto === "AD") F.push(filaChk("Documentos de la lista de cotejo institucional", EST.na, "La Amnistía Directa (Reforma 2024) sigue su propio trámite de integración."));
     else {
       var grupos = cotejoGrupos(), tot = 0, marc = [];
       grupos.forEach(function (g) { g.items.forEach(function (it, k) { tot++; if (metCot(g.id + "-" + k)) marc.push(g.t + ": " + it); }); });
@@ -2305,7 +2305,7 @@
     var c;
     // a) competencia
     c = E.adComp === "comun" ? "Delito exclusivo del fuero común (juzgado local). " + AD_J.comun : E.adComp === "federal" ? "Causa radicada ante juzgado o tribunal del orden federal. Constatación: constancias de la causa penal y del juzgado federal (Lineamiento Décimo Segundo, fracción II)." : E.adComp === "pendiente" ? AD_J.pendComp : "Sin respuesta.";
-    F.push(filaChk("Competencia federal en Amnistía Directa (artículo 73, fracción XXII, constitucional)", est3(E.adComp, "comun", "federal"), c));
+    F.push(filaChk("Competencia federal en Amnistía Directa (Reforma 2024) (artículo 73, fracción XXII, constitucional)", est3(E.adComp, "comun", "federal"), c));
     // b) acción penal
     c = E.adAccion === "no" ? "No existe acción penal, proceso ni sentencia. " + AD_J.accion : E.adAccion === "si" ? "Acción penal ejercida, proceso penal en curso o sentencia. Constatación: informe de situación jurídica actualizada de la autoridad penitenciaria o judicial competente." : E.adAccion === "pendiente" ? AD_J.pendAccion : "Sin respuesta.";
     F.push(filaChk("Acción penal, proceso o sentencia (artículo 9, fracción II)", est3(E.adAccion, "no", "si"), c));
@@ -2319,10 +2319,10 @@
     c = E.adReinc === "si" ? "Sí es reincidente respecto del delito. " + AD_J.reinc + " " + AD_J.reincDebate : E.adReinc === "no" ? "No es reincidente respecto del delito. Constatación: informe de antecedentes penales del OADPRS." : E.adReinc === "pendiente" ? AD_J.pendReinc : "Sin respuesta.";
     F.push(filaChk("Reincidencia respecto del delito (artículo 1, párrafo primero; artículo 9 no lo excluyó)", est3(E.adReinc, "si", "no"), c));
     // fondo
-    if (corte) F.push(filaChk("Análisis de fondo de la Amnistía Directa (artículo 9)", EST.na, "La notoria improcedencia impide entrar al análisis de fondo."));
+    if (corte) F.push(filaChk("Análisis de fondo de la Amnistía Directa (Reforma 2024, artículo 9)", EST.na, "La notoria improcedencia impide entrar al análisis de fondo."));
     else {
       var adBase = E.adReq.indexOf("elementos") >= 0 && E.adReq.indexOf("situacion") >= 0;
-      F.push(filaChk("Variables de análisis de Amnistía Directa (artículo 9)", adBase ? EST.ok : EST.pend, adTexto().charAt(0).toUpperCase() + adTexto().slice(1) + "."));
+      F.push(filaChk("Variables de análisis de Amnistía Directa (Reforma 2024, artículo 9)", adBase ? EST.ok : EST.pend, adTexto().charAt(0).toUpperCase() + adTexto().slice(1) + "."));
       var ea = E.adAtrib.length === 5 ? EST.ok : EST.pend;
       F.push(filaChk("Atributos de la información aportada (Lineamiento Décimo Noveno, fracción II)", ea, "Atributos verificados: " + adAtribTxt() + ". Idoneidad, trascendencia, veracidad, verificabilidad y oportunidad."));
       var er = E.adRep === "si" ? EST.ok : E.adRep === "no" ? EST.no : EST.pend;
@@ -2330,7 +2330,7 @@
       F.push(filaChk("Situación procesal actual", E.situacion ? EST.ok : EST.pend, E.situacion === "privada" ? "Persona privada de la libertad: debe recobrar su inmediata libertad y aplicarse todos los efectos de la Amnistía." : E.situacion === "profuga" ? "Persona sujeta a proceso o indiciada, pero prófuga." : E.situacion === "anticipada" ? "Libertad anticipada ya obtenida: no debe omitirse el pronunciamiento sobre los antecedentes penales." : "Sin respuesta."));
       filasCierre(F);
     }
-    F.push(filaChk("Documentos de la lista de cotejo institucional", EST.na, corte ? "La integración se limita a constatar el filtro de entrada." : "La Amnistía Directa sigue su propio trámite de integración."));
+    F.push(filaChk("Documentos de la lista de cotejo institucional", EST.na, corte ? "La integración se limita a constatar el filtro de entrada." : "La Amnistía Directa (Reforma 2024) sigue su propio trámite de integración."));
     F.push(metricaFilaChk());
     return F;
   }
@@ -3273,7 +3273,7 @@
       req(E.adReq.indexOf("situacion") >= 0, {
         id: "ad-sit",
         v: "Confirmación documental de la situación jurídica en análisis de fondo (artículo 9, fracción II)",
-        c: "Constancia judicial o ministerial en el bloque de Amnistía Directa.",
+        c: "Constancia judicial o ministerial en el bloque de Amnistía Directa (Reforma 2024).",
         accion: { tipo: "ir", paso: 4, ancla: "ox-ad", btnTxt: "Completar este bloque" }
       });
       req(E.adRel.length > 0, {
@@ -3468,7 +3468,7 @@
         MET_INF.map(function (x) { return opcion("ox-met-inf", x.id, esc(x.t), "", (E.metInf || "pendiente") === x.id); }).join("") + "</div></div>";
     }
     if (ac.tipo === "adVerif") {
-      return '<div class="ox-despeje-acc"><p class="ox-despeje-acc-t">Registrar conclusión de la verificación:</p><div class="ox-ops" role="radiogroup" aria-label="Resultado de la verificación en Amnistía Directa">' +
+      return '<div class="ox-despeje-acc"><p class="ox-despeje-acc-t">Registrar conclusión de la verificación:</p><div class="ox-ops" role="radiogroup" aria-label="Resultado de la verificación en Amnistía Directa (Reforma 2024)">' +
         MET_AD.map(function (x) { return opcion("ox-met-ad", x.id, esc(x.t), "", (E.metAdVerif || "pendiente") === x.id); }).join("") + "</div></div>";
     }
     if (ac.tipo === "contraste") {
@@ -3573,7 +3573,7 @@
     var sup = SUPUESTOS.filter(function (s) { return s.id === E.supuesto; })[0];
     var ad = !corte && E.supuesto === "AD";
     var h = '<div class="ox-ficha" id="ox-ficha">';
-    h += '<div class="ox-ficha-cab"><p class="ox-ficha-kicker">Ficha integral del recorrido</p><h4>' + (corte ? "Caso hipotético detenido en el paso " + (E.via === "directa" ? 1 : E.corte.paso) : "Caso hipotético completo") + '</h4><p class="ox-ficha-via"><strong>Tipo de procedimiento:</strong> ' + (E.via === "directa" || E.supuesto === "AD" ? "Amnistía Directa (artículo 9 de la Ley de Amnistía)" : "Amnistía (2020)") + "</p></div>";
+    h += '<div class="ox-ficha-cab"><p class="ox-ficha-kicker">Ficha integral del recorrido</p><h4>' + (corte ? "Caso hipotético detenido en el paso " + (E.via === "directa" ? 1 : E.corte.paso) : "Caso hipotético completo") + '</h4><p class="ox-ficha-via"><strong>Tipo de procedimiento:</strong> ' + (E.via === "directa" || E.supuesto === "AD" ? "Amnistía Directa (Reforma 2024, artículo 9 de la Ley de Amnistía)" : "Amnistía (2020)") + "</p></div>";
     h += checklistHTML();
 
     // 1 dictamen
@@ -3585,7 +3585,7 @@
       var encB1 = '<p class="ox-dictamen ox-dict-prelim"><strong>Análisis preliminar · Pendiente de integración (sin determinación definitiva).</strong> El caso hipotético superó los filtros previos de entrada, pero faltan <strong>' + nPendB1 + " variable" + (nPendB1 === 1 ? "" : "s") + " obligatoria" + (nPendB1 === 1 ? "" : "s") + "</strong> por despejar (" + mF.obligDespejadas + " de " + mF.obligTotal + " cubiertas, " + mF.obligCobertura + " %). Utiliza la <strong>Ruta interactiva de despeje progresivo</strong> al final de esta ficha para recabar e incorporar la información faltante antes de emitir una determinación orientadora.</p>";
       if (ad) d = encB1 + adFiltrosResumenHTML() + adFichaHTML() + adLinFichaHTML();
       else d = encB1 + "<p><strong>Supuesto preliminar seleccionado:</strong> " + esc(sup.nombre) + ". " + esc(sup.desc) + "</p>";
-    } else if (ad) d = adFiltrosResumenHTML() + adFichaHTML() + adLinFichaHTML() + '<p class="ox-dictamen ox-dict-ad"><strong>Amnistía Directa (artículo 9).</strong> El caso hipotético se plantea por la vía de la Amnistía Directa, facultad exclusiva del titular del Poder Ejecutivo Federal para personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano. Su análisis de fondo se realiza conforme a los criterios para el análisis de fondo de esa vía.</p>';
+    } else if (ad) d = adFiltrosResumenHTML() + adFichaHTML() + adLinFichaHTML() + '<p class="ox-dictamen ox-dict-ad"><strong>Amnistía Directa (Reforma 2024, artículo 9).</strong> El caso hipotético se plantea por la vía de la Amnistía Directa (Reforma 2024), facultad exclusiva del titular del Poder Ejecutivo Federal para personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano. Su análisis de fondo se realiza conforme a los criterios para el análisis de fondo de esa vía.</p>';
     else d = '<p class="ox-dictamen ox-dict-si"><strong>Procedente para análisis de fondo.</strong> El caso hipotético acredita la competencia federal, se refiere a hechos anteriores a la entrada en vigor de la Ley, no presenta reincidencia ni causales de exclusión del artículo 2, y se ubica en el supuesto: <strong>' + esc(sup.nombre) + "</strong>.</p><p>" + esc(sup.desc) + "</p>";
     if (!corte && E.supuesto === "I") d += '<div class="ox-guia-res" id="ox-i-ficha"><p><strong>Modalidad de la fracción I:</strong> ' + esc(E.iModalidad ? txtDe(MOD_I, E.iModalidad) : "sin selección") + ". <strong>Constatación en causa penal:</strong> " + (E.iConst ? "verificada" : "pendiente") + ".</p></div>";
     if (!corte && E.supuesto === "II") d += '<div class="ox-guia-res" id="ox-ii-ficha"><p><strong>Encuadramiento de la fracción II:</strong> ' + esc(E.iiModalidad ? txtDe(MOD_II, E.iiModalidad) : "sin selección") + ". <strong>Constatación en causa penal:</strong> " + (E.iiConst ? "verificada" : "pendiente") + ".</p></div>";
@@ -3620,7 +3620,7 @@
     // 2 expediente
     if (corte && E.corte.tipo === "ad") h += bloque(2, "Integración del expediente (fuentes a requerir)", "<p>Como el filtro de entrada cierra la procedencia de plano, la integración se limita a constatar ese filtro con las constancias correspondientes.</p>" + lista(["Constancias de la causa penal y del juzgado federal en que está radicada (competencia y fecha de comisión de los hechos).", "Informe de la situación jurídica actualizada emitido por la autoridad penitenciaria o judicial competente (acción penal, proceso o sentencia).", "Informe de antecedentes penales del OADPRS (reincidencia respecto del delito)."].map(esc)));
     else if (corte) h += bloque(2, "Integración del expediente (fuentes a requerir)", "<p>Como el impedimento cierra la procedencia de plano, la integración se limita a constatar el filtro de entrada con las constancias correspondientes.</p>" + lista((E.corte.tipo === "comun" || E.corte.tipo === "extranjero" ? ["Copia certificada del último testimonio procesal de la causa penal o de la sentencia, para constatar la autoridad que la dictó.", "Poder Judicial de la Federación y juzgados que conozcan de la causa o del expediente de ejecución penal."] : E.corte.tipo === "temporalidad" ? ["Testimonios o constancias certificadas del expediente penal, en los apartados de la imputación o de los hechos materia de la acusación donde se refieren las circunstancias de tiempo y lugar."] : ["Informe o documental pública de Prevención y Readaptación Social (OADPRS) sobre antecedentes penales y situación jurídica actual.", "Copias autorizadas de las sentencias condenatorias y de los autos que las declaran ejecutoriadas, si hay antecedentes por el mismo delito.", "Constancias de la causa penal para identificar el delito y las circunstancias de su comisión."]).map(esc)));
-    else if (ad) h += bloque(2, "Integración del expediente (trámite de Amnistía Directa)", lista(EXPEDIENTE_AD.map(esc)));
+    else if (ad) h += bloque(2, "Integración del expediente (trámite de Amnistía Directa (Reforma 2024))", lista(EXPEDIENTE_AD.map(esc)));
     else h += bloque(2, "Guía de cotejo documental por institución", cotejoHTML());
 
     // 3 criterios
@@ -3630,7 +3630,7 @@
     // 4 competencia y calificación
     var c4 = "";
     if (corte) c4 = "<p>Al determinarse la notoria improcedencia, la solicitud no se remite para su Calificación judicial. Si la determinación de la Comisión de Amnistía es negativa, quedan a salvo las vías de impugnación del bloque siguiente.</p>";
-    else if (ad) c4 = "<p>La Amnistía Directa no sigue la ruta de Calificación judicial de las solicitudes ordinarias: si la Comisión de Amnistía aprueba el proyecto favorable, lo remite a la Consejería Jurídica, que lo valida y lo remite al Ejecutivo Federal para su suscripción. Después se notifica la resolución y se remite a la autoridad judicial para su cumplimiento y ejecución.</p>";
+    else if (ad) c4 = "<p>La Amnistía Directa (Reforma 2024) no sigue la ruta de Calificación judicial de las solicitudes ordinarias: si la Comisión de Amnistía aprueba el proyecto favorable, lo remite a la Consejería Jurídica, que lo valida y lo remite al Ejecutivo Federal para su suscripción. Después se notifica la resolución y se remite a la autoridad judicial para su cumplimiento y ejecución.</p>";
     else {
       c4 = "<p><strong>Competencia (Acuerdo General 21/2020 del CJF, arts. 37 y 38).</strong> " + (E.situacion === "profuga" ? "En casos de personas sujetas a proceso o indiciadas prófugas (art. 3, fracc. I), conocen los Juzgados de Distrito de Procesos Penales Federales o las juezas y jueces de control o enjuiciamiento de los Centros de Justicia Penal Federal." : "Conocen de forma prioritaria los Juzgados Especializados en Ejecución con competencia nacional (CDMX), los Juzgados de Procesos Penales Federales y las juezas y jueces de Distrito Especializados en Ejecución de los 41 Centros de Justicia Penal Federal.") + "</p>";
       c4 += "<p><strong>Calificación judicial.</strong> Aprobada la procedencia por la Comisión de Amnistía, el expediente se remite al juzgado federal competente para confirmar la Amnistía y ordenar su ejecución inmediata con todos sus efectos.</p>";
@@ -4134,7 +4134,7 @@
     },
     AD: {
       f1: { q: "Revisar los requisitos formales mínimos en la evaluación preliminar. Si aplica, se previene por única vez y la persona debe contestar en 5 días hábiles; si no contesta o no cumple lo prevenido, se desecha la solicitud.", a: ["Persona interesada, familiar, representante legal u organismo público de derechos humanos.", "Secretaría Técnica de la Comisión de Amnistía."], f: ["Artículo 9 de la Ley de Amnistía (reforma del 14 de junio de 2024).", "Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa (4 de junio de 2024)."], s: "Si se cumplen los requisitos de procedencia, se emite el acuerdo de admisión y se notifica." },
-      f2: { q: "Valorar si la persona aporta elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano; la Amnistía Directa puede otorgarse por cualquier delito.", a: ["Elementos aportados por la persona interesada o peticionaria.", "Información de autoridades competentes, en vía de colaboración."], f: ["Artículo 9 de la Ley de Amnistía.", "Criterios para el análisis de fondo de los Lineamientos de Amnistía Directa."], s: "La Secretaría Técnica elabora el proyecto de resolución y lo turna a la Comisión de Amnistía." },
+      f2: { q: "Valorar si la persona aporta elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano; la Amnistía Directa (Reforma 2024) puede otorgarse por cualquier delito.", a: ["Elementos aportados por la persona interesada o peticionaria.", "Información de autoridades competentes, en vía de colaboración."], f: ["Artículo 9 de la Ley de Amnistía.", "Criterios para el análisis de fondo de los Lineamientos de Amnistía Directa."], s: "La Secretaría Técnica elabora el proyecto de resolución y lo turna a la Comisión de Amnistía." },
       f3: { q: "Integrar un expediente por cada solicitud; pueden crearse grupos de trabajo.", a: EXPEDIENTE_AD, f: ["Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa."], s: "Con el expediente integrado se realiza el análisis de fondo." },
       f4: { q: "La Comisión de Amnistía delibera y vota. Si aprueba el proyecto favorable, lo remite a la Consejería Jurídica, que lo valida y lo remite al Ejecutivo Federal para su suscripción; no sigue la ruta de Calificación judicial de las solicitudes ordinarias.", a: ["Comisión de Amnistía.", "Consejería Jurídica.", "Persona titular del Poder Ejecutivo Federal.", "Poder Judicial Federal, para el cumplimiento y la ejecución."], f: ["Artículo 9 de la Ley de Amnistía.", "Diagrama de flujo de Ley de Amnistía Directa (Reforma 2024) (3.2.2)."], s: "La autoridad judicial ejecuta lo resuelto (liberación, cierre del proceso, entre otros efectos)." },
       f5: { q: "Revisar los efectos de la Amnistía y las vías para controvertir una determinación negativa.", a: ["Persona interesada.", "Autoridad judicial."], f: ["c330276"].concat(IMPUG), s: "Efectos plenos: inmediata libertad, en su caso, y eliminación de los antecedentes penales." },
@@ -4161,7 +4161,7 @@
         return '<td><button type="button" class="ox-celda' + (on ? " ox-celda-on" : "") + '" data-fila="' + s.id + '" data-fase="' + f.id + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(s.nombre + " × " + f.nombre) + '"><span class="ox-celda-f" aria-hidden="true">' + esc(CORTOS[f.id]) + '</span><span class="ox-celda-t">' + esc(cel.s) + "</span></button></td>";
       }).join("") + "</tr>";
     }).join("");
-    return '<p class="ox-intro">La matriz cruza los supuestos del artículo 1, fracciones I a VI, y la Amnistía Directa del artículo 9 con las seis fases de la operatividad. Selecciona cualquier celda para desplegar el detalle del cruce.</p>' +
+    return '<p class="ox-intro">La matriz cruza los supuestos del artículo 1, fracciones I a VI, y la Amnistía Directa (Reforma 2024) del artículo 9 con las seis fases de la operatividad. Selecciona cualquier celda para desplegar el detalle del cruce.</p>' +
       '<div class="ox-filtros"><label class="ox-campo"><span>Supuesto</span><select id="ox-fil-fila">' + filasOpt + '</select></label><label class="ox-campo"><span>Fase</span><select id="ox-fil-fase">' + fasesOpt + '</select></label><button type="button" class="ox-btn ox-btn-sec ox-btn-mini" id="ox-fil-reset">Ver todo</button></div>' +
       '<p class="ox-desliza" aria-hidden="true">↔ Desliza la matriz horizontalmente para ver todas las fases.</p>' +
       '<div class="ox-mx-wrap" tabindex="0" role="region" aria-label="Matriz de operatividad"><table class="ox-mx"><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div>" +
