@@ -4505,3 +4505,417 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   #amnistia table.comparativa th,
   #amnistia table.comparativa td{padding:9px 10px}
 }
+
+/* ===== GEN-44: homologación editorial de Amnistía Federal y Acerca del sitio con ¿Qué es la Amnistía? ===== */
+
+/* Cajones principales: filete superior morado-dorado, borde crema-lila y sombra editorial */
+#seguimiento > details.fed-sec,
+#acerca details.ped{
+  border-top:0;
+  border-color:rgba(123,44,191,.20);
+  box-shadow:0 1px 2px rgba(40,10,60,.04), 0 10px 28px rgba(40,10,60,.06);
+  position:relative;
+}
+#seguimiento > details.fed-sec::before,
+#acerca details.ped::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--p1) 0%,var(--p2) 55%,#c9a24a 100%);
+  z-index:1;
+  pointer-events:none;
+}
+#seguimiento > details.fed-sec > summary,
+#acerca details.ped > summary{
+  padding-top:18px;
+  padding-bottom:18px;
+  transition:background .18s ease;
+}
+#seguimiento > details.fed-sec > summary:hover,
+#acerca details.ped > summary:hover{
+  background:linear-gradient(90deg,rgba(246,238,251,.92),rgba(253,249,240,.70));
+}
+#seguimiento > details.fed-sec[open] > summary,
+#acerca details.ped[open] > summary{
+  background:linear-gradient(90deg,rgba(246,238,251,.95),rgba(255,255,255,.78) 70%,rgba(253,249,240,.70));
+  border-bottom:1px solid rgba(201,162,74,.35);
+}
+#seguimiento > details.fed-sec > summary .ped-ico,
+#acerca details.ped > summary .ped-ico{
+  background:#fff;
+  border:1px solid rgba(201,162,74,.45);
+  box-shadow:0 0 0 3px rgba(201,162,74,.12);
+}
+#seguimiento > details.fed-sec > summary .ped-t,
+#acerca details.ped > summary .ped-t{
+  font-family:var(--serif);
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+#seguimiento > details.fed-sec > .ped-body,
+#acerca details.ped > .ped-body{padding:20px 26px 24px}
+
+/* Botón «Contraer todo» con el mismo acento dorado */
+#seguimiento > .plegar-bar .btn-plegar,
+#acerca .plegar-bar .btn-plegar{
+  border-color:rgba(201,162,74,.50);
+  background:rgba(255,255,255,.85);
+  box-shadow:0 1px 4px rgba(61,0,88,.06);
+}
+#seguimiento > .plegar-bar .btn-plegar:hover,
+#acerca .plegar-bar .btn-plegar:hover{background:var(--p-soft);border-color:var(--p2)}
+
+/* Tarjetas internas: filete superior editorial y fondo claro */
+#seguimiento details.fed-sec .card,
+#seguimiento details.fed-sec .cal-explica{
+  position:relative;
+  border-color:rgba(123,44,191,.16);
+  border-top:3px solid transparent;
+  background-color:rgba(255,255,255,.78);
+  background-image:linear-gradient(180deg,rgba(255,255,255,.92),rgba(251,248,253,.80));
+  box-shadow:0 1px 2px rgba(40,10,60,.04), 0 6px 18px rgba(40,10,60,.05);
+}
+#seguimiento details.fed-sec .card::before,
+#seguimiento details.fed-sec .cal-explica::before{
+  content:"";
+  position:absolute;
+  left:-1px;right:-1px;top:-3px;
+  height:3px;
+  border-radius:14px 14px 0 0;
+  background:linear-gradient(90deg,rgba(85,0,122,.55) 0%,rgba(123,44,191,.45) 55%,rgba(201,162,74,.75) 100%);
+  pointer-events:none;
+}
+#seguimiento details.fed-sec .card > h3,
+#seguimiento details.fed-sec .card h3,
+#seguimiento details.fed-sec .cal-explica h3{
+  font-family:var(--serif);
+  font-weight:600;
+  color:#2a0d3d;
+  letter-spacing:-.01em;
+}
+
+/* Indicadores KPI: cifra serif y sombra suave (se conservan los acentos de color superiores) */
+#seguimiento .kpi{
+  box-shadow:0 1px 2px rgba(40,10,60,.04), 0 6px 16px rgba(40,10,60,.05);
+  border-color:rgba(123,44,191,.14);
+}
+#seguimiento .kpi .v{font-family:var(--serif);font-weight:600}
+#seguimiento .kpi .l{color:#3a2d45}
+
+/* Bloques de gráficas: marco crema-lila */
+#seguimiento .chart-scroll-wrap,
+#seguimiento .chart-box{
+  border-radius:12px;
+}
+
+/* Tablas: encabezados serif con remate dorado */
+#seguimiento table.data thead th,
+#seguimiento table.mini-tabla thead th,
+#seguimiento .man-tabla thead th,
+#seguimiento .dv-tabla thead th,
+#seguimiento .dv-tabla caption{
+  font-family:var(--serif);
+  font-weight:600;
+  letter-spacing:.01em;
+}
+#seguimiento table.data thead th{border-bottom:2px solid rgba(201,162,74,.60)}
+#seguimiento table.mini-tabla thead th,
+#seguimiento .man-tabla thead th,
+#seguimiento .dv-tabla thead th{border-bottom:2px solid rgba(201,162,74,.50)}
+#seguimiento .table-scroll,
+#seguimiento .man-tabla-wrap,
+#seguimiento .dv-tabla-wrap{border-radius:12px}
+
+/* Subcajones internos (3.1, 3.2, 3.2.1–3.2.4, bloques del análisis jurídico, hallazgos): sin tocar 3.3 */
+#seguimiento details.ped-sub:not(#fed-operatividad-explorador){
+  border-color:rgba(123,44,191,.16);
+}
+#seguimiento details.ped-sub:not(#fed-operatividad-explorador) > summary{
+  font-family:var(--serif);
+  letter-spacing:-.005em;
+}
+#seguimiento #fed-determinaciones details.det-sub:not(#fed-operatividad-explorador){
+  border-color:rgba(123,44,191,.18);
+  border-top:0;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,rgba(253,249,240,.55),rgba(255,255,255,.88) 55%,rgba(246,238,251,.65));
+  box-shadow:0 1px 2px rgba(40,10,60,.04), 0 6px 16px rgba(40,10,60,.05);
+}
+#seguimiento #fed-determinaciones details.det-sub:not(#fed-operatividad-explorador)::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--p1) 0%,var(--p2) 55%,#c9a24a 100%);
+  opacity:.85;
+  pointer-events:none;
+}
+#seguimiento #fed-determinaciones details.det-directa:not(#fed-operatividad-explorador)::before{
+  background:linear-gradient(90deg,var(--p2) 0%,rgba(123,44,191,.6) 55%,rgba(201,162,74,.8) 100%);
+}
+#seguimiento .audit details.audit-grupo-plegable{
+  border-color:rgba(123,44,191,.16);
+  background:linear-gradient(135deg,rgba(255,255,255,.80),rgba(246,238,251,.55));
+}
+#seguimiento .audit details.audit-grupo-plegable > summary.audit-grupo-t{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:1.08rem;
+  letter-spacing:-.005em;
+}
+#seguimiento .audit .audit-grupo-n{box-shadow:0 0 0 3px rgba(201,162,74,.24)}
+
+/* Notas, fuentes y acotaciones */
+#seguimiento .note,
+#acerca .note{
+  background:linear-gradient(100deg,#f6eefb 0%,#fbf7fe 70%,#fdf9f0 100%);
+  border-color:rgba(123,44,191,.14);
+}
+#seguimiento .chart-filtro-nota,
+#seguimiento .mapa-nota,
+#seguimiento .dv-fuente,
+#seguimiento .man-tabla-nota{line-height:1.55}
+
+/* Pestañas de documentos */
+#seguimiento .subtab{font-family:var(--serif);font-size:1.02rem}
+#seguimiento .subtab.active{border-bottom-color:#c9a24a}
+
+/* ---------- 2. Calificaciones: «¿Qué es la Calificación de Amnistía?» y sus tres sentidos, contraíbles ---------- */
+#fed-calificaciones details.cal-explica-plegable{padding:0;overflow:hidden}
+#fed-calificaciones details.cal-explica-plegable > summary.cal-explica-sum{
+  cursor:pointer;
+  list-style:none;
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding:16px 60px 16px 22px;
+  border-radius:14px;
+  transition:background .18s ease;
+}
+#fed-calificaciones details.cal-explica-plegable > summary.cal-explica-sum::-webkit-details-marker{display:none}
+#fed-calificaciones details.cal-explica-plegable > summary.cal-explica-sum::marker{content:""}
+#fed-calificaciones details.cal-explica-plegable > summary.cal-explica-sum h3{margin:0}
+#fed-calificaciones details.cal-explica-plegable[open] > summary.cal-explica-sum{
+  border-bottom:1px solid rgba(201,162,74,.35);
+  background:linear-gradient(90deg,rgba(246,238,251,.70),rgba(255,255,255,0));
+}
+#fed-calificaciones details.cal-explica-plegable > summary.cal-explica-sum:hover{background:linear-gradient(90deg,rgba(246,238,251,.85),rgba(253,249,240,.55))}
+#fed-calificaciones details.cal-explica-plegable > .cal-explica-cuerpo{padding:14px 22px 20px}
+#fed-calificaciones .cal-explica-cuerpo > p{text-align:justify;text-justify:inter-word}
+#fed-calificaciones details.cal-explica-plegable > summary.cal-explica-sum::after,
+#fed-calificaciones details.cal-concepto-plegable > summary.cal-concepto-sum::after{
+  content:"+";
+  position:absolute;
+  right:18px;top:50%;
+  transform:translateY(-50%);
+  width:28px;height:28px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  font:700 1.1rem/1 var(--sans);
+  color:var(--p1);
+  background:#fff;
+  border:1px solid rgba(201,162,74,.55);
+  box-shadow:0 1px 4px rgba(61,0,88,.08);
+  transition:background .18s ease,color .18s ease;
+}
+#fed-calificaciones details.cal-concepto-plegable > summary.cal-concepto-sum::after{
+  right:0;top:0;transform:none;width:26px;height:26px;font-size:1rem;
+}
+#fed-calificaciones details.cal-explica-plegable[open] > summary.cal-explica-sum::after,
+#fed-calificaciones details.cal-concepto-plegable[open] > summary.cal-concepto-sum::after{content:"\2013"}
+#fed-calificaciones details.cal-explica-plegable > summary.cal-explica-sum:hover::after,
+#fed-calificaciones details.cal-concepto-plegable > summary.cal-concepto-sum:hover::after{background:var(--p1);color:#fff}
+#fed-calificaciones details.cal-explica-plegable > summary.cal-explica-sum:focus-visible,
+#fed-calificaciones details.cal-concepto-plegable > summary.cal-concepto-sum:focus-visible{outline:3px solid var(--p3);outline-offset:3px}
+#fed-calificaciones .cal-conceptos.cal-sentidos{align-items:start}
+#fed-calificaciones details.cal-concepto-plegable{
+  background:linear-gradient(180deg,#ffffff 0%,#fbf8fd 100%);
+  border-color:rgba(123,44,191,.16);
+  box-shadow:0 2px 8px rgba(40,10,60,.05);
+}
+#fed-calificaciones details.cal-concepto-plegable > summary.cal-concepto-sum{
+  cursor:pointer;
+  list-style:none;
+  position:relative;
+  display:block;
+  padding-right:34px;
+  border-radius:8px;
+}
+#fed-calificaciones details.cal-concepto-plegable > summary.cal-concepto-sum::-webkit-details-marker{display:none}
+#fed-calificaciones details.cal-concepto-plegable > summary.cal-concepto-sum::marker{content:""}
+#fed-calificaciones details.cal-concepto-plegable > summary.cal-concepto-sum h4{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:1.06rem;
+  color:#2a0d3d;
+}
+#fed-calificaciones details.cal-concepto-plegable[open] > summary.cal-concepto-sum{
+  margin-bottom:.5rem;
+  padding-bottom:.45rem;
+  border-bottom:1px dashed rgba(201,162,74,.45);
+}
+#fed-calificaciones details.cal-concepto-plegable > p{margin:0;font-size:.94rem}
+#fed-calificaciones details.cal-concepto-plegable > p + p{margin-top:.55rem}
+
+/* ---------- Acerca del sitio ---------- */
+#acerca .autor-card{
+  position:relative;
+  overflow:hidden;
+  border-top:0;
+  border-color:rgba(123,44,191,.18);
+  background-image:linear-gradient(135deg,rgba(255,255,255,.88),rgba(246,238,251,.55) 60%,rgba(253,249,240,.55));
+  box-shadow:0 1px 2px rgba(40,10,60,.04), 0 10px 28px rgba(40,10,60,.06);
+}
+#acerca .autor-card::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--p1) 0%,var(--p2) 55%,#c9a24a 100%);
+  pointer-events:none;
+  z-index:1;
+}
+#acerca .autor-txt .eyebrow{color:#9a7a2e;letter-spacing:.14em}
+#acerca .autor-txt h3{font-family:var(--serif);font-weight:600;color:#2a0d3d}
+#acerca .autor-txt p{text-align:justify;text-justify:inter-word}
+#acerca .acerca-hero{
+  border:1px solid rgba(201,162,74,.38);
+  box-shadow:0 12px 32px rgba(61,0,88,.14), inset 0 3px 0 rgba(201,162,74,.0);
+}
+#acerca .acerca-hero h3{font-family:var(--serif);font-weight:600}
+#acerca .acerca-hero .eyebrow{color:#e8cf86;letter-spacing:.14em}
+#acerca .acerca-hero p{text-align:justify;text-justify:inter-word}
+#acerca .acerca-dato-cita{
+  border-left:3px solid rgba(201,162,74,.70);
+  background:rgba(255,255,255,.10);
+}
+#acerca .acerca-dato-cita p{font-family:var(--serif);font-size:.9rem;line-height:1.55}
+
+/* Listas de Acerca del sitio como fichas con acento lateral (igual que los rasgos en ¿Qué es la Amnistía?) */
+#acerca .ped-lista{
+  list-style:none;
+  padding:0;
+  margin:0 0 6px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px;
+}
+#acerca .ped-lista > li{
+  position:relative;
+  margin:0;
+  padding:11px 16px 11px 34px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(123,44,191,.12);
+  border-left:3px solid rgba(123,44,191,.45);
+  border-radius:4px 10px 10px 4px;
+  line-height:1.62;
+  text-align:justify;
+  text-justify:inter-word;
+}
+#acerca .ped-lista > li::before{
+  content:"";
+  position:absolute;
+  left:14px;top:1.15em;
+  width:8px;height:8px;
+  border-radius:50%;
+  background:#c9a24a;
+  box-shadow:0 0 0 3px rgba(201,162,74,.18);
+}
+#acerca .ped-lista > li > strong:first-child{color:var(--p1)}
+#acerca .ped-body > p{text-align:justify;text-justify:inter-word;line-height:1.68}
+#acerca .ped-body h4{
+  font-family:var(--serif);
+  font-weight:600;
+  color:#2a0d3d;
+}
+#acerca .ejes .chip{border:1px solid rgba(201,162,74,.40)}
+#acerca .certamen-constancia{
+  border-color:rgba(123,44,191,.16);
+  background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(253,249,240,.55));
+  box-shadow:0 2px 8px rgba(40,10,60,.05);
+}
+#acerca .descargas-acerca{border-top:0;position:relative;padding-top:1.2rem}
+#acerca .descargas-acerca::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;
+  height:1px;
+  background:linear-gradient(90deg,rgba(201,162,74,.65),rgba(123,44,191,.18) 45%,rgba(123,44,191,0));
+}
+
+/* Datos abiertos: grupos de descarga */
+#acerca details.dl-group{
+  position:relative;
+  overflow:hidden;
+  border-top:0;
+  border-color:rgba(123,44,191,.16);
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(251,248,253,.80));
+  box-shadow:0 1px 2px rgba(40,10,60,.04), 0 6px 16px rgba(40,10,60,.05);
+}
+#acerca details.dl-group::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;
+  height:3px;
+  background:linear-gradient(90deg,rgba(85,0,122,.70) 0%,rgba(123,44,191,.55) 55%,rgba(201,162,74,.80) 100%);
+  pointer-events:none;
+}
+#acerca details.dl-group > summary{padding-top:4px}
+#acerca details.dl-group > summary h3{
+  font-family:var(--serif);
+  font-weight:600;
+  color:#2a0d3d;
+  letter-spacing:-.005em;
+}
+#acerca details.dl-group li{border-bottom-color:rgba(123,44,191,.14)}
+
+@media (max-width:760px){
+  #seguimiento > details.fed-sec > summary,
+  #acerca details.ped > summary{padding:15px 46px 15px 14px;gap:10px}
+  #seguimiento > details.fed-sec > .ped-body,
+  #acerca details.ped > .ped-body{padding:14px 14px 18px}
+  #acerca .ped-lista > li{padding:10px 12px 10px 30px}
+  #acerca .ped-lista > li::before{left:11px}
+  #fed-calificaciones details.cal-explica-plegable > summary.cal-explica-sum{padding:14px 52px 14px 14px}
+  #fed-calificaciones details.cal-explica-plegable > .cal-explica-cuerpo{padding:12px 14px 16px}
+  #acerca .autor-txt p{text-align:justify}
+}
+@media (prefers-reduced-motion:reduce){
+  #seguimiento > details.fed-sec > summary,
+  #acerca details.ped > summary,
+  #fed-calificaciones details.cal-explica-plegable > summary.cal-explica-sum,
+  #fed-calificaciones details.cal-explica-plegable > summary.cal-explica-sum::after,
+  #fed-calificaciones details.cal-concepto-plegable > summary.cal-concepto-sum::after{transition:none}
+}
+
+/* 4. Evaluación de variables: introducción en dos párrafos y leyenda de los botones de filtro */
+#fed-desagregar .ejercicio-intro p + p{margin-top:.7em}
+#fed-desagregar .cal-cat-leyenda{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin:0 0 .7rem;
+  padding:10px 14px 10px 14px;
+  border:1px solid rgba(123,44,191,.14);
+  border-left:3px solid #c9a24a;
+  border-radius:4px 10px 10px 4px;
+  background:linear-gradient(100deg,#f6eefb 0%,#fbf7fe 70%,#fdf9f0 100%);
+  font-size:.93rem;
+  line-height:1.58;
+  color:#3a2d45;
+  text-align:justify;
+  text-justify:inter-word;
+}
+#fed-desagregar .cal-cat-leyenda-ico{
+  flex:none;
+  display:inline-grid;place-items:center;
+  width:28px;height:28px;
+  border-radius:50%;
+  color:var(--p1);
+  background:#fff;
+  border:1px solid rgba(201,162,74,.55);
+}
+#fed-desagregar .cal-cat-leyenda-ico svg{display:block}

@@ -6,18 +6,18 @@
 <title>Justicia con Ley de Amnistía · Estados Unidos Mexicanos</title>
 <meta name="description" content="Sitio de investigación y datos abiertos sobre la aplicación de la Ley de Amnistía en los Estados Unidos Mexicanos: sesiones de la Comisión de Amnistía, Calificaciones judiciales y leyes locales.">
 <meta name="author" content="José de Jesús González Cruz">
-<link rel="icon" href="assets/favicon.svg?v=20261228z132" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png?v=20261228z132" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261228z132">
-<link rel="preload" href="assets/logo-dark.svg?v=20261228z132" as="image" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=20261228z133" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png?v=20261228z133" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261228z133">
+<link rel="preload" href="assets/logo-dark.svg?v=20261228z133" as="image" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261228z132">
+<link rel="stylesheet" href="css/styles.css?v=20261228z133">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-<script src="js/app.js?v=20261228z132" defer></script>
-<script src="js/operatividad.js?v=20261228z132" defer></script>
-<script src="js/diagramas.js?v=20261228z132" defer></script>
+<script src="js/app.js?v=20261228z133" defer></script>
+<script src="js/operatividad.js?v=20261228z133" defer></script>
+<script src="js/diagramas.js?v=20261228z133" defer></script>
 </head>
 <body>
 <div id="barra-lectura" aria-hidden="true"></div>
@@ -187,7 +187,7 @@ fill="#000000" stroke="none">
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio" aria-label="Justicia con Ley de Amnistía, inicio">
-      <img src="assets/logo-dark.svg?v=20261228z132" alt="Justicia con Ley de Amnistía" width="1864" height="657">
+      <img src="assets/logo-dark.svg?v=20261228z133" alt="Justicia con Ley de Amnistía" width="1864" height="657">
     </a>
     <p class="topbar-fecha" id="topbar-fecha" aria-live="polite"></p>
   </div>
@@ -374,7 +374,7 @@ fill="#000000" stroke="none">
   <section id="seguimiento" class="panel" role="tabpanel" aria-labelledby="tab-seguimiento">
     <div class="section-head">
       <h2>Implementación de la Ley de Amnistía en los Estados Unidos Mexicanos</h2>
-      <p>Seguimiento de las determinaciones de la Comisión de Amnistía y de las Calificaciones judiciales (con corte al Informe Anual 2026), así como el análisis de la Operatividad de la Ley de Amnistía y una evaluación breve de su implementación.</p>
+      <p>Seguimiento de las determinaciones de la Comisión de Amnistía y de las Calificaciones judiciales (con corte al Informe Anual 2026), así como el análisis de la Operatividad de la Ley de Amnistía y una evaluación de su implementación.</p>
     </div>
     <!-- Seis secciones contraídas por defecto -->
     <div class="plegar-bar" role="group" aria-label="Contraer los bloques de este apartado">
@@ -436,28 +436,30 @@ fill="#000000" stroke="none">
 
 
     <!-- Bloque 3 · ¿Qué es la Calificación de Amnistía? -->
-    <article class="card cal-explica cal-explica-federal" id="cal-explica" aria-labelledby="cal-explica-titulo">
-      <h3 id="cal-explica-titulo">¿Qué es la Calificación de Amnistía?</h3>
+    <details class="card cal-explica cal-explica-federal cal-explica-plegable" id="cal-explica">
+      <summary class="cal-explica-sum"><h3 id="cal-explica-titulo">¿Qué es la Calificación de Amnistía?</h3></summary>
+      <div class="cal-explica-cuerpo">
       <p>En términos del Artículo 3 y 7 de la Ley de Amnistía, los efectos de esta Ley se producirán a partir de que el juez federal competente resuelva o califique sobre el otorgamiento de la Amnistía que determine la Comisión de Amnistía. Tratándose de personas sujetas a proceso, o indiciadas pero prófugas, el juez federal ordenará a la Fiscalía General de la República el desistimiento de la acción penal, y tratándose de personas con sentencia firme, se realizarán las actuaciones conducentes para, en su caso, ordenar su liberación.</p>
       <p>La resolución judicial puede adoptar distintos sentidos. Los tres principales son los siguientes:</p>
       <div class="cal-conceptos cal-sentidos" id="cal-conceptos">
-        <article class="cal-concepto calificada_de_legal" data-concepto="calificada_de_legal">
-          <h4>Calificadas de legal <span class="cal-sentido-alias">· solicitudes que se calificaron de legal</span> <button type="button" class="info-btn" data-modal="modal-de-legal" aria-haspopup="dialog" aria-label="Más información: solicitudes que se calificaron de legal">i</button></h4>
+        <details class="cal-concepto cal-concepto-plegable calificada_de_legal" data-concepto="calificada_de_legal">
+          <summary class="cal-concepto-sum"><h4>Calificadas de legal <span class="cal-sentido-alias">· solicitudes que se calificaron de legal</span> <button type="button" class="info-btn" data-modal="modal-de-legal" aria-haspopup="dialog" aria-label="Más información: solicitudes que se calificaron de legal">i</button></h4></summary>
           <p>Se considera que se califica de legal la determinación administrativa adoptada por la Comisión de Amnistía que otorgó el beneficio de Amnistía a la persona interesada, cuando en la intervención jurisdiccional se confirma dicha determinación y se resuelve ordenar la libertad inmediata, así como la materialización de la extinción de la acción penal o la ejecución de la pena, también en la medida posible, los antecedentes penales que se registraron con motivo de la sanción penal.</p>
           <p>En otras palabras, una Calificación se considera <strong>de legal</strong> cuando la persona juzgadora federal verifica que la determinación de procedencia de la Comisión de Amnistía cumple con los requisitos de la Ley de Amnistía y confirma su legalidad, lo que da paso a la extinción de la acción penal o de las sanciones impuestas y, en su caso, a la liberación de la persona.</p>
-        </article>
-        <article class="cal-concepto no_calificada_de_legal" data-concepto="no_calificada_de_legal">
-          <h4>No calificadas de legal <span class="cal-sentido-alias">· solicitudes que no se calificaron de legal</span> <button type="button" class="info-btn" data-modal="modal-no-de-legal" aria-haspopup="dialog" aria-label="Más información: solicitudes que no se calificaron de legal">i</button></h4>
+        </details>
+        <details class="cal-concepto cal-concepto-plegable no_calificada_de_legal" data-concepto="no_calificada_de_legal">
+          <summary class="cal-concepto-sum"><h4>No calificadas de legal <span class="cal-sentido-alias">· solicitudes que no se calificaron de legal</span> <button type="button" class="info-btn" data-modal="modal-no-de-legal" aria-haspopup="dialog" aria-label="Más información: solicitudes que no se calificaron de legal">i</button></h4></summary>
           <p>Se considera que no se califica de legal la determinación administrativa adoptada por la Comisión de Amnistía, en virtud de que en la intervención jurisdiccional no se confirma dicha determinación, o bien, se califica de improcedente la determinación de la Comisión de Amnistía en el sentido de no conceder el beneficio y efectos de la Amnistía.</p>
           <p>Una Calificación <strong>no es de legal</strong> cuando el órgano jurisdiccional advierte impedimentos legales, excluyentes de procedencia o la falta de acreditación de los supuestos previstos en la Ley de Amnistía y, por ello, niega la validación judicial de la determinación de la Comisión de Amnistía.</p>
-        </article>
-        <article class="cal-concepto sin_materia" data-concepto="sin_materia">
-          <h4>Declaradas sin materia (e imposibilidad) <span class="cal-sentido-alias">· solicitudes que se declararon sin materia</span> <button type="button" class="info-btn" data-modal="modal-sin-materia" aria-haspopup="dialog" aria-label="Más información: solicitudes que se declararon sin materia">i</button></h4>
+        </details>
+        <details class="cal-concepto cal-concepto-plegable sin_materia" data-concepto="sin_materia">
+          <summary class="cal-concepto-sum"><h4>Declaradas sin materia (e imposibilidad) <span class="cal-sentido-alias">· solicitudes que se declararon sin materia</span> <button type="button" class="info-btn" data-modal="modal-sin-materia" aria-haspopup="dialog" aria-label="Más información: solicitudes que se declararon sin materia">i</button></h4></summary>
           <p>Se considera que se declara sin materia la Calificación de Amnistía, cuando la intervención jurisdiccional o del juzgado de ejecución ha culminado, en atención a que la situación jurídica de la persona interesada ha cambiado en ulterior incidente de ejecución, modificación o extinción de la pena, en la que se le otorgó a la persona interesada el beneficio de libertad anticipada quedando exánime la sanción penal.</p>
           <p>Una Calificación se <strong>declara sin materia</strong> cuando sobreviene un cambio en la situación jurídica de la persona solicitante —por ejemplo, haber obtenido previamente su libertad o preliberación, o la extinción de la pena por otra vía—, de modo que la solicitud de Amnistía deja de tener objeto jurídico. En el acumulado del Informe Anual 2026 también se contabilizan en este rubro los casos de imposibilidad, en los que la autoridad judicial determinó no contar con parámetros suficientes para calificar.</p>
-        </article>
+        </details>
       </div>
-    </article>
+      </div>
+    </details>
       </div>
     </details>
     <details class="ped ped-ancho fed-sec" id="fed-determinaciones">
@@ -1383,7 +1385,8 @@ fill="#000000" stroke="none">
       <div class="ped-body">
     <section class="ejercicio-desag" id="ejercicio-desagregacion" aria-label="Ejercicio con solicitud de información pública">
       <article class="card ejercicio-intro">
-        <p>Los informes anuales publican las Calificaciones judiciales únicamente como totales agregados, sin permitir conocer las características de cada caso. Para mostrar cómo pueden visualizarse y desagregarse esos datos, se realizó como ejercicio analítico una solicitud de acceso a la información pública ante la Plataforma Nacional de Transparencia, con el folio <strong>330026222000999</strong>, cuya respuesta tiene corte al 17 de junio de 2022. Gracias a ese ejercicio es posible desagregar y visualizar, caso por caso, variables que los informes anuales no publican de forma abierta —como la entidad federativa, el juzgado o centro penitenciario, el sexo, el delito y el sentido de la Calificación—, tomando como muestra <strong>152 Calificaciones judiciales</strong>. El tablero interactivo, el mapa, las gráficas y la tabla que siguen permiten explorar esa muestra y combinar sus filtros. <button type="button" class="info-btn" data-dialogo="dialogo-desagregacion" aria-haspopup="dialog" aria-label="Ver las variables de la máxima desagregación">i</button></p>
+        <p>Al analizar los informes anuales, las minutas y sus anexos, así como los comunicados de prensa oficiales, se detectó un problema de información: las Calificaciones judiciales se difunden únicamente como totales agregados, sin desglosar las características de cada caso. Esas fuentes no permiten conocer, caso por caso, datos como la entidad federativa, el juzgado o centro penitenciario, el sexo, el delito o el sentido de la Calificación, lo que limita la posibilidad de evaluar cómo se ha aplicado la Ley de Amnistía.</p>
+        <p>Por ello, se diseñó una solicitud de información a partir del análisis de las variables que se desprenden de la Ley de Amnistía, con el fin de desagregar y analizar información en materia de Calificación de Amnistía. La solicitud se presentó ante la Plataforma Nacional de Transparencia con el folio <strong>330026222000999</strong>, y su respuesta, con corte al 17 de junio de 2022, permitió desagregar y visualizar, caso por caso, una muestra de <strong>152 Calificaciones judiciales</strong>. El tablero interactivo, el mapa, las gráficas y la tabla que siguen permiten explorar esa muestra y combinar sus filtros. <button type="button" class="info-btn" data-dialogo="dialogo-desagregacion" aria-haspopup="dialog" aria-label="Ver las variables de la máxima desagregación">i</button></p>
       </article>
 
     <details class="contraste plegable" id="contraste-desagregacion">
@@ -1451,6 +1454,7 @@ fill="#000000" stroke="none">
     </details>
 
       <div class="cal-explica cal-categorias" id="cal-categorias" role="group" aria-label="Filtrar la muestra de 152 Calificaciones por sentido de la Calificación">
+      <p class="cal-cat-leyenda" id="cal-cat-leyenda"><span class="cal-cat-leyenda-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5Z"/></svg></span><span>Con estos botones se puede aplicar un filtro por sentido de la Calificación para visualizar las variables en conjunto con el mapa interactivo y las fichas jurídicas de análisis.</span></p>
       <div class="cal-cat-bar" role="group" aria-label="Filtrar por resultado de la Calificación">
         <button type="button" class="cal-cat-btn sin_materia" data-calcat="sin_materia" aria-pressed="false"><span class="cal-cat-t">Solicitudes que se declararon sin materia</span> <span class="cal-cat-n">(5)</span></button>
         <button type="button" class="cal-cat-btn calificada_de_legal" data-calcat="calificada_de_legal" aria-pressed="false"><span class="cal-cat-t">Solicitudes que se calificaron de legal</span> <span class="cal-cat-n">(125)</span></button>
@@ -1813,7 +1817,7 @@ fill="#000000" stroke="none">
     <article class="card autor-card" id="autor-card" aria-labelledby="autor-card-t">
       <img class="autor-foto" src="assets/autor_jose_gonzalez.png" alt="José de Jesús González Cruz" width="400" height="400" loading="lazy">
       <div class="autor-txt">
-        <p class="eyebrow">Autor</p>
+        <p class="eyebrow">Autor / Web Master</p>
         <h3 id="autor-card-t">José de Jesús González Cruz</h3>
         <p>Egresado de la Licenciatura en Derecho por la Facultad de Estudios Superiores Acatlán de la Universidad Nacional Autónoma de México. Cuenta con 34 diplomados y formación especializada en diversas materias jurídicas y en gestión de proyectos, así como con experiencia en el diseño e implementación de iniciativas orientadas al fortalecimiento del sistema de justicia y al desarrollo de buenas prácticas de gobierno corporativo.</p>
       </div>
@@ -1929,7 +1933,7 @@ fill="#000000" stroke="none">
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-brand">
-      <img src="assets/logo-dark.svg?v=20261228z132" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
+      <img src="assets/logo-dark.svg?v=20261228z133" alt="Justicia con Ley de Amnistía" class="footer-logo" width="1864" height="657" loading="lazy">
     </div>
     <div class="footer-credit">
       <p class="footer-nombre"><strong>José de Jesús González Cruz</strong> <span class="footer-rol">· Redes sociales y contacto</span></p>
