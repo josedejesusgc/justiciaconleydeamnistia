@@ -4893,7 +4893,8 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
 
 /* 4. Evaluación de variables: introducción en dos párrafos y leyenda de los botones de filtro */
 #fed-desagregar .ejercicio-intro p + p{margin-top:.7em}
-#fed-desagregar .cal-cat-leyenda{
+#fed-desagregar .cal-cat-leyenda,
+#silalerm .cal-cat-leyenda{
   display:flex;
   align-items:flex-start;
   gap:10px;
@@ -4909,7 +4910,8 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   text-align:justify;
   text-justify:inter-word;
 }
-#fed-desagregar .cal-cat-leyenda-ico{
+#fed-desagregar .cal-cat-leyenda-ico,
+#silalerm .cal-cat-leyenda-ico{
   flex:none;
   display:inline-grid;place-items:center;
   width:28px;height:28px;
@@ -4918,4 +4920,6 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   background:#fff;
   border:1px solid rgba(201,162,74,.55);
 }
-#fed-desagregar .cal-cat-leyenda-ico svg{display:block}
+#fed-desagregar .cal-cat-leyenda-ico svg,
+#silalerm .cal-cat-leyenda-ico svg{display:block}
+#silalerm .sil-kpi-leyenda{margin:0 0 12px}
