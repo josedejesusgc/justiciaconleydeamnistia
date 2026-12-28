@@ -8,10 +8,12 @@ Sitio publicado: https://josedejesusgc.github.io/justiciaconleydeamnistia/
 
 ## Apartados
 
-1. **Seguimiento de casos de Amnistía (Comisión de Amnistía):** indicadores al 31/08/2026, gráfica y tabla de las 17 sesiones, auditoría de inconsistencias, marco normativo, informes y solicitudes PNT.
-2. **Calificaciones de Amnistía (caso testigo con corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria; 152 personas):** mapa interactivo de México; al hacer clic en un estado se muestra el resumen por sexo y calificación y se filtra la tabla desagregada de abajo.
-3. **Implementación Local (SILALERM, 32 entidades, corte Informe 2026):** mapa por estatus legislativo y comparativo 2022 → 2026.
-4. **Blog y Centro de Descargas Abiertas:** artículos y descargas de todos los CSV, JSON, el GeoJSON del mapa y el Informe Anual 2026.
+1. **¿Qué es la Amnistía?:** marco conceptual de la figura (definición, efectos principales, dimensión de justicia transicional y concepto propuesto por el autor), diferencias con otras figuras jurídicas, línea de tiempo histórica de antecedentes de Leyes de Amnistía en México, exposición de motivos de la Ley de Amnistía (2020) y ejemplos de leyes de Amnistía a nivel Interamericano, con enlaces a sus fuentes primarias. Su contenido y fuentes se publican en `datos/json/que_es_la_amnistia_catalogo.json`.
+2. **Amnistía Federal · Seguimiento de casos de Amnistía (Comisión de Amnistía):** indicadores al 31/08/2026, gráfica y tabla de las 17 sesiones, auditoría de inconsistencias, marco normativo, informes y solicitudes PNT.
+   - Incluye la Operatividad de la Ley de Amnistía: diagramas de flujo y macroprocesos en PDF (`assets/diagramas/`) y el Explorador interactivo de Operatividad, cuya base se publica en `datos/json/operatividad_ley_amnistia.json`.
+   - **Calificaciones de Amnistía (caso testigo con corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria; 152 personas):** mapa interactivo de México; al hacer clic en un estado se muestra el resumen por sexo y calificación y se filtra la tabla desagregada de abajo.
+3. **Amnistía Estatal (32 entidades, corte Informe 2026):** mapa por estatus legislativo y comparativo 2022 → 2026.
+4. **Acerca del sitio · Blog y Datos abiertos:** artículos y descargas de todos los CSV, JSON, el GeoJSON del mapa, los Informes Anuales 2021–2026, los diagramas de flujo y macroprocesos, el expediente completo de transparencia (un solo ZIP con los 31 PDFs de las solicitudes PNT y los recursos ante el INAI) y la constancia del Certamen de Innovación en Transparencia 2022.
 
 ## Fuentes
 
@@ -33,9 +35,12 @@ datos/dgsila/                       sesiones_ca, estatus_expedientes, solicitude
 datos/calificaciones/               calificaciones_3a_sesion.csv
 datos/silalerm/                     silalerm_entidades.csv, silalerm_solicitudes_pnt.csv
 datos/diccionario_variables.csv     Diccionario de variables
-datos/json/                         JSON para el sitio, blog_posts.json y mexico_estados.geojson
-actas/                              Actas públicas por sesión (Sxx_acta.pdf)
-documentos/                         Informe Anual 2026
+datos/json/                         JSON para el sitio, blog_posts.json, mexico_estados.geojson, que_es_la_amnistia_catalogo.json y operatividad_ley_amnistia.json
+actas/                              Actas y minutas públicas por sesión, con sus anexos
+transparencia/                      PDFs de solicitudes PNT y recursos de revisión ante el INAI; expediente_transparencia_pnt_inai.zip (descarga única de los 31 PDFs)
+documentos/                         Informes Anuales 2021–2026 y constancia del Certamen de Innovación en Transparencia 2022
+assets/diagramas/                   Diagramas de flujo y macroprocesos (SVG y PDF)
+assets/hitos/                       Ilustraciones editoriales de ¿Qué es la Amnistía? (ver assets/hitos/README.md)
 scripts/                            construir_bases.py, diccionario.py, validar_y_compilar.py
 ```
 
@@ -68,5 +73,6 @@ python3 -m http.server 8000
 
 - **Datos abiertos, tablas (`CSV` / `JSON`), textos originales y visualizaciones:** [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es).
 - **Código fuente del sitio web:** [Licencia MIT](LICENSE).
+- **Ilustraciones editoriales:** las ilustraciones de [`assets/hitos/`](assets/hitos/README.md) fueron generadas con **Grok Imagine** bajo los *prompts* diseñados por el autor **José de Jesús González Cruz**.
 - **Documentos públicos oficiales:** leyes, actas, minutas, informes anuales, respuestas PNT y resoluciones del INAI alojados como respaldo documental son información pública oficial de las autoridades emisoras en los Estados Unidos Mexicanos.
 - **Cómo citar:** consulta [`datos/COMO_CITAR.txt`](datos/COMO_CITAR.txt) dentro del repositorio de datos descargables.

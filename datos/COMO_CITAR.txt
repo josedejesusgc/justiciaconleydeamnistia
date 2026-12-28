@@ -34,3 +34,29 @@ anexos (leyes, actas, minutas, informes anuales, respuestas vía PNT y resolucio
 del INAI) son información pública oficial emitida por las autoridades responsables en
 los Estados Unidos Mexicanos. Ninguna base contiene datos confidenciales, reservados
 ni datos personales identificables.
+
+5. CONTENIDOS CONCEPTUALES Y OPERATIVOS PUBLICADOS
+--------------------------------------------------
+Además de las bases de seguimiento, el repositorio publica:
+- datos/json/que_es_la_amnistia_catalogo.json: catálogo de contenidos y fuentes
+  primarias del apartado «¿Qué es la Amnistía?» (marco conceptual, diferencias con
+  otras figuras jurídicas, línea de tiempo histórica de antecedentes en México,
+  exposición de motivos de la Ley de Amnistía (2020) y experiencias Interamericanas).
+- datos/json/operatividad_ley_amnistia.json: base del Explorador interactivo de
+  Operatividad de la Ley de Amnistía (supuestos, criterios y requisitos), de
+  Amnistía Federal.
+- assets/diagramas/: diagramas de flujo y macroprocesos en PDF (Ley de Amnistía
+  (2020), Amnistía Directa (Reforma 2024), Calificación de Amnistía y Reinserción
+  Social).
+- transparencia/expediente_transparencia_pnt_inai.zip: expediente completo de
+  transparencia con los 31 PDFs de las solicitudes PNT y los recursos de revisión
+  ante el INAI.
+
+6. CRÉDITO DE LAS ILUSTRACIONES EDITORIALES
+-------------------------------------------
+Las ilustraciones editoriales alojadas en assets/hitos/ (concepto de Amnistía, línea
+de tiempo histórica y experiencias Interamericanas) fueron generadas con Grok Imagine
+bajo los prompts diseñados por el autor José de Jesús González Cruz.
+Cita sugerida: González Cruz, J. de J. (2026). [Nombre de la ilustración], en
+Justicia con Ley de Amnistía. Ilustración editorial generada con Grok Imagine bajo
+prompt del autor. https://github.com/josedejesusgc/justiciaconleydeamnistia

@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261228z148";
+const DATA_VER = "20261228z149";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -1697,10 +1697,12 @@ function initBlog() {
       ["datos/dgsila/solicitudes_pnt.csv", "Solicitudes de información PNT", "CSV"],
       ["datos/dgsila/marco_normativo.csv", "Marco normativo", "CSV"],
       ["datos/dgsila/informes_colaboracion.csv", "Informes y colaboración", "CSV"]]],
+    ["¿Qué es la Amnistía? (marco conceptual, línea de tiempo y fuentes)", [
+      ["datos/json/que_es_la_amnistia_catalogo.json", "Catálogo de contenidos y fuentes primarias de ¿Qué es la Amnistía? (marco conceptual, línea de tiempo histórica y experiencias Interamericanas)", "JSON"]]],
     ["Calificaciones (caso testigo)", [["datos/calificaciones/calificaciones_3a_sesion.csv", "Calificaciones, corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria (152 personas)", "CSV"]]],
-    ["Implementación local (SILALERM)", [
+    ["Amnistía Estatal", [
       ["datos/silalerm/silalerm_entidades.csv", "32 entidades: estatus de Amnistía Estatal (Informe Anual 2026)", "CSV"],
-      ["datos/silalerm/silalerm_solicitudes_pnt.csv", "Solicitudes PNT SILALERM (plantilla)", "CSV"],
+      ["datos/silalerm/silalerm_solicitudes_pnt.csv", "Solicitudes PNT de Amnistía Estatal (plantilla)", "CSV"],
       ["datos/diccionario_variables.csv", "Diccionario de variables", "CSV"]]],
     ["Licencia y cómo citar (dentro del repositorio)", [
       ["datos/COMO_CITAR.txt", "Guía de cita sugerida para plataforma y bases de datos (APA / datos abiertos)", "TXT"],
@@ -1714,9 +1716,18 @@ function initBlog() {
       ["datos/json/resumen_general.json", "resumen_general.json", "JSON"],
       ["datos/json/blog_posts.json", "blog_posts.json", "JSON"],
       ["datos/json/mexico_estados.geojson", "Mapa de México (GeoJSON, claves INEGI)", "GEOJSON"]]],
+    ["Diagramas de flujo y macroprocesos (Amnistía Federal)", [
+      ["datos/json/operatividad_ley_amnistia.json", "Explorador interactivo de Operatividad de la Ley de Amnistía (supuestos, criterios y requisitos)", "JSON"],
+      ["assets/diagramas/diagrama_flujo_amnistia_2020.pdf", "Diagrama de flujo: Ley de Amnistía (2020)", "PDF"],
+      ["assets/diagramas/diagrama_flujo_amnistia_directa.pdf", "Diagrama de flujo: Amnistía Directa (Reforma 2024)", "PDF"],
+      ["assets/diagramas/diagrama_flujo_calificacion_amnistia.pdf", "Diagrama de flujo: Calificación de Amnistía", "PDF"],
+      ["assets/diagramas/diagrama_flujo_reinsercion_social.pdf", "Diagrama de flujo: Reinserción Social", "PDF"]]],
     ["Documentos, actas y scripts", [
       ...[2021, 2022, 2023, 2024, 2025, 2026].map((y) => ["documentos/informe_anual_amnistia_" + y + ".pdf", "Informe Anual " + y + " de la Comisión de Amnistía", "PDF"]),
       ["datos/json/contraste_desagregacion.json", "Contraste de desagregación de las Calificaciones (matriz)", "JSON"],
+      ["transparencia/expediente_transparencia_pnt_inai.zip", "Expediente completo de transparencia: 6 solicitudes PNT y 6 recursos INAI (31 PDFs)", "ZIP"],
+      [REPO + "/tree/main/transparencia", "Carpeta de expedientes de transparencia (/transparencia/)", "GitHub"],
+      ["documentos/constancia_certamen_innovacion_transparencia_2022.pdf", "Constancia de participación en el Certamen de Innovación en Transparencia 2022", "PDF"],
       [REPO + "/tree/main/actas", "Carpeta de actas de las sesiones (/actas/)", "GitHub"],
       ...DB.sesiones.flatMap((s) => [s.archivo_acta_github, ...(s.anexos_actas_github || "").split("|")].filter(Boolean).map((a) => [a, s.id_sesion + " · " + (a === s.archivo_acta_github ? (/minuta/.test(a) ? "Minuta" : "Acta") + " de la " + s.nombre_sesion : nombreAnexo(a)), "PDF"])),
       [REPO + "/blob/main/scripts/validar_y_compilar.py", "Script de validación y compilación", "PY"],
