@@ -374,9 +374,32 @@
 
   function dosisHTML() {
     var n = NARCOTICOS.filter(function (x) { return x.id === E.narc; })[0] || NARCOTICOS[0];
-    var opN = function (x) { return '<option value="' + x.id + '"' + (x.id === E.narc ? " selected" : "") + ">" + esc(x.nombre) + "</option>"; };
-    var opts = '<optgroup label="Tabla de Orientación de Dosis Máximas de Consumo Personal e Inmediato (artículo 479 de la Ley General de Salud)">' + NARCOTICOS.filter(function (x) { return !x.otro; }).map(opN).join("") + "</optgroup>" +
-      '<optgroup label="Narcóticos y sustancias controladas de la Ley General de Salud no contemplados en la tabla del artículo 479 (competencia federal, artículo 474, fracción III)">' + NARCOTICOS.filter(function (x) { return x.otro; }).map(opN).join("") + "</optgroup>";
+    var NARC_CORTO = {
+      opio: "Opio",
+      heroina: "Diacetilmorfina o heroína",
+      cannabis: "Cannabis sativa, índica o mariguana",
+      cocaina: "Cocaína",
+      lsd: "Lisergida (LSD)",
+      mda: "MDA (metilendioxianfetamina)",
+      mdma: "MDMA",
+      meta: "Metanfetamina",
+      fentanilo: "Fentanilo y análogos",
+      morfina: "Morfina",
+      codeina: "Codeína",
+      hidrocodona: "Hidrocodona",
+      oxicodona: "Oxicodona",
+      metadona: "Metadona",
+      amapola: "Amapola o adormidera",
+      benzodiacepinas: "Clonazepam, diazepam o alprazolam",
+      anfetamina: "Anfetamina",
+      ketamina: "Ketamina",
+      psilocibina: "Psilocibina",
+      peyote: "Peyote",
+      otro: "Otro narcótico o psicotrópico"
+    };
+    var opN = function (x) { return '<option value="' + x.id + '"' + (x.id === E.narc ? " selected" : "") + ">" + esc(NARC_CORTO[x.id] || x.nombre) + "</option>"; };
+    var opts = '<optgroup label="Tabla del artículo 479 LGS">' + NARCOTICOS.filter(function (x) { return !x.otro; }).map(opN).join("") + "</optgroup>" +
+      '<optgroup label="Otros narcóticos (artículo 474, fr. III, LGS)">' + NARCOTICOS.filter(function (x) { return x.otro; }).map(opN).join("") + "</optgroup>";
     var unis = [["ug", "µg"], ["mg", "mg"], ["g", "g"], ["kg", "kg"], ["t", "t (toneladas)"]].map(function (u) { return '<option value="' + u[0] + '"' + (u[0] === E.unidad ? " selected" : "") + ">" + u[1] + "</option>"; }).join("");
     var forma = n.tabletas ? '<label class="ox-campo"><span>Presentación</span><select id="ox-forma"><option value="polvo"' + (E.forma === "polvo" ? " selected" : "") + '>Polvo, granulado o cristal</option><option value="tabletas"' + (E.forma === "tabletas" ? " selected" : "") + ">Tabletas o cápsulas (peso por unidad)</option></select></label>" : "";
     return '<div class="ox-dosis" id="ox-dosis">' +
