@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z97";
+const DATA_VER = "20261227z98";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -1694,7 +1694,7 @@ function initBlog() {
       ["datos/dgsila/informes_colaboracion.csv", "Informes y colaboración", "CSV"]]],
     ["Calificaciones (caso testigo)", [["datos/calificaciones/calificaciones_3a_sesion.csv", "Calificaciones, corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria (152 personas)", "CSV"]]],
     ["Implementación local (SILALERM)", [
-      ["datos/silalerm/silalerm_entidades.csv", "32 entidades: estatus de Amnistía Local (Informe Anual 2026)", "CSV"],
+      ["datos/silalerm/silalerm_entidades.csv", "32 entidades: estatus de Amnistía Estatal (Informe Anual 2026)", "CSV"],
       ["datos/silalerm/silalerm_solicitudes_pnt.csv", "Solicitudes PNT SILALERM (plantilla)", "CSV"],
       ["datos/diccionario_variables.csv", "Diccionario de variables", "CSV"]]],
     ["Licencia y cómo citar (dentro del repositorio)", [
