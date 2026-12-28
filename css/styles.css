@@ -4925,40 +4925,60 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
 #silalerm .sil-kpi-leyenda{margin:0 0 12px}
 
 /* Transparencia en 4. Evaluación de variables homologada con Amnistía Estatal (sin backdrop-filter) */
-#fed-desagregar .card,
-#fed-desagregar .kpi,
-#fed-desagregar .cal-cat-btn{
-  background:rgba(255,255,255,.78);
+#seguimiento #fed-desagregar{
+  background:rgba(255,255,255,.36);
 }
-#fed-desagregar .cal-cat-btn[aria-pressed="true"]{
-  background:rgba(255,255,255,.94);
+#seguimiento #fed-desagregar > .ped-body{
+  background:transparent;
 }
-#fed-desagregar .map-canvas-box{
+#seguimiento #fed-desagregar .card{
+  background:rgba(255,255,255,.36);
+}
+#seguimiento #fed-desagregar .kpi{
+  background:rgba(255,255,255,.72);
+}
+#seguimiento #fed-desagregar .map-canvas-box{
   background:rgba(255,255,255,.14);
   border-color:rgba(123,44,191,.18);
   box-shadow:0 8px 24px rgba(42,16,68,.06),inset 0 1px 0 rgba(255,255,255,.65);
 }
-#fed-desagregar .map-canvas-box .map-box-head{
+#seguimiento #fed-desagregar .map-canvas-box .map-box-head{
   background:linear-gradient(180deg,rgba(255,255,255,.54),rgba(248,244,253,.24));
   border-bottom-color:rgba(123,44,191,.12);
 }
-#fed-desagregar .map-canvas-box svg#mapa-cal{
+#seguimiento #fed-desagregar .map-canvas-box svg#mapa-cal{
   background:transparent;
 }
-#fed-desagregar .map-canvas-box .legend,
-#fed-desagregar .map-canvas-box .map-attr-bar{
+#seguimiento #fed-desagregar .map-canvas-box .legend,
+#seguimiento #fed-desagregar .map-canvas-box .map-attr-bar{
   background:rgba(255,255,255,.68);
 }
-#fed-desagregar #dialogo-cal{
+#seguimiento #fed-desagregar #dialogo-cal{
   background:rgba(255,255,255,.78);
 }
-
-/* Separador antes de Participación en el Certamen 2022, idéntico al de Datos abiertos */
-#acerca .certamen-sep{margin-top:2rem;padding-top:1.2rem;border-top:0;position:relative}
-#acerca .certamen-sep::before{
-  content:"";
-  position:absolute;
-  left:0;right:0;top:0;
-  height:1px;
-  background:linear-gradient(90deg,rgba(201,162,74,.65),rgba(123,44,191,.18) 45%,rgba(123,44,191,0));
+/* Botones de filtro debajo de Contraste de desagregación: nunca texto blanco al seleccionarlos */
+#seguimiento #fed-desagregar .cal-cat-btn[aria-pressed="true"],
+#seguimiento #fed-desagregar .cal-cat-btn[aria-pressed="true"] .cal-cat-t,
+#seguimiento #fed-desagregar .cal-cat-btn[aria-pressed="true"] .cal-cat-n{
+  color:#2a0d3d;
+}
+#seguimiento #fed-desagregar .cal-cat-btn.sin_materia[aria-pressed="true"]{
+  background:rgba(235,216,252,.92);
+  border-color:#7b2cbf;
+  box-shadow:0 0 0 2px rgba(123,44,191,.22);
+}
+#seguimiento #fed-desagregar .cal-cat-btn.calificada_de_legal[aria-pressed="true"]{
+  background:rgba(218,245,230,.92);
+  border-color:#1b7a4c;
+  box-shadow:0 0 0 2px rgba(27,122,76,.22);
+}
+#seguimiento #fed-desagregar .cal-cat-btn.no_calificada_de_legal[aria-pressed="true"]{
+  background:rgba(253,232,216,.94);
+  border-color:#b85a1c;
+  box-shadow:0 0 0 2px rgba(184,90,28,.22);
+}
+#seguimiento #fed-desagregar .cal-cat-btn.cal-cat-todas[aria-pressed="true"]{
+  background:rgba(246,238,251,.95);
+  border-color:#5a189a;
+  box-shadow:0 0 0 2px rgba(90,24,154,.22);
 }
