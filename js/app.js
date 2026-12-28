@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z107";
+const DATA_VER = "20261227z108";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -2316,4 +2316,62 @@ function renderPnt() {
     });
     if (!running) d.classList.remove('ilus-anima');
   }, true);
+})();
+
+/* ===== Fecha y entidad de visita en la barra superior ===== */
+(() => {
+  "use strict";
+  const el = document.getElementById("topbar-fecha");
+  if (!el) return;
+  const hoy = new Date();
+  const fecha = new Intl.DateTimeFormat("es-MX", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(hoy);
+
+  const pintar = (lugar) => {
+    el.textContent = lugar ? `${lugar}, ${fecha}` : fecha;
+  };
+
+  const CACHE_KEY = "jcla_visita_region_v1";
+  try {
+    const guardada = sessionStorage.getItem(CACHE_KEY);
+    if (guardada) {
+      pintar(guardada);
+      return;
+    }
+  } catch (_) {}
+
+  pintar("");
+
+  const consultar = async (url, extraer) => {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const t = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+    try {
+      const res = await fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: "no-store" });
+      if (!res.ok) return "";
+      const data = await res.json();
+      return (extraer(data) || "").trim();
+    } catch (_) {
+      return "";
+    } finally {
+      if (t) clearTimeout(t);
+    }
+  };
+
+  (async () => {
+    let region = await consultar("https://ipwho.is/?fields=success,region,country", (d) =>
+      d && d.success !== false ? (d.region || d.country || "") : ""
+    );
+    if (!region) {
+      region = await consultar("https://get.geojs.io/v1/ip/geo.json", (d) =>
+        d ? (d.region || d.country || "") : ""
+      );
+    }
+    if (region) {
+      try { sessionStorage.setItem(CACHE_KEY, region); } catch (_) {}
+      pintar(region);
+    }
+  })();
 })();

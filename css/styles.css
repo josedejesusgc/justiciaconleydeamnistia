@@ -3612,3 +3612,23 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   body blockquote.cita{font-size:.86rem!important}
   .audit #hallazgos-calificaciones details.ped-sub>summary{font-size:.94rem}
 }
+
+/* Fecha y entidad de visita en la barra superior (derecha) */
+.topbar-fecha{
+  margin:0 0 0 auto;
+  font-family:var(--font-sans, 'Inter', system-ui, sans-serif);
+  font-size:0.80rem;
+  font-weight:500;
+  line-height:1.3;
+  color:rgba(255,255,255,.88);
+  text-align:right;
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+@media (max-width:760px){
+  .topbar-fecha{
+    font-size:0.72rem;
+    white-space:normal;
+    max-width:52%;
+  }
+}
