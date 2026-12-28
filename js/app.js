@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z111";
+const DATA_VER = "20261227z112";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -2422,4 +2422,45 @@ function renderPnt() {
     new ResizeObserver(sync).observe(strip);
   }
   sync();
+})();
+
+/* ===== Al abrir cualquier cajón o subcajón (<details>), ubicarlo justo debajo de la barra superior ===== */
+(() => {
+  "use strict";
+  let listo = false;
+  window.setTimeout(() => { listo = true; }, 350);
+
+  const reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let rafId = 0;
+
+  document.addEventListener("toggle", (e) => {
+    if (!listo) return;
+    const det = e.target;
+    if (!det || det.tagName !== "DETAILS" || !det.open) return;
+    if (!det.closest("main")) return;
+
+    /* Si el <details> está dentro de un diálogo modal, desplazar sólo dentro del diálogo */
+    const dlg = det.closest("dialog");
+    if (dlg) {
+      if (det.scrollIntoView) det.scrollIntoView({ block: "start", behavior: reducido ? "auto" : "smooth" });
+      return;
+    }
+
+    /* Solo si el panel que contiene este cajón está visible */
+    const panel = det.closest(".panel");
+    if (panel && panel.hidden) return;
+
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(() => {
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        if (!det.open) return;
+        const barra = document.querySelector(".topbar");
+        const altoBarra = barra ? barra.getBoundingClientRect().height : 0;
+        const margen = 10;
+        const objetivo = Math.max(0, Math.round(det.getBoundingClientRect().top + window.scrollY - altoBarra - margen));
+        window.scrollTo({ top: objetivo, behavior: reducido ? "auto" : "smooth" });
+      });
+    });
+  }, true);
 })();
