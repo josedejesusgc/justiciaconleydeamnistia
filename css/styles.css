@@ -3777,3 +3777,87 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   .btn-subir-grupo .btn-subir{min-width:38px;height:38px;padding:0 9px}
   .btn-subir-lbl{font-size:.72rem}
 }
+
+/* ===== Recorrido guiado · rojo unificado para causales de exclusión y notoria improcedencia ===== */
+#fed-operatividad-explorador{
+  --ox-red:#b91c1c;
+  --ox-red-dark:#991b1b;
+  --ox-red-text:#7f1d1d;
+  --ox-red-bg:#fef2f2;
+  --ox-red-bg-strong:#fee2e2;
+  --ox-red-border:#fca5a5;
+  --ox-red-border-strong:#b91c1c;
+  --ox-red-soft-border:rgba(185,28,28,.35);
+}
+/* Opciones y casillas de exclusión / notoria improcedencia: reposo */
+#fed-operatividad-explorador .ox-op.ox-es-exclusion,
+#fed-operatividad-explorador .ox-check.ox-es-exclusion,
+#fed-operatividad-explorador .ox-seg-op.ox-es-exclusion{
+  background:var(--ox-red-bg);
+  border-color:var(--ox-red-border);
+  border-left:4px solid var(--ox-red);
+}
+#fed-operatividad-explorador .ox-op.ox-es-exclusion:hover,
+#fed-operatividad-explorador .ox-check.ox-es-exclusion:hover,
+#fed-operatividad-explorador .ox-seg-op.ox-es-exclusion:hover{border-color:var(--ox-red);background:var(--ox-red-bg-strong)}
+#fed-operatividad-explorador .ox-op.ox-es-exclusion .ox-op-txt strong,
+#fed-operatividad-explorador .ox-check.ox-es-exclusion strong,
+#fed-operatividad-explorador .ox-seg-op.ox-es-exclusion{color:var(--ox-red-dark)}
+#fed-operatividad-explorador .ox-op.ox-es-exclusion .ox-op-txt small,
+#fed-operatividad-explorador .ox-check.ox-es-exclusion small{color:var(--ox-red-text)}
+#fed-operatividad-explorador .ox-op.ox-es-exclusion input,
+#fed-operatividad-explorador .ox-check.ox-es-exclusion input,
+#fed-operatividad-explorador .ox-seg-op.ox-es-exclusion input{accent-color:var(--ox-red)}
+/* Seleccionadas / marcadas */
+#fed-operatividad-explorador .ox-op.ox-es-exclusion.ox-op-on,
+#fed-operatividad-explorador .ox-check.ox-es-exclusion:has(input:checked),
+#fed-operatividad-explorador .ox-seg-op.ox-es-exclusion.ox-seg-on{
+  background:var(--ox-red-bg-strong);
+  border-color:var(--ox-red-border-strong);
+  border-left-color:var(--ox-red-border-strong);
+  box-shadow:inset 3px 0 0 var(--ox-red);
+  color:var(--ox-red-dark);
+}
+#fed-operatividad-explorador .ox-op.ox-es-exclusion.ox-op-on .ox-op-txt strong,
+#fed-operatividad-explorador .ox-check.ox-es-exclusion:has(input:checked) strong{color:var(--ox-red-dark);font-weight:700}
+#fed-operatividad-explorador .ox-op.ox-es-exclusion:focus-within,
+#fed-operatividad-explorador .ox-check.ox-es-exclusion:focus-within,
+#fed-operatividad-explorador .ox-seg-op.ox-es-exclusion:focus-within{outline:3px solid var(--ox-red-border);outline-offset:1px}
+
+/* Elementos que ya eran rojos: misma paleta */
+#fed-operatividad-explorador .ox-prog-corte{border-color:var(--ox-red);background:var(--ox-red-bg)}
+#fed-operatividad-explorador .ox-prog-corte span{background:var(--ox-red);color:#fff}
+#fed-operatividad-explorador .ox-prog-corte em{color:var(--ox-red-dark)}
+#fed-operatividad-explorador .ox-corte{border-color:var(--ox-red-soft-border);border-left-color:var(--ox-red);background:var(--ox-red-bg)}
+#fed-operatividad-explorador .ox-corte-k{color:var(--ox-red)}
+#fed-operatividad-explorador .ox-corte-t{color:var(--ox-red-dark)}
+#fed-operatividad-explorador .ox-dict-no{background:var(--ox-red-bg);border-left-color:var(--ox-red)}
+#fed-operatividad-explorador .ox-dict-no strong{color:var(--ox-red-dark)}
+#fed-operatividad-explorador .ox-res-alerta{background:var(--ox-red-bg);border-left-color:var(--ox-red);color:var(--ox-red-text)}
+#fed-operatividad-explorador .ox-res-alerta strong{color:var(--ox-red-dark)}
+#fed-operatividad-explorador .ox-chk-no{color:var(--ox-red)}
+#fed-operatividad-explorador .ox-ley-ex{background:var(--ox-red-bg-strong);color:var(--ox-red-dark);border-color:var(--ox-red-border)}
+#fed-operatividad-explorador .ox-del-ex{background:var(--ox-red-bg);border-color:var(--ox-red-border);color:var(--ox-red-text)}
+#fed-operatividad-explorador .ox-del-ex small{color:var(--ox-red-text)}
+#fed-operatividad-explorador .ox-del-ex .ox-del-tag{background:var(--ox-red);color:#fff}
+#fed-operatividad-explorador .ox-del-ex.ox-del-on{background:var(--ox-red-bg-strong);border-color:var(--ox-red-border-strong);box-shadow:0 0 0 3px var(--ox-red-border),inset 3px 0 0 var(--ox-red)}
+#fed-operatividad-explorador .ox-met-imp{background:var(--ox-red)}
+#fed-operatividad-explorador .ox-met-improcedente .ox-met-callout,
+#fed-operatividad-explorador .ox-met-objetiva .ox-met-callout{border-left-color:var(--ox-red);background:var(--ox-red-bg)}
+#fed-operatividad-explorador .ox-met-w-imp{color:var(--ox-red-dark)}
+#fed-operatividad-explorador .ox-ad-call-no{border-left-color:var(--ox-red);background:var(--ox-red-bg)}
+#fed-operatividad-explorador .ox-ad-call-no .ox-ad-call-t{color:var(--ox-red-dark)}
+#fed-operatividad-explorador .ox-ct-nosub{background:var(--ox-red-bg-strong);color:var(--ox-red-dark)}
+#fed-operatividad-explorador .ox-auto-alertas{border-color:var(--ox-red);border-left-color:var(--ox-red);background:var(--ox-red-bg);color:var(--ox-red-text)}
+#fed-operatividad-explorador .ox-auto-al-ico{background:var(--ox-red)}
+#fed-operatividad-explorador .ox-auto-al-t{color:var(--ox-red-dark)}
+#fed-operatividad-explorador .ox-auto-al-sub{color:var(--ox-red-text)}
+#fed-operatividad-explorador .ox-auto-al-raz{color:var(--ox-red-text)}
+#fed-operatividad-explorador .ox-rec-roja{border-color:var(--ox-red-soft-border);border-left-color:var(--ox-red);background:var(--ox-red-bg);color:var(--ox-red-text)}
+#fed-operatividad-explorador .ox-rec-badge{background:var(--ox-red)}
+#fed-operatividad-explorador .ox-rec-item{border-color:var(--ox-red)!important;background:var(--ox-red-bg)!important}
+#fed-operatividad-explorador .ox-rec-inline{border-left-color:var(--ox-red);background:var(--ox-red-bg);color:var(--ox-red-dark)}
+#fed-operatividad-explorador .ox-despeje-card.ox-despeje-rec{border-color:var(--ox-red-soft-border);border-left-color:var(--ox-red);background:var(--ox-red-bg)}
+#fed-operatividad-explorador .ox-dosis-tbl tr.ox-dt-no{background:var(--ox-red-bg);color:var(--ox-red)}
+#fed-operatividad-explorador .ox-res.ox-res-no{background:var(--ox-red-bg);border-color:var(--ox-red-border);border-left-color:var(--ox-red);color:var(--ox-red-text)}
+#fed-operatividad-explorador .ox-lgds-extrema{background:var(--ox-red-dark)}

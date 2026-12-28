@@ -266,8 +266,29 @@
   /* ------------------------------------------------------------------ */
   /* Vista 1 · Recorrido guiado                                          */
   /* ------------------------------------------------------------------ */
+  /* Cajones / opciones que implican causal de exclusión o notoria improcedencia (se colorean en rojo unificado) */
+  var OPC_EXCLUSION = {
+    "ox-comp": ["comun", "extranjero"],
+    "ox-temp": ["despues"],
+    "ox-reinc": ["si"],
+    "ox-i-mod": ["otra"],
+    "ox-ii-mod": ["otra"],
+    "ox-v-viol": ["si", "agravado"],
+    "ox-v-pena": ["excede"],
+    "ox-vi-pol": ["no"],
+    "ox-inf-res-sspc": ["reporta"],
+    "ox-inf-res-shcp": ["reporta"],
+    "ox-ad-comp": ["comun"],
+    "ox-ad-accion": ["no"],
+    "ox-ad-fecha": ["vigor"],
+    "ox-ad-reinc": ["si"]
+  };
+  function esExclusion(nombre, valor) {
+    var l = OPC_EXCLUSION[nombre];
+    return !!l && l.indexOf(valor) >= 0;
+  }
   function opcion(nombre, valor, titulo, desc, marcado, tipo, deshab) {
-    return '<label class="ox-op' + (marcado ? " ox-op-on" : "") + (deshab ? " ox-op-dis" : "") + '"' + (deshab ? ' aria-disabled="true"' : "") + '><input type="' + (tipo || "radio") + '" name="' + nombre + '" value="' + valor + '"' + (marcado ? " checked" : "") + (deshab ? " disabled" : "") + '><span class="ox-op-txt"><strong>' + titulo + "</strong>" + (desc ? "<small>" + desc + "</small>" : "") + "</span></label>";
+    return '<label class="ox-op' + (marcado ? " ox-op-on" : "") + (deshab ? " ox-op-dis" : "") + (esExclusion(nombre, valor) ? " ox-es-exclusion" : "") + '"' + (deshab ? ' aria-disabled="true"' : "") + '><input type="' + (tipo || "radio") + '" name="' + nombre + '" value="' + valor + '"' + (marcado ? " checked" : "") + (deshab ? " disabled" : "") + '><span class="ox-op-txt"><strong>' + titulo + "</strong>" + (desc ? "<small>" + desc + "</small>" : "") + "</span></label>";
   }
 
   var PASOS_AD = [
@@ -338,7 +359,7 @@
   ];
   function paso3() {
     var ex = EXCLUSIONES.map(function (x) {
-      return '<label class="ox-check"><input type="checkbox" name="ox-excl" value="' + x.id + '"' + (E.excl.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>";
+      return '<label class="ox-check ox-es-exclusion"><input type="checkbox" name="ox-excl" value="' + x.id + '"' + (E.excl.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong><small>" + esc(x.d) + "</small></span></label>";
     }).join("");
     return '<h4 class="ox-paso-t">Paso 3 · Reincidencia y causales de exclusión (artículo 2)</h4>' +
       '<p>El beneficio no se aplica a quien ha cometido en más de una ocasión el mismo delito por el que solicita la Amnistía. Conforme al artículo 20 del Código Penal Federal, hay reincidencia cuando el condenado por sentencia ejecutoria comete un nuevo delito sin que haya transcurrido, desde el cumplimiento de la condena o desde el indulto, un término igual al de la prescripción de la pena. Los antecedentes penales no bastan por sí solos: desde el derecho penal del acto (1a./J. 21/2014 (10a.), Registro digital 2005918), la persona se valora por los hechos concretos y los requisitos objetivos de la Ley, no por la etiqueta de «reincidente» en abstracto.</p>' +
@@ -1654,7 +1675,7 @@
       "</div>";
   }
   function seg(nombre, valor, txt, marcado) {
-    return '<label class="ox-seg-op' + (marcado ? " ox-seg-on" : "") + '"><input type="radio" name="' + nombre + '" value="' + valor + '"' + (marcado ? " checked" : "") + "><span>" + txt + "</span></label>";
+    return '<label class="ox-seg-op' + (marcado ? " ox-seg-on" : "") + (esExclusion(nombre, valor) ? " ox-es-exclusion" : "") + '"><input type="radio" name="' + nombre + '" value="' + valor + '"' + (marcado ? " checked" : "") + "><span>" + txt + "</span></label>";
   }
 
   /* Fracción V */
@@ -1733,7 +1754,7 @@
     return '<div class="ox-guia" id="ox-vi"><p class="ox-sub">Guía de determinación de la fracción VI <span>(sedición · móvil político y requisitos negativos de fondo)</span></p>' +
       '<div class="ox-preg"><p class="ox-preg-t">¿Se acredita sedición o invitación/instigación/incitación formando parte de grupos impulsados por razones políticas?</p><div class="ox-seg" role="radiogroup" aria-label="Móvil político y grupo">' +
       seg("ox-vi-pol", "si", "Sí, consta en la causa penal", E.viPolitico === "si") + seg("ox-vi-pol", "no", "No se acredita", E.viPolitico === "no") + "</div></div>" +
-      '<div class="ox-checks ox-checks-1">' + NEG_VI.map(function (x) { return '<label class="ox-check"><input type="checkbox" name="ox-vi" value="' + x.id + '"' + (E.viNeg.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong></span></label>"; }).join("") +
+      '<div class="ox-checks ox-checks-1">' + NEG_VI.map(function (x) { return '<label class="ox-check ox-es-exclusion"><input type="checkbox" name="ox-vi" value="' + x.id + '"' + (E.viNeg.indexOf(x.id) >= 0 ? " checked" : "") + '><span><strong>' + esc(x.t) + "</strong></span></label>"; }).join("") +
       '<label class="ox-check"><input type="checkbox" id="ox-vi-ninguno"' + (E.viNinguno ? " checked" : "") + '><span><strong>No concurre ninguna de las circunstancias anteriores</strong></span></label></div>' +
       '<div class="ox-guia-res" id="ox-vi-res" aria-live="polite">' + viResultadoHTML() + "</div></div>";
   }
