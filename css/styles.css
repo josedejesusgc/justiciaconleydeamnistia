@@ -3412,3 +3412,203 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
 .ox-disc-wrap{margin-top:8px;padding:10px 12px;border:1px solid rgba(123,44,191,.22);border-left:3px solid var(--p1);border-radius:10px;background:rgba(247,240,253,.55)}
 
 .acerca-dato-cita p{margin:0;font-size:.82rem;line-height:1.48;text-align:justify;hyphens:auto}
+
+
+/* =====================================================================
+   GEN-40 · Escala tipográfica editorial unificada (escritorio y móvil)
+   Familias: Inter (cuerpo/UI), Newsreader (títulos y cifras editoriales),
+   monoespaciada del sistema (código). Sólo se ajustan font-family,
+   font-size y line-height del texto; logotipos, imágenes e íconos intactos.
+   ===================================================================== */
+:root{
+  --font-sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif:'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans:var(--font-sans);
+  --serif:var(--font-serif);
+  /* Escala de escritorio (raíz 16px) */
+  --fs-body:.9375rem;   /* 15px · texto base */
+  --lh-body:1.62;
+  --fs-h2:1.42rem;      /* 22.7px · títulos de sección */
+  --fs-ped:1.1rem;      /* 17.6px · títulos de acordeón principal */
+  --fs-h3:1.06rem;      /* 17px · subtítulos y tarjetas */
+  --fs-h4:.98rem;       /* 15.7px · apartados */
+  --fs-sub:1rem;        /* 16px · acordeones secundarios */
+  --fs-destacado:1.25rem; /* 20px · títulos destacados (portada Acerca, diálogos) */
+  --fs-cifra:1.7rem;    /* 27px · cifras KPI */
+  --fs-cita:1rem;       /* 16px · citas textuales */
+}
+body{font-family:var(--font-sans);font-size:var(--fs-body);line-height:var(--lh-body)}
+button,input,select,textarea,table,summary{font-family:inherit}
+code,kbd,samp,pre{font-family:var(--font-mono)}
+.map-attr-i{font-family:var(--font-serif)}
+
+/* Nivel 1 · títulos de sección */
+h1{font-size:1.7rem}
+h2,.section-head h2{font-size:var(--fs-h2);line-height:1.25}
+.section-head p{font-size:var(--fs-body);line-height:var(--lh-body)}
+.lead{font-size:1rem}
+
+/* Nivel 2 · acordeones principales */
+.ped-t{font-size:var(--fs-ped);line-height:1.3}
+details.plegable>summary.solo-plegado{font-size:var(--fs-ped)}
+
+/* Nivel 3 · subtítulos, tarjetas y bloques */
+h3{font-size:var(--fs-h3);line-height:1.28}
+.card h3,.dl-group h3{font-size:var(--fs-h3)}
+.man-bl-t{font-size:1.08rem}
+.man-fase>h4{font-size:var(--fs-h3)}
+#fed-determinaciones details.det-sub>summary,.det-sub-t{font-size:1.08rem}
+.mf-titulo{font-size:1.15rem;line-height:1.3}
+.man-crit-tit{font-size:1.08rem;line-height:1.3}
+.map-box-title{font-size:1.15rem;line-height:1.25}
+.sil-dossier-title-wrap h4{font-size:1.15rem;line-height:1.25}
+.sil-analisis-head h3{font-size:var(--fs-destacado);line-height:1.25}
+dialog.dialogo-sesion-ed h3{font-size:var(--fs-destacado);line-height:1.25}
+#fed-operatividad-explorador .ox-corte-t{font-size:1.12rem!important}
+#fed-operatividad-explorador .ox-ficha-cab h4,#fed-operatividad-explorador .ox-det-cab h4{font-size:1.1rem}
+#fed-operatividad-explorador .ox-paso-t{font-size:var(--fs-h3)}
+.state-dialog h4{font-size:1.15rem}
+.post h3{font-size:var(--fs-destacado)}
+
+/* Títulos destacados */
+.acerca-hero h3{font-size:1.35rem;line-height:1.25}
+
+/* Nivel 4 · apartados, tarjetas internas y acordeones secundarios */
+h4,h5,h6{line-height:1.3}
+h4{font-size:var(--fs-h4)}
+.audit-item h4,.audit .audit-item h4{font-size:var(--fs-h4)}
+details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
+.man-sub-t{font-size:var(--fs-sub)}
+.man-card h5,.man-sup h5,.man-crit-card h6,#fed-manual .man-tesis h6,.lgds-card h6{font-size:var(--fs-sub)}
+.intl-pais{font-size:var(--fs-sub)}
+.mf-actor{font-size:var(--fs-sub)}
+.hito-t{font-size:var(--fs-sub)}
+#fed-operatividad-explorador .ox-ficha-bl h5{font-size:var(--fs-sub)}
+
+/* Citas y destacados de lectura */
+.cita,blockquote.cita{font-size:var(--fs-cita);line-height:1.6}
+.ped-destacado,.ped-destacado p{font-size:.98rem}
+.sil-hallazgos-lead p{font-size:var(--fs-cita)}
+
+/* Cifras */
+.kpi .v{font-size:var(--fs-cifra)}
+.state-dialog .big{font-size:1.75rem}
+.ses-ed-cifra .n{font-size:1.55rem}
+.sil-akpi-v{font-size:1.5rem}
+.cal-ed-metrica .n{font-size:1.4rem}
+.acerca-dato-n{font-size:1.2rem}
+.dlg-cell .n{font-size:1.15rem}
+
+/* Móvil: escala un poco más compacta para apreciar más contenido */
+@media (max-width:760px){
+  :root{
+    --fs-body:.84375rem;  /* 13.5px */
+    --lh-body:1.54;
+    --fs-h2:1.22rem;      /* 19.5px */
+    --fs-ped:1rem;        /* 16px */
+    --fs-h3:.98rem;       /* 15.7px */
+    --fs-h4:.92rem;       /* 14.7px */
+    --fs-sub:.94rem;      /* 15px */
+    --fs-destacado:1.1rem;
+    --fs-cifra:1.45rem;
+    --fs-cita:.92rem;
+  }
+  body{font-size:var(--fs-body);line-height:var(--lh-body)}
+  h1{font-size:1.45rem}
+  .acerca-hero h3{font-size:1.18rem}
+  main p,main li,main dd,main blockquote,
+  .ped-body p,.ped-body li,.card p,.card li,
+  dialog p,dialog li,
+  .footer p,.footer li,.footer dd{font-size:var(--fs-body);line-height:var(--lh-body)}
+  /* Notas, metadatos y textos auxiliares: se conservan menores que el cuerpo */
+  main p.small,main li.small,main .small,main small,main .muted.small,
+  main .eyebrow,main .mapa-nota,main .chart-filtro-nota,main .chart-hint,
+  main .man-etq,main .footer-licencia p{font-size:.78rem;line-height:1.45}
+  .cita,blockquote.cita,.ped-destacado,.ped-destacado p{font-size:var(--fs-cita)}
+  table.data,table.comparativa,.mini-tabla,.man-tabla,.man-tabla-dosis,
+  #fed-operatividad-explorador table{font-size:.78rem}
+  table.data td,table.data th,table.comparativa td,table.comparativa th,.mini-tabla td,.mini-tabla th,.man-tabla td,.man-tabla th{line-height:1.4}
+  .legend,.legend.map-legend-in,.tooltip,.mapa-subtitulo{font-size:.74rem}
+  .kpi .l{font-size:.76rem}
+  .kpi .d{font-size:.74rem}
+  .brand-sub{font-size:.84rem}
+  .tab,.subtab{font-size:.82rem}
+  .sil-prose,.ses-ed-prose,.sil-analisis-prosa p,.sil-hallazgo p{font-size:.82rem;line-height:1.5}
+  .ses-ed-cifra .n{font-size:1.25rem}
+  .sil-akpi-v{font-size:1.3rem}
+  .state-dialog .big{font-size:1.5rem}
+  .map-box-title{font-size:1.05rem}
+  .footer-nombre{font-size:.86rem}
+  .footer-rol{font-size:.78rem}
+  /* Evita el zoom automático de iOS al enfocar campos */
+  input,select,textarea,.ctrl input,.ctrl select,.sil-ed-field input,.sil-ed-field select,#pnt-buscar{font-size:16px}
+}
+@media (max-width:480px){
+  :root{
+    --fs-body:.8125rem;   /* 13px */
+    --fs-h2:1.16rem;      /* 18.6px */
+    --fs-ped:.97rem;      /* 15.5px */
+    --fs-h3:.95rem;
+    --fs-h4:.9rem;
+    --fs-cifra:1.38rem;
+  }
+  .acerca-hero h3{font-size:1.12rem}
+}
+
+/* GEN-40 · Ajustes de cierre de la escala: subtítulos que seguían por encima de su nivel
+   y texto corrido en móvil que conservaba tamaños de escritorio por especificidad. */
+.man-bl-t{font-size:var(--fs-ped)}
+#fed-determinaciones details.det-sub>summary,.det-sub-t{font-size:var(--fs-ped)}
+@media (max-width:760px){
+  .mf-titulo{font-size:1.06rem}
+  .man-crit-tit{font-size:1rem}
+  #fed-operatividad-explorador .ox-ficha-cab h4,#fed-operatividad-explorador .ox-det-cab h4{font-size:1rem}
+  .sil-hallazgo h4{font-size:.95rem}
+  .reflexion-hist h4{font-size:.95rem}
+  #fed-operatividad-explorador .ox-det-bl h6{font-size:.94rem}
+  .mf-txt strong{font-size:.95rem}
+  .sil-tbl-ent,.sil-ed-row-name{font-size:.9rem}
+  details.audit-grupo-plegable>summary.audit-grupo-t,summary.audit-grupo-t{font-size:.92rem}
+  details.ped-sub>summary{font-size:.94rem}
+  #fed-operatividad-explorador .ox-tabs [role="tab"]{font-size:.86rem}
+  /* Texto corrido: un solo tamaño de cuerpo, aunque reglas de componente fijen otro */
+  body p:not(.small):not(.eyebrow):not(.footer-licencia p):not(.lgds-cita),
+  body li:not(.small),
+  body dd,
+  body blockquote:not(.cita){
+    font-size:var(--fs-body)!important;
+    line-height:var(--lh-body)!important;
+  }
+  body p.cita,body blockquote.cita,.lgds-cita{font-size:var(--fs-cita)!important}
+  body .ped-destacado,body .ped-destacado p{font-size:var(--fs-cita)!important}
+  .footer-licencia p,.footer-licencia p.small{font-size:.72rem!important;line-height:1.5!important}
+  .footer-brand p{font-size:.8rem!important;line-height:1.4!important}
+  body table td,body table th{font-size:.78rem}
+  /* Tesis y tarjetas del manual: su tamaño lleva identificador, se iguala al cuerpo */
+  #fed-manual .man-tesis p,#fed-manual .man-tesis .man-tesis-rubro,.lgds-card p{font-size:var(--fs-body)!important;line-height:var(--lh-body)!important}
+  .lgds-cita{font-size:var(--fs-cita)!important}
+  blockquote.cita{font-size:var(--fs-cita)!important}
+  details.ped-sub.revelar>summary,#fed-operatividad-explorador .ox-ficha-cab h4,#fed-operatividad-explorador .ox-det-cab h4{font-size:.98rem}
+  details.audit-grupo-plegable>summary.audit-grupo-t{font-size:.92rem}
+  .man-indice-tit,.man-info-t{font-size:.98rem!important}
+  body table td.small,body table td.obs{font-size:.76rem}
+}
+
+/* GEN-40 · Pie de página: el bloque de licencia se alinea con los márgenes de .footer-in
+   (mismo ancho máximo), de modo que no sobresalga respecto al logotipo ni al crédito.
+   El logotipo conserva su tamaño. */
+.footer-licencia{max-width:1080px}
+@media (max-width:760px){
+  .footer-brand p{max-width:30em;margin-left:auto;margin-right:auto}
+  .footer-licencia p{max-width:34em;margin-left:auto;margin-right:auto}
+}
+@media (max-width:760px){
+  #fed-manual .man-indice-tit,#fed-manual .man-info .man-info-t{font-size:.98rem!important}
+  details.ped-sub.revelar>summary{font-size:.94rem}
+  blockquote.cita,.lgds-cita,body .ped-destacado,body .ped-destacado p{font-size:.86rem!important}
+}
+@media (max-width:760px){
+  body blockquote.cita{font-size:.86rem!important}
+  .audit #hallazgos-calificaciones details.ped-sub>summary{font-size:.94rem}
+}
