@@ -4923,3 +4923,32 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
 #fed-desagregar .cal-cat-leyenda-ico svg,
 #silalerm .cal-cat-leyenda-ico svg{display:block}
 #silalerm .sil-kpi-leyenda{margin:0 0 12px}
+
+/* Transparencia en 4. Evaluación de variables homologada con Amnistía Estatal (sin backdrop-filter) */
+#fed-desagregar .card,
+#fed-desagregar .kpi,
+#fed-desagregar .cal-cat-btn{
+  background:rgba(255,255,255,.78);
+}
+#fed-desagregar .cal-cat-btn[aria-pressed="true"]{
+  background:rgba(255,255,255,.94);
+}
+#fed-desagregar .map-canvas-box{
+  background:rgba(255,255,255,.14);
+  border-color:rgba(123,44,191,.18);
+  box-shadow:0 8px 24px rgba(42,16,68,.06),inset 0 1px 0 rgba(255,255,255,.65);
+}
+#fed-desagregar .map-canvas-box .map-box-head{
+  background:linear-gradient(180deg,rgba(255,255,255,.54),rgba(248,244,253,.24));
+  border-bottom-color:rgba(123,44,191,.12);
+}
+#fed-desagregar .map-canvas-box svg#mapa-cal{
+  background:transparent;
+}
+#fed-desagregar .map-canvas-box .legend,
+#fed-desagregar .map-canvas-box .map-attr-bar{
+  background:rgba(255,255,255,.68);
+}
+#fed-desagregar #dialogo-cal{
+  background:rgba(255,255,255,.78);
+}
