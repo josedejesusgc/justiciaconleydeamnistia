@@ -1679,7 +1679,7 @@
     var ex = DELITOS_IV.filter(function (x) { return x.ex; }).map(tarjeta).join("");
     var ok = DELITOS_IV.filter(function (x) { return !x.ex; }).map(tarjeta).join("");
     return '<div class="ox-guia" id="ox-iv">' +
-      '<p class="ox-sub">Catálogo de delitos federales <span>(Fracción IV · tomando en consideración las causales de exclusión del artículo 2)</span></p>' +
+      '<p class="ox-sub">Catálogo de delitos federales <span>(Fracción IV)</span></p>' +
       '<div class="ox-leyenda"><span class="ox-ley ox-ley-ex">Excluido · art. 2</span><span>Delitos comprendidos en las causales de exclusión del artículo 2: delitos contra la vida o la integridad corporal, secuestro, uso de armas de fuego, y delitos del artículo 19 constitucional, segundo párrafo, u otros delitos graves del orden federal.</span></div>' +
       '<div class="ox-leyenda"><span class="ox-ley ox-ley-ok">Análisis de fondo</span><span>Delitos federales no comprendidos en el artículo 2 ni en el artículo 19 constitucional, susceptibles de análisis de fondo.</span></div>' +
       '<div class="ox-delitos" role="radiogroup" aria-label="Catálogo de delitos federales">' + ex + ok + "</div>" +

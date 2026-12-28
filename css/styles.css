@@ -4004,3 +4004,23 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
     animation:none;
   }
 }
+
+/* Fichas editoriales de leyes de Amnistía a nivel interamericano */
+.intl-ficha{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:2px 0 2px 12px;
+  border-left:2px solid rgba(123,44,191,.22);
+}
+.intl-ficha p{
+  margin:0;
+  text-align:justify;
+  text-justify:inter-word;
+  line-height:1.62;
+}
+.intl-etq{
+  font-weight:700;
+  color:var(--p1);
+  letter-spacing:.005em;
+}
