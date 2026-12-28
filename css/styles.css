@@ -1006,7 +1006,7 @@ button.kpi.kpi-filtro.activo{
 .footer-licencia p{
   margin:0;color:rgba(243,233,250,.80);font-size:.73rem;line-height:1.5;text-align:justify;
 }
-.footer-licencia a{color:#f6ebff;text-decoration:underline;text-underline-offset:2px}
+.footer-licencia a{color:#f6ebff;text-decoration:none}
 .footer-licencia a:hover{color:#fff}
 .cc-badge{
   display:inline-flex;align-items:center;gap:5px;
