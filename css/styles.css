@@ -334,7 +334,7 @@ details.hito-d[open]>summary::after{content:"–"}
 details.hito-d p{margin:.5em 0 .2em;font-size:.93rem}
 
 /* Acerca */
-.acerca-hero{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:center;background:linear-gradient(120deg,#3d0058,var(--p1) 50%,var(--p2));color:#fff;border-radius:16px;padding:22px 26px;margin:14px 0;box-shadow:var(--shadow)}
+.acerca-hero{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:center;background:linear-gradient(120deg,#3d0058,var(--p1) 50%,var(--p2));color:#fff;border-radius:16px;padding:22px 26px;margin:14px 0;box-shadow:var(--shadow)}
 .acerca-hero h3{color:#fff;font-size:1.7rem}
 .acerca-hero .eyebrow{color:#e3c9f5}
 .acerca-hero p{margin:.3em 0}
@@ -3410,3 +3410,5 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
 .ox-cot-g li.ox-cot-ok .ox-cot-est{color:#1d6b34;font-weight:600}
 
 .ox-disc-wrap{margin-top:8px;padding:10px 12px;border:1px solid rgba(123,44,191,.22);border-left:3px solid var(--p1);border-radius:10px;background:rgba(247,240,253,.55)}
+
+.acerca-dato-cita p{margin:0;font-size:.82rem;line-height:1.48;text-align:justify;hyphens:auto}
