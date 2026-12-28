@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261228z128";
+const DATA_VER = "20261228z129";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -2544,4 +2544,48 @@ function renderPnt() {
       });
     });
   }, true);
+})();
+
+/* Ilustración del concepto de Amnistía: revelado al aparecer */
+(() => {
+  const arte = document.querySelector("#amnistia .qa-concepto-arte");
+  if (!arte) return;
+  const reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducido) { arte.classList.add("qa-arte-visible"); return; }
+  document.documentElement.classList.add("qa-arte-js");
+  const detalles = arte.closest("details");
+  let io = null;
+  const visible = () => arte.classList.contains("qa-arte-visible");
+  const enPantalla = () => {
+    if (detalles && !detalles.open) return false;
+    const r = arte.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.top < window.innerHeight * 0.95 && r.bottom > 0;
+  };
+  const revelar = () => {
+    if (visible()) return;
+    arte.classList.add("qa-arte-visible");
+    if (io) io.unobserve(arte);
+  };
+  const revisar = () => { if (!visible() && enPantalla()) revelar(); };
+  if ("IntersectionObserver" in window) {
+    io = new IntersectionObserver((entradas) => {
+      entradas.forEach((en) => { if (en.isIntersecting && (!detalles || detalles.open)) revelar(); });
+    }, { threshold: 0.15, rootMargin: "0px 0px -20px 0px" });
+    io.observe(arte);
+  }
+  document.addEventListener("toggle", (e) => {
+    const t = e.target;
+    if (t instanceof HTMLDetailsElement && t.contains(arte) && t.open) {
+      requestAnimationFrame(() => requestAnimationFrame(revisar));
+      setTimeout(revisar, 350);
+    }
+  }, true);
+  window.addEventListener("hashchange", () => setTimeout(revisar, 300));
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.closest && e.target.closest('[role="tab"], .tab, .tabs')) setTimeout(revisar, 400);
+  }, true);
+  window.addEventListener("load", () => setTimeout(revisar, 300));
+  // Respaldo: si la ilustración está en pantalla y no se reveló, mostrarla igualmente
+  setTimeout(() => { if (!visible() && enPantalla()) revelar(); }, 2500);
+  revisar();
 })();

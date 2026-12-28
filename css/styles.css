@@ -4231,8 +4231,58 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   color:rgba(123,44,191,.07);
   pointer-events:none;
 }
-#amnistia .qa-concepto-simbolos{display:flex;justify-content:center;margin:0 0 10px;opacity:.92}
-#amnistia .qa-concepto-simbolos svg{max-width:100%;height:auto}
+/* Ilustración del concepto: kintsugi, balanza y olivo */
+#amnistia .qa-concepto-arte{
+  position:relative;
+  z-index:1;
+  margin:0 auto 16px;
+  max-width:760px;
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid rgba(201,162,74,.6);
+  outline:1px solid rgba(123,44,191,.14);
+  outline-offset:3px;
+  background:#fdfaff;
+  box-shadow:0 10px 26px rgba(61,0,88,.10),0 0 0 4px rgba(253,250,255,.9);
+  line-height:0;
+}
+#amnistia .qa-concepto-arte img{display:block;width:100%;height:auto}
+#amnistia .qa-concepto-arte::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(110deg,rgba(255,255,255,0) 38%,rgba(255,244,214,0) 44%,rgba(255,246,220,.62) 50%,rgba(201,162,74,.22) 55%,rgba(255,255,255,0) 62%);
+  transform:translateX(-130%);
+  opacity:0;
+}
+/* Estado inicial oculto solo si JS está activo (html.qa-arte-js); sin JS la ilustración siempre se ve */
+html.qa-arte-js #amnistia .qa-concepto-arte{
+  opacity:0;
+  transform:translateY(14px) scale(.97);
+  transition:opacity .9s ease,transform .9s cubic-bezier(.22,.7,.25,1);
+}
+html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
+  animation:qaArteBrillo 1.5s ease-in-out .35s 1 both;
+}
+@keyframes qaArteBrillo{
+  0%{opacity:0;transform:translateX(-130%)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translateX(130%)}
+}
+@media (prefers-reduced-motion:reduce){
+  html.qa-arte-js #amnistia .qa-concepto-arte,
+  html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+  html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{animation:none;opacity:0}
+}
 #amnistia .qa-concepto h4{
   font-size:1.42rem;
   padding-bottom:10px;
@@ -4251,15 +4301,7 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   text-justify:inter-word;
   hyphens:auto;
 }
-#amnistia .qa-concepto-texto p:first-child::first-letter{
-  float:left;
-  font-family:var(--serif);
-  font-weight:600;
-  font-size:3.1rem;
-  line-height:.85;
-  padding:4px 8px 0 0;
-  color:var(--p1);
-}
+#amnistia .qa-concepto-texto p + p{text-indent:2.2em}
 #amnistia .qa-concepto-pie{
   margin-top:14px;
   padding-top:12px;
@@ -4340,7 +4382,8 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   #amnistia .qa-concepto h4{font-size:1.22rem}
   #amnistia .qa-concepto-texto p{font-size:1.02rem}
   #amnistia .qa-concepto::after{display:none}
-  #amnistia .qa-concepto-texto p:first-child::first-letter{font-size:2.6rem}
+  #amnistia .qa-concepto-texto p + p{text-indent:2em}
+  #amnistia .qa-concepto-arte{margin-bottom:12px;border-radius:11px;outline-offset:2px}
   #amnistia table.comparativa th,
   #amnistia table.comparativa td{padding:9px 10px}
 }
