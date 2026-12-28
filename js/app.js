@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261228z145";
+const DATA_VER = "20261228z146";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -1859,7 +1859,7 @@ function renderPnt() {
 })();
 })();
 
-/* ---------------- Fondo: Constelación de polígonos (intensidad media + cursor) ---------------- */
+/* ---------------- Fondo: Constelación de polígonos y figuras geométricas (morado + dorado) ---------------- */
 (() => {
   const cv = document.getElementById("bg-constelacion");
   if (!cv) return;
@@ -1867,9 +1867,9 @@ function renderPnt() {
   if (!ctx) return;
   const reducir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const factor = 1.5;
-  const maxDist = 152;
+  const maxDist = 158;
   const maxDist2 = maxDist * maxDist;
-  const cursorDist = 165;
+  const cursorDist = 175;
   const cursorDist2 = cursorDist * cursorDist;
   const INTERVALO = 1000 / 30;
   let w = 0, h = 0, nodos = [];
@@ -1891,19 +1891,89 @@ function renderPnt() {
     fondo.addColorStop(0, "#fcfafe");
     fondo.addColorStop(0.55, "#f7f2fb");
     fondo.addColorStop(1, "#efe5f7");
-    const n = Math.max(28, Math.min(68, Math.round((w * h) / 21000)));
+    const esMovil = w < 768;
+    const minN = esMovil ? 42 : 56;
+    const maxN = esMovil ? 56 : 96;
+    const n = Math.max(minN, Math.min(maxN, Math.round((w * h) / 13500)));
     nodos = Array.from({ length: n }, (_, i) => {
+      // Formas: 0 círculo, 1 rombo, 2 hexágono, 3 triángulo
+      const m = i % 10;
+      const forma = m === 0 || m === 5 ? 1 : m === 3 ? 2 : m === 7 ? 3 : 0;
+      const dorado = i % 5 === 0;
       const esp = i % 6 === 0;
+      const baseR = forma === 0
+        ? (esp ? 3.2 + Math.random() * 1.4 : 1.9 + Math.random() * 1.5)
+        : (forma === 2 ? 4.4 + Math.random() * 2.2 : 3.4 + Math.random() * 1.9);
       return {
         x: Math.random() * w,
         y: Math.random() * h,
         vx: (Math.random() - 0.5) * 0.55,
         vy: (Math.random() - 0.5) * 0.55,
-        r: esp ? 3.2 + Math.random() * 1.3 : 1.9 + Math.random() * 1.5,
+        r: baseR,
         alpha: 0.34 + Math.random() * 0.42,
-        tipo: esp ? 2 : i % 2,
+        tipo: dorado ? 3 : (esp ? 2 : i % 2),
+        forma,
+        ang: Math.random() * Math.PI * 2,
+        vang: (Math.random() - 0.5) * 0.012,
       };
     });
+  }
+
+  function dibujarForma(p) {
+    const color = p.tipo === 3 ? "#c9a24a" : p.tipo === 2 ? "#55007a" : p.tipo === 1 ? "#7b2cbf" : "#b388d9";
+    ctx.globalAlpha = Math.min(0.86, p.alpha * factor);
+    if (p.forma === 0) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      return;
+    }
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.ang);
+    ctx.beginPath();
+    if (p.forma === 1) {
+      // Rombo / diamante
+      ctx.moveTo(0, -p.r * 1.25);
+      ctx.lineTo(p.r * 0.9, 0);
+      ctx.lineTo(0, p.r * 1.25);
+      ctx.lineTo(-p.r * 0.9, 0);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+    } else if (p.forma === 2) {
+      // Hexágono fino
+      for (let s = 0; s < 6; s++) {
+        const a = (Math.PI / 3) * s;
+        const px = Math.cos(a) * p.r;
+        const py = Math.sin(a) * p.r;
+        if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.15;
+      ctx.stroke();
+      ctx.globalAlpha *= 0.28;
+      ctx.fillStyle = color;
+      ctx.fill();
+    } else {
+      // Triángulo geométrico
+      for (let s = 0; s < 3; s++) {
+        const a = (Math.PI * 2 / 3) * s - Math.PI / 2;
+        const px = Math.cos(a) * p.r * 1.15;
+        const py = Math.sin(a) * p.r * 1.15;
+        if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.05;
+      ctx.stroke();
+      ctx.globalAlpha *= 0.34;
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+    ctx.restore();
   }
 
   function dibujar() {
@@ -1911,43 +1981,62 @@ function renderPnt() {
     ctx.fillStyle = fondo;
     ctx.fillRect(0, 0, w, h);
 
+    const len = nodos.length;
     if (!reducir) {
-      for (let i = 0; i < nodos.length; i++) {
+      for (let i = 0; i < len; i++) {
         const p = nodos[i];
         p.x += p.vx; p.y += p.vy;
+        p.ang += p.vang;
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
       }
     }
 
-    for (let i = 0; i < nodos.length; i++) {
+    // Construye adyacencias una sola vez (acelera triángulos y aristas con más nodos)
+    const vecinos = Array.from({ length: len }, () => []);
+    for (let i = 0; i < len; i++) {
       const a = nodos[i];
-      for (let j = i + 1; j < nodos.length; j++) {
+      for (let j = i + 1; j < len; j++) {
         const b = nodos[j];
-        const dxab = a.x - b.x, dyab = a.y - b.y;
-        const dab2 = dxab * dxab + dyab * dyab;
-        if (dab2 >= maxDist2) continue;
-        for (let k = j + 1; k < nodos.length; k++) {
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < maxDist2) {
+          vecinos[i].push([j, d2]);
+        }
+      }
+    }
+
+    // Triángulos translúcidos (morado + acento dorado cuando participa un nodo dorado)
+    for (let i = 0; i < len; i++) {
+      const vi = vecinos[i];
+      if (vi.length < 2) continue;
+      const a = nodos[i];
+      for (let u = 0; u < vi.length; u++) {
+        const j = vi[u][0], dab2 = vi[u][1];
+        const b = nodos[j];
+        for (let v = u + 1; v < vi.length; v++) {
+          const k = vi[v][0], dac2 = vi[v][1];
           const c = nodos[k];
-          const dxac = a.x - c.x, dyac = a.y - c.y;
-          const dac2 = dxac * dxac + dyac * dyac;
-          if (dac2 >= maxDist2) continue;
           const dxbc = b.x - c.x, dybc = b.y - c.y;
           const dbc2 = dxbc * dxbc + dybc * dybc;
           if (dbc2 >= maxDist2) continue;
           const f = 1 - Math.sqrt(Math.max(dab2, dac2, dbc2)) / maxDist;
+          const esDorado = (a.tipo === 3 || b.tipo === 3) && (b.tipo === 3 || c.tipo === 3);
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
           ctx.lineTo(c.x, c.y);
           ctx.closePath();
-          ctx.fillStyle = "rgba(123, 44, 191, " + (f * 0.115 * factor).toFixed(3) + ")";
+          ctx.fillStyle = esDorado
+            ? "rgba(201, 162, 74, " + (f * 0.11 * factor).toFixed(3) + ")"
+            : "rgba(123, 44, 191, " + (f * 0.105 * factor).toFixed(3) + ")";
           ctx.fill();
         }
       }
     }
 
-    for (let i = 0; i < nodos.length; i++) {
+    // Líneas entre nodos y hacia el cursor
+    for (let i = 0; i < len; i++) {
       const p = nodos[i];
       if (mouse.activo) {
         const dmx = mouse.x - p.x, dmy = mouse.y - p.y;
@@ -1957,34 +2046,32 @@ function renderPnt() {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = "rgba(85, 0, 122, " + (f * 0.30 * factor).toFixed(3) + ")";
+          ctx.strokeStyle = p.tipo === 3
+            ? "rgba(201, 162, 74, " + (f * 0.34 * factor).toFixed(3) + ")"
+            : "rgba(85, 0, 122, " + (f * 0.30 * factor).toFixed(3) + ")";
           ctx.lineWidth = 1.1;
           ctx.stroke();
         }
       }
-      for (let j = i + 1; j < nodos.length; j++) {
-        const q = nodos[j];
-        const dx = p.x - q.x, dy = p.y - q.y;
-        const d2 = dx * dx + dy * dy;
-        if (d2 < maxDist2) {
-          const f = 1 - Math.sqrt(d2) / maxDist;
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = "rgba(123, 44, 191, " + (f * 0.24 * factor).toFixed(3) + ")";
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
+      const vi = vecinos[i];
+      for (let u = 0; u < vi.length; u++) {
+        const q = nodos[vi[u][0]];
+        const d2 = vi[u][1];
+        const f = 1 - Math.sqrt(d2) / maxDist;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.strokeStyle = (p.tipo === 3 && q.tipo === 3)
+          ? "rgba(201, 162, 74, " + (f * 0.28 * factor).toFixed(3) + ")"
+          : "rgba(123, 44, 191, " + (f * 0.22 * factor).toFixed(3) + ")";
+        ctx.lineWidth = 1;
+        ctx.stroke();
       }
     }
 
-    for (let i = 0; i < nodos.length; i++) {
-      const p = nodos[i];
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.tipo === 2 ? "#55007a" : p.tipo === 1 ? "#7b2cbf" : "#b388d9";
-      ctx.globalAlpha = Math.min(0.85, p.alpha * factor);
-      ctx.fill();
+    // Partículas y figuras geométricas
+    for (let i = 0; i < len; i++) {
+      dibujarForma(nodos[i]);
     }
     ctx.globalAlpha = 1;
   }
