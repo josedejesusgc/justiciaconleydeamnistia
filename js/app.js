@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z106";
+const DATA_VER = "20261227z107";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -2090,7 +2090,6 @@ function renderPnt() {
     const actualizar = () => {
       pendiente = false;
       const y = window.scrollY || document.documentElement.scrollTop || 0;
-      if (barra) barra.classList.toggle("compacta", y > 40);
       if (subir) {
         const visible = y > 420;
         subir.classList.toggle("visible", visible);

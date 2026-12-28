@@ -568,7 +568,7 @@ details.ped:hover,.audit-item:hover{box-shadow:var(--sombra-cristal-alta)}
   transition:box-shadow .2s ease;
 }
 .tabs{position:static;background:linear-gradient(90deg,rgba(30,0,60,.46),rgba(48,0,92,.40))}
-.topbar .topbar-in,.topbar .brand img,.topbar .brand-sub,.topbar .tab{transition:padding .2s ease,height .2s ease,font-size .2s ease}
+.topbar .topbar-in,.topbar .brand img,.topbar .brand-sub,.topbar .tab{transition:none}
 .topbar.compacta .topbar-in{padding-top:6px;padding-bottom:6px}
 .topbar.compacta .brand img{height:42px}
 .topbar.compacta .tab{padding-top:8px;padding-bottom:8px}
