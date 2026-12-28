@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261228z142";
+const DATA_VER = "20261228z143";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -130,6 +130,11 @@ function activarTab(nombre, actualizarHash = true) {
 }
 $$(".tab").forEach((t) => t.addEventListener("click", () => { activarTab(t.dataset.tab); window.scrollTo({ top: 0 }); }));
 window.addEventListener("hashchange", () => activarTab(location.hash.replace("#", ""), false));
+$$(".brand").forEach((b) => b.addEventListener("click", (e) => {
+  e.preventDefault();
+  activarTab("amnistia", true);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}));
 $$(".subtab").forEach((b) => b.addEventListener("click", () => {
   $$(".subtab").forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-selected", x === b); });
   ["marco", "informes", "pnt"].forEach((k) => { $("#sub-" + k).hidden = k !== b.dataset.sub; });
