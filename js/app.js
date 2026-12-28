@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z112";
+const DATA_VER = "20261227z113";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -2079,55 +2079,120 @@ function renderPnt() {
   document.querySelectorAll("dialog.dialogo-cristal").forEach((d) => { d.addEventListener("close", () => { document.body.classList.remove("modal-abierto"); if (origen) { origen.focus(); origen = null; } }); });
 })();
 
-/* ===== Mejoras visuales: encabezado fijo compacto al desplazar y botón «Subir» ===== */
+/* ===== Mejoras visuales: botones flotantes «Subir al cajón actual» (↑) y «Subir al inicio» (⇈) ===== */
 (() => {
   "use strict";
   const iniciar = () => {
     const barra = document.querySelector(".topbar");
-    const subir = document.getElementById("btn-subir");
+    const grupo = document.getElementById("btn-subir-grupo");
+    const subirCajon = document.getElementById("btn-subir-cajon");
+    const subirInicio = document.getElementById("btn-subir");
     const reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let pendiente = false;
+    let ultimoCajon = null;
+
+    document.addEventListener("toggle", (e) => {
+      const det = e.target;
+      if (det && det.tagName === "DETAILS" && det.open && det.closest("main") && !det.closest("dialog")) {
+        ultimoCajon = det;
+      }
+    }, true);
+
+    const profundidad = (el) => {
+      let d = 0, p = el.parentElement;
+      while (p) { if (p.tagName === "DETAILS") d++; p = p.parentElement; }
+      return d;
+    };
+
+    const buscarCajonActual = () => {
+      const panel = document.querySelector("main .panel:not([hidden])");
+      if (!panel) return null;
+      const altoBarra = (barra ? barra.getBoundingClientRect().height : 0) + 10;
+      const abiertos = Array.from(panel.querySelectorAll("details[open]")).filter((d) => !d.closest("dialog"));
+      if (!abiertos.length) return null;
+
+      /* Candidatos cuyo contenido cubre la línea debajo de la barra superior y cuyo inicio ya quedó arriba */
+      const cubren = abiertos.filter((d) => {
+        const r = d.getBoundingClientRect();
+        return r.top < altoBarra - 16 && r.bottom > altoBarra + 24;
+      });
+      if (cubren.length) {
+        cubren.sort((a, b) => profundidad(b) - profundidad(a) || b.getBoundingClientRect().top - a.getBoundingClientRect().top);
+        return cubren[0];
+      }
+
+      /* Si no hay uno que cruce exactamente la barra, tomar el último abierto que esté por encima del scroll actual */
+      const arriba = abiertos.filter((d) => d.getBoundingClientRect().top < altoBarra - 16);
+      if (arriba.length) {
+        arriba.sort((a, b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top);
+        return arriba[0];
+      }
+
+      if (ultimoCajon && ultimoCajon.open && panel.contains(ultimoCajon)) return ultimoCajon;
+      return null;
+    };
+
+    const setVis = (btn, visible) => {
+      if (!btn) return;
+      btn.classList.toggle("visible", visible);
+      btn.setAttribute("aria-hidden", visible ? "false" : "true");
+      btn.tabIndex = visible ? 0 : -1;
+    };
+
     const actualizar = () => {
       pendiente = false;
       const y = window.scrollY || document.documentElement.scrollTop || 0;
-      if (subir) {
-        const visible = y > 420;
-        subir.classList.toggle("visible", visible);
-        subir.setAttribute("aria-hidden", visible ? "false" : "true");
-        subir.tabIndex = visible ? 0 : -1;
+      const mostrarInicio = y > 260;
+      const cajon = buscarCajonActual();
+      const mostrarCajon = Boolean(cajon) && y > 180;
+
+      setVis(subirInicio, mostrarInicio);
+      if (subirCajon) {
+        subirCajon.hidden = !mostrarCajon;
+        setVis(subirCajon, mostrarCajon);
+      }
+
+      if (grupo) {
         const pie = document.querySelector(".footer");
-        if (pie && visible) {
+        if (pie && (mostrarInicio || mostrarCajon)) {
           const solape = Math.max(0, window.innerHeight - pie.getBoundingClientRect().top);
-          subir.style.bottom = solape > 0 ? Math.round(solape + 18) + "px" : "";
+          grupo.style.bottom = solape > 0 ? Math.round(solape + 14) + "px" : "";
         } else {
-          subir.style.bottom = "";
+          grupo.style.bottom = "";
         }
       }
     };
+
     const alDesplazar = () => { if (!pendiente) { pendiente = true; window.requestAnimationFrame(actualizar); } };
     window.addEventListener("scroll", alDesplazar, { passive: true });
     window.addEventListener("resize", alDesplazar, { passive: true });
-    if (subir) {
-      subir.addEventListener("click", () => {
-        const panelCal = document.getElementById("seguimiento");
-        const calCats = document.getElementById("cal-categorias");
+    document.addEventListener("toggle", alDesplazar, true);
+
+    if (subirCajon) {
+      subirCajon.addEventListener("click", () => {
         const behavior = reducido ? "auto" : "smooth";
-        if (panelCal && !panelCal.hidden && calCats) {
-          const offset = (barra ? barra.offsetHeight : 0) + 14;
-          const destino = Math.max(0, Math.round(calCats.getBoundingClientRect().top + window.scrollY - offset));
-          const yActual = window.scrollY || document.documentElement.scrollTop || 0;
-          if (yActual > destino + 24) {
-            window.scrollTo({ top: destino, behavior });
-            const primerBtn = calCats.querySelector(".cal-cat-btn");
-            if (primerBtn) primerBtn.focus({ preventScroll: true });
-            return;
-          }
+        const cajon = buscarCajonActual();
+        if (cajon) {
+          const altoBarra = barra ? barra.getBoundingClientRect().height : 0;
+          const objetivo = Math.max(0, Math.round(cajon.getBoundingClientRect().top + window.scrollY - altoBarra - 10));
+          window.scrollTo({ top: objetivo, behavior });
+          const sum = cajon.querySelector(":scope > summary");
+          if (sum && sum.focus) sum.focus({ preventScroll: true });
+          return;
         }
+        window.scrollTo({ top: 0, behavior });
+      });
+    }
+
+    if (subirInicio) {
+      subirInicio.addEventListener("click", () => {
+        const behavior = reducido ? "auto" : "smooth";
         window.scrollTo({ top: 0, behavior });
         const activa = document.querySelector('.tab[aria-selected="true"]');
         if (activa) activa.focus({ preventScroll: true });
       });
     }
+
     actualizar();
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
