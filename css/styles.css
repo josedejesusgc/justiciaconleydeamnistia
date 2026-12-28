@@ -4526,27 +4526,32 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   z-index:1;
   pointer-events:none;
 }
+#amnistia details.ped > summary,
 #seguimiento > details.fed-sec > summary,
 #acerca details.ped > summary{
   padding-top:18px;
   padding-bottom:18px;
   transition:background .18s ease;
 }
+#amnistia details.ped > summary:hover,
 #seguimiento > details.fed-sec > summary:hover,
 #acerca details.ped > summary:hover{
   background:linear-gradient(90deg,rgba(246,238,251,.92),rgba(253,249,240,.70));
 }
+#amnistia details.ped[open] > summary,
 #seguimiento > details.fed-sec[open] > summary,
 #acerca details.ped[open] > summary{
   background:linear-gradient(90deg,rgba(246,238,251,.95),rgba(255,255,255,.78) 70%,rgba(253,249,240,.70));
   border-bottom:1px solid rgba(201,162,74,.35);
 }
+#amnistia details.ped > summary .ped-ico,
 #seguimiento > details.fed-sec > summary .ped-ico,
 #acerca details.ped > summary .ped-ico{
   background:#fff;
   border:1px solid rgba(201,162,74,.45);
   box-shadow:0 0 0 3px rgba(201,162,74,.12);
 }
+#amnistia details.ped > summary .ped-t,
 #seguimiento > details.fed-sec > summary .ped-t,
 #acerca details.ped > summary .ped-t{
   font-family:var(--serif);
