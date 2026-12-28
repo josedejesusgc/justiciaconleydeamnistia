@@ -5303,3 +5303,293 @@ html.ped-ico-js .ped-ico-play .da-flujo{animation:g45-flujo .6s ease-out calc(va
   #seguimiento > details.fed-sec::after,
   #acerca details.ped::after{animation:none;opacity:0}
 }
+
+/* =====================================================================
+   GEN-46 · Homologación integral de fuentes y tamaños (escritorio y móvil)
+   Escala única por nivel jerárquico en los 4 apartados. Sólo tamaños,
+   interlineados y espaciados de cajones, filtros y tablas; colores, fondos,
+   transparencias, animaciones, sombreados :hover/[open] y logotipos intactos.
+   ===================================================================== */
+:root{
+  --fs-subcajon:1.06rem;   /* 17px · títulos de subcajones de primer nivel */
+  --fs-tabla:.875rem;      /* 14px · celdas y encabezados de tablas */
+  --fs-ctrl:.875rem;       /* 14px · filtros y controles */
+}
+
+/* ---------- 1. Encabezados de apartado ---------- */
+.section-head h2{font-size:var(--fs-h2);line-height:1.25}
+.section-head p{font-size:var(--fs-body);line-height:var(--lh-body)}
+
+/* ---------- 2. Subtítulos (h3) y apartados internos (h4) ---------- */
+h3,.card h3,.dl-group h3,
+#fed-calificaciones details.cal-explica-plegable > summary h3,
+#contraste-desagregacion > summary h3,
+#silalerm details.card > summary h3,
+#silalerm .sil-analisis-head h3{font-size:var(--fs-h3);line-height:1.28}
+h4,.audit-item h4,.audit .audit-item h4,.mini-titulo,.contraste-sub,
+.reflexion-hist h4,.sil-hallazgo h4,
+#fed-calificaciones details.cal-concepto-plegable > summary h4{font-size:var(--fs-h4);line-height:1.3}
+h5,h6,.man-card h5,.man-sup h5,.man-crit-card h6,#fed-manual .man-tesis h6,.lgds-card h6{font-size:var(--fs-sub);line-height:1.3}
+.man-crit-tit{font-size:var(--fs-h3);line-height:1.3}
+
+/* ---------- 3. Subcajones plegables: títulos de un mismo nivel, mismo tamaño ---------- */
+/* Primer nivel dentro de un cajón principal */
+#seguimiento #fed-determinaciones details.det-sub > summary,
+#seguimiento #fed-determinaciones details.det-sub > summary .det-sub-t,
+#seguimiento .audit details.audit-grupo-plegable > summary.audit-grupo-t,
+#amnistia details.qa-efectos > summary h4,
+#amnistia details.qa-jt > summary h4{font-size:var(--fs-subcajon);line-height:1.3}
+/* Segundo nivel y siguientes */
+details.ped-sub > summary,
+#amnistia details.ped-sub > summary,
+#seguimiento details.ped-sub > summary,
+.audit #hallazgos-calificaciones details.ped-sub > summary,
+details.ped-sub .man-bl-t,
+details.ped-sub .man-sub-t,
+details.ped-sub .intl-pais,
+details.hito-d .hito-t,
+#acerca details.dl-group > summary h3{font-size:var(--fs-sub);line-height:1.35}
+
+/* ---------- 4. Cuerpo de texto: un solo tamaño por nivel ---------- */
+main p:not(.small):not(.eyebrow):not(.qa-kicker):not(.man-etq):not(.lgds-grupo-t):not(.qa-fuente):not(.ped-destacado):not(.lgds-cita):not(.cita),
+main li:not(.small),
+main dd,
+#amnistia .efecto span,
+#amnistia .qa-eje p,
+#seguimiento .audit .audit-item p,
+#seguimiento .audit #hallazgos-calificaciones details.ped-sub .ped-body p,
+#seguimiento .audit #hallazgos-calificaciones details.ped-sub .ped-body li,
+#fed-manual .man-tesis p,
+#fed-manual .man-tesis .man-tesis-rubro,
+#fed-manual .man-tesis .man-tesis-meta,
+#fed-manual .lgds-card p,
+#silalerm .sil-hallazgo p,
+#silalerm .sil-prose,
+#silalerm .sil-analisis-prosa p{
+  font-size:var(--fs-body);
+  line-height:var(--lh-body);
+}
+/* Destacados de lectura: se conserva su jerarquía, igual en escritorio y móvil */
+blockquote.cita,.lgds-cita{font-size:var(--fs-cita);line-height:1.6}
+#amnistia .ped-destacado{font-size:1.16rem!important;line-height:1.55}
+#seguimiento .ped-destacado,#seguimiento .ped-destacado p{font-size:1.02rem;line-height:1.6}
+#silalerm .sil-hallazgos-lead p{font-size:var(--fs-cita);line-height:1.6}
+
+/* ---------- 5. Filtros y controles ---------- */
+.btn-plegar,
+.chip.chip-filtro,
+.chart-filtro-pill,
+.btn,
+.ox-btn,
+#fed-operatividad-explorador .ox-tabs [role="tab"]{
+  font-size:var(--fs-ctrl);
+  line-height:1.3;
+  min-height:38px;
+}
+.chip.chip-filtro{padding:6px 13px;display:inline-flex;align-items:center}
+.btn-plegar{padding:7px 14px}
+.controls .ctrl input,.controls .ctrl select,
+.sil-ed-field input,.sil-ed-field select,
+.ox-filtros select,.ox-filtros input,
+#pnt-buscar{
+  font-size:var(--fs-ctrl);
+  line-height:1.3;
+  min-height:38px;
+  border-radius:8px;
+}
+#seguimiento .subtab{font-size:1rem;line-height:1.3;min-height:40px}
+.cal-cat-btn,.cal-cat-btn.cal-cat-todas{font-size:var(--fs-body);line-height:1.4}
+
+/* ---------- 6. Tablas dinámicas ---------- */
+main table.data,
+main table.data.compact,
+main table.mini-tabla,
+main table.man-tabla,
+main table.comparativa,
+main .dv-tabla,
+main table.ox-mx,
+#fed-operatividad-explorador table{font-size:var(--fs-tabla)}
+main table th,main table td,
+main table.data th,main table.data td,
+main table.data.compact th,main table.data.compact td,
+main table.mini-tabla th,main table.mini-tabla td,
+main table.man-tabla th,main table.man-tabla td,
+main .dv-tabla th,main .dv-tabla td,
+main table.ox-mx th,main table.ox-mx td,
+#amnistia table.comparativa th,#amnistia table.comparativa td,
+#fed-operatividad-explorador table th,#fed-operatividad-explorador table td{
+  font-size:var(--fs-tabla);
+  line-height:1.45;
+  padding:8px 10px;
+}
+main table td.small,main table td.obs,main table td.obs.small{font-size:.84rem}
+main table .sil-tbl-ent{font-size:.96rem}
+/* Contenedores con desplazamiento horizontal propio, sin ensanchar la página */
+.table-scroll,.man-tabla-wrap,.dv-tabla-wrap,.ox-mx-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.card:has(> table.mini-tabla){overflow-x:auto;max-width:100%}
+
+/* ---------- Móvil (<= 768px) ---------- */
+@media (max-width:768px){
+  :root{
+    --fs-body:.875rem;     /* 14px */
+    --lh-body:1.58;
+    --fs-h2:1.25rem;       /* 20px */
+    --fs-ped:1.03rem;      /* 16.5px */
+    --fs-h3:1rem;          /* 16px */
+    --fs-subcajon:1rem;    /* 16px */
+    --fs-h4:.95rem;        /* 15.2px */
+    --fs-sub:.97rem;       /* 15.5px */
+    --fs-cita:.95rem;
+    --fs-tabla:.8125rem;   /* 13px */
+    --fs-ctrl:.875rem;
+  }
+  body{font-size:var(--fs-body);line-height:var(--lh-body)}
+  .ped-t{font-size:var(--fs-ped)}
+  /* Cajones principales: mismo relleno en ¿Qué es la Amnistía?, Amnistía Federal y Acerca del sitio */
+  #amnistia details.ped > summary,
+  #seguimiento > details.fed-sec > summary,
+  #acerca details.ped > summary{padding:15px 46px 15px 14px;gap:10px}
+  #amnistia details.ped > .ped-body,
+  #seguimiento > details.fed-sec > .ped-body,
+  #acerca details.ped > .ped-body{padding:14px 14px 18px}
+  #amnistia details.ped > summary .ped-ico,
+  #seguimiento > details.fed-sec > summary .ped-ico,
+  #acerca details.ped > summary .ped-ico{width:36px;height:36px}
+
+  /* Texto corrido: tamaño único, venciendo reglas de componente */
+  body main p:not(.small):not(.eyebrow):not(.qa-kicker):not(.man-etq):not(.lgds-grupo-t):not(.qa-fuente):not(.ped-destacado):not(.lgds-cita):not(.cita),
+  body main li:not(.small),
+  body main dd,
+  #amnistia .efecto span,
+  #amnistia .qa-eje p,
+  #silalerm .sil-hallazgo p,
+  #silalerm .sil-prose,
+  #silalerm .sil-analisis-prosa p{
+    font-size:var(--fs-body)!important;
+    line-height:var(--lh-body)!important;
+  }
+  main p.small,main li.small,main .small,main small,main .muted.small,
+  main .mapa-nota,main .chart-filtro-nota,main .chart-hint,main .man-etq{font-size:.8rem;line-height:1.45}
+  body blockquote.cita,body .lgds-cita{font-size:var(--fs-cita)!important}
+  #amnistia .ped-destacado{font-size:1.04rem!important}
+  #amnistia .qa-concepto h4{font-size:1.22rem}
+  #amnistia .qa-concepto-texto p{font-size:1rem!important;line-height:1.62!important}
+  #amnistia .qa-autor{font-size:.95rem!important}
+
+  /* Subcajones en móvil */
+  #seguimiento #fed-determinaciones details.det-sub > summary{padding:12px 14px}
+  #seguimiento .audit details.audit-grupo-plegable > summary.audit-grupo-t,
+  details.audit-grupo-plegable > summary.audit-grupo-t{font-size:var(--fs-subcajon)}
+  #fed-calificaciones details.cal-concepto-plegable > summary.cal-concepto-sum{padding-right:36px}
+  details.ped-sub{max-width:100%}
+
+  /* Filtros: ergonomía táctil y salto de línea limpio */
+  .btn-plegar,.chip.chip-filtro,.chart-filtro-pill,.btn,.ox-btn,
+  #fed-operatividad-explorador .ox-tabs [role="tab"]{min-height:40px}
+  .chip.chip-filtro{padding:7px 14px}
+  .controls .ctrl input,.controls .ctrl select,
+  .sil-ed-field input,.sil-ed-field select,
+  .ox-filtros select,.ox-filtros input,
+  #pnt-buscar{font-size:16px;min-height:42px}
+  .controls,.sil-ed-controls,.sil-ed-selects,.ox-filtros{flex-wrap:wrap}
+  .controls .ctrl{min-width:0;max-width:100%}
+  .controls .ctrl input,.controls .ctrl select,.sil-ed-field input,.sil-ed-field select{max-width:100%}
+  #seguimiento .subtab{font-size:.95rem;min-height:42px}
+  .cal-cat-btn,.cal-cat-btn.cal-cat-todas{font-size:var(--fs-body)}
+
+  /* Tablas en móvil */
+  body main table th,body main table td,
+  body main table.data th,body main table.data td,
+  body main table.mini-tabla th,body main table.mini-tabla td,
+  body main table.man-tabla th,body main table.man-tabla td,
+  #fed-macroproceso .dv-tabla th,#fed-macroproceso .dv-tabla td,
+  #amnistia table.comparativa th,#amnistia table.comparativa td{
+    font-size:var(--fs-tabla);
+    line-height:1.42;
+    padding:7px 8px;
+  }
+  body main table td.small,body main table td.obs,body main table td.obs.small{font-size:.78rem}
+  body main table .sil-tbl-ent{font-size:.9rem}
+  .man-tabla-wrap{overflow-x:auto}
+}
+@media (max-width:520px){
+  #amnistia details.ped > summary,
+  #seguimiento > details.fed-sec > summary,
+  #acerca details.ped > summary{padding:14px 44px 14px 12px;gap:9px}
+  #amnistia details.ped > .ped-body,
+  #seguimiento > details.fed-sec > .ped-body,
+  #acerca details.ped > .ped-body{padding:13px 12px 16px}
+  #amnistia details.qa-efectos,#amnistia details.qa-jt{padding-left:12px;padding-right:12px}
+}
+
+/* GEN-46 · Cierre: reglas de componente con identificador o !important que seguían fuera de la escala */
+#fed-calificaciones details.cal-concepto-plegable > summary.cal-concepto-sum h4{font-size:var(--fs-h4);line-height:1.3}
+#amnistia table.comparativa thead th{font-size:var(--fs-tabla)}
+#fed-macroproceso .dv-tabla th,#fed-macroproceso .dv-tabla td,
+#fed-macroproceso .dv-tabla thead th,
+#fed-operatividad-explorador table.ox-mx th,#fed-operatividad-explorador table.ox-mx td{font-size:var(--fs-tabla);line-height:1.45}
+#fed-operatividad-explorador table.ox-mx td{padding:8px 10px}
+#fed-manual .man-tesis p,#fed-manual .man-tesis .man-tesis-rubro,#fed-manual .man-tesis .man-tesis-meta,#fed-manual .man-tesis .man-tesis-uso,
+.lgds-card p:not(.man-etq),
+#fed-calificaciones details.cal-concepto-plegable > p,
+#fed-manual .man-sub-intro,
+#seguimiento .audit .audit-item p,
+.man-crit-card p,.man-crit-card li,
+details.ped-sub p,details.ped-sub li,
+details.hito-d p,.reflexion-hist p{font-size:var(--fs-body)!important;line-height:var(--lh-body)!important}
+.lgds-card p.man-etq{font-size:.7rem!important}
+#fed-operatividad-explorador .ox-btn{font-size:var(--fs-ctrl)}
+#fed-operatividad-explorador .ox-filtros select,#fed-operatividad-explorador .ox-filtros input{font-size:var(--fs-ctrl)}
+main p.qa-kicker{font-size:.72rem!important;line-height:1.3!important}
+@media (max-width:768px){
+  #amnistia table.comparativa thead th{font-size:var(--fs-tabla)}
+  #fed-macroproceso .dv-tabla th,#fed-macroproceso .dv-tabla thead th{font-size:var(--fs-tabla)}
+  #fed-operatividad-explorador .ox-filtros select,#fed-operatividad-explorador .ox-filtros input{font-size:16px}
+  .lgds-card p.man-etq{font-size:.72rem!important}
+}
+
+/* GEN-46 · Restituye citas, fuentes y ayudas que no son cuerpo de texto */
+main p.lgds-cita,main .lgds-cita{font-size:var(--fs-cita)!important;line-height:1.6!important}
+main p.lgds-fuente{font-size:.84rem!important;line-height:1.5!important}
+main p.dv-ayuda,#fed-macroproceso p.dv-ayuda{font-size:.8rem!important;line-height:1.5!important}
+main p.dv-fuente{font-size:.8rem!important}
+main table td.small,main table td.obs,main table td.obs.small{font-size:.84rem}
+@media (max-width:768px){
+  body main p.lgds-cita,body main blockquote.cita{font-size:var(--fs-cita)!important}
+  body main table td.small,body main table td.obs,body main table td.obs.small{font-size:.78rem}
+  body main p.dv-ayuda{font-size:.8rem!important}
+}
+
+/* GEN-46 · Móvil: etiquetas, fuentes y kicker conservan su tamaño menor que el cuerpo */
+@media (max-width:768px){
+  body main p.man-etq,body main p.lgds-grupo-t{font-size:.78rem!important;line-height:1.45!important}
+  body main p.qa-kicker{font-size:.72rem!important;line-height:1.3!important}
+  body main p.qa-fuente,body main p.lgds-fuente{font-size:.8rem!important;line-height:1.5!important}
+  body main table td.small{font-size:.78rem}
+}
+main table.data td.small,main table.compact td.small{font-size:.84rem}
+
+/* GEN-46 · Etiquetas del manual: tamaño de etiqueta (menor que el cuerpo) en escritorio y móvil */
+body main p.man-etq:not(.small):not(.eyebrow),
+body main details.ped-sub p.man-etq,
+body main .lgds-card p.man-etq{font-size:.76rem!important;line-height:1.45!important}
+body main p.lgds-grupo-t:not(.small){font-size:.76rem!important;line-height:1.45!important}
+body main p.qa-kicker:not(.small):not(.eyebrow){font-size:.72rem!important;line-height:1.3!important}
+@media (max-width:768px){
+  body main p.qa-fuente:not(.small):not(.eyebrow),
+  body main p.lgds-fuente:not(.small):not(.eyebrow){font-size:.8rem!important;line-height:1.5!important}
+}
+
+/* GEN-46 · Móvil: vence la regla general de cuerpo (<=760px) para etiquetas, kicker y fuentes */
+@media (max-width:768px){
+  body main p.man-etq:not(.small):not(.eyebrow):not(.lgds-cita),
+  body main p.lgds-grupo-t:not(.small):not(.eyebrow):not(.lgds-cita){font-size:.76rem!important;line-height:1.45!important}
+  body main p.qa-kicker:not(.small):not(.eyebrow):not(.lgds-cita){font-size:.72rem!important;line-height:1.3!important}
+  body main p.qa-fuente:not(.small):not(.eyebrow):not(.lgds-cita),
+  body main p.lgds-fuente:not(.small):not(.eyebrow):not(.lgds-cita){font-size:.8rem!important;line-height:1.5!important}
+}
+
+/* GEN-46 · fuente LGDS en móvil */
+@media (max-width:768px){body main p.lgds-fuente:not(.small):not(.eyebrow):not(.lgds-cita):not(.cita){font-size:.8rem!important;line-height:1.5!important}}
+
+@media (max-width:768px){body main p.lgds-fuente:not(.small):not(.eyebrow):not(.lgds-cita):not(.cita):not(.qa-kicker):not(.man-etq):not(.lgds-grupo-t):not(.qa-fuente):not(.ped-destacado){font-size:.8rem!important;line-height:1.5!important}}
