@@ -4952,3 +4952,6 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
 #fed-desagregar #dialogo-cal{
   background:rgba(255,255,255,.78);
 }
+
+/* Separador antes de Participación en el Certamen 2022, idéntico al de Datos abiertos */
+#acerca .certamen-sep{margin-top:2rem;padding-top:.4rem;border-top:1px solid rgba(123,44,191,.16)}
