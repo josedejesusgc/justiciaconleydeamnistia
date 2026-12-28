@@ -3650,3 +3650,55 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   .footer-ico{width:16px;height:16px}
   .footer-ico-outlook{width:17px;height:17px}
 }
+
+/* Barra de pestañas deslizable con el dedo (móvil) y flechas/rueda (escritorio angosto) */
+.tabs-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.tabs-wrap .tabs-in{
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  flex-wrap:nowrap!important;
+  overflow-x:auto!important;
+  overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-x;
+  overscroll-behavior-x:contain;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+}
+.tabs-wrap .tabs-in::-webkit-scrollbar{display:none}
+.tabs-wrap .tab{
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+.tabs-arrow{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+  padding:0;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;
+  background:rgba(42,0,82,.68);
+  color:#fff;
+  font-size:1.1rem;
+  line-height:1;
+  cursor:pointer;
+  transition:background .15s ease,border-color .15s ease;
+}
+.tabs-arrow:hover,.tabs-arrow:focus-visible{
+  background:rgba(255,255,255,.22);
+  border-color:rgba(255,255,255,.55);
+  outline:none;
+}
+.tabs-arrow[hidden]{display:none!important}
+@media (max-width:760px){
+  .tabs-arrow{width:24px;height:24px;font-size:1rem}
+}

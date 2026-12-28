@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261227z110";
+const DATA_VER = "20261227z111";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -2374,4 +2374,52 @@ function renderPnt() {
       pintar(region);
     }
   })();
+})();
+
+/* ===== Desplazamiento horizontal de pestañas (móvil táctil y escritorio angosto) ===== */
+(() => {
+  "use strict";
+  const strip = document.getElementById("tabs-in");
+  const prev = document.getElementById("tabs-prev");
+  const next = document.getElementById("tabs-next");
+  if (!strip || !prev || !next) return;
+
+  const sync = () => {
+    const maxScroll = Math.max(0, strip.scrollWidth - strip.clientWidth);
+    const hayOverflow = maxScroll > 4;
+    prev.hidden = !hayOverflow || strip.scrollLeft <= 2;
+    next.hidden = !hayOverflow || strip.scrollLeft >= maxScroll - 2;
+  };
+
+  prev.addEventListener("click", () => {
+    strip.scrollBy({ left: -Math.max(160, Math.round(strip.clientWidth * 0.55)), behavior: "smooth" });
+  });
+  next.addEventListener("click", () => {
+    strip.scrollBy({ left: Math.max(160, Math.round(strip.clientWidth * 0.55)), behavior: "smooth" });
+  });
+
+  strip.addEventListener("scroll", sync, { passive: true });
+  window.addEventListener("resize", sync, { passive: true });
+
+  /* En escritorio, la rueda vertical sobre la barra desplaza horizontalmente si hay overflow */
+  strip.addEventListener("wheel", (e) => {
+    if (strip.scrollWidth <= strip.clientWidth + 4) return;
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      strip.scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
+
+  /* Al elegir una pestaña, asegurar que quede completamente visible */
+  strip.addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab");
+    if (btn && btn.scrollIntoView) {
+      btn.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" });
+    }
+  });
+
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(sync).observe(strip);
+  }
+  sync();
 })();
