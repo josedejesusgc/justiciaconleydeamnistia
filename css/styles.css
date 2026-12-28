@@ -4137,10 +4137,47 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
 }
 #amnistia .efecto strong{font-family:var(--serif);font-size:1.06rem;font-weight:600;padding-right:26px}
 #amnistia .efecto span{font-size:.92rem;line-height:1.55;color:#3a2d45;text-align:justify;text-justify:inter-word;hyphens:auto}
-#amnistia .ped-body > p.small.muted{
+#amnistia .qa-efectos > p.small.muted{
   border-top:1px dashed rgba(123,44,191,.22);
   padding-top:10px;
   margin-top:12px;
+}
+
+/* Bloque agrupado: Efectos principales + 4 cuadros + nota sobre el olvido jurídico */
+#amnistia .qa-efectos{
+  margin:20px 0 0;
+  padding:16px 20px 16px;
+  border:1px solid rgba(123,44,191,.16);
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(253,249,240,.7),rgba(255,255,255,.88) 55%,rgba(246,238,251,.7));
+  position:relative;
+}
+#amnistia .qa-efectos::before{
+  content:"";
+  position:absolute;
+  left:20px;right:20px;top:0;
+  height:2px;
+  border-radius:2px;
+  background:linear-gradient(90deg,rgba(201,162,74,0),#c9a24a 30%,var(--p2) 70%,rgba(123,44,191,0));
+  opacity:.7;
+}
+#amnistia .qa-efectos > h4{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:1.22rem;
+  color:#2a0d3d;
+  margin:0 0 4px;
+}
+#amnistia .qa-efectos .efectos{margin:10px 0 12px}
+#amnistia .qa-efectos > p.small.muted{
+  border-top:1px dashed rgba(123,44,191,.22);
+  padding-top:10px;
+  margin:10px 0 0;
+}
+/* Dimensión de la figura: ejes I-IV unidos visualmente al encabezado */
+#amnistia .qa-jt-ejes{
+  padding-top:14px;
+  border-top:1px dashed rgba(201,162,74,.45);
 }
 
 /* Bloque: justicia transicional */
@@ -4231,20 +4268,22 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   color:rgba(123,44,191,.07);
   pointer-events:none;
 }
-/* Ilustración del concepto: kintsugi, balanza y olivo */
+/* Ilustración del concepto (kintsugi, balanza y olivo): marca de agua al fondo, a la derecha, detrás del pie */
 #amnistia .qa-concepto-arte{
-  position:relative;
-  z-index:1;
-  margin:0 auto 16px;
-  max-width:760px;
-  border-radius:14px;
-  overflow:hidden;
-  border:1px solid rgba(201,162,74,.6);
-  outline:1px solid rgba(123,44,191,.14);
-  outline-offset:3px;
-  background:#fdfaff;
-  box-shadow:0 10px 26px rgba(61,0,88,.10),0 0 0 4px rgba(253,250,255,.9);
+  position:absolute;
+  right:-4px;
+  bottom:-10px;
+  z-index:0;
+  width:min(58%,520px);
+  margin:0;
+  pointer-events:none;
   line-height:0;
+  opacity:.46;
+  mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(100deg,transparent 0%,rgba(0,0,0,.35) 22%,#000 52%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 14%,#000 38%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(100deg,transparent 0%,rgba(0,0,0,.35) 22%,#000 52%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 14%,#000 38%);
+  mask-composite:intersect;
 }
 #amnistia .qa-concepto-arte img{display:block;width:100%;height:auto}
 #amnistia .qa-concepto-arte::after{
@@ -4252,22 +4291,22 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   position:absolute;
   inset:0;
   pointer-events:none;
-  background:linear-gradient(110deg,rgba(255,255,255,0) 38%,rgba(255,244,214,0) 44%,rgba(255,246,220,.62) 50%,rgba(201,162,74,.22) 55%,rgba(255,255,255,0) 62%);
+  background:linear-gradient(110deg,rgba(255,255,255,0) 38%,rgba(255,244,214,0) 44%,rgba(255,246,220,.7) 50%,rgba(201,162,74,.28) 55%,rgba(255,255,255,0) 62%);
   transform:translateX(-130%);
   opacity:0;
 }
 /* Estado inicial oculto solo si JS está activo (html.qa-arte-js); sin JS la ilustración siempre se ve */
 html.qa-arte-js #amnistia .qa-concepto-arte{
   opacity:0;
-  transform:translateY(14px) scale(.97);
-  transition:opacity .9s ease,transform .9s cubic-bezier(.22,.7,.25,1);
+  transform:translateY(12px) scale(.97);
+  transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.22,.7,.25,1);
 }
 html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible{
-  opacity:1;
+  opacity:.46;
   transform:translateY(0) scale(1);
 }
 html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
-  animation:qaArteBrillo 1.5s ease-in-out .35s 1 both;
+  animation:qaArteBrillo 1.6s ease-in-out .4s 1 both;
 }
 @keyframes qaArteBrillo{
   0%{opacity:0;transform:translateX(-130%)}
@@ -4277,7 +4316,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
 @media (prefers-reduced-motion:reduce){
   html.qa-arte-js #amnistia .qa-concepto-arte,
   html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible{
-    opacity:1;
+    opacity:.46;
     transform:none;
     transition:none;
   }
@@ -4303,6 +4342,8 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
 }
 #amnistia .qa-concepto-texto p + p{text-indent:2.2em}
 #amnistia .qa-concepto-pie{
+  position:relative;
+  isolation:isolate;
   margin-top:14px;
   padding-top:12px;
   border-top:1px dashed rgba(123,44,191,.22);
@@ -4310,6 +4351,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   flex-direction:column;
   gap:6px;
 }
+#amnistia .qa-concepto-pie > :not(.qa-concepto-arte){position:relative;z-index:1}
 #amnistia .qa-autor{
   margin:0!important;
   display:flex;
@@ -4377,13 +4419,18 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   #amnistia .ped-lista > li{padding:10px 12px 10px 30px}
   #amnistia .ped-lista > li::before{left:11px}
   #amnistia .qa-jt{padding:14px 12px 14px}
+  #amnistia .qa-efectos{padding:14px 12px 14px}
+  #amnistia .qa-efectos::before{left:12px;right:12px}
+  #amnistia .qa-efectos > h4{font-size:1.12rem}
   #amnistia .qa-jt-ejes{grid-template-columns:1fr}
   #amnistia .qa-concepto{padding:18px 16px 16px 18px}
   #amnistia .qa-concepto h4{font-size:1.22rem}
   #amnistia .qa-concepto-texto p{font-size:1.02rem}
   #amnistia .qa-concepto::after{display:none}
   #amnistia .qa-concepto-texto p + p{text-indent:2em}
-  #amnistia .qa-concepto-arte{margin-bottom:12px;border-radius:11px;outline-offset:2px}
+  #amnistia .qa-concepto-arte{width:min(96%,380px);right:-4px;bottom:-6px;opacity:.4}
+  html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible{opacity:.4}
+  #amnistia .qa-concepto-pie{padding-bottom:6px}
   #amnistia table.comparativa th,
   #amnistia table.comparativa td{padding:9px 10px}
 }
