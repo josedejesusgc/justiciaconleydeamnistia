@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z177";
+const DATA_VER = "20261230z178";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -244,9 +244,14 @@ $$(".subtab").forEach((b) => b.addEventListener("click", () => {
 
 /* ---------------- Tooltip ---------------- */
 const tip = $("#tooltip");
-function tipShow(e, html) { if (tip._html !== html) { tip.innerHTML = html; tip._html = html; } tip.hidden = false; tipMove(e); }
+let tipTactil = false;
+function tipShow(e, html) { if (tipTactil) return; if (tip._html !== html) { tip.innerHTML = html; tip._html = html; } tip.hidden = false; tipMove(e); }
 function tipMove(e) { tip.style.left = Math.min(e.clientX + 14, window.innerWidth - 270) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
 function tipHide() { tip.hidden = true; }
+document.addEventListener("pointerdown", (e) => { tipTactil = e.pointerType !== "mouse"; if (tipTactil) tipHide(); }, { capture: true, passive: true });
+document.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") tipTactil = false; }, { capture: true, passive: true });
+window.addEventListener("scroll", tipHide, { passive: true });
+window.addEventListener("touchmove", tipHide, { passive: true });
 
 /* ---------------- Mapas SVG ---------------- */
 function proyectar(geo, W = 960, H = 600, pad = 12) {
