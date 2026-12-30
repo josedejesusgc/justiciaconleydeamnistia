@@ -271,7 +271,8 @@ function renderSeguimiento() {
     [S.length, "Sesiones (" + S.filter((s) => s.tipo_sesion === "ordinaria").length + " ordinarias y " + S.filter((s) => s.tipo_sesion === "extraordinaria").length + " extraordinarias)"],
   ];
   $("#kpis-federal").innerHTML = kpis.map(([v, l]) => '<div class="' + claseKpi(l).trim() + '"><div class="v" data-meta="' + Number(v) + '">' + fmt(v) + '</div><div class="l">' + l + "</div></div>").join("") +
-    '<p class="muted small" style="grid-column:1/-1;margin:0">Corte al 31 de agosto de 2026, de conformidad con el Informe Anual 2026, complementado con el registro de la Décima Quinta Sesión Ordinaria del 16 de diciembre de 2026 (sin cifras públicas de determinaciones).</p>';
+    '<p class="muted small" style="grid-column:1/-1;margin:0">Corte al 31 de agosto de 2026, de conformidad con el Informe Anual 2026, complementado con el registro de la Décima Quinta Sesión Ordinaria del 16 de diciembre de 2026 (sin cifras públicas de determinaciones).</p>'+
+    '<p class="muted small nota-personas" style="grid-column:1/-1;margin:0">Los totales cuentan determinaciones. <strong>491 determinaciones procedentes = 486 personas</strong>. No está disponible el número de personas de las 1,353 determinaciones improcedentes ni del total de 1,844. Las 2,062 determinadas incluyen 218 expedientes cerrados.</p>';
   animarConteo($("#kpis-federal"), 1050);
 
   const sesionPorId = new Map(S.map((s) => [s.id_sesion, s]));
@@ -319,7 +320,8 @@ function renderSeguimiento() {
       cifrasHtml = '<div class="ses-ed-cifras" role="group" aria-label="Resumen de determinaciones de la sesión">' +
         '<div class="ses-ed-cifra proc"><div class="n">' + fmt(c.proc) + '</div><div class="t">Procedentes</div></div>' +
         '<div class="ses-ed-cifra impr"><div class="n">' + fmt(c.impr) + '</div><div class="t">Improcedentes</div></div>' +
-        '<div class="ses-ed-cifra tot"><div class="n">' + fmt(c.total) + '</div><div class="t">Determinaciones</div></div></div>';
+        '<div class="ses-ed-cifra tot"><div class="n">' + fmt(c.total) + '</div><div class="t">Determinaciones</div></div></div>' +
+        '<p class="ses-ed-prose small nota-personas">' + esc(s.nota_determinaciones_personas || "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.") + '</p>';
     } else if (sinCifras) {
       cifrasHtml = '<div class="ses-ed-instalacion"><span class="ses-ed-inst-badge">Sin cifras públicas de determinaciones</span>' +
         '<p class="ses-ed-prose">' + esc(s.observaciones_metodologicas || "Sesión celebrada sin reporte público de casos ni determinaciones.") + '</p></div>';
@@ -1892,6 +1894,8 @@ function initBlog() {
     ["Seguimiento de casos de Amnistía", [
       ["datos/dgsila/sesiones_ca.csv", "Sesiones de la Comisión de Amnistía (17)", "CSV"],
       ["datos/dgsila/estatus_expedientes.csv", "Estatus de expedientes", "CSV"],
+      ["datos/dgsila/matriz_informes_anuales.csv", "Matriz de determinaciones y Calificaciones judiciales por sesión e informe anual (2021–2026)", "CSV"],
+      ["datos/dgsila/discrepancias_informes_anuales.csv", "Discrepancias entre informes anuales, valores que debieron reportarse y fundamento", "CSV"],
       ["datos/dgsila/solicitudes_pnt.csv", "Solicitudes de información PNT", "CSV"],
       ["datos/dgsila/marco_normativo.csv", "Marco normativo", "CSV"],
       ["datos/dgsila/informes_colaboracion.csv", "Informes y colaboración", "CSV"]]],
@@ -1908,6 +1912,8 @@ function initBlog() {
     ["JSON para la web y el mapa", [
       ["datos/json/sesiones_ca.json", "sesiones_ca.json", "JSON"],
       ["datos/json/estatus_expedientes.json", "estatus_expedientes.json", "JSON"],
+      ["datos/json/matriz_informes_anuales.json", "matriz_informes_anuales.json", "JSON"],
+      ["datos/json/discrepancias_informes_anuales.json", "discrepancias_informes_anuales.json", "JSON"],
       ["datos/json/calificaciones_3a_sesion.json", "calificaciones_3a_sesion.json", "JSON"],
       ["datos/json/calificaciones_por_entidad.json", "calificaciones_por_entidad.json", "JSON"],
       ["datos/json/silalerm_entidades.json", "silalerm_entidades.json", "JSON"],

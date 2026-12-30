@@ -99,7 +99,8 @@ for r in cal:
 
 # --- diccionario cubre todas las columnas
 tablas = {"sesiones_ca": ses, "estatus_expedientes": est, "solicitudes_pnt": pnt, "marco_normativo": mar,
-          "informes_colaboracion": inf, "calificaciones_3a_sesion": cal, "silalerm_entidades": sil,
+          "informes_colaboracion": inf,
+          "matriz_informes_anuales": leer("dgsila/matriz_informes_anuales.csv"), "discrepancias_informes_anuales": leer("dgsila/discrepancias_informes_anuales.csv"), "calificaciones_3a_sesion": cal, "silalerm_entidades": sil,
           "silalerm_solicitudes_pnt": spnt}
 dicset = {(r["tabla"], r["variable"]) for r in dic}
 for t, rows in tablas.items():

@@ -198,7 +198,8 @@
    "sin_materia_imposibilidad": 7,
    "columna_sin_materia": "Imposibilidad para calificar",
    "detalle": "Texto: 42 determinaciones procedentes en proceso de envío a la autoridad judicial. De legal por delito: 127 salud con narcóticos, 3 robo simple, 1 materia migratoria (persona indígena). De legal por supuesto: pobreza 114, indicación 5, robo simple 3, temor fundado 3, persona indígena sin intérprete 2, discapacidad permanente 2, vulnerabilidad 1, obligado por delincuencia organizada 1. Pendientes por entidad del juzgado: Baja California 3, Oaxaca 2, Sonora 3.",
-   "desagregacion": "Tabla por sesión; de legal por tipo de delito y supuesto; pendientes por entidad del juzgado. Sin sexo, centro, narcótico ni peso."
+   "desagregacion": "Tabla por sesión; de legal por tipo de delito y supuesto; pendientes por entidad del juzgado. Sin sexo, centro, narcótico ni peso.",
+   "nota_determinaciones_personas": "Los totales cuentan determinaciones. 209 determinaciones procedentes = 208 personas. No está disponible el número de personas de las determinaciones improcedentes ni del total general."
   },
   {
    "anio": 2023,
@@ -211,20 +212,24 @@
    "sin_materia_imposibilidad": 13,
    "columna_sin_materia": "Imposibilidad para calificar",
    "detalle": "De legal por delito: 311 salud con narcóticos, 3 robo simple, 1 materia migratoria (persona indígena). Pendientes por entidad del juzgado: Baja California 2, Chiapas 2, Ciudad de México 1, Guerrero 2, Jalisco 1, Nayarit 1, Oaxaca 1, San Luis Potosí 1, Sonora 4.",
-   "desagregacion": "Tabla por sesión; de legal por tipo de delito; pendientes por entidad del juzgado. Sin sexo, centro, narcótico ni peso."
+   "desagregacion": "Tabla por sesión; de legal por tipo de delito; pendientes por entidad del juzgado. Sin sexo, centro, narcótico ni peso.",
+   "nota_determinaciones_personas": "Los totales cuentan determinaciones. 376 determinaciones procedentes = 374 personas. No está disponible el número de personas de las determinaciones improcedentes ni del total general."
   },
   {
    "anio": 2024,
    "archivo": "documentos/informe_anual_amnistia_2024.pdf",
    "paginas": 19,
    "corte": "30/08/2024",
-   "de_legal": 393,
+   "de_legal": 392,
    "no_legal": 38,
    "pendientes": 15,
    "sin_materia_imposibilidad": 13,
    "columna_sin_materia": "Sin materia/imposibilidad para calificar",
-   "detalle": "De legal por delito: 384 salud con narcóticos, 5 robo simple, 4 materia migratoria (personas indígenas). Pendientes por entidad del juzgado: Morelos 5, Guerrero 4, Durango 2, Oaxaca 1, Chihuahua 1, Baja California Sur 1, Estado de México 1.",
-   "desagregacion": "Tabla por sesión; de legal por tipo de delito; pendientes por entidad del juzgado. Sin sexo, centro, narcótico ni peso."
+   "detalle": "De legal por delito: 384 salud con narcóticos, 5 robo simple, 4 materia migratoria (personas indígenas). Pendientes por entidad del juzgado: Morelos 5, Guerrero 4, Durango 2, Oaxaca 1, Chihuahua 1, Baja California Sur 1, Estado de México 1. Corrección: el Informe Anual 2024 publicó 393 Calificaciones de legal como total. Este sitio muestra 392, que es la suma de las sesiones, y presenta por separado 1 Calificación adicional derivada de un amparo, que probablemente explica la diferencia.",
+   "desagregacion": "Tabla por sesión; de legal por tipo de delito; pendientes por entidad del juzgado. Sin sexo, centro, narcótico ni peso.",
+   "de_legal_oficial": 393,
+   "de_legal_adicional_amparo": 1,
+   "nota_determinaciones_personas": "Los totales cuentan determinaciones. 458 determinaciones procedentes = 456 personas. No está disponible el número de personas de las determinaciones improcedentes ni del total general."
   },
   {
    "anio": 2025,
@@ -237,7 +242,8 @@
    "sin_materia_imposibilidad": 14,
    "columna_sin_materia": "Sin materia/imposibilidad para calificar",
    "detalle": "De legal por delito: 402 salud con narcóticos, 5 robo simple, 4 materia migratoria (personas indígenas). Pendientes por entidad del juzgado: San Luis Potosí 4, Sonora 2, Morelos 1, Aguascalientes 1, Estado de México 1.",
-   "desagregacion": "Tabla por sesión; de legal por tipo de delito; pendientes por entidad del juzgado. Sin sexo, centro, narcótico ni peso."
+   "desagregacion": "Tabla por sesión; de legal por tipo de delito; pendientes por entidad del juzgado. Sin sexo, centro, narcótico ni peso.",
+   "nota_determinaciones_personas": "Los totales cuentan determinaciones. Para las 479 determinaciones procedentes, el informe da cifras contradictorias (456 y 479 personas); no está disponible un número confiable de personas."
   },
   {
    "anio": 2026,
@@ -250,7 +256,8 @@
    "sin_materia_imposibilidad": 15,
    "columna_sin_materia": "Sin materia/imposibilidad para calificar",
    "detalle": "15 = 12 sin materia por cambio de situación jurídica + 3 en que la autoridad consideró no contar con parámetros suficientes para calificar. De legal por delito: 415 salud con narcóticos, 5 robo simple, 5 materia migratoria (personas indígenas). Pendientes por entidad del juzgado: Baja California 1, Estado de México 1, Nuevo León 1, Quintana Roo 1, Hermosillo 1.",
-   "desagregacion": "Tabla por sesión; de legal por tipo de delito; pendientes por entidad del juzgado. Sin sexo, centro, narcótico ni peso."
+   "desagregacion": "Tabla por sesión; de legal por tipo de delito; pendientes por entidad del juzgado. Sin sexo, centro, narcótico ni peso.",
+   "nota_determinaciones_personas": "Los totales cuentan determinaciones. 491 determinaciones procedentes = 486 personas. No está disponible el número de personas de las determinaciones improcedentes ni del total general."
   }
  ],
  "verificacion_actas": {

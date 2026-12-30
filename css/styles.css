@@ -6012,3 +6012,37 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
  .ses-ed-cifra{min-width:0;padding:7px 2px;box-sizing:border-box}
  .ses-ed-cifra .t{font-size:.5rem;letter-spacing:0;overflow-wrap:normal;word-break:normal}
 }
+
+/* Comparación entre informes anuales */
+.nota-personas{margin:.55rem 0;line-height:1.5;color:#493b57}
+#resultados .cmp-scroll{max-width:100%;overflow-x:auto}
+#resultados .cmp-table,#resultados .cmp-matrix{width:100%;border-collapse:collapse;font-size:.88rem}
+#resultados .cmp-table caption,#resultados .cmp-matrix caption{text-align:left;font-weight:600;padding:8px 4px;color:#470085}
+#resultados .cmp-table th,#resultados .cmp-table td,#resultados .cmp-matrix th,#resultados .cmp-matrix td{padding:8px;border-bottom:1px solid rgba(85,0,122,.14);vertical-align:top;text-align:left;overflow-wrap:anywhere}
+#resultados .cmp-table thead th,#resultados .cmp-matrix thead th{background:#470085;color:#fff}
+#resultados .cmp-table tbody th{font-weight:500;width:22%}
+#resultados .cmp-concept{display:block;font-weight:600;margin-top:3px}
+#resultados .cmp-extra{color:#5c4b6b;font-size:.82rem}
+#resultados .cmp-matrix td{text-align:center}
+#resultados .cmp-matrix{min-width:760px}
+#resultados .cmp-matrix .cmp-total>*{background:rgba(85,0,122,.09);font-weight:700}
+.cmp-tag,.cmp-cert{display:inline-block;border-radius:10px;padding:1px 7px;font-size:.73rem;font-weight:600;margin:2px 3px 2px 0;background:#eee5f4;color:#470085}
+.cmp-cert.comprobado,.cmp-tag.corregido,.cmp-cert.cmp-comprobado{background:#e0f2e6;color:#185c30}
+.cmp-cert.cmp-probable{background:#fff0cc;color:#754c00}
+@media(max-width:700px){
+ #resultados .cmp-table,#resultados .cmp-table tbody{display:block;width:100%}
+ #resultados .cmp-table thead{display:none}
+ #resultados .cmp-table caption{display:block}
+ #resultados .cmp-table tr{display:block;border:1px solid rgba(85,0,122,.16);border-radius:8px;margin:8px 0;padding:5px}
+ #resultados .cmp-table td,#resultados .cmp-table tbody th{display:block;width:auto;border:0;padding:4px 5px;box-sizing:border-box}
+ #resultados .cmp-table td::before{content:attr(data-label);display:block;font-size:.73rem;font-weight:600;color:#5c4b6b}
+}
+#resultados .cmp-scroll>.cmp-table{min-width:0;width:100%;max-width:100%;table-layout:auto;box-sizing:border-box}
+#resultados .cmp-table td,#resultados .cmp-table th,#resultados .cmp-matrix th,#resultados .cmp-matrix td{overflow-wrap:normal;word-break:normal}
+#resultados .cmp-table thead th,#resultados .cmp-matrix thead th{white-space:normal;position:static}
+#resultados .cmp-scroll{max-height:none}
+@media(max-width:700px){
+ #resultados .cmp-scroll>.cmp-table{min-width:0!important;display:block}
+ #resultados .cmp-table tr{box-sizing:border-box;width:100%}
+ #resultados .cmp-scroll{overflow-x:hidden}
+}

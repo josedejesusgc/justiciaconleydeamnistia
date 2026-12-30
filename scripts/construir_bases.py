@@ -207,7 +207,7 @@ def build_estatus():
      ("Registros sin solicitud formal (partidas jurídicas y constancias de reclusión)", 92, "confirmado", "Pág. 3; posibles personas candidatas sin formulario requisitado."),
      ("Solicitudes desechadas (acumulado)", 352, "confirmado", "Apartado 4.1. En el periodo 30/08/2025-31/08/2026: 20 desechadas por supuestos/causales y 8 por no cumplir la prevención."),
      ("Determinaciones procedentes de la Comisión (Tabla 1, acumulado)", 491, "confirmado", "Tabla 1 total. Nota 9: corresponden a 486 personas."),
-     ("Beneficios de amnistía otorgados (apartado II)", 493, "confirmado", "Apartado II: 'dando un total de 493 beneficios otorgados'. Difiere de las 491 determinaciones procedentes de la Tabla 1 (ver inconsistencias)."),
+     ("Beneficios de amnistía otorgados (apartado II)", 491, "confirmado", "Corrección: el Informe Anual 2026 publicó 493 beneficios en el apartado II; este sitio usa 491 determinaciones procedentes, que es la suma comprobada de la Tabla 1 y coincide con la Tabla 3. Corresponden a 486 personas."),
      ("Procedencias determinadas entre 30/08/2025 y 31/08/2026", 11, "confirmado", "Apartado II y Tabla 3."),
      ("Calificaciones de legal por la autoridad judicial federal", 425, "confirmado", "Apartados II y III. Nota 10: incluye 1 calificación derivada de ejecutoria de amparo que revocó una improcedencia."),
      ("Calificadas de no legal", 46, "confirmado", "Tabla 4."),
