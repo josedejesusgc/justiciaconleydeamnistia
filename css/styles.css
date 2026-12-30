@@ -6070,3 +6070,10 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
 #resultados .cmp-cert.cmp-segob{background:#e7e9ed;color:#343a46}
 #resultados .cmp-cert.cmp-estimado{background:#fff0cc;color:#754c00}
 #resultados .cmp-cert.cmp-nd{background:#fff;color:#4a4450;border:1px solid #77717e}
+
+#resultados .res-conclusiones{list-style:none;counter-reset:conclusion;margin:.5rem 0 0;padding:0}
+#resultados .res-conclusiones>li{counter-increment:conclusion;position:relative;margin:0;padding:11px 4px 11px 42px;line-height:1.55;border-bottom:1px solid rgba(85,0,122,.12);overflow-wrap:break-word}
+#resultados .res-conclusiones>li:last-child{border-bottom:0}
+#resultados .res-conclusiones>li::before{content:counter(conclusion);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:#eee5f4;color:#470085;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+#resultados .res-conclusiones>li>strong{color:#470085}
+@media(max-width:480px){#resultados .res-conclusiones>li{padding-left:35px}#resultados .res-conclusiones>li::before{width:26px;height:26px}}
