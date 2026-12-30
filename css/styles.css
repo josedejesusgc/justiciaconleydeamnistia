@@ -6066,3 +6066,7 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
  .chart-personas-resumen{flex:1 1 100%;box-sizing:border-box}
  .res-discrepancias{padding:0 8px}
 }
+
+#resultados .cmp-cert.cmp-segob{background:#e7e9ed;color:#343a46}
+#resultados .cmp-cert.cmp-estimado{background:#fff0cc;color:#754c00}
+#resultados .cmp-cert.cmp-nd{background:#fff;color:#4a4450;border:1px solid #77717e}
