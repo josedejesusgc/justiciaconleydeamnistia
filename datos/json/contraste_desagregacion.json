@@ -58,7 +58,7 @@
    "actas": "parcial",
    "informes": "parcial",
    "transparencia": "si",
-   "detalle_actas": "Sí, en las listas de procedentes: «Condición de vulnerabilidad al cometer el delito» (3ª) y «Motivo de procedencia» (4ª, 5ª y 6ª); etapa administrativa.",
+   "detalle_actas": "Sí, en las listas de procedentes: “Condición de vulnerabilidad al cometer el delito” (3ª) y “Motivo de procedencia” (4ª, 5ª y 6ª); etapa administrativa.",
    "detalle_informes": "Sólo en 2021 y 2022, para las calificadas de legal (agregado).",
    "detalle_transparencia": "Sí."
   },
@@ -67,7 +67,7 @@
    "actas": "parcial",
    "informes": "parcial",
    "transparencia": "si",
-   "detalle_actas": "Sí, en las listas de procedentes: «Delito amnistía» y «Modalidad» en columnas separadas (3ª y 4ª); «Delito por el que solicita amnistía», que incluye la modalidad (5ª y 6ª); etapa administrativa.",
+   "detalle_actas": "Sí, en las listas de procedentes: “Delito amnistía” y “Modalidad” en columnas separadas (3ª y 4ª); “Delito por el que solicita amnistía”, que incluye la modalidad (5ª y 6ª); etapa administrativa.",
    "detalle_informes": "Sólo tipo de delito de las calificadas de legal (agregado).",
    "detalle_transparencia": "Sí (supuesto de amnistía y narcótico)."
   },
@@ -76,7 +76,7 @@
    "actas": "parcial",
    "informes": "no",
    "transparencia": "si",
-   "detalle_actas": "Sí, en las listas de procedentes: columna «Narcótico» (3ª y 4ª); en la 5ª y 6ª se indica dentro de «Delito por el que solicita amnistía». No ligado a la calificación judicial.",
+   "detalle_actas": "Sí, en las listas de procedentes: columna “Narcótico” (3ª y 4ª); en la 5ª y 6ª se indica dentro de “Delito por el que solicita amnistía”. No ligado a la calificación judicial.",
    "detalle_informes": "No.",
    "detalle_transparencia": "Sí."
   },
@@ -85,7 +85,7 @@
    "actas": "parcial",
    "informes": "no",
    "transparencia": "si",
-   "detalle_actas": "Sí, columna «Gramaje» en las listas de procedentes de la 3ª a la 6ª sesión; etapa administrativa, no ligado a la calificación judicial.",
+   "detalle_actas": "Sí, columna “Gramaje” en las listas de procedentes de la 3ª a la 6ª sesión; etapa administrativa, no ligado a la calificación judicial.",
    "detalle_informes": "No.",
    "detalle_transparencia": "Sí."
   },
@@ -94,7 +94,7 @@
    "actas": "parcial",
    "informes": "parcial",
    "transparencia": "si",
-   "detalle_actas": "Sólo en las listas de procedentes de la 3ª y 4ª sesión (columna «Entidad federativa»); las de la 5ª y 6ª no la incluyen. Etapa administrativa.",
+   "detalle_actas": "Sólo en las listas de procedentes de la 3ª y 4ª sesión (columna “Entidad federativa”); las de la 5ª y 6ª no la incluyen. Etapa administrativa.",
    "detalle_informes": "Sólo para las determinaciones pendientes de calificación, por entidad del juzgado.",
    "detalle_transparencia": "Sí."
   },

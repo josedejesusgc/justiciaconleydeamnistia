@@ -4,8 +4,8 @@
  "apartado": "¿Qué es la Amnistía?",
  "autor": "José de Jesús González Cruz",
  "licencia": "CC BY 4.0",
- "descripcion": "Guía breve para entender la figura de la Amnistía, sus diferencias con otras figuras jurídicas, los motivos de la Ley de Amnistía de 2020 en los Estados Unidos Mexicanos, sus antecedentes históricos y algunas experiencias internacionales.",
- "nota": "Catálogo generado a partir del contenido publicado en el apartado «¿Qué es la Amnistía?» del sitio. Reúne el marco conceptual, la comparación con otras figuras jurídicas, la línea de tiempo histórica de antecedentes en México, la exposición de motivos de la Ley de Amnistía (2020), las experiencias Interamericanas y el índice de fuentes primarias enlazadas.",
+ "descripcion": "Guía para entender la figura jurídica de la Amnistía: sus diferencias con otras figuras semejantes, un concepto propuesto para discernir su naturaleza y alcances, los motivos de la Ley de Amnistía de 2020, los antecedentes de las leyes de Amnistía en México y ejemplos de aplicación de leyes de Amnistía a nivel Interamericano, con las fuentes de consulta que sustentan este apartado.",
+ "nota": "Catálogo generado a partir del contenido publicado en el apartado “¿Qué es la Amnistía?” del sitio. Reúne el marco conceptual, la comparación con otras figuras jurídicas, la línea de tiempo de antecedentes de leyes de Amnistía en México (con los rubros Norma, Supuestos de Amnistía, Exclusiones y Contexto histórico), la exposición de motivos de la Ley de Amnistía (2020), los ejemplos de leyes de Amnistía a nivel Interamericano, las fuentes de consulta agrupadas por rubro y el índice de fuentes primarias enlazadas.",
  "credito_ilustraciones": "Las ilustraciones editoriales de assets/hitos/ fueron generadas con Grok Imagine bajo los prompts diseñados por el autor José de Jesús González Cruz.",
  "1_marco_conceptual": {
   "titulo": "¿Qué es la Amnistía?",
@@ -13,7 +13,7 @@
   "aspectos": [
    {
     "tema": "Origen de la palabra",
-    "texto": "del griego amnēstía, «olvido», con la misma raíz que amnesia."
+    "texto": "del griego amnēstía, “olvido”, con la misma raíz que amnesia."
    },
    {
     "tema": "Naturaleza jurídica",
@@ -21,7 +21,7 @@
    },
    {
     "tema": "Qué establece la ley penal",
-    "texto": "en materia federal, el artículo 92 del Código Penal Federal dispone que «la Amnistía extingue la acción penal y las sanciones impuestas, excepto la reparación del daño, en los términos de la ley que se dictare concediéndola». En materia estatal, los códigos penales de las entidades federativas contemplan igualmente la figura de la Amnistía como causa de extinción de la acción penal y de las sanciones en el fuero común."
+    "texto": "en materia federal, el artículo 92 del Código Penal Federal dispone que “la Amnistía extingue la acción penal y las sanciones impuestas, excepto la reparación del daño, en los términos de la ley que se dictare concediéndola”. En materia estatal, los códigos penales de las entidades federativas contemplan igualmente la figura de la Amnistía como causa de extinción de la acción penal y de las sanciones en el fuero común."
    },
    {
     "tema": "Cuándo produce efectos",
@@ -48,7 +48,7 @@
      "texto": "Subsisten las consecuencias civiles: la parte perjudicada puede reclamar la reparación del daño."
     }
    ],
-   "nota": "El «olvido» es jurídico, no material: el expediente (carpeta de investigación, causa penal o antecedentes administrativos) se conserva, pero deja de producir efectos jurídicos en materia penal."
+   "nota": "El “olvido” es jurídico, no material: el expediente (carpeta de investigación, causa penal o antecedentes administrativos) se conserva, pero deja de producir efectos jurídicos en materia penal."
   },
   "justicia_transicional": {
    "kicker": "Dimensión de la figura",
@@ -56,7 +56,11 @@
    "contenido": [
     {
      "tipo": "parrafo",
-     "texto": "La justicia transicional comprende el conjunto de medidas —judiciales y no judiciales— con las que una sociedad enfrenta un pasado de conflicto, represión, crisis institucional o desigualdad estructural, con el propósito de hacer justicia, esclarecer la verdad, reparar a las víctimas y evitar la repetición. Dentro de ese conjunto, la Amnistía ocupa un lugar singular: históricamente y en la doctrina se le reconoce como un mecanismo de justicia transicional porque funciona como puente entre una etapa de fractura y un nuevo pacto social orientado a la pacificación, la reconciliación y la recomposición del tejido social."
+     "texto": "De acuerdo con el informe del Secretario General de las Naciones Unidas El Estado de derecho y la justicia de transición en las sociedades que sufren o han sufrido conflictos (S/2004/616, párrafo 8), la justicia transicional —“justicia de transición” en la versión oficial en español— abarca toda la variedad de procesos y mecanismos asociados con los intentos de una sociedad por resolver los problemas derivados de un pasado de abusos a gran escala, a fin de que los responsables rindan cuentas de sus actos, servir a la justicia y lograr la reconciliación. Esos mecanismos pueden ser judiciales o extrajudiciales y abarcar el enjuiciamiento de personas, el resarcimiento, la búsqueda de la verdad, la reforma institucional, la investigación de antecedentes, la remoción del cargo o combinaciones de todos ellos."
+    },
+    {
+     "tipo": "parrafo",
+     "texto": "Dentro de ese conjunto, la Amnistía ocupa un lugar singular. El propio informe reconoce que una Amnistía cuidadosamente formulada puede apoyar el regreso y la reinserción de civiles y excombatientes, aunque no debe permitirse que sirva de excusa para el genocidio, los crímenes de guerra, los crímenes de lesa humanidad o las infracciones graves de los derechos humanos (párrafo 32). En esa medida, la Amnistía puede entenderse como un mecanismo de justicia transicional que funciona como puente entre una etapa de fractura y un nuevo pacto social orientado a la pacificación, la reconciliación y la recomposición del tejido social."
     },
     {
      "tipo": "parrafo",
@@ -64,15 +68,15 @@
     },
     {
      "tipo": "parrafo",
-     "texto": "Opera tanto en procesos de pacificación histórica —tras conflictos armados, dictaduras o luchas políticas, como muestran los antecedentes mexicanos y las experiencias Interamericanas— como frente a fracturas estructurales de desigualdad y exclusión en el acceso a la justicia penal, que es el enfoque de la Ley de Amnistía de 2020 hacia personas en situación de vulnerabilidad."
+     "texto": "Opera en procesos de pacificación histórica —tras conflictos armados, dictaduras o luchas políticas, como muestran los antecedentes mexicanos y las experiencias Interamericanas—. Desde la lectura del autor, también puede operar frente a fracturas estructurales de desigualdad y exclusión en el acceso a la justicia penal, que es el enfoque de la Ley de Amnistía de 2020 hacia personas en situación de vulnerabilidad, cuya exposición de motivos parte de la relación inversa entre el acceso a la justicia y la condición económica de las personas."
     },
     {
      "tipo": "parrafo",
-     "texto": "Su legitimidad está sujeta a los límites del derecho internacional de los derechos humanos, que excluye de la Amnistía las graves violaciones a derechos humanos y los crímenes de lesa humanidad, y rechaza las autoamnistías dictadas en beneficio de quienes detentan el poder."
+     "texto": "Está sujeta a los límites del derecho internacional de los derechos humanos. La Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos (2009) señala que las Amnistías que impiden el enjuiciamiento de quienes pueden ser responsables de crímenes de guerra, genocidio, crímenes de lesa humanidad u otras violaciones graves de los derechos humanos son incompatibles con las obligaciones de los Estados, y que no pueden restringir el derecho de las víctimas a un recurso efectivo y a la reparación, ni el derecho a conocer la verdad. En el caso Barrios Altos vs. Perú (2001), la Corte Interamericana de Derechos Humanos declaró que las leyes de autoamnistía son incompatibles con la Convención Americana y carecen de efectos jurídicos."
     },
     {
      "tipo": "parrafo",
-     "texto": "El olvido es jurídico y penal, no histórico: la Amnistía deja a salvo el derecho de las víctimas a la verdad, a la justicia y a la reparación del daño, que subsiste como consecuencia civil de la infracción."
+     "texto": "El olvido es jurídico y penal, no histórico: la Amnistía no puede impedir el derecho de las víctimas a la verdad, a un recurso efectivo y a la reparación del daño, que en la legislación penal federal subsiste como consecuencia civil de la infracción (artículo 92 del Código Penal Federal y artículo 5 de la Ley de Amnistía)."
     }
    ],
    "ejes": [
@@ -84,22 +88,36 @@
     {
      "numero": "II",
      "eje": "Dos contextos de aplicación",
-     "texto": "Opera tanto en procesos de pacificación histórica —tras conflictos armados, dictaduras o luchas políticas, como muestran los antecedentes mexicanos y las experiencias Interamericanas— como frente a fracturas estructurales de desigualdad y exclusión en el acceso a la justicia penal, que es el enfoque de la Ley de Amnistía de 2020 hacia personas en situación de vulnerabilidad."
+     "texto": "Opera en procesos de pacificación histórica —tras conflictos armados, dictaduras o luchas políticas, como muestran los antecedentes mexicanos y las experiencias Interamericanas—. Desde la lectura del autor, también puede operar frente a fracturas estructurales de desigualdad y exclusión en el acceso a la justicia penal, que es el enfoque de la Ley de Amnistía de 2020 hacia personas en situación de vulnerabilidad, cuya exposición de motivos parte de la relación inversa entre el acceso a la justicia y la condición económica de las personas."
     },
     {
      "numero": "III",
      "eje": "Límites del derecho internacional",
-     "texto": "Su legitimidad está sujeta a los límites del derecho internacional de los derechos humanos, que excluye de la Amnistía las graves violaciones a derechos humanos y los crímenes de lesa humanidad, y rechaza las autoamnistías dictadas en beneficio de quienes detentan el poder."
+     "texto": "Está sujeta a los límites del derecho internacional de los derechos humanos. La Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos (2009) señala que las Amnistías que impiden el enjuiciamiento de quienes pueden ser responsables de crímenes de guerra, genocidio, crímenes de lesa humanidad u otras violaciones graves de los derechos humanos son incompatibles con las obligaciones de los Estados, y que no pueden restringir el derecho de las víctimas a un recurso efectivo y a la reparación, ni el derecho a conocer la verdad. En el caso Barrios Altos vs. Perú (2001), la Corte Interamericana de Derechos Humanos declaró que las leyes de autoamnistía son incompatibles con la Convención Americana y carecen de efectos jurídicos."
     },
     {
      "numero": "IV",
      "eje": "Verdad y reparación a salvo",
-     "texto": "El olvido es jurídico y penal, no histórico: la Amnistía deja a salvo el derecho de las víctimas a la verdad, a la justicia y a la reparación del daño, que subsiste como consecuencia civil de la infracción."
+     "texto": "El olvido es jurídico y penal, no histórico: la Amnistía no puede impedir el derecho de las víctimas a la verdad, a un recurso efectivo y a la reparación del daño, que en la legislación penal federal subsiste como consecuencia civil de la infracción (artículo 92 del Código Penal Federal y artículo 5 de la Ley de Amnistía)."
+    }
+   ],
+   "fuentes": [
+    {
+     "texto": "Organización de las Naciones Unidas, Consejo de Seguridad, <em>El Estado de derecho y la justicia de transición en las sociedades que sufren o han sufrido conflictos. Informe del Secretario General</em>, S/2004/616, 3 de agosto de 2004, párrafos 8 y 32.",
+     "url": "https://digitallibrary.un.org/record/527647/files/S_2004_616-ES.pdf"
+    },
+    {
+     "texto": "Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos, <em>Rule-of-law tools for post-conflict States: Amnesties</em>, Naciones Unidas, Nueva York y Ginebra, 2009 (límites de las Amnistías frente a crímenes internacionales y violaciones graves de derechos humanos).",
+     "url": "https://www.ohchr.org/en/publications/policy-and-methodological-publications/rule-law-tools-post-conflict-states-amnesties"
+    },
+    {
+     "texto": "Corte Interamericana de Derechos Humanos, <em>Caso Barrios Altos vs. Perú</em>, fondo, sentencia de 14 de marzo de 2001, serie C, núm. 75, párrafos 41 a 44.",
+     "url": "https://www.corteidh.or.cr/docs/casos/articulos/seriec_75_esp.pdf"
     }
    ]
   },
   "concepto_propuesto": {
-   "titulo": "Concepto de Amnistía propuesto por González, José",
+   "titulo": "Concepto de Amnistía propuesto por José de Jesús González Cruz",
    "autor": "José de Jesús González Cruz",
    "parrafos": [
     "La Amnistía es el acto del Poder Legislativo —del Congreso de la Unión, en materia federal, o de los Poderes Legislativos de las entidades federativas, en el ámbito de su competencia— que, mediante una ley de olvido y a diferencia del indulto, no se limita a perdonar la pena, sino que borra jurídicamente lo ocurrido antes de su expedición: extingue la acción penal y las sanciones impuestas, excepto la reparación del daño, y elimina los efectos estigmatizantes que de ellas derivan en materia penal, entre ellos los antecedentes penales, para que la persona beneficiaria readquiera su anterior estado legal y no sea considerada reincidente.",
@@ -107,7 +125,7 @@
     "Así entendida, la Amnistía es también un mecanismo de justicia transicional, tanto en contextos de pacificación histórica como frente a fracturas estructurales de desigualdad y exclusión en el acceso a la justicia penal, orientado a reconstruir el vínculo entre la persona, la comunidad y el Estado sin renunciar a la dignidad ni a los derechos de las víctimas.",
     "Como el kintsugi —la técnica japonesa que repara la cerámica rota uniendo sus grietas con laca y polvo de oro—, la Amnistía no borra materialmente la historia ni niega el quiebre, pero recompone la pieza y le devuelve dignidad y valor; esa recomposición se mide con la balanza, que expresa el equilibrio y la medida justa del Derecho al ponderar la vulnerabilidad, la proporcionalidad y los derechos de las víctimas, y se orienta por la rama de olivo, símbolo de su vocación de paz, reconciliación y reinserción social."
    ],
-   "fuente": "Núcleo jurídico retomado de la tesis aislada de rubro «AMNISTIA, NATURALEZA JURIDICA Y EFECTOS DE LA», Quinta Época, registro digital 330276 (Interpretación Histórica).",
+   "fuente": "Núcleo jurídico retomado de la tesis aislada de rubro “AMNISTIA, NATURALEZA JURIDICA Y EFECTOS DE LA”, Quinta Época, registro digital 330276 (Interpretación Histórica), y de la experiencia del autor como operador jurídico de la Ley de Amnistía de 2020.",
    "enlaces": [
     {
      "texto": "Consultar tesis aislada en el Semanario Judicial de la Federación",
@@ -161,7 +179,7 @@
   "figuras": [
    {
     "figura": "Indulto",
-    "descripcion": "Gracia por la cual se remite total o parcialmente una pena o se conmuta por otra más benigna. Es un «mecanismo de perdón, que no de olvido»: sólo puede concederse respecto de una sanción impuesta en sentencia irrevocable (artículo 94 del Código Penal Federal) y lo otorga el Ejecutivo Federal (artículo 89, fracción XIV, constitucional). En ningún caso extingue la obligación de reparar el daño (artículo 98 del Código Penal Federal)."
+    "descripcion": "Gracia por la cual se remite total o parcialmente una pena o se conmuta por otra más benigna. Es un “mecanismo de perdón, que no de olvido”: sólo puede concederse respecto de una sanción impuesta en sentencia irrevocable (artículo 94 del Código Penal Federal) y lo otorga el Ejecutivo Federal (artículo 89, fracción XIV, constitucional). En ningún caso extingue la obligación de reparar el daño (artículo 98 del Código Penal Federal)."
    },
    {
     "figura": "Perdón de la persona ofendida",
@@ -175,7 +193,7 @@
  },
  "3_linea_de_tiempo_antecedentes_mexico": {
   "titulo": "Antecedentes de Leyes de Amnistía en México",
-  "introduccion": "Desde el siglo XIX, la Amnistía ha servido en México como instrumento de pacificación, reconciliación política y reconstrucción nacional. Abre cada hito para conocer a quién benefició y en qué contexto.",
+  "introduccion": "Desde el siglo XIX, la Amnistía ha servido en México como instrumento de pacificación, reconciliación política y reconstrucción nacional. Abre cada hito para consultar la norma, los supuestos de Amnistía, las exclusiones y el contexto histórico.",
   "leyenda": [
    "Constituciones (1824, 1857, 1917)",
    "República Restaurada",
@@ -190,8 +208,20 @@
     "epoca": "Constitución",
     "contenido": [
      {
-      "etiqueta": "Beneficio",
-      "texto": "La Amnistía aparece por primera vez en la Constitución de 1824, cuyo artículo 50, fracción XXV, la estableció como facultad exclusiva del Congreso General para conceder Amnistías o indultos por delitos cuyo conocimiento pertenezca a los tribunales de la Federación."
+      "etiqueta": "Norma",
+      "texto": "Constitución Federal de los Estados Unidos Mexicanos de 1824, artículo 50, fracción 25."
+     },
+     {
+      "etiqueta": "Supuestos de Amnistía",
+      "texto": "No concede una Amnistía concreta: faculta al Congreso General para conceder Amnistías o indultos por delitos cuyo conocimiento pertenezca a los tribunales de la Federación, en los casos y previos los requisitos que prevengan las leyes."
+     },
+     {
+      "etiqueta": "Exclusiones",
+      "texto": "No prevé exclusiones, porque no otorga el beneficio, sino que atribuye la facultad y la sujeta a los casos y requisitos que fijen las leyes."
+     },
+     {
+      "etiqueta": "Contexto histórico",
+      "texto": "Primera constitución federal del México independiente, en la que la Amnistía aparece como facultad exclusiva del Congreso General."
      }
     ],
     "fuentes": [
@@ -213,8 +243,20 @@
     "epoca": "Constitución",
     "contenido": [
      {
-      "etiqueta": "Beneficio",
-      "texto": "Se reafirmó como facultad exclusiva del Congreso conceder Amnistía (artículo 72, fracción XXV), limitada a los delitos cuyo conocimiento pertenezca a los tribunales de la Federación."
+      "etiqueta": "Norma",
+      "texto": "Constitución Federal de los Estados Unidos Mexicanos de 1857, artículo 72, fracción XXV."
+     },
+     {
+      "etiqueta": "Supuestos de Amnistía",
+      "texto": "No concede una Amnistía concreta: faculta al Congreso para conceder Amnistías por delitos cuyo conocimiento pertenezca a los tribunales de la Federación."
+     },
+     {
+      "etiqueta": "Exclusiones",
+      "texto": "No prevé exclusiones; delimita la facultad a los delitos de competencia de los tribunales federales."
+     },
+     {
+      "etiqueta": "Contexto histórico",
+      "texto": "Constitución liberal surgida del Congreso Constituyente de 1856-1857, que separó la Amnistía, reservada al Congreso, del indulto."
      }
     ],
     "fuentes": [
@@ -235,12 +277,20 @@
     "titulo": "Ley de Amnistía. Benito Pablo Juárez García",
     "contenido": [
      {
-      "etiqueta": "Beneficio",
-      "texto": "Decreto que concedió Amnistía a quienes, hasta el 19 de septiembre de 1870, hubieran sido culpables de infidencia a la patria, sedición, conspiración y demás delitos del orden público, así como a los militares que hubieran desertado. Excluyó a los regentes y lugartenientes del Imperio y a los generales que se pasaron al invasor."
+      "etiqueta": "Norma",
+      "texto": "Decreto del Congreso de la Unión de 13 de octubre de 1870, promulgado por el presidente Benito Juárez."
      },
      {
-      "etiqueta": "Contexto",
-      "texto": "pacificación y consolidación de la República después de la Intervención Francesa y la caída del Imperio de Maximiliano."
+      "etiqueta": "Supuestos de Amnistía",
+      "texto": "Personas que, hasta el 19 de septiembre de 1870, hubieran sido culpables de infidencia a la patria, sedición, conspiración y demás delitos del orden público, y militares que hasta esa fecha hubieran desertado."
+     },
+     {
+      "etiqueta": "Exclusiones",
+      "texto": "Los regentes y lugartenientes del llamado Imperio y los generales que, mandando en jefe divisiones o cuerpos de ejército, se hubieran pasado al invasor, salvo que el Ejecutivo extendiera el beneficio sin comprometer la paz pública."
+     },
+     {
+      "etiqueta": "Contexto histórico",
+      "texto": "Pacificación y consolidación de la República después de la Intervención Francesa y de la caída del Imperio de Maximiliano."
      }
     ],
     "fuentes": [
@@ -261,12 +311,20 @@
     "titulo": "Ley de Amnistía. Sebastián Lerdo de Tejada y Corral",
     "contenido": [
      {
-      "etiqueta": "Beneficio",
-      "texto": "Como presidente interino tras la muerte de Benito Juárez, Lerdo de Tejada expidió una ley de Amnistía por delitos políticos «a fin de que pudieran estar representadas todas las opiniones políticas»."
+      "etiqueta": "Norma",
+      "texto": "Decreto de Amnistía expedido por Sebastián Lerdo de Tejada, presidente interino, el 27 de julio de 1872, en uso de las facultades concedidas al Ejecutivo por la ley del 17 de mayo de ese año."
      },
      {
-      "etiqueta": "Contexto",
-      "texto": "Buscaba ampliar la participación política y legitimar el proceso electoral; quienes habían participado en la rebelión de La Noria, entre ellos Porfirio Díaz, podían acogerse al beneficio."
+      "etiqueta": "Supuestos de Amnistía",
+      "texto": "Delitos políticos cometidos hasta entonces, sin excepción de persona, con libertad inmediata de los sentenciados o procesados y abandono de las causas."
+     },
+     {
+      "etiqueta": "Exclusiones",
+      "texto": "El decreto no exceptuó personas, pero dejó a quienes habían sido excluidos de la Amnistía de 1870 —lugartenientes del Imperio y generales que se pasaron al invasor— sujetos a lo dispuesto en aquella ley."
+     },
+     {
+      "etiqueta": "Contexto histórico",
+      "texto": "Tras la muerte de Juárez y la rebelión de La Noria, buscó la pacificación y que, al abrirse el periodo electoral, nadie quedara excluido de votar ni de ser votado."
      }
     ],
     "fuentes": [
@@ -288,8 +346,20 @@
     "epoca": "Constitución",
     "contenido": [
      {
-      "etiqueta": "Beneficio",
-      "texto": "Queda reservada como facultad exclusiva del Congreso de la Unión conceder Amnistía por los delitos cuyo conocimiento pertenezca a los tribunales de la Federación (artículo 73, fracción XXII)."
+      "etiqueta": "Norma",
+      "texto": "Constitución Política de los Estados Unidos Mexicanos de 1917, artículo 73, fracción XXII."
+     },
+     {
+      "etiqueta": "Supuestos de Amnistía",
+      "texto": "No concede una Amnistía concreta: reserva al Congreso de la Unión la facultad de conceder Amnistías por delitos cuyo conocimiento pertenezca a los tribunales de la Federación."
+     },
+     {
+      "etiqueta": "Exclusiones",
+      "texto": "No prevé exclusiones; delimita la facultad a los delitos de competencia federal."
+     },
+     {
+      "etiqueta": "Contexto histórico",
+      "texto": "Constitución surgida de la Revolución mexicana, que retomó la fórmula de 1857 y sigue vigente."
      }
     ],
     "fuentes": [
@@ -311,12 +381,20 @@
     "epoca": "Posrevolución",
     "contenido": [
      {
-      "etiqueta": "Beneficio",
-      "texto": "En favor de militares que hubieran cometido el delito de rebelión, y de civiles por rebelión, sedición, asonada o motín de competencia federal."
+      "etiqueta": "Norma",
+      "texto": "Ley de Amnistía publicada en el Diario Oficial de la Federación el 10 de febrero de 1937, expedida por el presidente Lázaro Cárdenas en uso de facultades extraordinarias para legislar en materia penal."
      },
      {
-      "etiqueta": "Contexto",
-      "texto": "Buscaba olvidar delitos con motivación política y reivindicar socialmente a sus autores. Fue expedida mediante facultades extraordinarias conferidas por el Congreso para legislar en materia penal."
+      "etiqueta": "Supuestos de Amnistía",
+      "texto": "Militares que hubieran cometido el delito de rebelión y civiles responsables de rebelión, sedición, asonada o motín antes de su entrada en vigor."
+     },
+     {
+      "etiqueta": "Exclusiones",
+      "texto": "No contiene exclusiones expresas; dejó a salvo la reparación de los daños causados a particulares, a la Federación o a las entidades federativas."
+     },
+     {
+      "etiqueta": "Contexto histórico",
+      "texto": "Buscó olvidar los delitos cometidos en las luchas políticas posrevolucionarias y reivindicar socialmente a sus autores."
      }
     ],
     "fuentes": [
@@ -338,12 +416,20 @@
     "epoca": "Posrevolución",
     "contenido": [
      {
-      "etiqueta": "Beneficio",
-      "texto": "Para civiles responsables de rebelión, sedición, asonada o motín del orden federal, y militares responsables de rebelión o sedición."
+      "etiqueta": "Norma",
+      "texto": "Ley de Amnistía publicada en el Diario Oficial de la Federación el 31 de diciembre de 1940, a iniciativa del presidente Manuel Ávila Camacho."
      },
      {
-      "etiqueta": "Contexto",
-      "texto": "Su exposición de motivos aludía a «consumar la obra de pacificación espiritual del país» tras la contienda electoral; fue más acotada que la de 1937."
+      "etiqueta": "Supuestos de Amnistía",
+      "texto": "Civiles responsables de los delitos federales de rebelión, sedición, asonada o motín, y militares responsables de rebelión o sedición, antes del 31 de diciembre de 1940."
+     },
+     {
+      "etiqueta": "Exclusiones",
+      "texto": "No contiene exclusiones expresas; dejó subsistente la responsabilidad civil y a salvo los derechos de quienes pudieran exigir la reparación del daño."
+     },
+     {
+      "etiqueta": "Contexto histórico",
+      "texto": "Gesto de concordia tras la elección presidencial de 1940; su exposición de motivos aludía a “consumar la obra de pacificación espiritual del país” y fue más acotada que la de 1937."
      }
     ],
     "fuentes": [
@@ -364,12 +450,20 @@
     "titulo": "Ley de Amnistía. Luis Echeverría Álvarez",
     "contenido": [
      {
-      "etiqueta": "Beneficio",
-      "texto": "Para personas contra las que se ejercitó acción penal por sedición e invitación a la rebelión, resistencia de particulares y delitos conexos, cometidos durante el conflicto estudiantil de 1968."
+      "etiqueta": "Norma",
+      "texto": "Ley de Amnistía publicada en el Diario Oficial de la Federación el 20 de mayo de 1976, durante la presidencia de Luis Echeverría."
      },
      {
-      "etiqueta": "Contexto",
-      "texto": "Se enmarca en la política de distensión al final del sexenio, después de la represión de ese movimiento."
+      "etiqueta": "Supuestos de Amnistía",
+      "texto": "Personas contra las que se ejercitó acción penal por sedición e invitación a la rebelión en el fuero federal y por resistencia de particulares en el fuero común del Distrito Federal, así como por delitos conexos, cometidos durante el conflicto estudiantil de 1968."
+     },
+     {
+      "etiqueta": "Exclusiones",
+      "texto": "No contiene exclusiones expresas."
+     },
+     {
+      "etiqueta": "Contexto histórico",
+      "texto": "Se inscribe en la política de distensión al final del sexenio, después de la represión del movimiento estudiantil de 1968."
      }
     ],
     "fuentes": [
@@ -390,12 +484,20 @@
     "titulo": "Ley de Amnistía. José López Portillo y Pacheco",
     "contenido": [
      {
-      "etiqueta": "Beneficio",
-      "texto": "Para personas procesadas por sedición, invitación a la rebelión, conspiración u otros delitos con móviles políticos, siempre que no fueran contra la vida, la integridad corporal, terrorismo o secuestro."
+      "etiqueta": "Norma",
+      "texto": "Ley de Amnistía publicada en el Diario Oficial de la Federación el 28 de septiembre de 1978, a iniciativa del presidente José López Portillo."
      },
      {
-      "etiqueta": "Contexto",
-      "texto": "Formó parte de la Reforma Política orientada a ampliar la participación de fuerzas de oposición."
+      "etiqueta": "Supuestos de Amnistía",
+      "texto": "Personas contra quienes se hubiera ejercitado acción penal ante tribunales federales o del Distrito Federal por sedición, invitación, instigación o incitación a la rebelión, conspiración u otros delitos cometidos en grupo por móviles políticos para alterar la vida institucional."
+     },
+     {
+      "etiqueta": "Exclusiones",
+      "texto": "Delitos contra la vida o la integridad corporal, terrorismo y secuestro, aunque el artículo 3 permitía extender el beneficio a quienes hubieran intervenido en ellos si no revelaban alta peligrosidad."
+     },
+     {
+      "etiqueta": "Contexto histórico",
+      "texto": "Complemento de la Reforma Política de 1977, orientada a incorporar a la vida institucional a las corrientes de oposición y a la disidencia."
      }
     ],
     "fuentes": [
@@ -416,12 +518,20 @@
     "titulo": "Ley de Amnistía. Carlos Salinas de Gortari",
     "contenido": [
      {
-      "etiqueta": "Beneficio",
-      "texto": "Para personas relacionadas con los hechos de violencia ocurridos en varios municipios de Chiapas entre el 1 y el 20 de enero de 1994."
+      "etiqueta": "Norma",
+      "texto": "Ley de Amnistía publicada en el Diario Oficial de la Federación el 22 de enero de 1994, a iniciativa del presidente Carlos Salinas de Gortari."
      },
      {
-      "etiqueta": "Contexto",
-      "texto": "Fue una respuesta inmediata al levantamiento del Ejército Zapatista de Liberación Nacional (EZLN); se buscó contener el conflicto y abrir un espacio para el diálogo."
+      "etiqueta": "Supuestos de Amnistía",
+      "texto": "Personas contra quienes se hubiera ejercitado o pudiera ejercitarse acción penal federal por delitos cometidos con motivo de los hechos de violencia en varios municipios de Chiapas, o relacionados con ellos, del 1 al 20 de enero de 1994."
+     },
+     {
+      "etiqueta": "Exclusiones",
+      "texto": "No excluye expresamente determinados delitos; condicionó el beneficio de quienes estuvieran sustraídos a la justicia a la entrega de rehenes, armas y objetos empleados, y sujetó sus efectos a que la Comisión declarara la cesación definitiva de las hostilidades."
+     },
+     {
+      "etiqueta": "Contexto histórico",
+      "texto": "Respuesta inmediata al levantamiento del Ejército Zapatista de Liberación Nacional, para contener el conflicto y abrir espacio al diálogo."
      }
     ],
     "fuentes": [
@@ -442,12 +552,20 @@
     "titulo": "Ley de Amnistía (2020). Andrés Manuel López Obrador",
     "contenido": [
      {
-      "etiqueta": "Beneficio",
-      "texto": "En favor de personas procesadas o sentenciadas por ciertos delitos —aborto, delitos contra la salud en contextos de pobreza o vulnerabilidad, robo simple sin violencia, entre otros— y de personas indígenas que no accedieron de manera plena a la jurisdicción del Estado, por hechos cometidos antes de su entrada en vigor y sin reincidencia."
+      "etiqueta": "Norma",
+      "texto": "Ley de Amnistía publicada en el Diario Oficial de la Federación el 22 de abril de 2020, a iniciativa del presidente Andrés Manuel López Obrador."
      },
      {
-      "etiqueta": "Contexto",
-      "texto": "Se inscribe en el discurso de paz y seguridad 2018-2024 y busca corregir injusticias derivadas de la pobreza, la marginación y la exclusión social."
+      "etiqueta": "Supuestos de Amnistía",
+      "texto": "Personas no reincidentes, por hechos anteriores a su entrada en vigor, en casos de aborto, homicidio por razón de parentesco vinculado con el aborto, delitos contra la salud en condiciones de pobreza, vulnerabilidad, coacción o consumo, cualquier delito de personas indígenas sin defensa adecuada, robo simple sin violencia y sedición por razones políticas."
+     },
+     {
+      "etiqueta": "Exclusiones",
+      "texto": "Reincidentes; delitos contra la vida o la integridad corporal, salvo los supuestos de aborto; secuestro; uso de armas de fuego; delitos del artículo 19 constitucional y otros delitos graves del orden federal."
+     },
+     {
+      "etiqueta": "Contexto histórico",
+      "texto": "Busca corregir injusticias derivadas de la pobreza, la marginación y la exclusión. También atiende efectos de la lucha contra el narcotráfico, principalmente en delitos relacionados con el consumo personal: la exposición de motivos refiere a jóvenes y mujeres encarcelados por poseer drogas en cantidades mayores a las permitidas para consumo propio, o por transportarlas o comercializarlas, muchas veces por pobreza o coacción, y la ley incluye a personas consumidoras que poseyeron narcóticos hasta en dos tantos de la dosis máxima de consumo personal."
      }
     ],
     "fuentes": [
@@ -476,8 +594,20 @@
     "titulo": "Amnistía Directa (Reforma 2024)",
     "contenido": [
      {
-      "etiqueta": "Beneficio",
-      "texto": "Reforma a la Ley de Amnistía de 2020, publicada en el Diario Oficial de la Federación el 14 de junio de 2024, que adicionó el artículo 9º para facultar al titular del Poder Ejecutivo Federal a otorgar el beneficio de manera directa: Amnistía Directa (Reforma 2024) para cualquier delito, a personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado mexicano."
+      "etiqueta": "Norma",
+      "texto": "Decreto publicado en el Diario Oficial de la Federación el 14 de junio de 2024, que adicionó el artículo 9 a la Ley de Amnistía."
+     },
+     {
+      "etiqueta": "Supuestos de Amnistía",
+      "texto": "Amnistía Directa (Reforma 2024): por determinación exclusiva de la persona titular del Poder Ejecutivo Federal, a personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado mexicano, respecto de cualquier delito."
+     },
+     {
+      "etiqueta": "Exclusiones",
+      "texto": "El artículo 9 dispone que en estos casos no es aplicable el artículo 2 de la Ley, que contiene las exclusiones del procedimiento ordinario."
+     },
+     {
+      "etiqueta": "Contexto histórico",
+      "texto": "Reforma que incorporó una vía directa a cargo del Ejecutivo Federal para casos relevantes en los que se aporten elementos útiles para conocer la verdad."
      }
     ],
     "fuentes": [
@@ -515,7 +645,7 @@
    },
    {
     "tipo": "cita",
-    "texto": "«(…) hay una relación inversa entre el acceso a la justicia y la condición económica de las personas: (…) se reconoce que existen grupos en vulnerabilidad social por encontrarse en situación de pobreza y por carecer de falta de oportunidades de educación y empleo, principalmente se trata de las mujeres, personas jóvenes, y pertenecientes a comunidades indígenas. Por ello, el Ejecutivo Federal dispuso que cuando estas personas no representen una amenaza para la sociedad deben tener la oportunidad de recobrar su libertad para reincorporarse a la sociedad»."
+    "texto": "“(…) hay una relación inversa entre el acceso a la justicia y la condición económica de las personas: (…) se reconoce que existen grupos en vulnerabilidad social por encontrarse en situación de pobreza y por carecer de falta de oportunidades de educación y empleo, principalmente se trata de las mujeres, personas jóvenes, y pertenecientes a comunidades indígenas. Por ello, el Ejecutivo Federal dispuso que cuando estas personas no representen una amenaza para la sociedad deben tener la oportunidad de recobrar su libertad para reincorporarse a la sociedad”."
    },
    {
     "tipo": "parrafo",
@@ -606,7 +736,7 @@
     "ficha": [
      {
       "etiqueta": "Normas",
-      "texto": "Ley 23.492 de «Punto Final» (24 de diciembre de 1986) y Ley 23.521 de «Obediencia Debida» (9 de junio de 1987), sancionadas durante la presidencia de Raúl Alfonsín."
+      "texto": "Ley 23.492 de “Punto Final” (24 de diciembre de 1986) y Ley 23.521 de “Obediencia Debida” (9 de junio de 1987), sancionadas durante la presidencia de Raúl Alfonsín."
      },
      {
       "etiqueta": "Supuestos amnistiados",
@@ -724,7 +854,7 @@
   {
    "no": 1,
    "apartado": "1. Marco conceptual",
-   "elemento": "Concepto de Amnistía propuesto por González, José",
+   "elemento": "Concepto de Amnistía propuesto por José de Jesús González Cruz",
    "texto": "Consultar tesis aislada en el Semanario Judicial de la Federación",
    "url": "https://sjf2.scjn.gob.mx/detalle/tesis/330276"
   },
@@ -768,7 +898,7 @@
    "apartado": "3. Antecedentes de Leyes de Amnistía en México",
    "elemento": "10 de febrero de 1937 · Ley de Amnistía. Lázaro Cárdenas del Río",
    "texto": "Consultar en DOF (10/02/1937)",
-   "url": "https://www.dof.gob.mx/nota_to_imagen_fs.php?codnota=4517639&fecha=10/02/1937&cod_diario=192427"
+   "url": "https://dof.gob.mx/nota_to_imagen_fs.php?codnota=4517639&fecha=10/02/1937&cod_diario=192427"
   },
   {
    "no": 8,
@@ -782,14 +912,14 @@
    "apartado": "3. Antecedentes de Leyes de Amnistía en México",
    "elemento": "20 de mayo de 1976 · Ley de Amnistía. Luis Echeverría Álvarez",
    "texto": "Consultar en DOF (20/05/1976)",
-   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=4845287&fecha=20/05/1976#gsc.tab=0"
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4845287&fecha=20/05/1976#gsc.tab=0"
   },
   {
    "no": 10,
    "apartado": "3. Antecedentes de Leyes de Amnistía en México",
    "elemento": "28 de septiembre de 1978 · Ley de Amnistía. José López Portillo y Pacheco",
    "texto": "Consultar en DOF (28/09/1978)",
-   "url": "https://www.dof.gob.mx/nota_detalle.php?codigo=4732307&fecha=28/09/1978#gsc.tab=0"
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4732307&fecha=28/09/1978#gsc.tab=0"
   },
   {
    "no": 11,
@@ -888,6 +1018,537 @@
    "elemento": "Colombia 2016",
    "texto": "Sentencia C-007/18 (Corte Constitucional)",
    "url": "https://www.corteconstitucional.gov.co/relatoria/ficha-sentencia/32242/0/texto/0"
+  },
+  {
+   "no": 25,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Concepto de Amnistía y diferencias con otras figuras",
+   "texto": "Consultar la publicación (ACNUDH)",
+   "url": "https://www.ohchr.org/en/publications/policy-and-methodological-publications/rule-law-tools-post-conflict-states-amnesties"
+  },
+  {
+   "no": 26,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Concepto de Amnistía y diferencias con otras figuras",
+   "texto": "Código Penal Federal (Diputados)",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf"
+  },
+  {
+   "no": 27,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Concepto de Amnistía y diferencias con otras figuras",
+   "texto": "Código Nacional de Procedimientos Penales (Diputados)",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CNPP.pdf"
+  },
+  {
+   "no": 28,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Justicia transicional",
+   "texto": "Informe S/2004/616 (Biblioteca Digital de la ONU)",
+   "url": "https://digitallibrary.un.org/record/527647/files/S_2004_616-ES.pdf"
+  },
+  {
+   "no": 29,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Justicia transicional",
+   "texto": "Sentencia Barrios Altos (Corte IDH)",
+   "url": "https://www.corteidh.or.cr/docs/casos/articulos/seriec_75_esp.pdf"
+  },
+  {
+   "no": 30,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Legislación federal",
+   "texto": "Constitución (Diputados)",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf"
+  },
+  {
+   "no": 31,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Legislación federal",
+   "texto": "Ley de Amnistía vigente (Diputados)",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmn.pdf"
+  },
+  {
+   "no": 32,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Legislación local constitucional y penal (ejemplos)",
+   "texto": "Constitución del Estado de México",
+   "url": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/ley/vig/leyvig001.pdf"
+  },
+  {
+   "no": 33,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Legislación local constitucional y penal (ejemplos)",
+   "texto": "Código Penal del Estado de México",
+   "url": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/cod/vig/codvig006.pdf"
+  },
+  {
+   "no": 34,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Legislación local constitucional y penal (ejemplos)",
+   "texto": "Constitución de Jalisco (Congreso de Jalisco)",
+   "url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/legislacion/Constituci%C3%B3n/Constituci%C3%B3n%20Pol%C3%ADtica%20del%20Estado%20de%20Jalisco.doc"
+  },
+  {
+   "no": 35,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Legislación local constitucional y penal (ejemplos)",
+   "texto": "Código Penal de Jalisco (Justia México)",
+   "url": "https://docs.mexico.justia.com/estatales/jalisco/codigos/codigo-penal-para-el-estado-libre-y-soberano-de-jalisco.pdf"
+  },
+  {
+   "no": 36,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Legislación local constitucional y penal (ejemplos)",
+   "texto": "Código Penal para el Distrito Federal (Justia México)",
+   "url": "https://docs.mexico.justia.com/estatales/ciudad-de-mexico/codigos/codigo-penal-para-el-distrito-federal.pdf"
+  },
+  {
+   "no": 37,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Criterios judiciales",
+   "texto": "Consultar la tesis (SCJN)",
+   "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2025793"
+  },
+  {
+   "no": 38,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Leyes de Amnistía de México",
+   "texto": "Decreto de 1872 (Office of the Historian)",
+   "url": "https://history.state.gov/historicaldocuments/frus1872p1/d333"
+  },
+  {
+   "no": 39,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Leyes de Amnistía de México",
+   "texto": "Consultar en DOF (20/05/1976)",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4845287&fecha=20/05/1976"
+  },
+  {
+   "no": 40,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Leyes de Amnistía de México",
+   "texto": "Consultar en DOF (28/09/1978)",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4732307&fecha=28/09/1978"
+  },
+  {
+   "no": 41,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Leyes de Amnistía de México",
+   "texto": "Consultar en DOF (22/01/1994)",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4662759&fecha=22%2F01%2F1994"
+  },
+  {
+   "no": 42,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Leyes de Amnistía a nivel Interamericano y sentencias de la Corte IDH",
+   "texto": "Caso Almonacid Arellano (Corte IDH)",
+   "url": "https://www.corteidh.or.cr/docs/casos/articulos/seriec_154_esp.pdf"
+  },
+  {
+   "no": 43,
+   "apartado": "6. Fuentes de consulta",
+   "elemento": "Leyes de Amnistía a nivel Interamericano y sentencias de la Corte IDH",
+   "texto": "Ley 23.492 (InfoLEG)",
+   "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/20000-24999/21864/norma.htm"
   }
- ]
+ ],
+ "6_fuentes_de_consulta": {
+  "titulo": "Fuentes de consulta",
+  "introduccion": "Fuentes normativas, judiciales, internacionales e históricas en las que se apoya este apartado, agrupadas por rubro. Cada referencia enlaza al texto consultado.",
+  "rubros": [
+   {
+    "rubro": "Concepto de Amnistía y diferencias con otras figuras",
+    "fuentes": [
+     {
+      "no": 1,
+      "cita": "Suprema Corte de Justicia de la Nación, tesis aislada “AMNISTIA, NATURALEZA JURIDICA Y EFECTOS DE LA”, Quinta Época, registro digital 330276, Semanario Judicial de la Federación.",
+      "enlace": {
+       "texto": "Consultar la tesis (SCJN)",
+       "url": "https://sjf2.scjn.gob.mx/detalle/tesis/330276"
+      }
+     },
+     {
+      "no": 2,
+      "cita": "Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos, Rule-of-law tools for post-conflict States: Amnesties, Naciones Unidas, Nueva York y Ginebra, 2009, capítulo I (definición de Amnistía y distinción respecto del perdón).",
+      "enlace": {
+       "texto": "Consultar la publicación (ACNUDH)",
+       "url": "https://www.ohchr.org/en/publications/policy-and-methodological-publications/rule-law-tools-post-conflict-states-amnesties"
+      }
+     },
+     {
+      "no": 3,
+      "cita": "Código Penal Federal, artículos 92 (Amnistía), 94 y 98 (indulto y reconocimiento de inocencia), última reforma publicada en el DOF el 13 de noviembre de 2026.",
+      "enlace": {
+       "texto": "Código Penal Federal (Diputados)",
+       "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf"
+      }
+     },
+     {
+      "no": 4,
+      "cita": "Código Nacional de Procedimientos Penales, artículo 485, fracción VI, y artículos 486 y 487 (reconocimiento de inocencia y anulación de la sentencia), última reforma publicada en el DOF el 28 de noviembre de 2025.",
+      "enlace": {
+       "texto": "Código Nacional de Procedimientos Penales (Diputados)",
+       "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CNPP.pdf"
+      }
+     }
+    ]
+   },
+   {
+    "rubro": "Justicia transicional",
+    "fuentes": [
+     {
+      "no": 5,
+      "cita": "Organización de las Naciones Unidas, Consejo de Seguridad, El Estado de derecho y la justicia de transición en las sociedades que sufren o han sufrido conflictos. Informe del Secretario General, S/2004/616, 3 de agosto de 2004, párrafos 8 y 32.",
+      "enlace": {
+       "texto": "Informe S/2004/616 (Biblioteca Digital de la ONU)",
+       "url": "https://digitallibrary.un.org/record/527647/files/S_2004_616-ES.pdf"
+      }
+     },
+     {
+      "no": 6,
+      "cita": "Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos, Rule-of-law tools for post-conflict States: Amnesties, Naciones Unidas, Nueva York y Ginebra, 2009 (límites de las Amnistías frente a crímenes internacionales y violaciones graves de derechos humanos).",
+      "enlace": {
+       "texto": "Consultar la publicación (ACNUDH)",
+       "url": "https://www.ohchr.org/en/publications/policy-and-methodological-publications/rule-law-tools-post-conflict-states-amnesties"
+      }
+     },
+     {
+      "no": 7,
+      "cita": "Corte Interamericana de Derechos Humanos, Caso Barrios Altos vs. Perú, fondo, sentencia de 14 de marzo de 2001, serie C, núm. 75, párrafos 41 a 44.",
+      "enlace": {
+       "texto": "Sentencia Barrios Altos (Corte IDH)",
+       "url": "https://www.corteidh.or.cr/docs/casos/articulos/seriec_75_esp.pdf"
+      }
+     }
+    ]
+   },
+   {
+    "rubro": "Legislación federal",
+    "fuentes": [
+     {
+      "no": 8,
+      "cita": "Constitución Política de los Estados Unidos Mexicanos, artículo 73, fracción XXII (facultad del Congreso de la Unión para conceder Amnistías), y artículo 89, fracción XIV (indulto), última reforma publicada en el DOF el 13 de noviembre de 2026.",
+      "enlace": {
+       "texto": "Constitución (Diputados)",
+       "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf"
+      }
+     },
+     {
+      "no": 9,
+      "cita": "Código Penal Federal, artículos 92, 94 y 98.",
+      "enlace": {
+       "texto": "Código Penal Federal (Diputados)",
+       "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPF.pdf"
+      }
+     },
+     {
+      "no": 10,
+      "cita": "Código Nacional de Procedimientos Penales, artículo 485, fracciones III, IV, V y VI, y artículos 486 y 487.",
+      "enlace": {
+       "texto": "Código Nacional de Procedimientos Penales (Diputados)",
+       "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CNPP.pdf"
+      }
+     },
+     {
+      "no": 11,
+      "cita": "Ley de Amnistía, publicada en el DOF el 22 de abril de 2020, artículos 1 a 9, última reforma publicada en el DOF el 14 de junio de 2024.",
+      "enlace": {
+       "texto": "Ley de Amnistía vigente (Diputados)",
+       "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmn.pdf"
+      }
+     }
+    ]
+   },
+   {
+    "rubro": "Legislación local constitucional y penal (ejemplos)",
+    "fuentes": [
+     {
+      "no": 12,
+      "cita": "Constitución Política del Estado Libre y Soberano de México, artículo 61, fracción XXXVIII (facultad de la Legislatura para conceder Amnistía).",
+      "enlace": {
+       "texto": "Constitución del Estado de México",
+       "url": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/ley/vig/leyvig001.pdf"
+      }
+     },
+     {
+      "no": 13,
+      "cita": "Código Penal del Estado de México, artículo 89 (la Amnistía extingue la pretensión punitiva, sin perjuicio de la reparación del daño).",
+      "enlace": {
+       "texto": "Código Penal del Estado de México",
+       "url": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/cod/vig/codvig006.pdf"
+      }
+     },
+     {
+      "no": 14,
+      "cita": "Constitución Política del Estado de Jalisco, artículo 35, fracción XXIII (facultad del Congreso para conceder Amnistía).",
+      "enlace": {
+       "texto": "Constitución de Jalisco (Congreso de Jalisco)",
+       "url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/legislacion/Constituci%C3%B3n/Constituci%C3%B3n%20Pol%C3%ADtica%20del%20Estado%20de%20Jalisco.doc"
+      }
+     },
+     {
+      "no": 15,
+      "cita": "Código Penal para el Estado Libre y Soberano de Jalisco, artículo 87 (efectos de la Amnistía).",
+      "enlace": {
+       "texto": "Código Penal de Jalisco (Justia México)",
+       "url": "https://docs.mexico.justia.com/estatales/jalisco/codigos/codigo-penal-para-el-estado-libre-y-soberano-de-jalisco.pdf"
+      }
+     },
+     {
+      "no": 16,
+      "cita": "Código Penal para el Distrito Federal, artículo 104 (extinción por Amnistía).",
+      "enlace": {
+       "texto": "Código Penal para el Distrito Federal (Justia México)",
+       "url": "https://docs.mexico.justia.com/estatales/ciudad-de-mexico/codigos/codigo-penal-para-el-distrito-federal.pdf"
+      }
+     }
+    ]
+   },
+   {
+    "rubro": "Criterios judiciales",
+    "fuentes": [
+     {
+      "no": 17,
+      "cita": "Suprema Corte de Justicia de la Nación, tesis aislada “AMNISTIA, NATURALEZA JURIDICA Y EFECTOS DE LA”, Quinta Época, registro digital 330276.",
+      "enlace": {
+       "texto": "Consultar la tesis (SCJN)",
+       "url": "https://sjf2.scjn.gob.mx/detalle/tesis/330276"
+      }
+     },
+     {
+      "no": 18,
+      "cita": "Tercer Tribunal Colegiado en Materia Penal del Segundo Circuito, tesis aislada II.3o.P.42 P (11a.), registro digital 2025793, sobre el artículo 4o., último párrafo, de la Ley de Amnistía del Estado de México.",
+      "enlace": {
+       "texto": "Consultar la tesis (SCJN)",
+       "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2025793"
+      }
+     }
+    ]
+   },
+   {
+    "rubro": "Leyes de Amnistía de México",
+    "fuentes": [
+     {
+      "no": 19,
+      "cita": "Constitución Federal de los Estados Unidos Mexicanos de 1824, artículo 50, fracción 25.",
+      "enlace": {
+       "texto": "Constitución de 1824 (PDF)",
+       "url": "https://www.diputados.gob.mx/biblioteca/bibdig/const_mex/const_1824.pdf"
+      }
+     },
+     {
+      "no": 20,
+      "cita": "Constitución Federal de los Estados Unidos Mexicanos de 1857, artículo 72, fracción XXV.",
+      "enlace": {
+       "texto": "Constitución de 1857 (PDF)",
+       "url": "https://www.diputados.gob.mx/biblioteca/bibdig/const_mex/const_1857.pdf"
+      }
+     },
+     {
+      "no": 21,
+      "cita": "Decreto de Amnistía de 13 de octubre de 1870.",
+      "enlace": {
+       "texto": "Ley de Amnistía 1870 (Memoria Política)",
+       "url": "https://www.memoriapoliticademexico.org/Textos/5RepDictadura/1870-LA.html"
+      }
+     },
+     {
+      "no": 22,
+      "cita": "Decreto de Amnistía de 27 de julio de 1872.",
+      "enlace": {
+       "texto": "Decreto de 1872 (INEHRM)",
+       "url": "https://www.inehrm.gob.mx/es/inehrm/27_de_Julio_de_2016"
+      }
+     },
+     {
+      "no": 23,
+      "cita": "Decreto de Amnistía de 27 de julio de 1872, traducción al inglés en United States Department of State, Foreign Relations of the United States, 1872, documento 333.",
+      "enlace": {
+       "texto": "Decreto de 1872 (Office of the Historian)",
+       "url": "https://history.state.gov/historicaldocuments/frus1872p1/d333"
+      }
+     },
+     {
+      "no": 24,
+      "cita": "Constitución Política de los Estados Unidos Mexicanos de 1917, texto original, artículo 73, fracción XXII.",
+      "enlace": {
+       "texto": "Constitución de 1917 (PDF)",
+       "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/cpeum/CPEUM_orig_05feb1917_ima.pdf"
+      }
+     },
+     {
+      "no": 25,
+      "cita": "Ley de Amnistía, Diario Oficial de la Federación, 10 de febrero de 1937.",
+      "enlace": {
+       "texto": "Consultar en DOF (10/02/1937)",
+       "url": "https://dof.gob.mx/nota_to_imagen_fs.php?codnota=4517639&fecha=10/02/1937&cod_diario=192427"
+      }
+     },
+     {
+      "no": 26,
+      "cita": "Ley de Amnistía, Diario Oficial de la Federación, 31 de diciembre de 1940.",
+      "enlace": {
+       "texto": "Consultar en DOF (31/12/1940)",
+       "url": "https://dof.gob.mx/nota_to_imagen_fs.php?codnota=4565924&fecha=31/12/1940&cod_diario=195414"
+      }
+     },
+     {
+      "no": 27,
+      "cita": "Ley de Amnistía, Diario Oficial de la Federación, 20 de mayo de 1976.",
+      "enlace": {
+       "texto": "Consultar en DOF (20/05/1976)",
+       "url": "https://dof.gob.mx/nota_detalle.php?codigo=4845287&fecha=20/05/1976"
+      }
+     },
+     {
+      "no": 28,
+      "cita": "Ley de Amnistía, Diario Oficial de la Federación, 28 de septiembre de 1978.",
+      "enlace": {
+       "texto": "Consultar en DOF (28/09/1978)",
+       "url": "https://dof.gob.mx/nota_detalle.php?codigo=4732307&fecha=28/09/1978"
+      }
+     },
+     {
+      "no": 29,
+      "cita": "Ley de Amnistía, Diario Oficial de la Federación, 22 de enero de 1994.",
+      "enlace": {
+       "texto": "Consultar en DOF (22/01/1994)",
+       "url": "https://dof.gob.mx/nota_detalle.php?codigo=4662759&fecha=22%2F01%2F1994"
+      }
+     },
+     {
+      "no": 30,
+      "cita": "Ley de Amnistía, Diario Oficial de la Federación, 22 de abril de 2020.",
+      "enlace": {
+       "texto": "Decreto DOF 22/04/2020 (PDF)",
+       "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lamn/LAmn_orig_22abr20.pdf"
+      }
+     },
+     {
+      "no": 31,
+      "cita": "Decreto por el que se adiciona un artículo 9 a la Ley de Amnistía, en materia de otorgamiento de Amnistía de manera directa, Diario Oficial de la Federación, 14 de junio de 2024.",
+      "enlace": {
+       "texto": "Reforma DOF 14/06/2024",
+       "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lamn/LAmn_ref01_14jun24.pdf"
+      }
+     },
+     {
+      "no": 32,
+      "cita": "Análisis de la Amnistía Directa (Reforma 2024) publicado en Foro Jurídico.",
+      "enlace": {
+       "texto": "Análisis en Foro Jurídico",
+       "url": "https://forojuridico.mx/amnistia-directa-analisis-del-procedimiento-y-contrapesos/"
+      }
+     }
+    ]
+   },
+   {
+    "rubro": "Exposición de motivos de la Ley de Amnistía (2020)",
+    "fuentes": [
+     {
+      "no": 33,
+      "cita": "Iniciativa del Ejecutivo Federal con proyecto de decreto por el que se expide la Ley de Amnistía, Gaceta Parlamentaria de la Cámara de Diputados, año XXII, núm. 5368-II, 18 de septiembre de 2019.",
+      "enlace": {
+       "texto": "Exposición de motivos (Gaceta Parlamentaria, PDF)",
+       "url": "https://gaceta.diputados.gob.mx/PDF/64/2019/sep/20190918-II.pdf"
+      }
+     }
+    ]
+   },
+   {
+    "rubro": "Leyes de Amnistía a nivel Interamericano y sentencias de la Corte IDH",
+    "fuentes": [
+     {
+      "no": 34,
+      "cita": "Chile: Decreto Ley 2191, Diario Oficial de 19 de abril de 1978.",
+      "enlace": {
+       "texto": "Decreto Ley 2191 (BCN Chile)",
+       "url": "https://www.bcn.cl/leychile/navegar?idNorma=6849"
+      }
+     },
+     {
+      "no": 35,
+      "cita": "Corte Interamericana de Derechos Humanos, Caso Almonacid Arellano y otros vs. Chile, excepciones preliminares, fondo, reparaciones y costas, sentencia de 26 de septiembre de 2006, serie C, núm. 154.",
+      "enlace": {
+       "texto": "Caso Almonacid Arellano (Corte IDH)",
+       "url": "https://www.corteidh.or.cr/docs/casos/articulos/seriec_154_esp.pdf"
+      }
+     },
+     {
+      "no": 36,
+      "cita": "Argentina: Ley 23.492 de Punto Final, 24 de diciembre de 1986.",
+      "enlace": {
+       "texto": "Ley 23.492 (InfoLEG)",
+       "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/20000-24999/21864/norma.htm"
+      }
+     },
+     {
+      "no": 37,
+      "cita": "Argentina: Ley 23.521 de Obediencia Debida, 9 de junio de 1987.",
+      "enlace": {
+       "texto": "Ley 23.521 (InfoLEG)",
+       "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/20000-24999/21746/norma.htm"
+      }
+     },
+     {
+      "no": 38,
+      "cita": "Amnistía Internacional, informe sobre las leyes de Punto Final y Obediencia Debida en Argentina.",
+      "enlace": {
+       "texto": "Informe de Amnistía Internacional (PDF)",
+       "url": "https://www.amnesty.org/es/wp-content/uploads/sites/4/2021/06/amr130042003es.pdf"
+      }
+     },
+     {
+      "no": 39,
+      "cita": "El Salvador: Decreto Legislativo N.° 486, Ley de Amnistía General para la Consolidación de la Paz, 20 de marzo de 1993.",
+      "enlace": {
+       "texto": "Decreto 486 (ACNUR)",
+       "url": "https://www.acnur.org/fileadmin/Documentos/BDL/2002/1841.pdf"
+      }
+     },
+     {
+      "no": 40,
+      "cita": "Corte Interamericana de Derechos Humanos, Caso Masacres de El Mozote y lugares aledaños vs. El Salvador, fondo, reparaciones y costas, sentencia de 25 de octubre de 2012, serie C, núm. 252.",
+      "enlace": {
+       "texto": "Caso El Mozote (Corte IDH)",
+       "url": "https://corteidh.or.cr/docs/casos/articulos/seriec_252_esp.pdf"
+      }
+     },
+     {
+      "no": 41,
+      "cita": "Sala de lo Constitucional de la Corte Suprema de Justicia de El Salvador, sentencia de inconstitucionalidad sobre la Ley de Amnistía General para la Consolidación de la Paz, 2016.",
+      "enlace": {
+       "texto": "Sentencia de inconstitucionalidad 2016",
+       "url": "https://www.acnur.org/fileadmin/Documentos/BDL/2016/10699.pdf"
+      }
+     },
+     {
+      "no": 42,
+      "cita": "Colombia: Ley 1820 de 30 de diciembre de 2016, por medio de la cual se dictan disposiciones sobre Amnistía, indulto y tratamientos penales especiales.",
+      "enlace": {
+       "texto": "Ley 1820 de 2016 (Senado de Colombia)",
+       "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1820_2016.html"
+      }
+     },
+     {
+      "no": 43,
+      "cita": "Corte Constitucional de Colombia, Sentencia C-007 de 2018.",
+      "enlace": {
+       "texto": "Sentencia C-007/18 (Corte Constitucional)",
+       "url": "https://www.corteconstitucional.gov.co/relatoria/ficha-sentencia/32242/0/texto/0"
+      }
+     },
+     {
+      "no": 44,
+      "cita": "Corte Interamericana de Derechos Humanos, Caso Barrios Altos vs. Perú, fondo, sentencia de 14 de marzo de 2001, serie C, núm. 75.",
+      "enlace": {
+       "texto": "Caso Barrios Altos (Corte IDH)",
+       "url": "https://www.corteidh.or.cr/docs/casos/articulos/seriec_75_esp.pdf"
+      }
+     }
+    ]
+   }
+  ]
+ }
 }

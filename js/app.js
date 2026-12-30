@@ -102,7 +102,7 @@ function observarConteoCalificaciones() {
 
 /* ---------------- Pestañas ---------------- */
 const TABS = ["amnistia", "seguimiento", "silalerm", "acerca"];
-/* Alias de rutas anteriores o alternativas: la antigua pestaña «Calificaciones de Amnistía» quedó fusionada en «Comisión de Amnistía (Federal)». */
+/* Alias de rutas anteriores o alternativas: la antigua pestaña “Calificaciones de Amnistía” quedó fusionada en “Comisión de Amnistía (Federal)”. */
 const TAB_ALIAS = { calificaciones: "seguimiento", comision: "seguimiento", "comision-federal": "seguimiento", "calificaciones-de-amnistia": "seguimiento", descargas: "acerca", blog: "acerca", "datos-abiertos": "acerca", "blog-y-datos-abiertos": "acerca" };
 const ANCLAS_FUSION = { calificaciones: "bloque-calificaciones", "calificaciones-de-amnistia": "bloque-calificaciones", descargas: "descargas", blog: "descargas", "datos-abiertos": "descargas", "blog-y-datos-abiertos": "descargas" };
 function activarTab(nombre, actualizarHash = true) {
@@ -119,7 +119,7 @@ function activarTab(nombre, actualizarHash = true) {
   if (alias && ANCLAS_FUSION[alias]) {
     const destino = document.getElementById(ANCLAS_FUSION[alias]);
     if (destino) {
-      /* «Datos abiertos» (antes Centro de Descargas) está contraído: abrirlo al llegar por #descargas, #blog, etc. */
+      /* “Datos abiertos” (antes Centro de Descargas) está contraído: abrirlo al llegar por #descargas, #blog, etc. */
       if (destino instanceof HTMLDetailsElement) destino.open = true;
       for (let padre = destino.parentElement; padre; padre = padre.parentElement) {
         if (padre instanceof HTMLDetailsElement) padre.open = true;
@@ -216,7 +216,7 @@ function claseKpi(l) {
 
 function renderSeguimiento() {
   const S = DB.sesiones, E = DB.estatus;
-  // Comparación sin distinguir mayúsculas ni acentos: el concepto en los datos es «Solicitudes de amnistía recibidas (acumulado)».
+  // Comparación sin distinguir mayúsculas ni acentos: el concepto en los datos es “Solicitudes de amnistía recibidas (acumulado)”.
   const g = (c) => (E.find((r) => norm(r.concepto) === norm(c) && r.fecha_corte === "2026-08-31") || {}).valor_numerico;
   const conDatos = S.filter((s) => s.total_sesion_informe !== null);
   const suma = (fn) => conDatos.reduce((a, s) => a + fn(s), 0);
@@ -835,7 +835,7 @@ function renderFichaFueraCal(d) {
         '</div>' +
       '</header>' +
       fichaMetricasCal(n) +
-      '<div class="sil-dossier-block"><p class="sil-prose">Este registro (' + esc(rs.map((r) => r.id_caso).join(", ") || "CAL-119") + ') consigna «' + esc(nom) + '» como entidad en la fuente original, por lo que no se ubica en el mapa ni tiene escudo estatal. La tabla inferior muestra sólo este registro.</p></div>' +
+      '<div class="sil-dossier-block"><p class="sil-prose">Este registro (' + esc(rs.map((r) => r.id_caso).join(", ") || "CAL-119") + ') consigna “' + esc(nom) + '” como entidad en la fuente original, por lo que no se ubica en el mapa ni tiene escudo estatal. La tabla inferior muestra sólo este registro.</p></div>' +
     '</div></div>';
   $("[data-volver-fuera]", d).addEventListener("click", () => { const btn = $("#cal-guatemala"); if (btn && F.ids) btn.click(); });
 }
@@ -947,7 +947,7 @@ function sincronizarCategoria() {
     b.classList.toggle("active", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
-  /* Los tres sentidos de la Calificación se explican siempre en el bloque «¿Qué es la Calificación de Amnistía?»; el filtro sólo los destaca. */
+  /* Los tres sentidos de la Calificación se explican siempre en el bloque “¿Qué es la Calificación de Amnistía?”; el filtro sólo los destaca. */
   document.querySelectorAll(".cal-concepto").forEach((c) => {
     c.hidden = false;
     c.classList.toggle("destacado", !!F.cat && c.dataset.concepto === F.cat);
@@ -1698,7 +1698,7 @@ function initBlog() {
       ["datos/dgsila/marco_normativo.csv", "Marco normativo", "CSV"],
       ["datos/dgsila/informes_colaboracion.csv", "Informes y colaboración", "CSV"]]],
     ["¿Qué es la Amnistía? (marco conceptual, línea de tiempo y fuentes)", [
-      ["datos/json/que_es_la_amnistia_catalogo.json", "Catálogo de contenidos y fuentes primarias de ¿Qué es la Amnistía? (marco conceptual, línea de tiempo histórica y experiencias Interamericanas)", "JSON"]]],
+      ["datos/json/que_es_la_amnistia_catalogo.json", "Catálogo de contenidos y fuentes primarias de ¿Qué es la Amnistía? (marco conceptual, justicia transicional, línea de tiempo de antecedentes en México, exposición de motivos de 2020, ejemplos Interamericanos y fuentes de consulta por rubro)", "JSON"]]],
     ["Calificaciones (caso testigo)", [["datos/calificaciones/calificaciones_3a_sesion.csv", "Calificaciones, corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria (152 personas)", "CSV"]]],
     ["Amnistía Estatal", [
       ["datos/silalerm/silalerm_entidades.csv", "32 entidades: estatus de Amnistía Estatal (Informe Anual 2026)", "CSV"],
@@ -2182,7 +2182,7 @@ function renderPnt() {
   document.querySelectorAll("dialog.dialogo-cristal").forEach((d) => { d.addEventListener("close", () => { document.body.classList.remove("modal-abierto"); if (origen) { origen.focus(); origen = null; } }); });
 })();
 
-/* ===== Mejoras visuales: botones flotantes «Subir al cajón actual» (↑) y «Subir al inicio» (⇈) ===== */
+/* ===== Mejoras visuales: botones flotantes “Subir al cajón actual” (↑) y “Subir al inicio” (⇈) ===== */
 (() => {
   "use strict";
   const iniciar = () => {
@@ -2476,7 +2476,7 @@ function renderPnt() {
   else iniciar();
 })();
 
-/* Ilustraciones: animación de 3.5 s «trazo en tinta → acuarela» al abrir cada hito o ejemplo internacional */
+/* Ilustraciones: animación de 3.5 s “trazo en tinta → acuarela” al abrir cada hito o ejemplo internacional */
 (function () {
   const SEL = 'details.hito-d, details.ped-sub.intl';
   const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;

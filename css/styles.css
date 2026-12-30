@@ -517,7 +517,7 @@ main table td.num, main table th.num, main .num{text-align:right}
 /* =====================================================================
    Mejoras visuales: sombras de cristal violeta, acentos en indicadores,
    auditoría agrupada, encabezado y cabeceras fijas, transición de
-   pestañas y botón «Subir».
+   pestañas y botón “Subir”.
    ===================================================================== */
 
 /* 1. Sombras en capas con tinte violeta y brillo interior (se conserva el cristal translúcido) */
@@ -604,7 +604,7 @@ table.data tbody tr:hover{background-color:rgba(118,46,179,.08)}
 @keyframes tabIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .panel:not([hidden]){animation:tabIn .18s ease-out both}
 
-/* 5b. Botón flotante «Subir» */
+/* 5b. Botón flotante “Subir” */
 .btn-subir{
   position:fixed;right:18px;bottom:18px;z-index:45;
   display:inline-flex;align-items:center;gap:6px;
@@ -730,7 +730,7 @@ dialog.dialogo-cristal,dialog.dialogo-cristal *{overflow-wrap:break-word}
   .table-scroll > table.data{min-width:620px}
   .table-scroll > table.data.compact{min-width:600px}
 }
-/* El botón «Subir» no debe tapar los enlaces del pie */
+/* El botón “Subir” no debe tapar los enlaces del pie */
 @media (max-width:1100px){
   .footer{padding-bottom:64px}
 }
@@ -4240,7 +4240,7 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
 #amnistia .qa-eje strong{display:block;color:var(--p1);font-size:.95rem;margin-bottom:3px}
 #amnistia .qa-eje p{margin:0;font-size:.92rem;line-height:1.58;text-align:justify;text-justify:inter-word;hyphens:auto}
 
-/* Concepto propuesto por González, José */
+/* Concepto propuesto por José de Jesús González Cruz */
 #amnistia .qa-concepto{
   position:relative;
   margin:22px 0 0;
@@ -4376,7 +4376,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
 #amnistia .qa-concepto-pie .hito-links .doc-link{display:inline-flex;align-items:center;gap:5px}
 #amnistia .qa-concepto-pie .hito-lupa{flex:0 0 auto;opacity:.88}
 
-/* Lupa junto a «Núcleo jurídico…» en el pie del concepto */
+/* Lupa junto a “Núcleo jurídico…” en el pie del concepto */
 #amnistia .qa-fuente .qa-fuente-lupa{
   position:relative;
   z-index:1;
@@ -4561,7 +4561,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
 #seguimiento > details.fed-sec > .ped-body,
 #acerca details.ped > .ped-body{padding:20px 26px 24px}
 
-/* Botón «Contraer todo» con el mismo acento dorado */
+/* Botón “Contraer todo” con el mismo acento dorado */
 #seguimiento > .plegar-bar .btn-plegar,
 #acerca .plegar-bar .btn-plegar{
   border-color:rgba(201,162,74,.50);
@@ -4687,7 +4687,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
 #seguimiento .subtab{font-family:var(--serif);font-size:1.02rem}
 #seguimiento .subtab.active{border-bottom-color:#c9a24a}
 
-/* ---------- 2. Calificaciones: «¿Qué es la Calificación de Amnistía?» y sus tres sentidos, contraíbles ---------- */
+/* ---------- 2. Calificaciones: “¿Qué es la Calificación de Amnistía?” y sus tres sentidos, contraíbles ---------- */
 #fed-calificaciones details.cal-explica-plegable{padding:0;overflow:hidden}
 #fed-calificaciones details.cal-explica-plegable > summary.cal-explica-sum{
   cursor:pointer;
@@ -5689,3 +5689,24 @@ body main p.qa-kicker:not(.small):not(.eyebrow){font-size:.72rem!important;line-
 @media (prefers-reduced-motion:reduce){
   .nieve-capa{display:none}
 }
+
+
+/* ===== GEN-51: fichas compactas de antecedentes en México y cajón Fuentes de consulta ===== */
+.hito-contexto.mx-ficha{margin:0}
+.mx-ficha p{font-size:.92rem;line-height:1.55}
+details.hito-d .hito-contexto.mx-ficha p + p{margin-top:0!important;padding-top:0;border-top:0}
+.fc-grupos{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.fc-grupo{padding:12px 16px 10px;border:1px solid rgba(123,44,191,.16);border-left:3px solid rgba(201,162,74,.75);border-radius:12px;background:rgba(255,255,255,.55)}
+#amnistia .fc-tit{margin:0 0 6px;font-size:1rem;color:var(--p1)}
+.fc-lista{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:7px}
+.fc-lista li{line-height:1.55;font-size:.93rem}
+.fc-lista li .doc-link{display:inline-flex;align-items:center;gap:5px;margin-left:4px}
+.fc-lista li .hito-lupa{flex:0 0 auto;opacity:.88}
+html.ped-ico-js .ped-ico-play .fu-libro{animation:g45-trazo .8s ease-out var(--ico-delay,0ms) 1 both}
+html.ped-ico-js .ped-ico-play .fu-lomo{animation:g45-trazo .5s ease-out calc(var(--ico-delay,0ms) + 450ms) 1 both}
+html.ped-ico-js .ped-ico-arm .fu-r{opacity:0}
+html.ped-ico-js .ped-ico-play .fu-r{animation:g45-aparece .4s ease-out 1 both}
+html.ped-ico-js .ped-ico-play .fu-r1{animation-delay:calc(var(--ico-delay,0ms) + 700ms)}
+html.ped-ico-js .ped-ico-play .fu-r2{animation-delay:calc(var(--ico-delay,0ms) + 850ms)}
+html.ped-ico-js .ped-ico-play .fu-r3{animation-delay:calc(var(--ico-delay,0ms) + 1000ms)}
+@media (max-width:600px){.fc-grupo{padding:10px 12px 8px}}

@@ -39,7 +39,7 @@ ni datos personales identificables.
 --------------------------------------------------
 Además de las bases de seguimiento, el repositorio publica:
 - datos/json/que_es_la_amnistia_catalogo.json: catálogo de contenidos y fuentes
-  primarias del apartado «¿Qué es la Amnistía?» (marco conceptual, diferencias con
+  primarias del apartado “¿Qué es la Amnistía?” (marco conceptual, diferencias con
   otras figuras jurídicas, línea de tiempo histórica de antecedentes en México,
   exposición de motivos de la Ley de Amnistía (2020) y experiencias Interamericanas).
 - datos/json/operatividad_ley_amnistia.json: base del Explorador interactivo de

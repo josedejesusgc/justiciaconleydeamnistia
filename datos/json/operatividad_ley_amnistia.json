@@ -342,7 +342,7 @@
     },
     "IV": {
      "f1": {
-      "q": "Verificar la competencia federal, la temporalidad y la no reincidencia, y revisar las causales de exclusión del artículo 2 de la Ley de Amnistía: la expresión «cualquier delito» no es absoluta, pues si el delito está excluido (por ejemplo, delincuencia organizada, homicidio, secuestro o uso de armas de fuego), la solicitud resulta improcedente aunque la persona sea indígena y no haya contado con intérprete o defensor.",
+      "q": "Verificar la competencia federal, la temporalidad y la no reincidencia, y revisar las causales de exclusión del artículo 2 de la Ley de Amnistía: la expresión “cualquier delito” no es absoluta, pues si el delito está excluido (por ejemplo, delincuencia organizada, homicidio, secuestro o uso de armas de fuego), la solicitud resulta improcedente aunque la persona sea indígena y no haya contado con intérprete o defensor.",
       "a": [
        "Constancias certificadas de la causa penal, para identificar el delito.",
        "OADPRS, para antecedentes penales."
@@ -876,7 +876,7 @@
      "tipo": "Jurisprudencia · Primera Sala",
      "clave": "1a./J. 21/2014 (10a.) · Registro digital 2005918",
      "rubro": "DERECHO PENAL DE ACTO. RAZONES POR LAS CUALES LA CONSTITUCIÓN POLÍTICA DE LOS ESTADOS UNIDOS MEXICANOS SE DECANTA POR DICHO PARADIGMA",
-     "uso": "La persona no debe valorarse por la etiqueta de «reincidente» en abstracto, sino por los hechos concretos y los requisitos objetivos de la Ley."
+     "uso": "La persona no debe valorarse por la etiqueta de “reincidente” en abstracto, sino por los hechos concretos y los requisitos objetivos de la Ley."
     },
     "c2003736": {
      "id": "2003736",
@@ -2124,7 +2124,7 @@
     },
     {
      "id": "mananera",
-     "t": "Caso referido o planteado en la conferencia matutina presidencial («la mañanera») o en la agenda pública del Ejecutivo Federal"
+     "t": "Caso referido o planteado en la conferencia matutina presidencial (“la mañanera”) o en la agenda pública del Ejecutivo Federal"
     },
     {
      "id": "trascendente",
@@ -2261,8 +2261,8 @@
     "accion": "El artículo 9, fracción II, de la Ley de Amnistía y el Lineamiento Décimo Sexto, fracción II, de los Lineamientos de Amnistía Directa (DOF 04/06/2025) exigen acreditar que se ha ejercido acción penal o que la persona se encuentra procesada o sentenciada. Si no existe acción penal, proceso ni sentencia, la solicitud de Amnistía Directa (Reforma 2024) resulta notoriamente improcedente.",
     "vigor": "Los hechos cometidos el 15 de junio de 2024, misma fecha de entrada en vigor del artículo 9, o con posterioridad, son causal de notoria improcedencia. El artículo 1 de la Ley de Amnistía establece que solo comprende delitos cometidos antes de la fecha de entrada en vigor, por lo que el mismo día de inicio de vigencia y los posteriores quedan excluidos. La Suprema Corte de Justicia de la Nación ha sostenido que la Amnistía, por su naturaleza, no puede amparar delitos futuros ni operar como impunidad anticipada (tesis de Registro digital 313614, Primera Sala, 5a. Época). Además, el Lineamiento Décimo Noveno de los Lineamientos de Amnistía Directa (DOF 04/06/2025) prohíbe que la determinación sea incentivo para la impunidad.",
     "franja": "Franja intermedia (del 23 de abril de 2020, inclusive, al 14 de junio de 2024): existe una tensión interpretativa. Bajo la regla literal del artículo 1, que exige hechos anteriores al 23 de abril de 2020, incluso los cometidos el propio 23 de abril de 2020 quedarían fuera, por lo que habría causal de improcedencia. Bajo la vigencia de la adición del artículo 9 (15 de junio de 2024), se argumentaría que la Amnistía Directa (Reforma 2024) abarca los hechos previos a esa reforma. Por tanto, esta franja no descarta automáticamente la solicitud, pero activa una alerta jurídica de motivación reforzada y riesgo de impugnación: la determinación debe explicar cuál de las dos lecturas adopta y por qué.",
-    "reinc": "La reincidencia opera como causal de notoria improcedencia por técnica jurídica. El artículo 9 únicamente declaró inaplicable de forma expresa el artículo 2 de la Ley de Amnistía, sin excluir el artículo 1, cuyo párrafo primero exige «siempre que no sean reincidentes respecto del delito por el que están indiciadas o sentenciadas». Además, el Lineamiento Décimo Noveno (DOF 04/06/2025) prohíbe que la Amnistía Directa (Reforma 2024) sea incentivo para la impunidad o genere un ambiente de inseguridad.",
-    "reincDebate": "Nota técnica: como los Lineamientos de junio de 2025 (Décimo Sexto y Décimo Noveno) no enlistan literalmente la no reincidencia entre sus requisitos de procedencia, existe debate doctrinal y operativo sobre si, en casos excepcionales del artículo 9, la reincidencia debe operar como corte automático o como impedimento que exige motivación reforzada. En este explorador, marcar «Sí es reincidente respecto del delito» activa la improcedencia objetiva / notoria por lectura sistemática del artículo 1.",
+    "reinc": "La reincidencia opera como causal de notoria improcedencia por técnica jurídica. El artículo 9 únicamente declaró inaplicable de forma expresa el artículo 2 de la Ley de Amnistía, sin excluir el artículo 1, cuyo párrafo primero exige “siempre que no sean reincidentes respecto del delito por el que están indiciadas o sentenciadas”. Además, el Lineamiento Décimo Noveno (DOF 04/06/2025) prohíbe que la Amnistía Directa (Reforma 2024) sea incentivo para la impunidad o genere un ambiente de inseguridad.",
+    "reincDebate": "Nota técnica: como los Lineamientos de junio de 2025 (Décimo Sexto y Décimo Noveno) no enlistan literalmente la no reincidencia entre sus requisitos de procedencia, existe debate doctrinal y operativo sobre si, en casos excepcionales del artículo 9, la reincidencia debe operar como corte automático o como impedimento que exige motivación reforzada. En este explorador, marcar “Sí es reincidente respecto del delito” activa la improcedencia objetiva / notoria por lectura sistemática del artículo 1.",
     "pendComp": "Sin constancia del fuero: la competencia federal queda como variable clave pendiente; se recomienda diferir la determinación hasta contar con las constancias de la causa penal y del juzgado en que está radicada.",
     "pendAccion": "Sin constancia de la situación jurídica: la existencia de acción penal, proceso o sentencia queda como variable clave pendiente; se recomienda diferir la determinación hasta contar con el informe de situación jurídica actualizada.",
     "pendFecha": "Sin constancia de la fecha de los hechos: la temporalidad queda como variable clave pendiente; se recomienda diferir la determinación hasta contar con las constancias de la causa penal que precisen la fecha de comisión.",
