@@ -12,7 +12,7 @@ Sitio publicado: https://josedejesusgc.github.io/justiciaconleydeamnistia/
 2. **Amnistía Federal · Seguimiento de casos de Amnistía (Comisión de Amnistía):** indicadores al 31/08/2026, gráfica y tabla de las 17 sesiones, auditoría de inconsistencias, marco normativo, informes y solicitudes PNT.
    - Incluye la Operatividad de la Ley de Amnistía: diagramas de flujo y macroprocesos en PDF (`assets/diagramas/`) y el Explorador interactivo de Operatividad, cuya base se publica en `datos/json/operatividad_ley_amnistia.json`.
    - **Calificaciones de Amnistía (caso testigo con corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria; 152 personas):** mapa interactivo de México; al hacer clic en un estado se muestra el resumen por sexo y calificación y se filtra la tabla desagregada de abajo.
-3. **Amnistía Estatal (32 entidades, corte Informe 2026):** mapa por estatus legislativo y comparativo 2022 → 2026.
+3. **Amnistía Estatal (32 entidades, corte Informe 2026):** mapa interactivo por estatus legislativo (con ley publicada, iniciativa en proceso, sin iniciativa e iniciativa desechada) y estudio normativo comparado de las leyes locales.
 4. **Acerca del sitio · Blog y Datos abiertos:** artículos y descargas de todos los CSV, JSON, el GeoJSON del mapa, los Informes Anuales 2021–2026, los diagramas de flujo y macroprocesos, el expediente completo de transparencia (un solo ZIP con los 31 PDFs de las solicitudes PNT y los recursos ante el INAI) y la constancia del Certamen de Innovación en Transparencia 2022.
 
 ## Fuentes

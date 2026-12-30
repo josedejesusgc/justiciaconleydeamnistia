@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z157";
+const DATA_VER = "20261230z158";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -109,10 +109,10 @@ function activarTab(nombre, actualizarHash = true) {
   nombre = String(nombre || "").trim();
   const alias = Object.prototype.hasOwnProperty.call(TAB_ALIAS, nombre) ? nombre : null;
   if (alias) nombre = TAB_ALIAS[alias];
-  if (!TABS.includes(nombre)) nombre = "amnistia"; /* inicio (sin hash o #inicio): ¿Qué es la Amnistía? */
+  if (!TABS.includes(nombre)) nombre = "amnistia"; /* inicio (sin hash o #inicio): ¿Qué es la Ley de Amnistía? */
   $$(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === nombre ? "true" : "false"));
   $$(".panel").forEach((p) => { p.hidden = p.id !== nombre; });
-  const pan = $("#" + nombre); if (pan) { animarConteo(pan, 900); if (nombre === "seguimiento") prepararConteoCalificaciones(); if (window._refrescarRevelado) window._refrescarRevelado(pan); } if (window._actualizarBarraLectura) window._actualizarBarraLectura();
+  const pan = $("#" + nombre); if (pan) { animarConteo(pan, 900); if (nombre === "seguimiento") prepararConteoCalificaciones(); if (nombre === "seguimiento" && $("#mapa-cal g.cal-ico-rombos")) { syncIconosCal(); separarEtiquetasDeMarcadores(); } if (nombre === "silalerm") colocarIconosSil(); if (window._refrescarRevelado) window._refrescarRevelado(pan); } if (window._actualizarBarraLectura) window._actualizarBarraLectura();
   if (actualizarHash) history.replaceState(null, "", "#" + nombre);
   else if (alias) history.replaceState(null, "", "#" + nombre);
   window.dispatchEvent(new Event("resize"));
@@ -189,15 +189,123 @@ function dibujarMapa(svg, geo, opts) {
     p.addEventListener("mousemove", (e) => tipShow(e, opts.tooltip(cve)));
     p.addEventListener("mouseleave", tipHide);
     svg.appendChild(p);
+    if (opts.iconos && (opts.iconosDinamicos || opts.iconos(cve))) {
+      const [ix, iy] = pr.centro(f.geometry);
+      const g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "sil-ico-justicia" + (opts.iconosClase ? " " + opts.iconosClase : ""));
+      if (opts.iconosDinamicos && !opts.iconos(cve)) g.setAttribute("display", "none");
+      g.setAttribute("data-cve", cve);
+      g.setAttribute("aria-hidden", "true");
+      g.setAttribute("transform", "translate(" + ix.toFixed(1) + "," + iy.toFixed(1) + ")");
+      /* Rombos del ícono del sitio (assets/favicon.svg), sobre el mismo fondo morado del ícono, sin modificar el archivo original */
+      g.dataset.base = ix.toFixed(1) + "," + iy.toFixed(1);
+      g.innerHTML = '<rect class="sil-ico-fondo" x="-12" y="-12" width="24" height="24" rx="5"></rect><g class="sil-ico-rombos" transform="translate(-12,-12) scale(0.375)">' +
+        '<path d="M32.00 2.45 L51.00 21.45 L32.00 40.45 L13.00 21.45 Z" fill="#ffffff" fill-opacity="0.55"></path>' +
+        '<path d="M32.00 13.00 L51.00 32.00 L32.00 51.00 L13.00 32.00 Z" fill="#ffffff" fill-opacity="0.62"></path>' +
+        '<path d="M32.00 23.55 L51.00 42.55 L32.00 61.55 L13.00 42.55 Z" fill="#ffffff" fill-opacity="0.95"></path>' +
+        '</g>';
+      svg.appendChild(g);
+    }
     if (opts.etiqueta) {
       const t = opts.etiqueta(cve);
       if (t) { const [x, y] = pr.centro(f.geometry); const tx = document.createElementNS(NS, "text"); tx.setAttribute("x", x.toFixed(1)); tx.setAttribute("y", (y + 3).toFixed(1)); tx.setAttribute("class", "lbl"); tx.setAttribute("data-cve", cve); tx.textContent = t; svg.appendChild(tx); }
     }
   });
+  if (svg.id === "mapa-sil") colocarIconosSil();
+}
+
+const MARCA_LADO = 12;
+function cabeMarcador(svg, path, x, y, half, lb) {
+  const pt = svg.createSVGPoint();
+  const h = half * 0.96;
+  for (let i = 0; i <= 8; i++) {
+    const t = -h + (2 * h * i) / 8;
+    const pruebas = [[x + t, y - h], [x + t, y + h], [x - h, y + t], [x + h, y + t]];
+    for (const [px, py] of pruebas) {
+      pt.x = px; pt.y = py;
+      if (!path.isPointInFill(pt)) return false;
+    }
+  }
+  if (lb) {
+    const sep = 1.1;
+    if (x + half + sep > lb.x && x - half - sep < lb.x + lb.width && y + half + sep > lb.y && y - half - sep < lb.y + lb.height) return false;
+  }
+  return true;
+}
+function puntajeDentro(svg, path, x, y, half) {
+  const pt = svg.createSVGPoint();
+  let n = 0, tot = 0;
+  const h = half * 0.96;
+  for (let i = 0; i <= 8; i++) {
+    const t = -h + (2 * h * i) / 8;
+    for (const [px, py] of [[x + t, y - h], [x + t, y + h], [x - h, y + t], [x + h, y + t]]) {
+      tot++; pt.x = px; pt.y = py; if (path.isPointInFill(pt)) n++;
+    }
+  }
+  pt.x = x; pt.y = y; tot++; if (path.isPointInFill(pt)) n++;
+  return n / tot;
+}
+function colocarMarcador(svg, g, path, lb) {
+  delete g.dataset.fallback;
+  const [bx, by] = g.dataset.base.split(",").map(Number);
+  const bb = path.getBBox();
+  const mitades = [18, 16, 14, 12, 10.5, 9, 7.6, 6.4, 5.2, 4.2, 3.4];
+  for (const half of mitades) {
+    const cands = [[bx, by]];
+    if (lb) {
+      const lx = lb.x + lb.width / 2, ly = lb.y + lb.height / 2;
+      cands.push([lx, lb.y - half - 1.6], [lx, lb.y + lb.height + half + 1.6], [lb.x + lb.width + half + 1.6, ly], [lb.x - half - 1.6, ly]);
+      cands.push([lx + half, lb.y - half - 1.2], [lx - half, lb.y - half - 1.2], [lx + half, lb.y + lb.height + half + 1.2], [lx - half, lb.y + lb.height + half + 1.2]);
+    }
+    const paso = Math.max(1.2, Math.min(bb.width, bb.height) / 8);
+    for (let yy = bb.y + half * 0.4; yy <= bb.y + bb.height - half * 0.4 + 0.01; yy += paso) {
+      for (let xx = bb.x + half * 0.4; xx <= bb.x + bb.width - half * 0.4 + 0.01; xx += paso) cands.push([xx, yy]);
+    }
+    let mejor = null, mejorD = Infinity;
+    for (const [x, y] of cands) {
+      if (!cabeMarcador(svg, path, x, y, half, lb)) continue;
+      const d = (x - bx) * (x - bx) + (y - by) * (y - by);
+      if (d < mejorD) { mejorD = d; mejor = [x, y]; }
+    }
+    if (mejor) {
+      const esc = half / MARCA_LADO;
+      g.setAttribute("transform", "translate(" + mejor[0].toFixed(1) + "," + mejor[1].toFixed(1) + ")" + (Math.abs(esc - 1) > 0.001 ? " scale(" + esc.toFixed(3) + ")" : ""));
+      g.dataset.half = half.toFixed(2);
+      return;
+    }
+  }
+  let elegido = [bx, by, 3.4 / MARCA_LADO], mejorP = -1, mejorHalf = 0;
+  for (const half of [5.2, 4.2, 3.4, 2.8]) {
+    const paso = 1.0;
+    for (let yy = bb.y; yy <= bb.y + bb.height; yy += paso) {
+      for (let xx = bb.x; xx <= bb.x + bb.width; xx += paso) {
+        if (lb && xx + half + 0.6 > lb.x && xx - half - 0.6 < lb.x + lb.width && yy + half + 0.6 > lb.y && yy - half - 0.6 < lb.y + lb.height) continue;
+        const punt = puntajeDentro(svg, path, xx, yy, half);
+        const mejor = punt > mejorP + 0.02 || (punt >= mejorP - 0.02 && half > mejorHalf);
+        if (mejor) { mejorP = Math.max(mejorP, punt); mejorHalf = half; elegido = [xx, yy, half / MARCA_LADO]; }
+      }
+    }
+    if (mejorP >= 0.9) break;
+  }
+  g.dataset.half = (elegido[2] * MARCA_LADO).toFixed(2);
+  g.dataset.fallback = "1";
+  g.setAttribute("transform", "translate(" + elegido[0].toFixed(1) + "," + elegido[1].toFixed(1) + ") scale(" + elegido[2].toFixed(3) + ")");
+}
+function colocarIconosSil() {
+  const svg = document.getElementById("mapa-sil");
+  if (!svg) return;
+  svg.querySelectorAll("g.sil-ico-justicia").forEach((g) => {
+    const path = svg.querySelector('path.estado[data-cve="' + g.dataset.cve + '"]');
+    if (path) colocarMarcador(svg, g, path, null);
+  });
 }
 function colorearMapa(svg, colorFn, sel) {
   $$("path.estado", svg).forEach((p) => { p.setAttribute("fill", colorFn(p.dataset.cve)); p.classList.toggle("sel", p.dataset.cve === sel); });
-  if (svg.id === "mapa-cal") $$("text.lbl", svg).forEach((t) => { const n = conteoCalMapa(t.dataset.cve); t.textContent = n ? String(n) : ""; });
+  if (svg.id === "mapa-cal") {
+    $$("text.lbl", svg).forEach((t) => { const n = conteoCalMapa(t.dataset.cve); t.textContent = n ? String(n) : ""; });
+    syncIconosCal();
+    separarEtiquetasDeMarcadores();
+  }
 }
 const titulo = (s) => (s || "").toLowerCase().replace(/(^|\s)(\S)/g, (m) => m.toUpperCase()).replace(/\b(De|Del|La|Las)\b/g, (m) => m.toLowerCase());
 function nombreEnt(cve) { const e = DB.sil.find((x) => x.cve_ent === cve); return e ? e.entidad_federativa : cve; }
@@ -358,17 +466,21 @@ function renderSeguimiento() {
   if ($("#tabla-traducciones tbody")) {
     $("#tabla-traducciones tbody").innerHTML = TRADUCCIONES.map((r) => "<tr><td>" + r.no + "</td><td>" + esc(r.recurso) + '</td><td class="small">' + esc(r.desc) + "</td><td>" + link(r.url, "Consultar") + "</td></tr>").join("");
   }
-  // Comunicados de prensa oficiales de SEGOB (sin duplicar enlaces de X)
+  // Comunicados de prensa: sesiones con comunicado oficial o con publicaciones en X, en orden de sesión
   if ($("#tabla-comunicados tbody")) {
-    const coms = [];
-    const seenCom = new Set();
-    S.forEach((s) => {
-      if (s.url_comunicado_prensa && !/x\.com\/|twitter\.com\//i.test(s.url_comunicado_prensa) && !seenCom.has(s.url_comunicado_prensa)) {
-        seenCom.add(s.url_comunicado_prensa);
-        coms.push(s);
-      }
-    });
-    $("#tabla-comunicados tbody").innerHTML = coms.map((s, idx) => "<tr><td>" + (idx + 1) + "</td><td>" + esc(s.id_sesion + " · " + s.nombre_sesion) + "</td><td>" + fecha(s.fecha_iso) + '</td><td class="small">' + esc(s.tipo_difusion_publica || "Comunicado oficial de SEGOB") + "</td><td>" + link(s.url_comunicado_prensa, "Consultar") + "</td></tr>").join("");
+    const esX = (u) => /x\.com\/|twitter\.com\//i.test(u || "");
+    const coms = S.filter((s) => (s.url_comunicado_prensa && !esX(s.url_comunicado_prensa)) || (Array.isArray(s.comunicados_x) && s.comunicados_x.length));
+    $("#tabla-comunicados tbody").innerHTML = coms.map((s, idx) => {
+      const oficial = s.url_comunicado_prensa && !esX(s.url_comunicado_prensa);
+      const xs = Array.isArray(s.comunicados_x) ? s.comunicados_x.filter((xp) => xp && xp.url) : [];
+      const dif = oficial
+        ? esc(s.tipo_difusion_publica || "Comunicado oficial de SEGOB") + (xs.length ? '<br><span class="muted">Con difusión en X</span>' : "")
+        : "X";
+      const accesos = [];
+      if (oficial) accesos.push('<div class="com-acc"><span class="com-acc-k">Comunicado:</span> ' + link(s.url_comunicado_prensa, "Consultar") + "</div>");
+      if (xs.length) accesos.push('<div class="com-acc"><span class="com-acc-k">X:</span> ' + xs.map((xp) => link(xp.url, esc(xp.cuenta || "Ver en X"))).join(" · ") + "</div>");
+      return "<tr><td>" + (idx + 1) + "</td><td>" + esc(s.id_sesion + " · " + s.nombre_sesion) + "</td><td>" + fecha(s.fecha_iso) + '</td><td class="small">' + dif + '</td><td class="small com-accesos">' + accesos.join("") + "</td></tr>";
+    }).join("");
   }
   // Redes sociales (únicamente X)
   if ($("#tabla-redes tbody")) {
@@ -1001,6 +1113,111 @@ function conteoCalMapa(cve) {
   if (F.ids) return 0;
   return baseMapaCal().filter((r) => r.cve_ent === cve).length;
 }
+/* Personas calificadas de legal por entidad, con los mismos filtros que muestra el mapa */
+function legalCalMapa(cve) {
+  if (F.ids) return 0;
+  return baseMapaCal().filter((r) => r.cve_ent === cve && r.categoria_calificacion === "calificada_de_legal").length;
+}
+function syncIconosCal() {
+  const svg = $("#mapa-cal");
+  $$("#mapa-cal g.cal-ico-rombos").forEach((g) => {
+    if (legalCalMapa(g.dataset.cve) > 0) g.removeAttribute("display");
+    else g.setAttribute("display", "none");
+  });
+  $$("#mapa-cal g.cal-ico-rombos").forEach((g) => {
+    if (g.getAttribute("display") === "none") return;
+    const cve = g.dataset.cve;
+    const path = svg.querySelector('path.estado[data-cve="' + cve + '"]');
+    const lbl = svg.querySelector('text.lbl[data-cve="' + cve + '"]');
+    let lb = null;
+    if (lbl && lbl.textContent.trim()) {
+      try { lb = lbl.getBBox(); } catch (e) { lb = null; }
+    }
+    if (lbl && !lbl.dataset.ox) { lbl.dataset.ox = lbl.getAttribute("x"); lbl.dataset.oy = lbl.getAttribute("y"); }
+    if (lbl && lbl.dataset.ox) { lbl.setAttribute("x", lbl.dataset.ox); lbl.setAttribute("y", lbl.dataset.oy); }
+    if (lbl && lbl.textContent.trim()) { try { lb = lbl.getBBox(); } catch (e) { lb = null; } }
+    if (path) colocarMarcador(svg, g, path, lb);
+    if (path && lbl && lb && g.dataset.fallback === "1") {
+      const m = g.transform.baseVal.consolidate().matrix;
+      const half = (Number(g.dataset.half) || 3.4);
+      const mx = m.e, my = m.f;
+      const sep = 1.2;
+      const choca = (bb) => mx + half + sep > bb.x && mx - half - sep < bb.x + bb.width && my + half + sep > bb.y && my - half - sep < bb.y + bb.height;
+      if (choca(lb) || g.dataset.cve === "09") {
+        colocarMarcador(svg, g, path, null);
+        const m2 = g.transform.baseVal.consolidate().matrix;
+        const half2 = Number(g.dataset.half) || 3.4;
+        const cx = m2.e, cy = m2.f;
+        const otros = [...svg.querySelectorAll("text.lbl")].filter((t) => t !== lbl && t.textContent.trim()).map((t) => t.getBBox());
+        const otrosM = [...svg.querySelectorAll("g.cal-ico-rombos")].filter((o) => o !== g && o.getAttribute("display") !== "none").map((o) => {
+          const mm = o.transform.baseVal.consolidate().matrix;
+          const hh = Number(o.dataset.half) || 12;
+          return {x: mm.e - hh, y: mm.f - hh, width: hh * 2, height: hh * 2};
+        });
+        const cruza = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+        const baseX = Number(lbl.dataset.ox), baseY = Number(lbl.dataset.oy);
+        let mejor = null, mejorD = Infinity;
+        for (let dy = -22; dy <= 22; dy += 1.5) {
+          for (let dx = -22; dx <= 22; dx += 1.5) {
+            lbl.setAttribute("x", (baseX + dx).toFixed(1));
+            lbl.setAttribute("y", (baseY + dy).toFixed(1));
+            const bb = lbl.getBBox();
+            const marca = {x: cx - half2, y: cy - half2, width: half2 * 2, height: half2 * 2};
+            if (cruza(bb, marca)) continue;
+            if (otros.some((o) => cruza(bb, o))) continue;
+            if (otrosM.some((o) => cruza(bb, o))) continue;
+            const d = dx * dx + dy * dy;
+            if (d < mejorD) { mejorD = d; mejor = [dx, dy]; }
+          }
+        }
+        if (mejor) {
+          lbl.setAttribute("x", (baseX + mejor[0]).toFixed(1));
+          lbl.setAttribute("y", (baseY + mejor[1]).toFixed(1));
+        } else {
+          lbl.setAttribute("x", baseX.toFixed(1));
+          lbl.setAttribute("y", baseY.toFixed(1));
+        }
+      }
+    }
+  });
+}
+function separarEtiquetasDeMarcadores() {
+  const svg = $("#mapa-cal");
+  if (!svg) return;
+  const marcadores = [...svg.querySelectorAll("g.cal-ico-rombos")].filter((g) => g.getAttribute("display") !== "none").map((g) => {
+    const m = g.transform.baseVal.consolidate().matrix;
+    const half = 12 * Math.abs(m.a);
+    return {x: m.e - half, y: m.f - half, width: half * 2, height: half * 2};
+  });
+  const cruza = (a, b) => a.x < b.x + b.width + 0.8 && a.x + a.width + 0.8 > b.x && a.y < b.y + b.height + 0.8 && a.y + a.height + 0.8 > b.y;
+  const etiquetas = [...svg.querySelectorAll("text.lbl")].filter((t) => t.textContent.trim());
+  etiquetas.forEach((lbl) => {
+    let bb;
+    try { bb = lbl.getBBox(); } catch (e) { return; }
+    if (!marcadores.some((m) => cruza(bb, m))) return;
+    const baseX = Number(lbl.getAttribute("x")), baseY = Number(lbl.getAttribute("y"));
+    const otras = etiquetas.filter((t) => t !== lbl).map((t) => t.getBBox());
+    let mejor = null, mejorD = Infinity;
+    for (let dy = -18; dy <= 18; dy += 1) {
+      for (let dx = -18; dx <= 18; dx += 1) {
+        lbl.setAttribute("x", (baseX + dx).toFixed(1));
+        lbl.setAttribute("y", (baseY + dy).toFixed(1));
+        const cand = lbl.getBBox();
+        if (marcadores.some((m) => cruza(cand, m))) continue;
+        if (otras.some((o) => cruza(cand, o))) continue;
+        const d = dx * dx + dy * dy;
+        if (d < mejorD) { mejorD = d; mejor = [dx, dy]; }
+      }
+    }
+    if (mejor) {
+      lbl.setAttribute("x", (baseX + mejor[0]).toFixed(1));
+      lbl.setAttribute("y", (baseY + mejor[1]).toFixed(1));
+    } else {
+      lbl.setAttribute("x", baseX.toFixed(1));
+      lbl.setAttribute("y", baseY.toFixed(1));
+    }
+  });
+}
 function actualizarKpisCal(rs) {
   const box = $("#kpis-cal"); if (!box) return;
   const cnt = (k, v) => rs.filter((r) => r[k] === v).length;
@@ -1066,6 +1283,10 @@ function initCalificaciones() {
   $("#nota-guatemala").textContent = fuera.length ? "Nota: " + fuera.length + " registro (" + fuera.map((x) => x.id_caso).join(", ") + ") tiene “" + fuera[0].entidad_original + "” como entidad en la fuente original, por lo que no se ubica en el mapa; puede consultarse con el botón “Fuera de catálogo”." : "";
 
   dibujarMapa($("#mapa-cal"), DB.geo, {
+    iconos: (cve) => legalCalMapa(cve) > 0,
+    iconosDinamicos: true,
+    iconosClase: "cal-ico-rombos",
+    iconosJuntoEtiqueta: true,
     onClick: (cve) => seleccionarEstadoCal(F.cve === cve ? "" : cve),
     tooltip: (cve) => "<strong>" + esc(titulo(nombreEnt(cve))) + "</strong><br>" + conteoCalMapa(cve) + " personas" + (F.cat ? " · " + CAT[F.cat] : ""),
     etiqueta: (cve) => conteoCalMapa(cve) ? String(conteoCalMapa(cve)) : "",
@@ -1407,7 +1628,7 @@ function actualizarGraficasCal() {
 }
 
 /* ======================= 3. SILALERM ======================= */
-const FS = { cve: "", est: "", mod: "", q: "" };
+const FS = { cve: "", est: "con_ley", mod: "", q: "" };
 const MODELO_LABEL = {
   ampliada: "Ampliada",
   homologada: "Homologada",
@@ -1435,6 +1656,7 @@ function silEscudoSrc(r) {
 }
 function syncMapaSil() {
   const filtradas = silFiltradas();
+  if ($("#tabla-sil-analisis tbody") && $("#tabla-sil-analisis tbody").children.length) renderAnalisisSil();
   const ids = new Set(filtradas.map((r) => r.cve_ent));
   const hayFiltro = Boolean(FS.est || FS.mod || FS.q.trim()) && !FS.cve;
   colorearMapa($("#mapa-sil"), (cve) => {
@@ -1445,6 +1667,10 @@ function syncMapaSil() {
     const coincide = hayFiltro && ids.has(path.dataset.cve);
     path.classList.toggle("sil-hl", Boolean(coincide));
     path.classList.toggle("sil-dim", Boolean(hayFiltro && !coincide));
+  });
+  $$("#mapa-sil g.sil-ico-justicia").forEach((g) => {
+    const coincide = hayFiltro && ids.has(g.dataset.cve);
+    g.classList.toggle("sil-dim", Boolean(hayFiltro && !coincide));
   });
   const total = FS.cve ? 1 : filtradas.length;
   $("#sil-conteo").textContent = total === 1 ? "1 entidad" : total + " de 32 entidades";
@@ -1483,7 +1709,6 @@ function renderDialogoSil(cve) {
   const r = DB.sil.find((x) => x.cve_ent === cve);
   if (!r) return;
   const nom = titulo(r.entidad_federativa);
-  const cambio = r.estatus_2022 !== r.estatus_legislativo;
 
   const fuentes = [];
   if (r.url_ley_local) {
@@ -1544,8 +1769,8 @@ function renderDialogoSil(cve) {
   if (r.url_iniciativa_local) {
     fuentes.push(
       '<a class="sil-src-item" href="' + esc(r.url_iniciativa_local) + '" target="_blank" rel="noopener">' +
-        '<span class="sil-src-kind">' + (r.estatus_legislativo === "iniciativa_desechada" ? "Dictamen legislativo" : "Iniciativa local") + '</span>' +
-        '<span class="sil-src-title">Consultar documento legislativo ↗</span>' +
+        '<span class="sil-src-kind">' + esc(r.fuente_iniciativa_local ? (r.tipo_fuente_iniciativa === "nota" ? "Nota periodística · " : "Congreso local · ") + r.fuente_iniciativa_local : (r.estatus_legislativo === "iniciativa_desechada" ? "Dictamen legislativo" : "Iniciativa local")) + '</span>' +
+        '<span class="sil-src-title">' + esc(r.titulo_iniciativa_local || "Consultar documento legislativo") + ' ↗</span>' +
       '</a>'
     );
   }
@@ -1596,6 +1821,7 @@ function renderDialogoSil(cve) {
 
   $("[data-volver]", d).addEventListener("click", () => seleccionarEstadoSil(""));
 }
+const ORDEN_EST_SIL = { con_ley: 0, con_iniciativa: 1, sin_proyecto: 2, iniciativa_desechada: 3 };
 function renderAnalisisSil() {
   const leyes = DB.sil
     .filter((r) => r.estatus_legislativo === "con_ley")
@@ -1625,8 +1851,39 @@ function renderAnalisisSil() {
     akpisEl._obsConteo.observe(akpisEl);
   }
 
-  $("#tabla-sil-analisis tbody").innerHTML = leyes.map((r) => {
+  const qt = norm(FS.q);
+  const filas = DB.sil.filter((r) =>
+    (!FS.est || r.estatus_legislativo === FS.est) &&
+    (!FS.mod || r.modelo_catalogo === FS.mod) &&
+    (!qt || norm([r.entidad_federativa, r.denominacion_ley_local, r.modelo_etiqueta, r.delitos_adicionales, r.sintesis_catalogo, r.seguimiento_iniciativa, r.observaciones].join(" ")).includes(qt))
+  ).sort((a, b) =>
+    (ORDEN_EST_SIL[a.estatus_legislativo] - ORDEN_EST_SIL[b.estatus_legislativo]) ||
+    (a.estatus_legislativo === "con_ley"
+      ? (a.fecha_publicacion_ley || "9999").localeCompare(b.fecha_publicacion_ley || "9999")
+      : a.entidad_federativa.localeCompare(b.entidad_federativa, "es")));
+
+  $("#tabla-sil-analisis tbody").innerHTML = filas.map((r) => {
     const nom = titulo(r.entidad_federativa);
+    const esLey = r.estatus_legislativo === "con_ley";
+    const estHtml = '<span class="tag ' + esc(r.estatus_legislativo) + '">' + esc(EST[r.estatus_legislativo]) + '</span>';
+    if (!esLey) {
+      const enlaces = [];
+      if (r.url_iniciativa_local) enlaces.push(link(r.url_iniciativa_local, r.estatus_legislativo === "iniciativa_desechada" ? "Dictamen" : (r.tipo_fuente_iniciativa === "nota" ? "Nota" : "Iniciativa")));
+      if (r.url_nota && r.url_nota !== r.url_iniciativa_local) enlaces.push(link(r.url_nota, "Nota"));
+      const sit = r.seguimiento_iniciativa || "Sin ley de Amnistía local publicada al corte del Informe Anual 2026 (31 de agosto de 2026).";
+      return '<tr>' +
+        '<td><button type="button" class="sil-tbl-ent" data-cve="' + esc(r.cve_ent) + '">' +
+          '<img class="sil-escudo-mini" src="' + esc(silEscudoSrc(r)) + '" alt="" width="20" height="22" >' +
+          '<span>' + esc(nom) + '</span>' +
+        '</button></td>' +
+        '<td>' + estHtml + '</td>' +
+        '<td class="muted">—</td>' +
+        '<td class="muted">—</td>' +
+        '<td class="obs small sil-tbl-desc">' + esc(sit) + '</td>' +
+        '<td class="muted">—</td>' +
+        '<td style="white-space:nowrap">' + (enlaces.length ? '<div class="sil-tbl-links">' + enlaces.join(" · ") + '</div>' : '<span class="muted small">Sin enlace de consulta localizado</span>') + '</td>' +
+      '</tr>';
+    }
     const regHtml = r.url_reglamento
       ? '<div class="sil-tbl-links">' +
           link(r.url_reglamento, r.cve_ent === "15" ? "Lineamientos PJEM (2021)" : (r.cve_ent === "13" ? "Reglamento (2021)" : "Lineamientos (2024)")) +
@@ -1644,13 +1901,14 @@ function renderAnalisisSil() {
         '<img class="sil-escudo-mini" src="' + esc(silEscudoSrc(r)) + '" alt="" width="20" height="22" >' +
         '<span>' + esc(nom) + '</span>' +
       '</button></td>' +
+      '<td>' + estHtml + '</td>' +
       '<td style="white-space:nowrap">' + (r.fecha_publicacion_ley ? fecha(r.fecha_publicacion_ley) : "—") + '</td>' +
       '<td><span class="sil-mod-pill ' + esc(r.modelo_catalogo || "") + '">' + esc(r.modelo_etiqueta || "—") + '</span></td>' +
       '<td class="obs small sil-tbl-desc">' + esc(r.delitos_adicionales || "—") + '</td>' +
       '<td>' + regHtml + '</td>' +
       '<td style="white-space:nowrap">' + fuentesHtml + '</td>' +
     '</tr>';
-  }).join("");
+  }).join("") || '<tr><td colspan="7" class="muted">No hay entidades con estos filtros.</td></tr>';
 
   $$("#tabla-sil-analisis .sil-tbl-ent").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1685,10 +1943,10 @@ function initSilalerm() {
   const S = DB.sil;
   const c = (v, col = "estatus_legislativo") => S.filter((r) => r[col] === v).length;
   const silKpis = [
-    ["con_ley", c("con_ley"), "Entidades con ley publicada (2026)"],
+    ["con_ley", c("con_ley"), "Entidades con ley publicada"],
     ["con_iniciativa", c("con_iniciativa"), "Iniciativas en proceso de dictamen"],
     ["sin_proyecto", c("sin_proyecto"), "Sin iniciativa de ley"],
-    ["iniciativa_desechada", c("iniciativa_desechada"), "Iniciativa desechada (Guanajuato)"],
+    ["iniciativa_desechada", c("iniciativa_desechada"), "Iniciativa desechada"],
   ];
   $("#kpis-sil").innerHTML = silKpis.map(([est, v, l]) =>
     '<button type="button" class="' + claseKpi(l).trim() + ' kpi-filtro" data-sil-est="' + est + '" aria-pressed="false" title="Filtrar y ver entidades">' +
@@ -1710,6 +1968,7 @@ function initSilalerm() {
   });
 
   dibujarMapa($("#mapa-sil"), DB.geo, {
+    iconos: (cve) => { const r = S.find((x) => x.cve_ent === cve); return Boolean(r && r.estatus_legislativo === "con_ley"); },
     onClick: (cve) => seleccionarEstadoSil(FS.cve === cve ? "" : cve),
     tooltip: (cve) => {
       const r = S.find((x) => x.cve_ent === cve);
@@ -1740,7 +1999,9 @@ function initSilalerm() {
     renderDialogoSil("");
     syncMapaSil();
   });
-  $("#sil-descargar").addEventListener("click", () => {
+  $("#sil-descargar").addEventListener("click", (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
     const leyes = DB.sil
       .filter((r) => r.estatus_legislativo === "con_ley")
       .sort((a, b) => (a.fecha_publicacion_ley || "9999").localeCompare(b.fecha_publicacion_ley || "9999"));
@@ -1748,10 +2009,21 @@ function initSilalerm() {
     descargarCSV("analisis_leyes_amnistia_local.csv", cols, leyes);
   });
 
+  $("#sil-estatus").value = FS.est;
+  syncKpisSil();
   renderDialogoSil("");
   syncMapaSil();
   renderAnalisisSil();
 }
+
+/* Al entrar a Amnistía Estatal, el Estudio normativo comparado se muestra desplegado (puede contraerse). */
+$$('.tab[data-tab="silalerm"]').forEach((t) => t.addEventListener("click", () => {
+  const d = $("#sil-analisis");
+  if (d) d.open = true;
+}));
+window.addEventListener("hashchange", () => {
+  if (location.hash.replace("#", "") === "silalerm") { const d = $("#sil-analisis"); if (d) d.open = true; }
+});
 
 /* ======================= 4. BLOG Y DESCARGAS ======================= */
 function initBlog() {

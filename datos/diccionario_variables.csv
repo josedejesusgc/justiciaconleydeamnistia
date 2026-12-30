@@ -118,7 +118,6 @@ calificaciones_3a_sesion,observaciones_consistencia,texto,,"Datos incompletos, a
 silalerm_entidades,cve_ent,texto,01..32,Clave INEGI de la entidad.,derivada,
 silalerm_entidades,entidad_federativa,texto,,Entidad federativa.,ENTIDAD FEDERATIVA,
 silalerm_entidades,estatus_legislativo,categórica,con_ley / con_iniciativa / sin_proyecto / iniciativa_desechada,"Estatus legislativo vigente según la Tabla 5 del Informe Anual 2026 (corte 31/08/2026): 15 con ley, 12 con iniciativa, 4 sin iniciativa (sin_proyecto) y 1 iniciativa desechada (Guanajuato).","Informe Anual 2026, Tabla 5",Actualizado por aprobación de José. 'sin_proyecto' = 'entidades sin iniciativa de ley de amnistía' en el Informe.
-silalerm_entidades,estatus_2022,categórica,con_ley / con_iniciativa / sin_proyecto,"Estatus histórico según el seguimiento legislativo local (corte 2022): 7 con ley, 15 con iniciativa, 10 sin proyecto. Permite ver la evolución 2022 → 2026.",derivada,"con_ley si ¿CUENTA CON LEY?=Si; con_iniciativa si ¿CUENTA CON INICIATIVA?=Si; si no, sin_proyecto."
 silalerm_entidades,tiene_ley_local,categórica,Si / No,Cuenta con ley de amnistía local.,¿CUENTA CON LEY DE AMNISTÍA LOCAL?,
 silalerm_entidades,denominacion_ley_local,texto,,Denominación de la ley local.,DENOMINACIÓN DE LEY DE AMNISTÍA LOCAL Y FECHA DE PUBLICACIÓN,Se separó la fecha.
 silalerm_entidades,fecha_publicacion_ley,fecha,YYYY-MM-DD,Fecha de publicación de la ley local.,derivada,
@@ -130,11 +129,14 @@ silalerm_entidades,hipotesis_amnistia_local,texto,,Hipótesis de amnistía local
 silalerm_entidades,sitio_web_atencion,texto,,Sitio web de informes y atención ciudadana.,SITIO WEB PARA INFORMES Y ATENCIÓN CIUDADANA,
 silalerm_entidades,tiene_iniciativa_local,categórica,Si / No / vacío,Cuenta con iniciativa.,¿CUENTA CON INICIATIVA DE LEY DE AMNISTÍA LOCAL?,
 silalerm_entidades,fecha_presentacion_iniciativa,fecha,YYYY-MM-DD,"Fecha de presentación de la iniciativa, si consta.",derivada de SEGUIMIENTO,Vacío si el original no da el año.
-silalerm_entidades,url_iniciativa_local,url,,Enlace a la iniciativa.,HIPERVÍNCULO DE ACCESO A INICIATIVA,
-silalerm_entidades,seguimiento_iniciativa,texto,,Seguimiento de la iniciativa.,SEGUIMIENTO DE INICIATIVA DE LEY DE AMNISTÍA LOCAL,
+silalerm_entidades,url_iniciativa_local,url,,"Enlace de consulta de la iniciativa o de su seguimiento: documento o página del congreso local o, si no se localizó fuente oficial, nota periodística verificable.",HIPERVÍNCULO DE ACCESO A INICIATIVA,
+silalerm_entidades,titulo_iniciativa_local,texto,,Título del documento o de la nota enlazada en url_iniciativa_local.,nueva,
+silalerm_entidades,fuente_iniciativa_local,texto,,Institución o medio que publica el enlace de la iniciativa.,nueva,
+silalerm_entidades,tipo_fuente_iniciativa,categórica,oficial / nota,Tipo de fuente del enlace de la iniciativa: sitio del congreso local (oficial) o nota periodística (nota).,nueva,
+silalerm_entidades,seguimiento_iniciativa,texto,,"Situación legislativa de la entidad conforme al Informe Anual 2026 (Tabla 5) y, en su caso, datos de la iniciativa verificados en el congreso local o en notas periodísticas.",SEGUIMIENTO DE INICIATIVA DE LEY DE AMNISTÍA LOCAL,
 silalerm_entidades,url_escudo,url,,Escudo de la entidad.,ESCUDOS DE LAS ENTIDADES FEDERATIVAS,
 silalerm_entidades,fecha_ultima_actualizacion,fecha,YYYY-MM-DD,Última actualización mencionada en el seguimiento.,derivada,
-silalerm_entidades,fuente_verificacion,texto,,Fuente del registro.,nueva,
-silalerm_entidades,estatus_informe_2026,categórica,con_ley / con_iniciativa / sin_proyecto / iniciativa_desechada,Clasificación de la entidad en la Tabla 5 del Informe Anual 2026 (corte 31/08/2026).,nueva (Informe 2026),Permite comparar el avance frente al corte 2022; las diferencias se anotan en observaciones.
-silalerm_entidades,observaciones,texto,,Notas e inconsistencias.,nueva,
+silalerm_entidades,fuente_verificacion,texto,,"Fuente del registro: Informe Anual 2026 (Tabla 5) y, en su caso, congreso local, periódico oficial o nota periodística.",nueva,
+silalerm_entidades,estatus_informe_2026,categórica,con_ley / con_iniciativa / sin_proyecto / iniciativa_desechada,Clasificación de la entidad en la Tabla 5 del Informe Anual 2026 (corte 31/08/2026).,nueva (Informe 2026),Coincide con estatus_legislativo.
+silalerm_entidades,observaciones,texto,,Notas sobre el registro.,nueva,
 sesiones_ca,tipo_difusion_publica,texto (catálogo),Comunicado oficial SEGOB | Publicación de titular (X) | Informe de Secretaría (SDHPM) | Sin comunicado oficial | Solo informe anual,Tipo de fuente pública mediante la cual se difundió el resultado de la sesión.,Variable nueva (verificación documental),"Distingue comunicados oficiales de prensa de publicaciones personales de titulares en X, informes de Secretaría o sesiones sin comunicado oficial (como la 4ª sesión)."
