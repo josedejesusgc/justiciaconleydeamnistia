@@ -5751,3 +5751,32 @@ header.topbar .tabs .tab::before,
 header.topbar .tabs .tab::after{
   border-radius:inherit;
 }
+
+/* Comunicados en X dentro de fichas de sesión */
+.ses-ed-subt{margin:10px 0 6px;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b4d82}
+.ses-ed-docs-x .ses-doc{border-left:3px solid var(--p2)}
+
+/* 3.3.1 y 3.3.2 subapartados independientes y fichas plegables con indicadores visibles */
+#fed-operatividad-explorador .ox-sub-vista{margin-top:12px}
+#fed-operatividad-explorador .ox-sub-vista > summary small{font-weight:500;color:#5a4a66;margin-left:4px}
+#fed-operatividad-explorador details.ox-ficha-bl{border:1px solid rgba(123,44,191,.16);border-radius:11px;background:rgba(255,255,255,.82);margin:10px 0;padding:0;overflow:hidden}
+#fed-operatividad-explorador details.ox-ficha-bl > summary.ox-ficha-bl-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;font-weight:700;color:#2a0d3d;user-select:none}
+#fed-operatividad-explorador details.ox-ficha-bl > summary.ox-ficha-bl-sum::-webkit-details-marker{display:none}
+#fed-operatividad-explorador details.ox-ficha-bl > summary.ox-ficha-bl-sum::after{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(123,44,191,.12);color:var(--p1);font-size:1rem;line-height:1;flex:0 0 auto}
+#fed-operatividad-explorador details.ox-ficha-bl[open] > summary.ox-ficha-bl-sum::after{content:"−";background:var(--p1);color:#fff}
+#fed-operatividad-explorador details.ox-ficha-bl .ox-ficha-bl-tit{display:inline-flex;align-items:center;gap:8px;flex:1 1 200px;min-width:0}
+#fed-operatividad-explorador details.ox-ficha-bl .ox-ficha-bl-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--p1);color:#fff;font-size:.76rem;flex:0 0 auto}
+#fed-operatividad-explorador details.ox-ficha-bl .ox-ficha-bl-body{padding:0 14px 12px;border-top:1px solid rgba(123,44,191,.10)}
+#fed-operatividad-explorador details.ox-metrica-det{border:1px solid rgba(123,44,191,.24);border-radius:12px;background:rgba(250,246,255,.88);margin:12px 0;padding:0;overflow:hidden}
+#fed-operatividad-explorador details.ox-metrica-det > summary.ox-met-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;color:#2a0d3d;user-select:none}
+#fed-operatividad-explorador details.ox-metrica-det > summary.ox-met-sum::-webkit-details-marker{display:none}
+#fed-operatividad-explorador details.ox-metrica-det > summary.ox-met-sum::after{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--p1);color:#fff;font-size:1rem;line-height:1;flex:0 0 auto}
+#fed-operatividad-explorador details.ox-metrica-det[open] > summary.ox-met-sum::after{content:"−"}
+#fed-operatividad-explorador details.ox-metrica-det .ox-met-sum-head{display:flex;flex-direction:column;gap:2px;flex:1 1 200px}
+#fed-operatividad-explorador details.ox-metrica-det .ox-met-body{padding:0 14px 14px;border-top:1px solid rgba(123,44,191,.12)}
+#fed-operatividad-explorador .ox-bl-badges,#fed-operatividad-explorador .ox-met-pills{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+#fed-operatividad-explorador .ox-bl-badge,#fed-operatividad-explorador .ox-met-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(123,44,191,.12);color:var(--p1);white-space:nowrap}
+#fed-operatividad-explorador .ox-bl-badge.proc,#fed-operatividad-explorador .ox-met-pill.proc{background:rgba(22,128,74,.14);color:#0f6137}
+#fed-operatividad-explorador .ox-bl-badge.impr,#fed-operatividad-explorador .ox-met-pill.impr{background:rgba(185,28,28,.13);color:#991b1b}
+#fed-operatividad-explorador .ox-bl-badge.pend,#fed-operatividad-explorador .ox-met-pill.pend{background:rgba(180,115,12,.15);color:#7c4a03}
+#fed-operatividad-explorador .ox-bl-badge.suf,#fed-operatividad-explorador .ox-met-pill.suf{background:rgba(85,0,122,.12);color:#470085}

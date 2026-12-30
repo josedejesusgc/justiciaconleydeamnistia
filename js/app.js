@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z156";
+const DATA_VER = "20261230z157";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -137,7 +137,7 @@ $$(".brand").forEach((b) => b.addEventListener("click", (e) => {
 }));
 $$(".subtab").forEach((b) => b.addEventListener("click", () => {
   $$(".subtab").forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-selected", x === b); });
-  ["marco", "informes", "pnt"].forEach((k) => { $("#sub-" + k).hidden = k !== b.dataset.sub; });
+  $$("#fed-documentos .subpanel").forEach((p) => { p.hidden = p.id !== "sub-" + b.dataset.sub; });
 }));
 
 /* ---------------- Tooltip ---------------- */
@@ -228,7 +228,7 @@ function renderSeguimiento() {
     [S.length, "Sesiones (" + S.filter((s) => s.tipo_sesion === "ordinaria").length + " ordinarias y " + S.filter((s) => s.tipo_sesion === "extraordinaria").length + " extraordinarias)"],
   ];
   $("#kpis-federal").innerHTML = kpis.map(([v, l]) => '<div class="' + claseKpi(l).trim() + '"><div class="v" data-meta="' + Number(v) + '">' + fmt(v) + '</div><div class="l">' + l + "</div></div>").join("") +
-    '<p class="muted small" style="grid-column:1/-1;margin:0">Corte al 31 de agosto de 2026, de conformidad con el Informe Anual 2026.</p>';
+    '<p class="muted small" style="grid-column:1/-1;margin:0">Corte al 31 de agosto de 2026, de conformidad con el Informe Anual 2026, complementado con el registro de la Décima Quinta Sesión Ordinaria del 16 de diciembre de 2026 (sin cifras públicas de determinaciones).</p>';
   animarConteo($("#kpis-federal"), 1050);
 
   const sesionPorId = new Map(S.map((s) => [s.id_sesion, s]));
@@ -266,12 +266,13 @@ function renderSeguimiento() {
     const tipoTxt = inst ? "Instalación y Primera Sesión" : (s.tipo_sesion === "extraordinaria" ? "Sesión extraordinaria" : "Sesión ordinaria");
     const tituloTxt = inst ? "Sesión de Instalación de la Comisión de Amnistía" : s.nombre_sesion;
 
+    // 1. Resumen de datos
     let cifrasHtml;
     if (inst) {
       cifrasHtml = '<div class="ses-ed-instalacion"><span class="ses-ed-inst-badge">Sesión de Instalación · Sin determinaciones de fondo</span>' +
         '<p class="ses-ed-prose">El 23 de junio de 2020, cinco días después de la publicación del Acuerdo por el que se crea la Comisión de Amnistía (18 de junio de 2020), se reunieron por medios remotos de comunicación audiovisual las personas titulares de las dependencias e instituciones que la integran para llevar a cabo la Instalación y Primera Sesión de la Comisión de Amnistía. En esta sesión se declaró el quórum legal y se instaló la Comisión; se designó a la persona titular de la Secretaría Técnica, se aprobaron los Lineamientos para el procedimiento de atención de las solicitudes de Amnistía, se nombraron suplentes y se aprobó invitar a la Comisión Nacional de los Derechos Humanos, al Instituto Federal de la Defensoría Pública y a la Fiscalía General de la República. La sesión se clausuró a las 17:40 horas y en ella no se determinaron solicitudes.</p></div>';
     } else if (c) {
-      cifrasHtml = '<div class="ses-ed-cifras" role="group" aria-label="Determinaciones de la sesión">' +
+      cifrasHtml = '<div class="ses-ed-cifras" role="group" aria-label="Resumen de determinaciones de la sesión">' +
         '<div class="ses-ed-cifra proc"><div class="n">' + fmt(c.proc) + '</div><div class="t">Procedentes</div></div>' +
         '<div class="ses-ed-cifra impr"><div class="n">' + fmt(c.impr) + '</div><div class="t">Improcedentes</div></div>' +
         '<div class="ses-ed-cifra tot"><div class="n">' + fmt(c.total) + '</div><div class="t">Determinaciones</div></div></div>';
@@ -282,41 +283,64 @@ function renderSeguimiento() {
       cifrasHtml = "";
     }
 
-    const meta = [
-      ["Identificador", s.id_sesion],
-      ["Fecha", fechaLarga(s.fecha_iso)],
-      ["Tipo de sesión", tipoTxt],
-      ["Difusión pública", s.tipo_difusion_publica || "Sin comunicado oficial"],
-    ];
-    const metaHtml = '<dl class="ses-ed-meta">' + meta.map(([k, v]) => "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>").join("") + "</dl>";
-
-    const integrantesHtml = inst
-      ? '<section class="ses-ed-block"><h5>Integrantes presentes</h5><ul class="ses-ed-integrantes">' + INTEGRANTES_INSTALACION.map(([n, cargo]) => "<li><span class=\"ses-ed-int-n\">" + esc(n) + "</span><span class=\"ses-ed-int-c\">" + esc(cargo) + "</span></li>").join("") + '</ul><p class="ses-ed-fuente">Según la minuta de Instalación y Primera Sesión de la Comisión de Amnistía.</p></section>'
-      : "";
-
     const obsHtml = (!inst && !sinCifras && s.observaciones_metodologicas)
       ? '<section class="ses-ed-block"><h5>Observaciones' + (s.inconsistencia_detectada === "si" ? " e inconsistencias" : "") + '</h5><p class="ses-ed-prose">' + (s.inconsistencia_detectada === "si" ? '<span class="badge warn">Inconsistencia</span> ' : "") + esc(s.observaciones_metodologicas) + "</p></section>"
       : "";
 
-    const docs = [];
+    // 2. Identificadores
+    const esComSegob = !!(s.url_comunicado_prensa && !/x\.com\/|twitter\.com\//i.test(s.url_comunicado_prensa));
+    const xPosts = Array.isArray(s.comunicados_x) ? s.comunicados_x : [];
+    const difusionTxt = esComSegob && xPosts.length
+      ? "Comunicado oficial de SEGOB y difusión en X"
+      : esComSegob
+        ? (s.tipo_difusion_publica || "Comunicado oficial de SEGOB")
+        : xPosts.length
+          ? "Publicaciones oficiales en X (sin comunicado de prensa en gob.mx)"
+          : "No se localizó comunicado oficial";
+    const meta = [
+      ["Identificador", s.id_sesion],
+      ["Fecha", fechaLarga(s.fecha_iso)],
+      ["Tipo de sesión", tipoTxt],
+      ["Difusión pública", difusionTxt],
+    ];
+    if (s.folio_pnt_fuente) meta.push(["Folio PNT fuente", s.folio_pnt_fuente]);
+    const metaHtml = '<section class="ses-ed-block"><h5>Identificadores</h5><dl class="ses-ed-meta">' + meta.map(([k, v]) => "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>").join("") + "</dl></section>";
+
+    // 3. Participantes
+    const parts = Array.isArray(s.participantes) && s.participantes.length ? s.participantes : (inst ? INTEGRANTES_INSTALACION : []);
+    const partFuente = s.participantes_fuente || (inst ? "Según la minuta de Instalación y Primera Sesión de la Comisión de Amnistía." : "No se localizó minuta ni listado público de participantes.");
+    const integrantesHtml = '<section class="ses-ed-block"><h5>Participantes</h5>' +
+      (parts.length
+        ? '<ul class="ses-ed-integrantes">' + parts.map(([n, cargo]) => '<li><span class="ses-ed-int-n">' + esc(n) + '</span><span class="ses-ed-int-c">' + esc(cargo) + "</span></li>").join("") + "</ul>"
+        : '<p class="ses-ed-vacio">No se localizó relación pública de participantes para esta sesión.</p>') +
+      '<p class="ses-ed-fuente">' + esc(partFuente) + "</p></section>";
+
+    // 4. Fuentes documentales (Minuta/Acta, Anexos, Comunicado oficial SEGOB y Comunicados en X)
+    const docsInst = [];
     if (s.archivo_acta_github) {
       const esActa = s.id_sesion === "S06" || !/minuta/.test(s.archivo_acta_github);
-      docs.push(docTarjeta(s.archivo_acta_github, esActa ? "Acta" : "Minuta", inst ? "Minuta de Instalación y Primera Sesión" : (esActa ? "Acta de la sesión" : "Minuta de la sesión"), false));
+      docsInst.push(docTarjeta(s.archivo_acta_github, esActa ? "Acta" : "Minuta", inst ? "Minuta de Instalación y Primera Sesión" : (esActa ? "Acta de la sesión" : "Minuta de la sesión"), false));
     }
-    anexos.forEach((an) => docs.push(docTarjeta(an, "Anexo", nombreAnexo(an), false)));
-    if (s.url_comunicado_prensa) docs.push(docTarjeta(s.url_comunicado_prensa, "Difusión pública", s.url_difusion_extra ? "Publicación oficial en X · @rosaicela_" : (s.tipo_difusion_publica || "Comunicado oficial"), true));
-    if (s.url_difusion_extra) docs.push(docTarjeta(s.url_difusion_extra, "Difusión pública", "Publicación oficial en X · @arturomedinap", true));
-    const docsHtml = '<section class="ses-ed-block"><h5>' + (inst ? "Minuta y difusión pública" : "Acta, minuta, anexos y difusión pública") + "</h5>" +
-      (docs.length ? '<div class="ses-ed-docs">' + docs.join("") + "</div>" : "") +
-      (s.archivo_acta_github ? "" : '<p class="ses-ed-vacio">Sin acta ni minuta pública disponible.</p>') +
-      (s.url_comunicado_prensa ? "" : '<p class="ses-ed-vacio">' + esc(s.tipo_difusion_publica || "Sin comunicado oficial") + "</p>") +
+    anexos.forEach((an) => docsInst.push(docTarjeta(an, "Anexo", nombreAnexo(an), false)));
+    if (esComSegob) {
+      docsInst.push(docTarjeta(s.url_comunicado_prensa, "Comunicado SEGOB", s.tipo_difusion_publica || "Comunicado oficial de SEGOB", true));
+    }
+
+    const docsX = xPosts.map((xp) => docTarjeta(xp.url, "X · " + xp.cuenta + " · " + fecha(xp.fecha), xp.resumen || ("Publicación oficial en X de " + xp.cuenta), true));
+
+    const docsHtml = '<section class="ses-ed-block"><h5>Fuentes documentales</h5>' +
+      (docsInst.length ? '<div class="ses-ed-docs">' + docsInst.join("") + "</div>" : "") +
+      (s.archivo_acta_github ? "" : '<p class="ses-ed-vacio">Minuta o acta: no se localizó versión pública disponible.</p>') +
+      (esComSegob ? "" : '<p class="ses-ed-vacio">Comunicado oficial de SEGOB: no se localizó.</p>') +
+      '<p class="ses-ed-subt">Comunicados en X</p>' +
+      (docsX.length ? '<div class="ses-ed-docs ses-ed-docs-x">' + docsX.join("") + "</div>" : '<p class="ses-ed-vacio">No se localizó publicación oficial en X para esta sesión.</p>') +
       "</section>";
 
     $("#dialogo-sesion-body").innerHTML =
       '<header class="ses-ed-head"><p class="ses-ed-eyebrow">Comisión de Amnistía · ' + esc(s.id_sesion) + " · " + esc(fecha(s.fecha_iso)) + "</p>" +
       '<h3 id="dialogo-sesion-t">' + esc(tituloTxt) + "</h3>" +
       '<div class="ses-ed-badges"><span class="ses-ed-pill' + (inst || sinCifras ? " inst" : "") + '">' + esc(tipoTxt) + "</span>" + (inst ? '<span class="ses-ed-pill inst">Sin determinaciones de fondo</span>' : (sinCifras ? '<span class="ses-ed-pill inst">Sin cifras públicas</span>' : "")) + "</div></header>" +
-      cifrasHtml + metaHtml + integrantesHtml + obsHtml + docsHtml;
+      cifrasHtml + obsHtml + metaHtml + integrantesHtml + docsHtml;
     dlg.classList.toggle("es-instalacion", inst);
     if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
     document.body.classList.add("modal-abierto");
@@ -327,6 +351,58 @@ function renderSeguimiento() {
 
   $("#tabla-marco tbody").innerHTML = DB.marco.map((r) => "<tr><td>" + esc(r.no) + "</td><td>" + esc(r.marco_normativo) + "</td><td>" + esc(r.tipo_norma) + "</td><td>" + fecha(r.fecha_dof) + "</td><td>" + link(r.url_acceso, "Consultar") + "</td></tr>").join("");
   $("#tabla-informes tbody").innerHTML = DB.informes.map((r) => "<tr><td>" + esc(r.no) + "</td><td>" + esc(r.denominacion) + "</td><td>" + (esc(r.anio) || "—") + '</td><td class="small">' + (esc(r.institucion_emisora) || "—") + "</td><td>" + (r.archivo_github ? '<a href="' + esc(r.archivo_github) + '" target="_blank">Descargar PDF</a>' : (r.url_externa ? link(r.url_externa, "Consultar") : "—")) + "</td></tr>").join("");
+  // Traducciones (separadas de Marco normativo)
+  const TRADUCCIONES = [
+    { no: 1, recurso: "Traducciones de la Ley de Amnistía", desc: "Lista de reproducción oficial de la Secretaría de Gobernación con traducciones de la Ley de Amnistía a lenguas indígenas.", url: "https://www.youtube.com/playlist?list=PLWieoB2Q0MGl2WDJbWq8b48aot2MiAsdl" }
+  ];
+  if ($("#tabla-traducciones tbody")) {
+    $("#tabla-traducciones tbody").innerHTML = TRADUCCIONES.map((r) => "<tr><td>" + r.no + "</td><td>" + esc(r.recurso) + '</td><td class="small">' + esc(r.desc) + "</td><td>" + link(r.url, "Consultar") + "</td></tr>").join("");
+  }
+  // Comunicados de prensa oficiales de SEGOB (sin duplicar enlaces de X)
+  if ($("#tabla-comunicados tbody")) {
+    const coms = [];
+    const seenCom = new Set();
+    S.forEach((s) => {
+      if (s.url_comunicado_prensa && !/x\.com\/|twitter\.com\//i.test(s.url_comunicado_prensa) && !seenCom.has(s.url_comunicado_prensa)) {
+        seenCom.add(s.url_comunicado_prensa);
+        coms.push(s);
+      }
+    });
+    $("#tabla-comunicados tbody").innerHTML = coms.map((s, idx) => "<tr><td>" + (idx + 1) + "</td><td>" + esc(s.id_sesion + " · " + s.nombre_sesion) + "</td><td>" + fecha(s.fecha_iso) + '</td><td class="small">' + esc(s.tipo_difusion_publica || "Comunicado oficial de SEGOB") + "</td><td>" + link(s.url_comunicado_prensa, "Consultar") + "</td></tr>").join("");
+  }
+  // Redes sociales (únicamente X)
+  if ($("#tabla-redes tbody")) {
+    const reds = [];
+    const seenX = new Set();
+    S.forEach((s) => {
+      (Array.isArray(s.comunicados_x) ? s.comunicados_x : []).forEach((xp) => {
+        if (xp && xp.url && !seenX.has(xp.url)) {
+          seenX.add(xp.url);
+          reds.push({ sesion: s.id_sesion + " · " + s.nombre_sesion, fecha: xp.fecha, cuenta: xp.cuenta, resumen: xp.resumen, url: xp.url });
+        }
+      });
+    });
+    $("#tabla-redes tbody").innerHTML = reds.map((r, idx) => "<tr><td>" + (idx + 1) + "</td><td>" + esc(r.sesion) + "</td><td>" + fecha(r.fecha) + "</td><td><strong>" + esc(r.cuenta) + '</strong></td><td class="small">' + esc(r.resumen || "Publicación oficial en X") + "</td><td>" + link(r.url, "Ver en X") + "</td></tr>").join("");
+  }
+  // Minutas y anexos archivados de las sesiones de la Comisión
+  if ($("#tabla-minutas tbody")) {
+    const mins = [];
+    const seenM = new Set();
+    S.forEach((s) => {
+      if (s.archivo_acta_github && !seenM.has(s.archivo_acta_github)) {
+        seenM.add(s.archivo_acta_github);
+        const esActa = s.id_sesion === "S06" || !/minuta/.test(s.archivo_acta_github);
+        mins.push({ sesion: s.id_sesion + " · " + s.nombre_sesion, fecha: s.fecha_iso, doc: s.id_sesion === "S01" ? "Minuta de Instalación y Primera Sesión" : (esActa ? "Acta de la sesión" : "Minuta de la sesión"), tipo: esActa ? "Acta" : "Minuta", href: s.archivo_acta_github });
+      }
+      (s.anexos_actas_github || "").split("|").filter(Boolean).forEach((an) => {
+        if (!seenM.has(an)) {
+          seenM.add(an);
+          mins.push({ sesion: s.id_sesion + " · " + s.nombre_sesion, fecha: s.fecha_iso, doc: nombreAnexo(an), tipo: "Anexo", href: an });
+        }
+      });
+    });
+    $("#tabla-minutas tbody").innerHTML = mins.map((m, idx) => "<tr><td>" + (idx + 1) + "</td><td>" + esc(m.sesion) + "</td><td>" + fecha(m.fecha) + "</td><td>" + esc(m.doc) + '</td><td><span class="badge">' + esc(m.tipo) + '</span></td><td><a href="' + esc(m.href) + '" target="_blank" rel="noopener">Abrir PDF</a></td></tr>').join("");
+  }
   renderPnt();
 
   // Periodos anuales bajo el eje X de la gráfica de sesiones: corchetes con el año y divisores sutiles entre años
@@ -2621,7 +2697,7 @@ function renderPnt() {
     if (!listo) return;
     const det = e.target;
     if (!det || det.tagName !== "DETAILS" || !det.open) return;
-    if (!det.closest("main")) return;
+    if (!det.closest("main") || det.closest("#ox-ficha")) return;
 
     /* Si el <details> está dentro de un diálogo modal, desplazar sólo dentro del diálogo */
     const dlg = det.closest("dialog");

@@ -227,41 +227,19 @@
   /* ------------------------------------------------------------------ */
   var cuerpo = raiz.querySelector(".det-sub-body");
   cuerpo.innerHTML =
-    '<p class="ox-intro">Este explorador permite consultar la operatividad de la Ley de Amnistía de forma interactiva. Ofrece dos vistas: un <strong>recorrido guiado</strong> que desagrega, paso a paso, los filtros y el desenlace de un caso hipotético, y una <strong>matriz de operatividad</strong> que cruza cada supuesto normativo.</p>' +
+    '<p class="ox-intro">Este explorador permite consultar la operatividad de la Ley de Amnistía de forma interactiva. Se organiza en dos apartados independientes: el <strong>recorrido guiado</strong> (3.3.1), que desagrega paso a paso los filtros y el desenlace de un caso hipotético, y la <strong>matriz de operatividad</strong> (3.3.2), que cruza cada supuesto normativo por fase.</p>' +
     '<aside class="ox-aviso" role="note"><span class="ox-aviso-ico" aria-hidden="true">i</span><p><strong>Carácter pedagógico y orientador.</strong> Los resultados de este explorador tienen fines didácticos y de orientación: no sustituyen un dictamen oficial, ni prejuzgan sobre un caso concreto.</p></aside>' +
-    '<div class="ox-tabs" role="tablist" aria-label="Vistas del explorador de operatividad">' +
-      '<button type="button" role="tab" id="ox-tab-flujo" aria-controls="ox-panel-flujo" aria-selected="true" tabindex="0"><span class="ox-tab-n" aria-hidden="true">1</span>Recorrido guiado <small>(caso hipotético)</small></button>' +
-      '<button type="button" role="tab" id="ox-tab-matriz" aria-controls="ox-panel-matriz" aria-selected="false" tabindex="-1"><span class="ox-tab-n" aria-hidden="true">2</span>Matriz de operatividad <small>(supuesto × fase)</small></button>' +
-    "</div>" +
-    '<div class="ox-panel" role="tabpanel" id="ox-panel-flujo" aria-labelledby="ox-tab-flujo"></div>' +
-    '<div class="ox-panel" role="tabpanel" id="ox-panel-matriz" aria-labelledby="ox-tab-matriz" hidden></div>';
+    '<details class="ped-sub det-sub ox-sub-vista" id="ox-sub-flujo">' +
+      '<summary><span class="det-sub-t">3.3.1 Recorrido guiado <small>(caso hipotético)</small></span></summary>' +
+      '<div class="det-sub-body"><div class="ox-panel" id="ox-panel-flujo"></div></div>' +
+    '</details>' +
+    '<details class="ped-sub det-sub ox-sub-vista" id="ox-sub-matriz">' +
+      '<summary><span class="det-sub-t">3.3.2 Matriz de operatividad <small>(supuesto × fase)</small></span></summary>' +
+      '<div class="det-sub-body"><div class="ox-panel" id="ox-panel-matriz"></div></div>' +
+    '</details>';
 
   var panelFlujo = cuerpo.querySelector("#ox-panel-flujo");
   var panelMatriz = cuerpo.querySelector("#ox-panel-matriz");
-  var tabs = Array.prototype.slice.call(cuerpo.querySelectorAll('.ox-tabs [role="tab"]'));
-
-  function cambiarVista(v, foco) {
-    vista = v;
-    tabs.forEach(function (t) {
-      var on = t.id === "ox-tab-" + v;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      t.tabIndex = on ? 0 : -1;
-      if (on && foco) t.focus();
-    });
-    panelFlujo.hidden = v !== "flujo";
-    panelMatriz.hidden = v !== "matriz";
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { cambiarVista(t.id === "ox-tab-flujo" ? "flujo" : "matriz"); });
-    t.addEventListener("keydown", function (ev) {
-      var k = ev.key, j = null;
-      if (k === "ArrowRight" || k === "ArrowDown") j = (i + 1) % tabs.length;
-      if (k === "ArrowLeft" || k === "ArrowUp") j = (i - 1 + tabs.length) % tabs.length;
-      if (k === "Home") j = 0;
-      if (k === "End") j = tabs.length - 1;
-      if (j !== null) { ev.preventDefault(); cambiarVista(tabs[j].id === "ox-tab-flujo" ? "flujo" : "matriz", true); }
-    });
-  });
 
   /* ------------------------------------------------------------------ */
   /* Vista 1 · Recorrido guiado                                          */
@@ -2043,8 +2021,8 @@
     };
   }
 
-  function bloque(n, titulo, html) {
-    return '<section class="ox-ficha-bl"><h5><span aria-hidden="true">' + n + "</span>" + titulo + "</h5>" + html + "</section>";
+  function bloque(n, titulo, html, badgeHtml) {
+    return '<details class="ox-ficha-bl" data-ox-bl="' + n + '"><summary class="ox-ficha-bl-sum"><span class="ox-ficha-bl-tit"><span class="ox-ficha-bl-n" aria-hidden="true">' + n + "</span>" + titulo + "</span>" + (badgeHtml ? '<span class="ox-bl-badges">' + badgeHtml + "</span>" : "") + '</summary><div class="ox-ficha-bl-body">' + html + "</div></details>";
   }
 
 
@@ -2337,7 +2315,7 @@
 
   function checklistHTML() {
     var filas = checklistFilas();
-    return '<details class="ox-chk" id="ox-chk" open><summary>Checklist de verificación del caso hipotético</summary>' +
+    return '<details class="ox-chk" id="ox-chk"><summary>Checklist de verificación del caso hipotético (' + filas.length + ' criterios)</summary>' +
       '<div class="ox-chk-wrap"><table class="ox-chk-tabla"><thead><tr><th scope="col">Requisito / Criterio analizado</th><th scope="col">Estatus</th><th scope="col">Con qué se constató</th></tr></thead><tbody>' +
       filas.map(function (f) { var cls = f.est === EST.ok ? "ok" : f.est === EST.no ? "no" : f.est === EST.pend ? "pend" : "na"; return '<tr><th scope="row">' + esc(f.req) + '</th><td class="ox-chk-' + cls + '">' + esc(f.estTxt ? f.est.charAt(0) + f.est.charAt(1) + f.est.charAt(2) + " " + f.estTxt : f.est) + "</td><td>" + esc(f.con) + "</td></tr>"; }).join("") +
       "</tbody></table></div></details>";
@@ -3483,9 +3461,8 @@
   function metricaHTML() {
     var m = computeDecisionMetric(E);
     if (m.estado === "incompleto") {
-      var h0 = '<section class="ox-metrica ox-met-incompleto" id="ox-metrica" aria-labelledby="ox-met-t">';
-      h0 += '<p class="ox-ficha-kicker">Cierre de la Ficha integral · Etapa 1: Análisis preliminar</p>';
-      h0 += '<h5 id="ox-met-t">Análisis preliminar · Expediente en integración (sin resultado definitivo todavía)</h5>';
+      var h0 = '<details class="ox-metrica ox-metrica-det ox-met-incompleto" id="ox-metrica" aria-labelledby="ox-met-t">';
+      h0 += '<summary class="ox-met-sum"><span class="ox-met-sum-head"><span class="ox-ficha-kicker">Cierre de la Ficha integral · Etapa 1: Análisis preliminar</span><strong id="ox-met-t">Métrica analítica y ruta de despeje</strong></span><span class="ox-met-pills"><span class="ox-met-pill pend">Cobertura ' + m.obligCobertura + ' % (' + m.obligDespejadas + '/' + m.obligTotal + ')</span><span class="ox-met-pill pend">' + m.obligatoriasPendientes.length + ' pendiente' + (m.obligatoriasPendientes.length === 1 ? '' : 's') + '</span></span></summary><div class="ox-met-body">';
       h0 += '<div class="ox-met-barras"><div class="ox-met-fila"><p class="ox-met-lbl"><span>Cobertura de variables obligatorias despejadas</span><span class="ox-met-suf-badge">' + m.obligDespejadas + " de " + m.obligTotal + " (" + m.obligCobertura + " %)</span></p>" +
         '<div class="ox-met-suf ox-met-cob" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + m.obligCobertura + '" aria-label="Cobertura de variables obligatorias"><span style="width:' + m.obligCobertura + '%"></span></div></div></div>';
       h0 += '<div class="ox-met-callout ox-met-callout-incompleto" role="status"><p class="ox-met-estado"><strong>Estado del análisis:</strong> <span class="ox-met-estado-badge">' + esc(m.estadoDeterminacion) + '</span></p><p>' + esc(m.recomendacion) + '</p><p><strong>Regla metodológica:</strong> para evitar resultados porcentuales a medias o engañosos, el explorador bloquea la barra de probabilidad definitiva hasta que se cubran las <strong>' + m.obligatoriasPendientes.length + ' variables obligatorias pendientes</strong> (salvo que sobrevenga una causal de notoria improcedencia, la cual cierra de plano en 0 % Procedente / 100 % Improcedente).</p></div>';
@@ -3497,11 +3474,11 @@
           (o.autoMotivo ? '<p class="ox-rec-roja"><span class="ox-rec-badge">Preselección recomendada</span> ' + esc(o.autoMotivo) + "</p>" : "") +
           despejeAccionHTML(o) + "</article>";
       }).join("");
-      h0 += '</div></div><p class="ox-met-nota">' + esc(MET_NOTA) + "</p></section>";
+      h0 += '</div></div><p class="ox-met-nota">' + esc(MET_NOTA) + "</p></div></details>";
       return h0;
     }
-    var h = '<section class="ox-metrica ox-met-' + m.estado + '" id="ox-metrica" aria-labelledby="ox-met-t">';
-    h += '<p class="ox-ficha-kicker">Cierre de la Ficha integral</p><h5 id="ox-met-t">Métrica analítica de probabilidad de determinación (Procedente vs. Improcedente)</h5>';
+    var h = '<details class="ox-metrica ox-metrica-det ox-met-' + m.estado + '" id="ox-metrica" aria-labelledby="ox-met-t">';
+    h += '<summary class="ox-met-sum"><span class="ox-met-sum-head"><span class="ox-ficha-kicker">Cierre de la Ficha integral</span><strong id="ox-met-t">Métrica analítica de probabilidad de determinación</strong></span><span class="ox-met-pills"><span class="ox-met-pill proc">Procedente ' + m.probProcedente + ' %</span><span class="ox-met-pill impr">Improcedente ' + m.probImprocedente + ' %</span><span class="ox-met-pill suf">Suficiencia ' + m.suficiencia + ' %</span></span></summary><div class="ox-met-body">';
     h += '<div class="ox-met-barras">' +
       '<div class="ox-met-fila"><p class="ox-met-lbl"><span>Procedente <strong>' + m.probProcedente + ' %</strong></span><span>Improcedente <strong>' + m.probImprocedente + ' %</strong></span></p>' +
       '<div class="ox-met-doble" role="img" aria-label="Procedente ' + m.probProcedente + ' %, Improcedente ' + m.probImprocedente + ' %"><span class="ox-met-pro" style="width:' + m.probProcedente + '%"></span><span class="ox-met-imp" style="width:' + m.probImprocedente + '%"></span></div></div>' +
@@ -3529,7 +3506,7 @@
       h += '<p class="ox-ref">Los impactos se calculan con el mismo modelo de pesos: cada uno es la diferencia entre la probabilidad actual y la que resultaría al registrar el desenlace favorable o desfavorable de esa variable. El peso de cada elemento (+X %) es su efecto sobre la probabilidad desde el punto neutral de 50 %.</p>';
     }
     h += '<p class="ox-met-nota">' + esc(MET_NOTA) + "</p>";
-    h += "</section>";
+    h += "</div></details>";
     return h;
   }
   function refrescarMetrica() {
@@ -3539,9 +3516,17 @@
     var foco = ab && ab.name ? { n: ab.name, v: ab.value } : null;
     var chkEl = document.getElementById("ox-chk");
     var abierto = chkEl ? chkEl.open : false;
+    var metEl = document.getElementById("ox-metrica");
+    var metAbierto = metEl ? metEl.open : false;
+    var blsAbiertos = [];
+    fichaEl.querySelectorAll("details.ox-ficha-bl[open]").forEach(function (x) { blsAbiertos.push(x.getAttribute("data-ox-bl")); });
     fichaEl.outerHTML = fichaHTML();
     var chkN = document.getElementById("ox-chk");
     if (chkN) chkN.open = abierto;
+    var metN = document.getElementById("ox-metrica");
+    if (metN) metN.open = metAbierto;
+    var fN = document.getElementById("ox-ficha");
+    if (fN) blsAbiertos.forEach(function (k) { var b = fN.querySelector('details.ox-ficha-bl[data-ox-bl="' + k + '"]'); if (b) b.open = true; });
     if (foco) { var f = panelFlujo.querySelector('input[name="' + foco.n + '"][value="' + foco.v + '"]'); if (f) f.focus({ preventScroll: true }); }
   }
   function metricaFilaChk() {
@@ -3615,7 +3600,14 @@
     if (!corte && E.supuesto === "VI") d += '<div class="ox-guia-res" id="ox-vi-ficha"><p><strong>Guía de determinación de la fracción VI (sedición):</strong> ' + (E.viNeg.length ? "circunstancias concurrentes: " + esc(E.viNeg.map(function (i) { return NEG_VI.filter(function (y) { return y.id === i; })[0].t.toLowerCase(); }).join("; ")) + "." : E.viNinguno ? "no concurre ninguna circunstancia negativa." : "sin respuesta.") + "</p>" + viResultadoHTML() + "</div>";
     if (!corte) d += riesgoFichaHTML();
     if (!corte && E.pluralidad === "otras") d += '<p class="ox-destacado ox-destacado-alerta"><strong>Alcance de los efectos por otras causas penales o concurso:</strong> ' + esc(NOTA_PLURAL_OTRAS) + "</p>";
-    h += bloque(1, "Dictamen orientador", d);
+    var b1Badge = corte
+      ? '<span class="ox-bl-badge impr">Notoriamente improcedente</span>'
+      : mF.estado === "incompleto"
+        ? '<span class="ox-bl-badge pend">Preliminar · ' + mF.obligCobertura + ' % cobertura</span>'
+        : ad
+          ? '<span class="ox-bl-badge suf">Amnistía Directa (Reforma 2024)</span>'
+          : '<span class="ox-bl-badge ' + (mF.probProcedente >= 50 ? 'proc' : 'impr') + '">Procedente ' + mF.probProcedente + ' % · Improcedente ' + mF.probImprocedente + ' %</span>';
+    h += bloque(1, "Dictamen orientador", d, b1Badge);
 
     // 2 expediente
     if (corte && E.corte.tipo === "ad") h += bloque(2, "Integración del expediente (fuentes a requerir)", "<p>Como el filtro de entrada cierra la procedencia de plano, la integración se limita a constatar ese filtro con las constancias correspondientes.</p>" + lista(["Constancias de la causa penal y del juzgado federal en que está radicada (competencia y fecha de comisión de los hechos).", "Informe de la situación jurídica actualizada emitido por la autoridad penitenciaria o judicial competente (acción penal, proceso o sentencia).", "Informe de antecedentes penales del OADPRS (reincidencia respecto del delito)."].map(esc)));
@@ -3625,7 +3617,7 @@
 
     // 3 criterios
     var ck = corte ? info.crit : criteriosSupuesto();
-    h += bloque(3, "Criterios judiciales e interamericanos aplicables", ck.length ? critHTML(ck) : "<p>El corte se funda directamente en el artículo 1 de la Ley de Amnistía y, en su caso, en el tratado de traslado internacional; los criterios de valoración del fondo no se analizan porque la regla procesal de cierre impide entrar a él.</p>");
+    h += bloque(3, "Criterios judiciales e interamericanos aplicables", ck.length ? critHTML(ck) : "<p>El corte se funda directamente en el artículo 1 de la Ley de Amnistía y, en su caso, en el tratado de traslado internacional; los criterios de valoración del fondo no se analizan porque la regla procesal de cierre impide entrar a él.</p>", ck.length ? '<span class="ox-bl-badge suf">' + ck.length + ' criterio' + (ck.length === 1 ? '' : 's') + '</span>' : '<span class="ox-bl-badge">Base legal directa</span>');
 
     // 4 competencia y calificación
     var c4 = "";
@@ -3635,7 +3627,7 @@
       c4 = "<p><strong>Competencia (Acuerdo General 21/2020 del CJF, arts. 37 y 38).</strong> " + (E.situacion === "profuga" ? "En casos de personas sujetas a proceso o indiciadas prófugas (art. 3, fracc. I), conocen los Juzgados de Distrito de Procesos Penales Federales o las juezas y jueces de control o enjuiciamiento de los Centros de Justicia Penal Federal." : "Conocen de forma prioritaria los Juzgados Especializados en Ejecución con competencia nacional (CDMX), los Juzgados de Procesos Penales Federales y las juezas y jueces de Distrito Especializados en Ejecución de los 41 Centros de Justicia Penal Federal.") + "</p>";
       c4 += "<p><strong>Calificación judicial.</strong> Aprobada la procedencia por la Comisión de Amnistía, el expediente se remite al juzgado federal competente para confirmar la Amnistía y ordenar su ejecución inmediata con todos sus efectos.</p>";
     }
-    h += bloque(4, "Competencia jurisdiccional y Calificación", c4);
+    h += bloque(4, "Competencia jurisdiccional y Calificación", c4, '<span class="ox-bl-badge">' + (corte ? "Sin remisión judicial" : ad ? "Ejecutivo Federal" : "Juzgado federal competente") + "</span>");
 
     // 5 impugnación y efectos (si proyecta > 50 % favorable, se omiten vías de impugnación y jurisprudencia relacionada)
     var favMayor = !corte && mF && mF.completo && typeof mF.probProcedente === "number" && mF.probProcedente > 50;
@@ -3649,7 +3641,7 @@
       else if (E.pluralidad === "sinconst") c5 += '<p class="ox-destacado"><strong>Pluralidad de causas / concurso de delitos:</strong> ' + esc(NOTA_PLURAL_SINCONST) + "</p>";
       if (E.compurgada && E.situacion !== "anticipada") c5 += '<p class="ox-destacado ox-destacado-alerta"><strong>Cambio de situación jurídica por pena compurgada:</strong> ' + esc(NOTA_CAMBIO_SJ) + "</p>";
     } else c5 = "<p>Si la Comisión de Amnistía determina la notoria improcedencia o no resuelve, la persona puede controvertir esa negativa.</p>" + c5;
-    h += bloque(5, favMayor ? "Efectos plenos de la Amnistía" : "Vías de impugnación y efectos plenos", c5);
+    h += bloque(5, favMayor ? "Efectos plenos de la Amnistía" : "Vías de impugnación y efectos plenos", c5, '<span class="ox-bl-badge ' + (favMayor ? "proc" : "pend") + '">' + (favMayor ? "Efectos plenos" : "Impugnación y efectos") + "</span>");
 
 
     h += metricaHTML();
@@ -3697,6 +3689,10 @@
     var chk = document.getElementById("ox-chk"); if (chk) chk.open = true;
     document.body.classList.add("ox-imprimiendo");
     var limpiar = function () { document.body.classList.remove("ox-imprimiendo"); window.removeEventListener("afterprint", limpiar); };
+    var cerrados = [];
+    panelFlujo.querySelectorAll("#ox-ficha details").forEach(function (d) { if (!d.open) { d.open = true; cerrados.push(d); } });
+    var limpiarOrig = limpiar;
+    limpiar = function () { cerrados.forEach(function (d) { d.open = false; }); limpiarOrig(); };
     window.addEventListener("afterprint", limpiar);
     window.print();
     setTimeout(limpiar, 1500);
@@ -3704,8 +3700,8 @@
 
   function subirA(el) {
     if (!el) return;
-    var nav = document.querySelector(".tabs");
-    var offset = (nav ? nav.getBoundingClientRect().height : 0) + 18;
+    var topbar = document.querySelector("header.topbar") || document.querySelector(".tabs");
+    var offset = (topbar ? topbar.getBoundingClientRect().height : 0) + 16;
     var y = el.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
   }
@@ -3731,7 +3727,7 @@
       var dest = panelFlujo.querySelector(".ox-prog") || panelFlujo.querySelector(".ox-paso, .ox-corte, .ox-ficha") || panelFlujo;
       var t = panelFlujo.querySelector(".ox-paso-t, .ox-corte-t, .ox-ficha-cab h4");
       if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
-      requestAnimationFrame(function () { subirA(dest); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { subirA(dest); }); });
     }
   }
 
@@ -4066,7 +4062,7 @@
         if (E.reinc === "si" || E.excl.length) { E.corte = { paso: 3, tipo: "exclusion" }; E.terminado = false; renderFlujo(true); return; }
       }
       E.terminado = true; renderFlujo(false);
-      var zm = document.getElementById("ox-metrica"); if (zm) requestAnimationFrame(function () { subirA(zm); });
+      var zm = document.getElementById("ox-metrica"); if (zm) { if (zm.tagName === "DETAILS") zm.open = true; requestAnimationFrame(function () { subirA(zm); }); }
       return;
     }
     if (a === "dep") { cambiarDep(b.getAttribute("data-clave"), parseInt(b.getAttribute("data-delta"), 10)); return; }
