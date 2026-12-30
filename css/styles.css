@@ -5718,3 +5718,36 @@ html.ped-ico-js .ped-ico-play .fu-r3{animation-delay:calc(var(--ico-delay,0ms) +
 #amnistia .fc-lista li{overflow-wrap:break-word}
 #amnistia .fc-enlaces{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin-top:2px;text-align:left}
 #amnistia .fc-lista li .fc-enlaces .doc-link{margin-left:0}
+
+/* Menú principal en forma de cápsula en todos los dispositivos */
+header.topbar .tabs .tab,
+header.topbar .tabs .tab:hover,
+header.topbar .tabs .tab:focus,
+header.topbar .tabs .tab:focus-visible,
+header.topbar .tabs .tab:active,
+header.topbar .tabs .tab[aria-selected="true"]{
+  border-radius:999px;
+}
+@media (min-width:761px){
+  header.topbar .tabs .tabs-in{
+    align-items:center;
+    padding-top:6px;
+    padding-bottom:6px;
+  }
+  header.topbar .tabs .tab,
+  header.topbar.compacta .tabs .tab{
+    padding:7px 12px;
+    border:1px solid rgba(255,255,255,.20);
+  }
+  header.topbar .tabs .tab[aria-selected="true"]{
+    border-color:#fff;
+  }
+}
+header.topbar .tabs .tab:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:-4px;
+}
+header.topbar .tabs .tab::before,
+header.topbar .tabs .tab::after{
+  border-radius:inherit;
+}
