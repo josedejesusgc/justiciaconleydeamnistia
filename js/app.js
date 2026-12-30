@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z179";
+const DATA_VER = "20261230z180";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -2424,7 +2424,7 @@ function renderPnt() {
   }
 
   function puedeAnimar() {
-    return !reducir && !document.hidden && !desplazando;
+    return !reducir && !document.hidden && !desplazando && !document.documentElement.classList.contains("acc-estatico");
   }
 
   function programar() {
@@ -2455,6 +2455,13 @@ function renderPnt() {
   window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.activo = true; }, { passive: true });
   window.addEventListener("mouseleave", () => { mouse.activo = false; });
   window.addEventListener("scroll", pausarPorDesplazamiento, { passive: true });
+  document.addEventListener("accesibilidad:animaciones", () => {
+    if (document.documentElement.classList.contains("acc-estatico")) {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    } else {
+      programar();
+    }
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
