@@ -5888,3 +5888,11 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
 #silalerm .sil-criterios{margin:10px 0;padding-left:1.5em;display:flex;flex-direction:column;gap:8px;color:inherit}
 #silalerm .sil-criterios li{padding-left:3px}
 #silalerm .sil-criterios li p{margin:0}
+
+/* Fondo del pie de los mapas igual al de la barra de menú del sitio */
+.map-canvas-box .map-pie:not(.chart-pie){
+  background:
+    linear-gradient(90deg, rgba(30, 0, 60, 0.46), rgba(48, 0, 92, 0.4)),
+    radial-gradient(120% 160% at 0% 0%, rgba(143, 63, 209, 0.55) 0%, rgba(143, 63, 209, 0) 55%),
+    linear-gradient(125deg, rgba(71, 0, 133, 0.84) 0%, rgba(92, 13, 158, 0.82) 48%, rgba(123, 44, 191, 0.78) 100%);
+}
