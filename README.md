@@ -25,7 +25,7 @@ Los datos son una sistematización propia construida directamente a partir de:
 - *Informe Anual 2026 sobre solicitudes de amnistía pendientes y resueltas…* (Comisión de Amnistía, SEGOB, STCA/722/2026, corte 31/08/2026): `documentos/informe_anual_amnistia_2026.pdf`.
 - Mapa: `datos/json/mexico_estados.geojson`, 32 entidades con clave INEGI `01`–`32`, guardado en el repositorio (sin dependencia de servicios externos).
 
-> **Nota metodológica.** En las minutas y anexos públicos de la Comisión de Amnistía, SEGOB sólo permite desagregar una parte limitada de los casos procedentes; en cambio, la base `datos/calificaciones/calificaciones_3a_sesion.csv` (corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria) se construyó mediante la solicitud de transparencia folio 330026222000999 (oficio STCA/1327/2022) y sirve como ejemplo/estándar del nivel de desagregación que debería hacerse público.
+> **Nota metodológica.** En las minutas y anexos de la Comisión de Amnistía obtenidos mediante solicitudes de acceso a la información, SEGOB sólo permite desagregar una parte limitada de los casos procedentes; en cambio, la base `datos/calificaciones/calificaciones_3a_sesion.csv` (corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria) se construyó mediante la solicitud de transparencia folio 330026222000999 (oficio STCA/1327/2022) y sirve como ejemplo/estándar del nivel de desagregación que debería hacerse público.
 
 ## Estructura
 
@@ -36,7 +36,7 @@ datos/calificaciones/               calificaciones_3a_sesion.csv
 datos/silalerm/                     silalerm_entidades.csv, silalerm_solicitudes_pnt.csv
 datos/diccionario_variables.csv     Diccionario de variables
 datos/json/                         JSON para el sitio, blog_posts.json, mexico_estados.geojson, que_es_la_amnistia_catalogo.json y operatividad_ley_amnistia.json
-actas/                              Actas y minutas públicas por sesión, con sus anexos
+actas/                              Actas y minutas por sesión, con sus anexos, obtenidas por acceso a la información
 transparencia/                      PDFs de solicitudes PNT y recursos de revisión ante el INAI; expediente_transparencia_pnt_inai.zip (descarga única de los 31 PDFs)
 documentos/                         Informes Anuales 2021–2026 y constancia del Certamen de Innovación en Transparencia 2022
 assets/diagramas/                   Diagramas de flujo y macroprocesos (SVG y PDF)
@@ -74,5 +74,5 @@ python3 -m http.server 8000
 - **Datos abiertos, tablas (`CSV` / `JSON`), textos originales y visualizaciones:** [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es).
 - **Código fuente del sitio web:** [Licencia MIT](LICENSE).
 - **Ilustraciones editoriales:** las ilustraciones de [`assets/hitos/`](assets/hitos/README.md) fueron generadas con **Grok Imagine** bajo los *prompts* diseñados por el autor **José de Jesús González Cruz**.
-- **Documentos públicos oficiales:** leyes, actas, minutas, informes anuales, respuestas PNT y resoluciones del INAI alojados como respaldo documental son información pública oficial de las autoridades emisoras en los Estados Unidos Mexicanos.
+- **Documentos oficiales:** leyes, actas, minutas, informes anuales, respuestas PNT y resoluciones del INAI alojados como respaldo documental provienen de las autoridades emisoras en los Estados Unidos Mexicanos. Las minutas, actas y anexos de las primeras seis sesiones se obtuvieron mediante la solicitud de acceso a la información PNT 330026222000896; ninguna minuta, acta o anexo de la Comisión puede consultarse públicamente en los repositorios oficiales.
 - **Cómo citar:** consulta [`datos/COMO_CITAR.txt`](datos/COMO_CITAR.txt) dentro del repositorio de datos descargables.

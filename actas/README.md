@@ -1,6 +1,6 @@
-# Actas públicas de las sesiones de la Comisión de Amnistía
+# Actas de las sesiones de la Comisión de Amnistía obtenidas por acceso a la información
 
-Esta carpeta aloja las actas (minutas y anexos) públicas de las sesiones de la Comisión de Amnistía.
+Esta carpeta aloja las actas (minutas y anexos) de las primeras seis sesiones de la Comisión de Amnistía, obtenidas mediante la solicitud PNT 330026222000896.
 Todos los archivos de minutas y anexos se alojan directamente en este repositorio de GitHub.
 
 ## Cómo subir un acta
@@ -39,7 +39,7 @@ Todos los archivos de minutas y anexos se alojan directamente en este repositori
 
 ## Nota metodológica sobre el nivel de desagregación
 
-En las minutas y anexos públicos de la Comisión de Amnistía, SEGOB sólo permite desagregar una parte limitada de
+En las minutas y anexos de la Comisión de Amnistía obtenidos mediante solicitudes de acceso a la información, SEGOB sólo permite desagregar una parte limitada de
 los casos procedentes. En cambio, la base `datos/calificaciones/calificaciones_3a_sesion.csv`
 (corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria) se construyó mediante la solicitud de transparencia folio 330026222000999 (oficio STCA/1327/2022) y sirve como
 ejemplo/estándar del nivel de desagregación que debería hacerse público (sexo, población LGBT,

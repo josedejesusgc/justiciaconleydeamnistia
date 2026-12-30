@@ -145,6 +145,10 @@ $$(".tab").forEach((t) => t.addEventListener("click", () => { activarTab(t.datas
 $$("[data-ir-cotejo]").forEach((b) => b.addEventListener("click", () => {
   setTimeout(() => { const d = document.getElementById(b.dataset.irCotejo); if (!d) return; for (let a = d.parentElement; a; a = a.parentElement) { if (a.tagName === "DETAILS") a.open = true; } d.scrollIntoView({ block: "start", behavior: "instant" }); }, 100);
 }));
+$$("[data-ir-cotejo]").forEach((b) => b.addEventListener("click", () => {
+  const d = document.getElementById(b.dataset.irCotejo);
+  if (d && d.tagName === "DETAILS") d.open = true;
+}));
 $$("[data-res-ir]").forEach((b) => b.addEventListener("click", () => {
   const d = document.getElementById(b.dataset.resIr);
   if (d) { if (d.tagName === "DETAILS") d.open = true; for (let a = d.parentElement; a; a = a.parentElement) { if (a.tagName === "DETAILS") a.open = true; } d.scrollIntoView({ block: "start", behavior: "instant" }); }
@@ -357,7 +361,7 @@ function renderSeguimiento() {
 
     // 3. Participantes
     const parts = Array.isArray(s.participantes) && s.participantes.length ? s.participantes : (inst ? INTEGRANTES_INSTALACION : []);
-    const partFuente = s.participantes_fuente || (inst ? "Según la minuta de Instalación y Primera Sesión de la Comisión de Amnistía." : "No se localizó minuta ni listado público de participantes.");
+    const partFuente = s.participantes_fuente || (inst ? "Según la minuta de Instalación y Primera Sesión de la Comisión de Amnistía." : "Este sitio no cuenta con la minuta ni con un listado de participantes.");
     const integrantesHtml = '<section class="ses-ed-block"><h5>Participantes</h5>' +
       (parts.length
         ? '<ul class="ses-ed-integrantes">' + parts.map(([n, cargo]) => '<li><span class="ses-ed-int-n">' + esc(n) + '</span><span class="ses-ed-int-c">' + esc(cargo) + "</span></li>").join("") + "</ul>"
@@ -378,8 +382,9 @@ function renderSeguimiento() {
     const docsX = xPosts.map((xp) => docTarjeta(xp.url, "X · " + xp.cuenta + " · " + fecha(xp.fecha), xp.resumen || ("Publicación oficial en X de " + xp.cuenta), true));
 
     const docsHtml = '<section class="ses-ed-block"><h5>Fuentes documentales</h5>' +
+      (s.archivo_acta_github ? '<p class="ses-ed-fuente">Documento obtenido mediante la solicitud de acceso a la información PNT 330026222000896.</p>' : "") +
       (docsInst.length ? '<div class="ses-ed-docs">' + docsInst.join("") + "</div>" : "") +
-      (s.archivo_acta_github ? "" : '<p class="ses-ed-vacio">Minuta o acta: no se localizó versión pública disponible.</p>') +
+      (s.archivo_acta_github ? "" : '<p class="ses-ed-vacio">Minuta o acta: no se puede consultar públicamente; este sitio no cuenta con este documento.</p>') +
       (esComSegob ? "" : '<p class="ses-ed-vacio">Comunicado oficial de SEGOB: no se localizó.</p>') +
       '<p class="ses-ed-subt">Comunicados en X</p>' +
       (docsX.length ? '<div class="ses-ed-docs ses-ed-docs-x">' + docsX.join("") + "</div>" : '<p class="ses-ed-vacio">No se localizó publicación oficial en X para esta sesión.</p>') +
@@ -605,6 +610,35 @@ function renderSeguimiento() {
       if (!ev) return null;
       return ms.find((m) => ev.x >= m.x1 && ev.x <= m.x2 && ev.y >= m.y1 && ev.y <= m.y2) || null;
     };
+    const marcaRepetidas = {
+      id: "marcaRepetidas",
+      afterDraw(chart) {
+        const x = chart.scales.x, y = chart.scales.y;
+        if (!x || !y) return;
+        const { ctx, chartArea } = chart;
+        ctx.save();
+        sesionesGrafica.forEach((s, i) => {
+          if (!s.solicitudes_repetidas) return;
+          const cx = x.getPixelForValue(i);
+          if (cx < chartArea.left || cx > chartArea.right) return;
+          let cy = y.getPixelForValue(0);
+          chart.data.datasets.forEach((ds, j) => {
+            if (!chart.isDatasetVisible(j)) return;
+            const el = chart.getDatasetMeta(j).data[i];
+            if (el && typeof el.y === "number") cy = Math.min(cy, el.y);
+          });
+          cy = Math.max(chartArea.top + 4, cy - 8);
+          ctx.beginPath();
+          ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#c9a24a";
+          ctx.fill();
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = "#8a681b";
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+    };
     const chartSes = new Chart($("#chart-sesiones"), {
       type: "bar",
       data: { labels: sesionesGrafica.map(etiquetaSesion),
@@ -651,13 +685,16 @@ function renderSeguimiento() {
                 if (esInstalacion(s)) return "Sin determinaciones de fondo (clic para ver la ficha de instalación)";
                 if (esSinCifras(s)) return "Sin cifras públicas de determinaciones · " + fecha(s.fecha_iso) + " (clic para ver la ficha)";
                 const c = cifrasSesion(s);
-                return "Total de determinaciones: " + (c ? c.total : "—") + " · " + fecha(s.fecha_iso) + " (clic para ver la ficha)";
+                const base = "Total de determinaciones: " + (c ? c.total : "—") + " · " + fecha(s.fecha_iso) + " (clic para ver la ficha)";
+                if (!s.solicitudes_repetidas) return base;
+                const n = s.solicitudes_repetidas;
+                return [base, n + (n === 1 ? " solicitud" : " solicitudes") + " tratadas en más de una sesión (Informe Anual 2026, nota 1)".replace(" tratadas", n === 1 ? " tratada" : " tratadas")];
               }
             }
           }
         }
       },
-      plugins: [periodosAnuales, marcaInstalacion],
+      plugins: [periodosAnuales, marcaInstalacion, marcaRepetidas],
     });
     window.__chartSesiones = chartSes;
     (() => {

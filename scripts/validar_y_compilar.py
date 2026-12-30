@@ -179,7 +179,7 @@ resumen = {
        "con_observaciones": sum(1 for r in cal if r["observaciones_consistencia"])},
   "silalerm": {"entidades": len(sil), "corte_vigente": "Informe Anual 2026 (31/08/2026)", "informe_2026": dict(sil_est), "seguimiento_corte_2022": dict(sil_2022), "avance_con_ley_2022_2026": sil_est["con_ley"] - sil_2022["con_ley"]},
   "inconsistencias_sesiones": incons,
-  "nota_metodologica": ("En las minutas y anexos públicos de la Comisión de Amnistía, SEGOB sólo permite desagregar una parte limitada de los casos "
+  "nota_metodologica": ("En las minutas y anexos de la Comisión de Amnistía obtenidos mediante solicitudes de acceso a la información, SEGOB sólo permite desagregar una parte limitada de los casos "
        "procedentes; la base calificaciones_3a_sesion (corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria), construida mediante la solicitud de transparencia folio 330026222000999 (oficio STCA/1327/2022), sirve como "
        "ejemplo/estándar del nivel de desagregación que debería hacerse público."),
 }

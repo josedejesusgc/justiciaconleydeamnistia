@@ -27,7 +27,9 @@
   "nota_determinaciones_personas": "Sesión de instalación; sin determinaciones.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2021.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2021.pdf#page=6",
-  "observaciones": "Los valores de Calificación proceden del texto; vacío significa que no se reportó la categoría."
+  "observaciones": "Los valores de Calificación proceden del texto; vacío significa que no se reportó la categoría.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2021,
@@ -57,7 +59,9 @@
   "nota_determinaciones_personas": "Las cifras de 2021 cuentan proyectos; no está disponible el número de personas de esta sesión en ese corte.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2021.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2021.pdf#page=6",
-  "observaciones": "Los valores de Calificación proceden del texto; vacío significa que no se reportó la categoría."
+  "observaciones": "Los valores de Calificación proceden del texto; vacío significa que no se reportó la categoría.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2021,
@@ -87,7 +91,9 @@
   "nota_determinaciones_personas": "Las cifras de 2021 cuentan proyectos; no está disponible el número de personas de esta sesión en ese corte.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2021.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2021.pdf#page=6",
-  "observaciones": "Los valores de Calificación proceden del texto; vacío significa que no se reportó la categoría."
+  "observaciones": "Los valores de Calificación proceden del texto; vacío significa que no se reportó la categoría.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2021,
@@ -117,7 +123,9 @@
   "nota_determinaciones_personas": "Las cifras de 2021 cuentan proyectos; no está disponible el número de personas de esta sesión en ese corte.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2021.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2021.pdf#page=6",
-  "observaciones": "Los valores de Calificación proceden del texto; vacío significa que no se reportó la categoría."
+  "observaciones": "Los valores de Calificación proceden del texto; vacío significa que no se reportó la categoría.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2021,
@@ -147,7 +155,9 @@
   "nota_determinaciones_personas": "Los totales cuentan determinaciones; no está disponible el número de personas.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2021.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2021.pdf#page=6",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2021,
@@ -177,7 +187,9 @@
   "nota_determinaciones_personas": "Los totales cuentan determinaciones; no está disponible el número de personas.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2021.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2021.pdf#page=6",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2022,
@@ -207,7 +219,9 @@
   "nota_determinaciones_personas": "Sesión de instalación; sin determinaciones.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2022.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2022.pdf#page=12",
-  "observaciones": "Sesión de instalación."
+  "observaciones": "Sesión de instalación.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2022,
@@ -237,7 +251,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones. 184 determinaciones improcedentes = 184 personas (Informe Anual 2026, nota 2); total: 184 determinaciones = 184 personas.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2022.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2022.pdf#page=12",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2022,
@@ -267,7 +283,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones. 39 determinaciones procedentes = 39 personas (Informe Anual 2026, nota 3). No está disponible el número de personas de las 169 determinaciones improcedentes ni del total de 208.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2022.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2022.pdf#page=12",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2022,
@@ -297,7 +315,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2022.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2022.pdf#page=12",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2022,
@@ -327,7 +347,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2022.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2022.pdf#page=12",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2022,
@@ -357,7 +379,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2022.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2022.pdf#page=12",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2022,
@@ -387,7 +411,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2022.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2022.pdf#page=12",
-  "observaciones": "42 determinaciones procedentes de la Séptima Sesión estaban en proceso de envío a la autoridad judicial."
+  "observaciones": "42 determinaciones procedentes de la Séptima Sesión estaban en proceso de envío a la autoridad judicial.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2022,
@@ -417,7 +443,9 @@
   "nota_determinaciones_personas": "Los totales cuentan determinaciones. 209 determinaciones procedentes = 208 personas. No está disponible el número de personas de las determinaciones improcedentes ni del total general.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2022.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2022.pdf#page=12",
-  "observaciones": "42 determinaciones procedentes de la Séptima Sesión estaban en proceso de envío a la autoridad judicial."
+  "observaciones": "42 determinaciones procedentes de la Séptima Sesión estaban en proceso de envío a la autoridad judicial.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2022,
@@ -447,7 +475,9 @@
   "nota_determinaciones_personas": "Los totales cuentan determinaciones. 209 determinaciones procedentes = 208 personas. No está disponible el número de personas de las determinaciones improcedentes ni del total general.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2022.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2022.pdf#page=12",
-  "observaciones": "42 determinaciones procedentes de la Séptima Sesión estaban en proceso de envío a la autoridad judicial."
+  "observaciones": "42 determinaciones procedentes de la Séptima Sesión estaban en proceso de envío a la autoridad judicial.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2023,
@@ -477,7 +507,9 @@
   "nota_determinaciones_personas": "Sesión de instalación; sin determinaciones.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2023.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2023.pdf#page=10",
-  "observaciones": "Sesión de instalación."
+  "observaciones": "Sesión de instalación.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2023,
@@ -507,7 +539,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones. 184 determinaciones improcedentes = 184 personas (Informe Anual 2026, nota 2); total: 184 determinaciones = 184 personas.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2023.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2023.pdf#page=10",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2023,
@@ -537,7 +571,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones. 39 determinaciones procedentes = 39 personas (Informe Anual 2026, nota 3). No está disponible el número de personas de las 169 determinaciones improcedentes ni del total de 208.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2023.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2023.pdf#page=10",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2023,
@@ -567,7 +603,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2023.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2023.pdf#page=10",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2023,
@@ -597,7 +635,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2023.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2023.pdf#page=10",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2023,
@@ -627,7 +667,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2023.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2023.pdf#page=10",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2023,
@@ -657,7 +699,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2023.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2023.pdf#page=10",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2023,
@@ -687,7 +731,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2023.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2023.pdf#page=10",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2023,
@@ -717,7 +763,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2023.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2023.pdf#page=10",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2023,
@@ -747,7 +795,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2023.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2023.pdf#page=10",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2023,
@@ -777,7 +827,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2023.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2023.pdf#page=10",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2023,
@@ -807,7 +859,9 @@
   "nota_determinaciones_personas": "Los totales cuentan determinaciones. 376 determinaciones procedentes = 374 personas. No está disponible el número de personas de las determinaciones improcedentes ni del total general.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2023.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2023.pdf#page=10",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2023,
@@ -837,7 +891,9 @@
   "nota_determinaciones_personas": "Los totales cuentan determinaciones. 376 determinaciones procedentes = 374 personas. No está disponible el número de personas de las determinaciones improcedentes ni del total general.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2023.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2023.pdf#page=10",
-  "observaciones": "El informe no incluía la columna de expedientes cerrados."
+  "observaciones": "El informe no incluía la columna de expedientes cerrados.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -867,7 +923,9 @@
   "nota_determinaciones_personas": "Sesión de instalación; sin determinaciones.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": "Sesión de instalación."
+  "observaciones": "Sesión de instalación.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -897,7 +955,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones. 184 determinaciones improcedentes = 184 personas (Informe Anual 2026, nota 2); total: 184 determinaciones = 184 personas.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -927,7 +987,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones. 39 determinaciones procedentes = 39 personas (Informe Anual 2026, nota 3). No está disponible el número de personas de las 169 determinaciones improcedentes ni del total de 208.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -957,7 +1019,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -987,7 +1051,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=6",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -1017,7 +1083,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=6",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -1047,7 +1115,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=6",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -1077,7 +1147,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=6",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -1107,7 +1179,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=6",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -1137,7 +1211,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=6",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -1167,7 +1243,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=6",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -1197,7 +1275,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=6",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -1227,7 +1307,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=6",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -1257,7 +1339,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=6",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -1287,7 +1371,9 @@
   "nota_determinaciones_personas": "Los totales cuentan determinaciones. 458 determinaciones procedentes = 456 personas. No está disponible el número de personas de las determinaciones improcedentes ni del total general.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=6",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2024,
@@ -1317,7 +1403,9 @@
   "nota_determinaciones_personas": "Los totales cuentan determinaciones. 458 determinaciones procedentes = 456 personas. No está disponible el número de personas de las determinaciones improcedentes ni del total general.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2024.pdf#page=6",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2024.pdf#page=12",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1347,7 +1435,9 @@
   "nota_determinaciones_personas": "Sesión de instalación; sin determinaciones.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": "Sesión de instalación."
+  "observaciones": "Sesión de instalación.",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1377,7 +1467,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones. 184 determinaciones improcedentes = 184 personas (Informe Anual 2026, nota 2); total: 184 determinaciones = 184 personas.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1407,7 +1499,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones. 39 determinaciones procedentes = 39 personas (Informe Anual 2026, nota 3). No está disponible el número de personas de las 169 determinaciones improcedentes ni del total de 208.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1437,7 +1531,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1467,7 +1563,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1497,7 +1595,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1527,7 +1627,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1557,7 +1659,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1587,7 +1691,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1617,7 +1723,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1647,7 +1755,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1677,7 +1787,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1707,7 +1819,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1737,7 +1851,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1767,7 +1883,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1797,7 +1915,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1827,7 +1947,9 @@
   "nota_determinaciones_personas": "Los totales cuentan determinaciones. Para las 479 determinaciones procedentes, el informe da cifras contradictorias (456 y 479 personas); no está disponible un número confiable de personas.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2025,
@@ -1857,7 +1979,9 @@
   "nota_determinaciones_personas": "Los totales cuentan determinaciones. Para las 479 determinaciones procedentes, el informe da cifras contradictorias (456 y 479 personas); no está disponible un número confiable de personas.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2025.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2025.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": null,
+  "nota_solicitudes_repetidas": null
  },
  {
   "anio_informe": 2026,
@@ -1887,7 +2011,9 @@
   "nota_determinaciones_personas": "Sesión de instalación; sin determinaciones.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": "Sesión de instalación."
+  "observaciones": "Sesión de instalación.",
+  "solicitudes_repetidas": 0,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 no registra solicitudes repetidas identificables en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -1917,7 +2043,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones. 184 determinaciones improcedentes = 184 personas (Informe Anual 2026, nota 2); total: 184 determinaciones = 184 personas.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 2,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 2 solicitudes repetidas en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -1947,7 +2075,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones. 39 determinaciones procedentes = 39 personas (Informe Anual 2026, nota 3). No está disponible el número de personas de las 169 determinaciones improcedentes ni del total de 208.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 1,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 1 solicitud repetida en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -1977,7 +2107,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=4",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 1,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 1 solicitud repetida en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -2007,7 +2139,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 5,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 5 solicitudes repetidas en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -2037,7 +2171,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 2,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 2 solicitudes repetidas en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -2067,7 +2203,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 1,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 1 solicitud repetida en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -2097,7 +2235,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 0,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 no registra solicitudes repetidas identificables en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -2127,7 +2267,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 0,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 no registra solicitudes repetidas identificables en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -2157,7 +2299,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 2,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 2 solicitudes repetidas en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -2187,7 +2331,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 4,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 4 solicitudes repetidas en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -2217,7 +2363,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 3,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 3 solicitudes repetidas en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -2247,7 +2395,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 1,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 1 solicitud repetida en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -2277,7 +2427,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 3,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 3 solicitudes repetidas en esta sesión. Incluye el punto 9, cuya primera sesión está parcialmente cubierta en el documento. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -2307,7 +2459,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 2,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 2 solicitudes repetidas en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -2337,7 +2491,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 1,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 1 solicitud repetida en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -2367,7 +2523,9 @@
   "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 0,
+  "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 no registra solicitudes repetidas identificables en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -2397,7 +2555,9 @@
   "nota_determinaciones_personas": "Los totales cuentan determinaciones. 491 determinaciones procedentes = 486 personas. No está disponible el número de personas de las determinaciones improcedentes ni del total general.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 14,
+  "nota_solicitudes_repetidas": "En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  },
  {
   "anio_informe": 2026,
@@ -2427,6 +2587,8 @@
   "nota_determinaciones_personas": "Los totales cuentan determinaciones. 491 determinaciones procedentes = 486 personas. No está disponible el número de personas de las determinaciones improcedentes ni del total general.",
   "fuente_determinaciones": "documentos/informe_anual_amnistia_2026.pdf#page=5",
   "fuente_calificaciones": "documentos/informe_anual_amnistia_2026.pdf#page=11",
-  "observaciones": ""
+  "observaciones": "",
+  "solicitudes_repetidas": 14,
+  "nota_solicitudes_repetidas": "En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
  }
 ]

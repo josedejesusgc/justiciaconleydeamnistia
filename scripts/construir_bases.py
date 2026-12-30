@@ -199,7 +199,7 @@ def build_estatus():
     F = SRC_INF.replace(", Tabla 1", "")
     inf = [
      ("Solicitudes de amnistía recibidas (acumulado)", 2395, "confirmado", "Texto, apartado I, pág. 1."),
-     ("Solicitudes analizadas y determinadas por la Comisión (acumulado, 17 sesiones)", 2062, "confirmado", "Nota 1: la nota al pie inicia 'De estas (2,061)'; 14 solicitudes fueron sesionadas en varias sesiones (13 contadas dos veces y 1 tres veces), por lo que el número de solicitudes únicas es menor. Además, en la Décima Cuarta Sesión se sesionó un desechamiento en cumplimiento de ejecutoria de amparo."),
+     ("Solicitudes analizadas y determinadas por la Comisión (acumulado, 17 sesiones)", 2062, "confirmado", "Nota 1: la nota al pie inicia 'De estas (2,061)'; 14 solicitudes fueron sesionadas en varias sesiones (13 contadas dos veces y 1 tres veces), por lo que el número de solicitudes únicas es menor. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas. Además, en la Décima Cuarta Sesión se sesionó un desechamiento en cumplimiento de ejecutoria de amparo."),
      ("Solicitudes sin proyecto de resolución puesto a consideración de la Comisión", 243, "confirmado", "Tabla 2. 182 + 52 + 9 = 243."),
      ("Solicitudes en análisis", 182, "confirmado", "Tabla 2."),
      ("Solicitudes en reserva (sin información suficiente)", 52, "confirmado", "Tabla 2. Nota 8: el estatus de reserva es modificable al recibir información de la persona interesada."),
@@ -214,6 +214,7 @@ def build_estatus():
      ("Pendientes de calificación judicial", 5, "confirmado", "Tabla 4. Baja California, Estado de México, Nuevo León, Quintana Roo y Sonora (Hermosillo), 1 cada una."),
      ("Sin materia / imposibilidad para calificar", 15, "confirmado", "Tabla 4 (12 sin materia por cambio de situación jurídica + 3 sin parámetros suficientes para calificar)."),
      ("Solicitudes de amnistía directa (art. 9) recibidas 30/08/2025-31/08/2026", 132, "confirmado", "Apartado 4.2: 87 en análisis, 3 en integración, 8 desechadas (suma 98; 34 sin estatus reportado)."),
+     ("Solicitudes distintas determinadas por la Comisión (estimación sin conteos repetidos)", 2047, "confirmado", "Cálculo del sitio a partir de la Tabla 1 y la nota 1. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas. No es un número de personas. Se conserva la cifra oficial de 2,062 en EE-06."),
     ]
     for c, v, e, o in inf:
         k += 1

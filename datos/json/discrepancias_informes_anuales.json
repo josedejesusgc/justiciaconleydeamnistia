@@ -746,7 +746,7 @@
   "valor_que_debio_reportarse": "2,062",
   "certeza": "comprobado",
   "fundamento": "La Tabla 1 suma 491 procedentes + 1,353 improcedentes + 218 expedientes cerrados = 2,062.",
-  "explicacion": "La nota refiere también 14 solicitudes tratadas en varias sesiones; 2,062 no es un número de personas ni de solicitudes únicas.",
+  "explicacion": "La nota refiere también 14 solicitudes tratadas en varias sesiones; 2,062 no es un número de personas ni de solicitudes únicas. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas.",
   "nuevo_en_esta_revision": "no",
   "fuente": "Informe Anual 2026, p. 1–2",
   "correccion_aplicada": "nota"
