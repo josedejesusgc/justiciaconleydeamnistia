@@ -9,6 +9,7 @@ REPO = Path(__file__).resolve().parents[1]
 D = REPO / "datos"
 J = D / "json"
 errores, avisos = [], []
+CAMPOS_RETIRADOS = {"estatus_2022", "seguimiento_corte_2022", "avance_con_ley_2022_2026"}
 
 def leer(rel):
     p = D / rel
@@ -184,9 +185,7 @@ guardar("calificaciones_3a_sesion.json", [conv(r) for r in cal])
 prev_cpe = previo_json("calificaciones_por_entidad.json") or {}
 prev_cpe_ent = {e["cve_ent"]: e for e in prev_cpe.get("entidades", [])}
 for cve, e in list(por_ent.items()):
-    anterior = prev_cpe_ent.get(cve, {})
-    if "estatus_2022" in anterior and "estatus_2022" not in e:
-        e["estatus_2022"] = anterior["estatus_2022"]
+    anterior = {k: v for k, v in prev_cpe_ent.get(cve, {}).items() if k not in CAMPOS_RETIRADOS}
     for k, v in anterior.items():
         if k not in e:
             e[k] = v
@@ -198,7 +197,7 @@ sil_json = []
 for r in sil:
     o = conv(r)
     for k, v in prev_sil.get(r["cve_ent"], {}).items():
-        if k not in o and k != "estatus_2022":
+        if k not in o and k not in CAMPOS_RETIRADOS:
             o[k] = v
     sil_json.append(o)
 guardar("amnistia_estatal_entidades.json", sil_json)
@@ -234,7 +233,7 @@ for k, v in prev_res.items():
         resumen[k] = v  # Conserva claves añadidas fuera de este script (p. ej. solicitudes_repetidas_2026).
 prev_est = prev_res.get("amnistia_estatal") or prev_res.get("silalerm") or {}
 for k, v in prev_est.items():
-    if k not in resumen["amnistia_estatal"] and k not in ("seguimiento_corte_2022", "avance_con_ley_2022_2026"):
+    if k not in resumen["amnistia_estatal"] and k not in CAMPOS_RETIRADOS:
         resumen["amnistia_estatal"][k] = v
 guardar("resumen_general.json", resumen)
 
@@ -272,4 +271,6 @@ for a in avisos: print("  AVISO:", a)
 if errores:
     for e in errores: print("  ERROR:", e)
     sys.exit(1)
+import generar_rutas
+generar_rutas.main()
 print("  OK: sin errores")

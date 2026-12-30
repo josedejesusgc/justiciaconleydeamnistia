@@ -16,6 +16,17 @@ Sitio publicado: https://josedejesusgc.github.io/justiciaconleydeamnistia/
 4. **Resultados:** cifras principales del Informe Anual 2026 frente al análisis, comparación entre informes anuales (52 discrepancias y matriz por sesión), bloques de Amnistía Federal, Amnistía Estatal, variables, marco jurídico y plataforma, y Conclusiones. Se publica en `datos/resultados/resultados.csv` y `datos/json/resultados.json`.
 5. **Acerca del sitio · Blog y Datos abiertos:** artículos y descargas de todos los CSV, JSON, el GeoJSON del mapa, los Informes Anuales 2021–2026, los diagramas de flujo y macroprocesos, el expediente completo de transparencia (un solo ZIP con los 31 PDFs de las solicitudes PNT y los recursos ante el INAI) y la constancia del Certamen de Innovación en Transparencia 2022.
 
+## Rutas
+
+- Inicio: https://josedejesusgc.github.io/justiciaconleydeamnistia/
+- ¿Qué es la Ley de Amnistía?: https://josedejesusgc.github.io/justiciaconleydeamnistia/antecedentes/
+- Amnistía Federal: https://josedejesusgc.github.io/justiciaconleydeamnistia/federal/
+- Amnistía Estatal: https://josedejesusgc.github.io/justiciaconleydeamnistia/estatal/
+- Resultados: https://josedejesusgc.github.io/justiciaconleydeamnistia/resultados/
+- Acerca del sitio: https://josedejesusgc.github.io/justiciaconleydeamnistia/acerca/
+
+Los apartados se editan en el `index.html` de la raíz. Después de modificarlo, ejecutar `python3 scripts/generar_rutas.py` para actualizar la copia de cada ruta; la validación también las regenera cuando termina sin errores. Los enlaces anteriores con `#` redirigen a estas rutas. Para abrir un cajón directamente se agrega su ancla, por ejemplo `resultados/#res-conclusiones`.
+
 ## Fuentes
 
 Los datos son una sistematización propia construida directamente a partir de:
@@ -47,7 +58,7 @@ transparencia/                      PDFs de solicitudes PNT y recursos de revisi
 documentos/                         Informes Anuales 2021–2026 y constancia del Certamen de Innovación en Transparencia 2022
 assets/diagramas/                   Diagramas de flujo y macroprocesos (SVG y PDF)
 assets/hitos/                       Ilustraciones editoriales de ¿Qué es la Amnistía? (ver assets/hitos/README.md)
-scripts/                            construir_bases.py, diccionario.py, validar_y_compilar.py
+scripts/                            construir_bases.py, diccionario.py, validar_y_compilar.py, generar_rutas.py
 ```
 
 ## Cómo subir nuevas actas

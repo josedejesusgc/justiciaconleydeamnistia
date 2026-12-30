@@ -109,12 +109,11 @@ a(T,"peso_original","texto","","Peso neto aproximado tal como aparece en el orig
 a(T,"peso_total_gramos","decimal","","Peso estandarizado en gramos (kg×1000, g, dg×0.1, mg÷1000, t×1 000 000); suma si hay varias cantidades separadas por '/'.","derivada","Vacío cuando el original dice SIN DATO / NO APLICA o sólo da tabletas/pastillas sin equivalencia en peso; nunca se inventa un número.")
 a(T,"observaciones_consistencia","texto","","Datos incompletos, agrupados, atípicos o conversiones realizadas.","nueva", NOTA_DESAGREGACION)
 
-T="amnistia_estatal_entidades"; O="Seguimiento legislativo local sistematizado (corte 2022); Informe Anual 2026 (Tabla 5)"
+T="amnistia_estatal_entidades"; O="Informe Anual 2026 (Tabla 5)"
 for v,tp,val,d,o,n in [
  ("cve_ent","texto","01..32","Clave INEGI de la entidad.","derivada",""),
  ("entidad_federativa","texto","","Entidad federativa.","ENTIDAD FEDERATIVA",""),
  ("estatus_legislativo","categórica","con_ley / con_iniciativa / sin_proyecto / iniciativa_desechada","Estatus legislativo vigente según la Tabla 5 del Informe Anual 2026 (corte 31/08/2026): 15 con ley, 12 con iniciativa, 4 sin iniciativa (sin_proyecto) y 1 iniciativa desechada (Guanajuato).","Informe Anual 2026, Tabla 5","Actualizado por aprobación de José. 'sin_proyecto' = 'entidades sin iniciativa de ley de amnistía' en el Informe."),
- ("estatus_2022","categórica","con_ley / con_iniciativa / sin_proyecto","Estatus histórico según el seguimiento legislativo local (corte 2022): 7 con ley, 15 con iniciativa, 10 sin proyecto. Permite ver la evolución 2022 → 2026.","derivada","con_ley si ¿CUENTA CON LEY?=Si; con_iniciativa si ¿CUENTA CON INICIATIVA?=Si; si no, sin_proyecto."),
  ("tiene_ley_local","categórica","Si / No","Cuenta con ley de amnistía local.","¿CUENTA CON LEY DE AMNISTÍA LOCAL?",""),
  ("denominacion_ley_local","texto","","Denominación de la ley local.","DENOMINACIÓN DE LEY DE AMNISTÍA LOCAL Y FECHA DE PUBLICACIÓN","Se separó la fecha."),
  ("fecha_publicacion_ley","fecha","YYYY-MM-DD","Fecha de publicación de la ley local.","derivada",""),
@@ -131,7 +130,7 @@ for v,tp,val,d,o,n in [
  ("url_escudo","url","","Escudo de la entidad.","ESCUDOS DE LAS ENTIDADES FEDERATIVAS",""),
  ("fecha_ultima_actualizacion","fecha","YYYY-MM-DD","Última actualización mencionada en el seguimiento.","derivada",""),
  ("fuente_verificacion","texto","","Fuente del registro.","nueva",""),
- ("estatus_informe_2026","categórica","con_ley / con_iniciativa / sin_proyecto / iniciativa_desechada","Clasificación de la entidad en la Tabla 5 del Informe Anual 2026 (corte 31/08/2026).","nueva (Informe 2026)","Permite comparar el avance frente al corte 2022; las diferencias se anotan en observaciones."),
+ ("estatus_informe_2026","categórica","con_ley / con_iniciativa / sin_proyecto / iniciativa_desechada","Clasificación de la entidad en la Tabla 5 del Informe Anual 2026 (corte 31/08/2026).","nueva (Informe 2026)","Coincide con estatus_legislativo."),
  ("observaciones","texto","","Notas e inconsistencias.","nueva",""),
 ]:
     a(T,v,tp,val,d,o,n)

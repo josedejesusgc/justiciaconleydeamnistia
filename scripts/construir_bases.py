@@ -418,7 +418,7 @@ def build_calificaciones():
     return rows
 
 # ---------------------------------------------------------------- SILALERM
-SIL_COLS = ["cve_ent","entidad_federativa","estatus_legislativo","estatus_2022","tiene_ley_local","denominacion_ley_local","fecha_publicacion_ley","url_ley_local",
+SIL_COLS = ["cve_ent","entidad_federativa","estatus_legislativo","tiene_ley_local","denominacion_ley_local","fecha_publicacion_ley","url_ley_local",
  "tiene_reglamento_lineamientos","denominacion_reglamento","url_reglamento","hipotesis_amnistia_local","sitio_web_atencion","tiene_iniciativa_local",
  "fecha_presentacion_iniciativa","url_iniciativa_local","seguimiento_iniciativa","url_escudo","fecha_ultima_actualizacion","fuente_verificacion",
  "estatus_informe_2026","observaciones"]
@@ -461,20 +461,17 @@ def build_silalerm():
         fult = max((fecha_es(x) for x in fechas), default="")
         obs = []
         if m and not fp_ini: obs.append(f"Fecha de presentación de iniciativa incompleta en el original: '{m.group(1).strip()}'.")
-        if est == "con_iniciativa" and "desechada" in seg.lower(): obs.append("La iniciativa fue desechada según el seguimiento legislativo de 2022.")
         if ent.upper() == "OAXACA": obs.append("Marcada 'No' en ley local, pero el seguimiento indica que se expidió la Ley de Amnistía para el Estado de Oaxaca (decreto 2903, partes no vetadas publicadas el 22/nov/21) sin publicación de su vigencia al 12/ago/2022.")
         if ent.upper() == "TAMAULIPAS": obs.append("Marcada 'No' en ley local; el seguimiento indica que el Congreso publicó el decreto de la Ley de Amnistía (20/01/2022) pero no había sido publicado por el Gobierno local.")
         inf = INF_MAP.get(ent.upper(), "")
-        if inf and inf != est:
-            obs.append(f"Evolución: en el seguimiento legislativo local (corte 2022) figuraba como '{est}'; el Informe Anual 2026 (Tabla 5, corte 31/08/2026) la clasifica como '{inf}'.")
         if g(6).lower().startswith("no se localiz"): obs.append("Reglamento/lineamientos: 'No se localizó/Por confirmar' en el original.")
         inf = INF_MAP.get(ent.upper(), "")
-        rows.append(dict(cve_ent=cve, entidad_federativa=ent, estatus_legislativo=inf, estatus_2022=est, tiene_ley_local=ley, denominacion_ley_local=denom,
+        rows.append(dict(cve_ent=cve, entidad_federativa=ent, estatus_legislativo=inf, tiene_ley_local=ley, denominacion_ley_local=denom,
             fecha_publicacion_ley=fpub, url_ley_local=L(5), tiene_reglamento_lineamientos=g(6), denominacion_reglamento=g(7), url_reglamento=L(8),
             hipotesis_amnistia_local=g(9), sitio_web_atencion=g(10) if not g(10).lower().startswith("no se localiz") else g(10),
             tiene_iniciativa_local=inic, fecha_presentacion_iniciativa=fp_ini, url_iniciativa_local=L(12), seguimiento_iniciativa=seg,
             url_escudo=L(14), fecha_ultima_actualizacion=fult,
-            fuente_verificacion="Seguimiento legislativo local sistematizado (corte 2022)", estatus_informe_2026=inf, observaciones=" ".join(obs)))
+            fuente_verificacion="Informe Anual 2026 (Tabla 5, corte 31/08/2026)", estatus_informe_2026=inf, observaciones=" ".join(obs)))
     rows.sort(key=lambda x: x["cve_ent"])
     write_csv(D / "amnistia_estatal/amnistia_estatal_entidades.csv", SIL_COLS, rows)
     return rows

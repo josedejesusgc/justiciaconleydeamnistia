@@ -6199,3 +6199,7 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
 /* Notas sobre determinaciones y personas: mismo tamaño en todos los apartados */
 #resultados .res-cotejo-sesion p.nota-personas,
 #resultados .nota-personas{font-size:.86rem}
+
+/* Menú con enlaces reales: conserva el aspecto de los botones anteriores */
+:where(.tabs a.tab){display:block;text-decoration:none;text-align:center;line-height:normal}
+:where(.tabs a.tab:hover){text-decoration:none}

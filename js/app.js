@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z171";
+const DATA_VER = "20261230z177";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -108,6 +108,23 @@ const TAB_ALIAS = { "acerca-resultados": "resultados",  calificaciones: "amnisti
 Object.assign(TAB_ALIAS, { amnistia: "que-es-la-ley-de-amnistia", inicio: "que-es-la-ley-de-amnistia", seguimiento: "amnistia-federal", silalerm: "amnistia-estatal", acerca: "acerca-del-sitio" });
 const ANCLA_ALIAS = { "fed-seguimiento": "fed-determinaciones-comision", "fed-determinaciones": "fed-operatividad", "sil-analisis": "estatal-analisis", "sil-fuentes": "estatal-fuentes", "acerca-metodologia": "metodologia" };
 const ANCLAS_FUSION = { calificaciones: "bloque-calificaciones", "calificaciones-de-amnistia": "bloque-calificaciones", descargas: "datos-abiertos", blog: "datos-abiertos", "datos-abiertos": "datos-abiertos", "blog-y-datos-abiertos": "datos-abiertos" };
+/* Rutas reales de cada apartado (GitHub Pages sirve la carpeta correspondiente). */
+const RUTAS = { "que-es-la-ley-de-amnistia": "antecedentes", "amnistia-federal": "federal", "amnistia-estatal": "estatal", "resultados": "resultados", "acerca-del-sitio": "acerca" };
+Object.assign(TAB_ALIAS, { antecedentes: "que-es-la-ley-de-amnistia", federal: "amnistia-federal", estatal: "amnistia-estatal" });
+const BASE_SITIO = window.SITIO_BASE || new URL("./", location.href).pathname;
+function tabDesdeRuta() {
+  const resto = location.pathname.indexOf(BASE_SITIO) === 0 ? location.pathname.slice(BASE_SITIO.length).split("/")[0] : "";
+  return Object.keys(RUTAS).find((k) => RUTAS[k] === resto) || "que-es-la-ley-de-amnistia";
+}
+function escribirRuta(url, agregar) {
+  if (url === location.pathname + location.search + location.hash) return;
+  if (agregar) history.pushState(null, "", url); else history.replaceState(null, "", url);
+}
+function leerRuta() {
+  const h = location.hash.slice(1);
+  if (h === "contenido") return;
+  activarTab(h || tabDesdeRuta(), false);
+}
 function activarTab(nombre, actualizarHash = true) {
   nombre = String(nombre || "").trim();
   try { nombre = decodeURIComponent(nombre); } catch (e) {}
@@ -125,11 +142,16 @@ function activarTab(nombre, actualizarHash = true) {
   $$(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === nombre ? "true" : "false"));
   $$(".panel").forEach((p) => { p.hidden = p.id !== nombre; });
   const pan = $("#" + nombre); if (pan) { animarConteo(pan, 900); if (nombre === "amnistia-federal") prepararConteoCalificaciones(); if (window._refrescarRevelado) window._refrescarRevelado(pan); } if (window._actualizarBarraLectura) window._actualizarBarraLectura();
-  if (actualizarHash) history.replaceState(null, "", "#" + nombre);
-  else if (alias && !(alias && ANCLAS_FUSION[alias])) history.replaceState(null, "", "#" + nombre);
+  if (actualizarHash || location.hash.replace("#", "")) {
+    const fragmento = ancla ? ancla.id : (alias && ANCLAS_FUSION[alias] ? ANCLAS_FUSION[alias] : "");
+    escribirRuta(BASE_SITIO + RUTAS[nombre] + "/" + location.search + (fragmento ? "#" + fragmento : ""), actualizarHash);
+  } else if (!location.hash) {
+    const actual = location.pathname;
+    const sinBarra = BASE_SITIO + RUTAS[nombre];
+    if (actual === sinBarra || actual === sinBarra + "/index.html") escribirRuta(sinBarra + "/" + location.search, false);
+  }
+  if (nombre === "amnistia-estatal" && !actualizarHash && !ancla) { const d = $("#estatal-analisis"); if (d && location.hash === "") d.open = true; }
   if (ancla) {
-    const original = decodeURIComponent(location.hash.replace("#", ""));
-    if (Object.prototype.hasOwnProperty.call(ANCLA_ALIAS, original)) history.replaceState(null, "", "#" + ancla.id);
     if (ancla instanceof HTMLDetailsElement) ancla.open = true;
     for (let padre = ancla.parentElement; padre && padre !== pan; padre = padre.parentElement) {
       if (padre instanceof HTMLDetailsElement) padre.open = true;
@@ -168,7 +190,15 @@ function activarTab(nombre, actualizarHash = true) {
     }
   }
 }
-$$(".tab").forEach((t) => t.addEventListener("click", () => { activarTab(t.dataset.tab); window.scrollTo({ top: 0 }); }));
+function clicInterno(e) { return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey; }
+$$(".tab").forEach((t) => {
+  t.addEventListener("click", (e) => {
+    if (!clicInterno(e)) return;
+    e.preventDefault();
+    activarTab(t.dataset.tab); window.scrollTo({ top: 0 });
+  });
+  t.addEventListener("keydown", (e) => { if (e.key === " ") { e.preventDefault(); t.click(); } });
+});
 $$("[data-ir-cotejo]").forEach((b) => b.addEventListener("click", () => {
   setTimeout(() => { const d = document.getElementById(b.dataset.irCotejo); if (!d) return; for (let a = d.parentElement; a; a = a.parentElement) { if (a.tagName === "DETAILS") a.open = true; } d.scrollIntoView({ block: "start", behavior: "instant" }); }, 100);
 }));
@@ -180,10 +210,31 @@ $$("[data-res-ir]").forEach((b) => b.addEventListener("click", () => {
   const d = document.getElementById(b.dataset.resIr);
   if (d) { if (d.tagName === "DETAILS") d.open = true; for (let a = d.parentElement; a; a = a.parentElement) { if (a.tagName === "DETAILS") a.open = true; } d.scrollIntoView({ block: "start", behavior: "instant" }); }
 }));
-window.addEventListener("hashchange", () => activarTab(location.hash.replace("#", ""), false));
+window.addEventListener("hashchange", leerRuta);
+window.addEventListener("popstate", () => { leerRuta(); window.dispatchEvent(new Event("resize")); });
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[data-ir-cotejo], a[href^='#']");
+  if (!a || !clicInterno(e)) return;
+  const href = a.getAttribute("href") || "";
+  if (a.hasAttribute("data-ir-cotejo")) {
+    e.preventDefault();
+    const destino = a.dataset.irCotejo;
+    escribirRuta(BASE_SITIO + RUTAS.resultados + "/" + location.search + "#" + destino, true);
+    activarTab(destino, false);
+  } else if (href === "#contenido") {
+    e.preventDefault();
+    const c = document.getElementById("contenido");
+    if (c) { c.scrollIntoView({ block: "start" }); if (!c.hasAttribute("tabindex")) c.setAttribute("tabindex", "-1"); c.focus({ preventScroll: true }); }
+  } else if (href.startsWith("#") && a.tagName.toLowerCase() === "a" && !a.classList.contains("brand")) {
+    e.preventDefault();
+    activarTab(href.slice(1), true);
+  }
+}, false);
 $$(".brand").forEach((b) => b.addEventListener("click", (e) => {
+  if (!clicInterno(e)) return;
   e.preventDefault();
-  activarTab("que-es-la-ley-de-amnistia", true);
+  activarTab("que-es-la-ley-de-amnistia", false);
+  escribirRuta(BASE_SITIO + location.search, true);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }));
 $$(".subtab").forEach((b) => b.addEventListener("click", () => {
@@ -1937,9 +1988,7 @@ $$('.tab[data-tab="amnistia-estatal"]').forEach((t) => t.addEventListener("click
   const d = $("#estatal-analisis");
   if (d) d.open = true;
 }));
-window.addEventListener("hashchange", () => {
-  if (["amnistia-estatal", "silalerm"].includes(location.hash.replace("#", ""))) { const d = $("#estatal-analisis"); if (d) d.open = true; }
-});
+
 
 /* ======================= 4. BLOG Y DESCARGAS ======================= */
 function initBlog() {
@@ -2079,7 +2128,7 @@ async function main() {
     ]);
     Object.assign(DB, { sesiones, estatus, cal, calEnt, sil, geo, marco, informes, pnt, blog });
     renderSeguimiento(); initCalificaciones(); initSilalerm(); initBlog(); initPlegado();
-    activarTab(location.hash.replace("#", ""), false);
+    activarTab((location.hash.slice(1) && location.hash.slice(1) !== "contenido") ? location.hash.slice(1) : tabDesdeRuta(), false);
     document.body.dataset.ready = "1";
   } catch (e) {
     console.error(e);
