@@ -5892,3 +5892,52 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
 @media (max-width:760px){
   .chart-card-pie .chart-pie{margin:auto -14px -16px}
 }
+
+/* GEN-56: rombo único translúcido y pie morado continuo en ambos mapas */
+#mapa-sil g.sil-ico-justicia,
+#mapa-cal g.sil-ico-justicia{pointer-events:none}
+#mapa-sil g.sil-ico-justicia .rombo-unico,
+#mapa-cal g.sil-ico-justicia .rombo-unico{
+  fill:#ffffff;fill-opacity:.48;
+  stroke:#ffffff;stroke-width:1.25;stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 .7px rgba(38,0,58,.95)) drop-shadow(0 0 1.2px rgba(38,0,58,.8));
+  pointer-events:none;
+}
+.map-pie:not(.chart-pie){
+  background:
+    radial-gradient(120% 160% at 0% 0%,rgba(143,63,209,.55) 0%,rgba(143,63,209,0) 55%),
+    linear-gradient(125deg,rgba(71,0,133,.84) 0%,rgba(92,13,158,.82) 48%,rgba(123,44,191,.78) 100%);
+  border-top:1px solid rgba(255,255,255,.16);
+  color:#fff;
+}
+.map-pie:not(.chart-pie) .map-pie-logo,
+.map-pie:not(.chart-pie) .map-pie-mid,
+.map-pie:not(.chart-pie) .map-attr-bar.map-attr-in{background:transparent}
+.map-pie:not(.chart-pie) .legend.map-legend-in,
+.map-pie:not(.chart-pie) .legend.map-legend-in span,
+.map-pie:not(.chart-pie) .legend.map-legend-in .legend-title{color:#fff}
+.map-pie:not(.chart-pie) .legend.map-legend-in .sw{
+  box-sizing:border-box;
+  border:1.5px solid rgba(255,255,255,.95);
+  box-shadow:0 0 0 .5px rgba(38,0,58,.35);
+}
+.map-pie:not(.chart-pie) .map-attr-pill{
+  background:transparent;border-color:transparent;box-shadow:none;
+  color:#fff;
+}
+.map-pie:not(.chart-pie) .map-attr-pill > span{color:#fff}
+.map-pie:not(.chart-pie) .map-attr-i{
+  flex:none;
+  background:#fff;color:#470085;
+  border:1px solid #fff;
+}
+.map-pie:not(.chart-pie) .map-attr-i:hover,
+.map-pie:not(.chart-pie) .map-attr-i:focus-visible{
+  background:#f1e8fa;color:#470085;
+  box-shadow:0 0 0 3px rgba(255,255,255,.35);
+}
+#seguimiento #fed-desagregar .map-canvas-box .map-pie .legend,
+#seguimiento #fed-desagregar .map-canvas-box .map-pie .map-attr-bar{
+  background:transparent;
+}

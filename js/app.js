@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z159";
+const DATA_VER = "20261230z160";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -197,13 +197,9 @@ function dibujarMapa(svg, geo, opts) {
       g.setAttribute("data-cve", cve);
       g.setAttribute("aria-hidden", "true");
       g.setAttribute("transform", "translate(" + ix.toFixed(1) + "," + iy.toFixed(1) + ")");
-      /* Rombos del ícono del sitio (assets/favicon.svg), sobre el mismo fondo morado del ícono, sin modificar el archivo original */
+      /* Un solo rombo translúcido, en el estilo de los rombos del logotipo, sin fondo */
       g.dataset.base = ix.toFixed(1) + "," + iy.toFixed(1);
-      g.innerHTML = '<rect class="sil-ico-fondo" x="-12" y="-12" width="24" height="24" rx="5"></rect><g class="sil-ico-rombos" transform="translate(-12,-12) scale(0.375)">' +
-        '<path d="M32.00 2.45 L51.00 21.45 L32.00 40.45 L13.00 21.45 Z" fill="#ffffff" fill-opacity="0.55"></path>' +
-        '<path d="M32.00 13.00 L51.00 32.00 L32.00 51.00 L13.00 32.00 Z" fill="#ffffff" fill-opacity="0.62"></path>' +
-        '<path d="M32.00 23.55 L51.00 42.55 L32.00 61.55 L13.00 42.55 Z" fill="#ffffff" fill-opacity="0.95"></path>' +
-        '</g>';
+      g.innerHTML = '<path class="rombo-unico" d="M0 -10.5 L9 0 L0 10.5 L-9 0 Z" fill="#ffffff" fill-opacity="0.48"></path>';
       svg.appendChild(g);
     }
     if (opts.etiqueta) {
@@ -249,7 +245,7 @@ function colocarMarcador(svg, g, path, lb) {
   delete g.dataset.fallback;
   const [bx, by] = g.dataset.base.split(",").map(Number);
   const bb = path.getBBox();
-  const mitades = [18, 16, 14, 12, 10.5, 9, 7.6, 6.4, 5.2, 4.2, 3.4];
+  const mitades = [12, 10.5, 9, 7.6, 6.4, 5.2, 4.2, 3.4];
   for (const half of mitades) {
     const cands = [[bx, by]];
     if (lb) {
