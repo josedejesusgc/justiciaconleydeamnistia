@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z180";
+const DATA_VER = "20261230z181";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -244,14 +244,30 @@ $$(".subtab").forEach((b) => b.addEventListener("click", () => {
 
 /* ---------------- Tooltip ---------------- */
 const tip = $("#tooltip");
-let tipTactil = false, tipDesde = 0;
-function tipShow(e, html) { if (tip._html !== html) { tip.innerHTML = html; tip._html = html; } tip.hidden = false; tipDesde = Date.now(); tipMove(e); }
+let tipTactil = false, tipAncla = null, tipDx = 0, tipDy = 0;
+function tipShow(e, html, ancla) {
+  if (tip._html !== html) { tip.innerHTML = html; tip._html = html; }
+  tip.hidden = false; tipAncla = ancla || null;
+  if (tipAncla) { const r = tipAncla.getBoundingClientRect(); tipDx = e.clientX - r.left; tipDy = e.clientY - r.top; }
+  tipMove(e);
+}
 function tipMove(e) { tip.style.left = Math.max(4, Math.min(e.clientX + 14, window.innerWidth - 270)) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
-function tipHide() { tip.hidden = true; }
+function tipHide() { tip.hidden = true; tipAncla = null; }
 document.addEventListener("pointerdown", (e) => { tipTactil = e.pointerType !== "mouse"; if (tipTactil) tipHide(); }, { capture: true, passive: true });
 document.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") tipTactil = false; }, { capture: true, passive: true });
-window.addEventListener("scroll", () => { if (Date.now() - tipDesde > 150) tipHide(); }, { passive: true });
-window.addEventListener("touchmove", tipHide, { passive: true });
+let tipScroll = 0;
+window.addEventListener("wheel", () => { tipScroll = Date.now(); }, { passive: true });
+window.addEventListener("scroll", () => {
+  tipScroll = Date.now();
+  if (tip.hidden || !tipAncla) return;
+  const mapa = tipAncla.ownerSVGElement || tipAncla;
+  const m = mapa.getBoundingClientRect();
+  if (!m.height || m.bottom <= 0 || m.top >= window.innerHeight) { tipHide(); return; }
+  const r = tipAncla.getBoundingClientRect();
+  const alto = tip.offsetHeight || 60;
+  const y = Math.max(70, Math.min(r.top + tipDy, window.innerHeight - alto - 24));
+  tipMove({ clientX: r.left + tipDx, clientY: y });
+}, { passive: true });
 
 /* ---------------- Mapas SVG ---------------- */
 function proyectar(geo, W = 960, H = 600, pad = 12) {
@@ -291,10 +307,10 @@ function dibujarMapa(svg, geo, opts) {
     p.setAttribute("tabindex", "0");
     p.setAttribute("role", "button");
     p.setAttribute("aria-label", f.properties.nombre);
-    p.addEventListener("click", (e) => { opts.onClick(cve); if (tipTactil) tipShow(e, opts.tooltip(cve)); });
+    p.addEventListener("click", (e) => { opts.onClick(cve); if (tipTactil) tipShow(e, opts.tooltip(cve), p); });
     p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); opts.onClick(cve); } });
-    p.addEventListener("mousemove", (e) => tipShow(e, opts.tooltip(cve)));
-    p.addEventListener("mouseleave", () => { if (!tipTactil) tipHide(); });
+    p.addEventListener("mousemove", (e) => tipShow(e, opts.tooltip(cve), p));
+    p.addEventListener("mouseleave", () => { if (!tipTactil && Date.now() - tipScroll > 200) tipHide(); });
     svg.appendChild(p);
     if (opts.etiqueta) {
       const t = opts.etiqueta(cve);
