@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z168";
+const DATA_VER = "20261230z169";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -196,8 +196,23 @@ function dibujarMapa(svg, geo, opts) {
   });
 }
 
+let observarBrilloMapas;
 function colorearMapa(svg, colorFn, sel) {
-  $$("path.estado", svg).forEach((p) => { p.setAttribute("fill", colorFn(p.dataset.cve)); p.classList.toggle("sel", p.dataset.cve === sel); });
+  $$("path.estado", svg).forEach((p) => {
+    const color = colorFn(p.dataset.cve);
+    p.setAttribute("fill", color);
+    p.classList.toggle("sel", p.dataset.cve === sel);
+    p.classList.toggle("mapa-luz", (svg.id === "mapa-sil" || svg.id === "mapa-cal") && color === COL_SIL.con_ley);
+  });
+  if ((svg.id === "mapa-sil" || svg.id === "mapa-cal") && "IntersectionObserver" in window && !svg.dataset.brilloObservado) {
+    svg.dataset.brilloObservado = "1";
+    if (!observarBrilloMapas) observarBrilloMapas = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => e.target.classList.toggle("mapa-brillo-pausa", !e.isIntersecting));
+    });
+    observarBrilloMapas.observe(svg);
+    const pie = svg.closest(".map-canvas-box")?.querySelector(".map-pie");
+    if (pie) observarBrilloMapas.observe(pie);
+  }
   if (svg.id === "mapa-cal") {
     $$("text.lbl", svg).forEach((t) => {
       const n = conteoCalMapa(t.dataset.cve);
