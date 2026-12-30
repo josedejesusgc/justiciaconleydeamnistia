@@ -5922,21 +5922,6 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
   border:1.5px solid rgba(255,255,255,.95);
   box-shadow:0 0 0 .5px rgba(38,0,58,.35);
 }
-.map-pie:not(.chart-pie) .map-attr-pill{
-  background:transparent;border-color:transparent;box-shadow:none;
-  color:#fff;
-}
-.map-pie:not(.chart-pie) .map-attr-pill > span{color:#fff}
-.map-pie:not(.chart-pie) .map-attr-i{
-  flex:none;
-  background:#fff;color:#470085;
-  border:1px solid #fff;
-}
-.map-pie:not(.chart-pie) .map-attr-i:hover,
-.map-pie:not(.chart-pie) .map-attr-i:focus-visible{
-  background:#f1e8fa;color:#470085;
-  box-shadow:0 0 0 3px rgba(255,255,255,.35);
-}
 #seguimiento #fed-desagregar .map-canvas-box .map-pie .legend,
 #seguimiento #fed-desagregar .map-canvas-box .map-pie .map-attr-bar{
   background:transparent;
