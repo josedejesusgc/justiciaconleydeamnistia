@@ -5882,3 +5882,9 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
 
 /* GEN-57: cifras del mapa federal con rellenos uniformes */
 #mapa-cal text.lbl.lbl-claro{fill:#fff;stroke:#2a0d3d;stroke-width:2.5px;font-weight:700}
+
+/* GEN-59: criterios para analizar iniciativas estatales */
+#silalerm .sil-hallazgos-grid .sil-hallazgo-amplo{grid-column:1 / -1}
+#silalerm .sil-criterios{margin:10px 0;padding-left:1.5em;display:flex;flex-direction:column;gap:8px;color:inherit}
+#silalerm .sil-criterios li{padding-left:3px}
+#silalerm .sil-criterios li p{margin:0}
