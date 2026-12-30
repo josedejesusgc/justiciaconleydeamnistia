@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z158";
+const DATA_VER = "20261230z159";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -966,7 +966,7 @@ function renderListaCal(d) {
   const cabecera =
     '<div class="sil-ed-filters cal-ed-head">' +
       '<div class="sil-ed-filter-top">' +
-        '<span class="sil-ed-kicker">Consulta editorial</span>' +
+        '<span class="sil-ed-kicker">Consulta de registros</span>' +
         '<span class="count-pill">' + filas.length + (filas.length === 1 ? " entidad" : " entidades") + " · " + personas + (personas === 1 ? " persona" : " personas") + '</span>' +
       '</div>' +
       '<p class="small muted cal-ed-lead">' + (hayFiltro
@@ -3086,4 +3086,19 @@ function renderPnt() {
   window.addEventListener("load", () => setTimeout(revisar, 200));
   if (mq && mq.addEventListener) mq.addEventListener("change", (e) => { if (e.matches) { raiz.classList.remove("ped-ico-js"); } });
   setTimeout(revisar, 250);
+})();
+
+/* === Diálogo del Segundo Transitorio de la Ley de Amnistía === */
+(() => {
+  const init = () => {
+    const dlg = document.getElementById("dialogo-segundo-transitorio");
+    const btn = document.getElementById("abrir-segundo-transitorio");
+    if (!dlg || !btn) return;
+    btn.addEventListener("click", () => dlg.showModal());
+    dlg.querySelectorAll("[data-cerrar-transitorio]").forEach((b) => b.addEventListener("click", () => dlg.close()));
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => btn.focus());
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();
