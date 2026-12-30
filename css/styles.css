@@ -5937,3 +5937,5 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
   #mapa-sil path.estado.mapa-luz,
   #mapa-cal path.estado.mapa-luz{animation:none}
 }
+
+#acerca-resultados h4{margin:1.2rem 0 .55rem;font-size:1rem;line-height:1.35;color:#470085}
