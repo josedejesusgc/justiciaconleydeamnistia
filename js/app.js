@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z162";
+const DATA_VER = "20261230z163";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -112,7 +112,7 @@ function activarTab(nombre, actualizarHash = true) {
   if (!TABS.includes(nombre)) nombre = "amnistia"; /* inicio (sin hash o #inicio): ¿Qué es la Ley de Amnistía? */
   $$(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === nombre ? "true" : "false"));
   $$(".panel").forEach((p) => { p.hidden = p.id !== nombre; });
-  const pan = $("#" + nombre); if (pan) { animarConteo(pan, 900); if (nombre === "seguimiento") prepararConteoCalificaciones(); if (nombre === "seguimiento" && $("#mapa-cal g.cal-ico-rombos")) { syncIconosCal(); separarEtiquetasDeMarcadores(); } if (nombre === "silalerm") colocarIconosSil(); if (window._refrescarRevelado) window._refrescarRevelado(pan); } if (window._actualizarBarraLectura) window._actualizarBarraLectura();
+  const pan = $("#" + nombre); if (pan) { animarConteo(pan, 900); if (nombre === "seguimiento") prepararConteoCalificaciones(); if (window._refrescarRevelado) window._refrescarRevelado(pan); } if (window._actualizarBarraLectura) window._actualizarBarraLectura();
   if (actualizarHash) history.replaceState(null, "", "#" + nombre);
   else if (alias) history.replaceState(null, "", "#" + nombre);
   window.dispatchEvent(new Event("resize"));
@@ -189,112 +189,13 @@ function dibujarMapa(svg, geo, opts) {
     p.addEventListener("mousemove", (e) => tipShow(e, opts.tooltip(cve)));
     p.addEventListener("mouseleave", tipHide);
     svg.appendChild(p);
-    if (opts.iconos && (opts.iconosDinamicos || opts.iconos(cve))) {
-      const [ix, iy] = pr.centro(f.geometry);
-      const g = document.createElementNS(NS, "g");
-      g.setAttribute("class", "sil-ico-justicia" + (opts.iconosClase ? " " + opts.iconosClase : ""));
-      if (opts.iconosDinamicos && !opts.iconos(cve)) g.setAttribute("display", "none");
-      g.setAttribute("data-cve", cve);
-      g.setAttribute("aria-hidden", "true");
-      g.setAttribute("transform", "translate(" + ix.toFixed(1) + "," + iy.toFixed(1) + ")");
-      /* Un solo rombo translúcido, en el estilo de los rombos del logotipo, sin fondo */
-      g.dataset.base = ix.toFixed(1) + "," + iy.toFixed(1);
-      g.innerHTML = '<path class="rombo-unico" d="M0 -10.5 L9 0 L0 10.5 L-9 0 Z" fill="#ffffff" fill-opacity="0.48"></path>';
-      svg.appendChild(g);
-    }
     if (opts.etiqueta) {
       const t = opts.etiqueta(cve);
       if (t) { const [x, y] = pr.centro(f.geometry); const tx = document.createElementNS(NS, "text"); tx.setAttribute("x", x.toFixed(1)); tx.setAttribute("y", (y + 3).toFixed(1)); tx.setAttribute("class", "lbl"); tx.setAttribute("data-cve", cve); tx.textContent = t; svg.appendChild(tx); }
     }
   });
-  if (svg.id === "mapa-sil") colocarIconosSil();
 }
 
-const MARCA_LADO = 12;
-function cabeMarcador(svg, path, x, y, half, lb) {
-  const pt = svg.createSVGPoint();
-  const h = half * 0.96;
-  for (let i = 0; i <= 8; i++) {
-    const t = -h + (2 * h * i) / 8;
-    const pruebas = [[x + t, y - h], [x + t, y + h], [x - h, y + t], [x + h, y + t]];
-    for (const [px, py] of pruebas) {
-      pt.x = px; pt.y = py;
-      if (!path.isPointInFill(pt)) return false;
-    }
-  }
-  if (lb) {
-    const sep = 1.1;
-    if (x + half + sep > lb.x && x - half - sep < lb.x + lb.width && y + half + sep > lb.y && y - half - sep < lb.y + lb.height) return false;
-  }
-  return true;
-}
-function puntajeDentro(svg, path, x, y, half) {
-  const pt = svg.createSVGPoint();
-  let n = 0, tot = 0;
-  const h = half * 0.96;
-  for (let i = 0; i <= 8; i++) {
-    const t = -h + (2 * h * i) / 8;
-    for (const [px, py] of [[x + t, y - h], [x + t, y + h], [x - h, y + t], [x + h, y + t]]) {
-      tot++; pt.x = px; pt.y = py; if (path.isPointInFill(pt)) n++;
-    }
-  }
-  pt.x = x; pt.y = y; tot++; if (path.isPointInFill(pt)) n++;
-  return n / tot;
-}
-function colocarMarcador(svg, g, path, lb) {
-  delete g.dataset.fallback;
-  const [bx, by] = g.dataset.base.split(",").map(Number);
-  const bb = path.getBBox();
-  const mitades = [12, 10.5, 9, 7.6, 6.4, 5.2, 4.2, 3.4];
-  for (const half of mitades) {
-    const cands = [[bx, by]];
-    if (lb) {
-      const lx = lb.x + lb.width / 2, ly = lb.y + lb.height / 2;
-      cands.push([lx, lb.y - half - 1.6], [lx, lb.y + lb.height + half + 1.6], [lb.x + lb.width + half + 1.6, ly], [lb.x - half - 1.6, ly]);
-      cands.push([lx + half, lb.y - half - 1.2], [lx - half, lb.y - half - 1.2], [lx + half, lb.y + lb.height + half + 1.2], [lx - half, lb.y + lb.height + half + 1.2]);
-    }
-    const paso = Math.max(1.2, Math.min(bb.width, bb.height) / 8);
-    for (let yy = bb.y + half * 0.4; yy <= bb.y + bb.height - half * 0.4 + 0.01; yy += paso) {
-      for (let xx = bb.x + half * 0.4; xx <= bb.x + bb.width - half * 0.4 + 0.01; xx += paso) cands.push([xx, yy]);
-    }
-    let mejor = null, mejorD = Infinity;
-    for (const [x, y] of cands) {
-      if (!cabeMarcador(svg, path, x, y, half, lb)) continue;
-      const d = (x - bx) * (x - bx) + (y - by) * (y - by);
-      if (d < mejorD) { mejorD = d; mejor = [x, y]; }
-    }
-    if (mejor) {
-      const esc = half / MARCA_LADO;
-      g.setAttribute("transform", "translate(" + mejor[0].toFixed(1) + "," + mejor[1].toFixed(1) + ")" + (Math.abs(esc - 1) > 0.001 ? " scale(" + esc.toFixed(3) + ")" : ""));
-      g.dataset.half = half.toFixed(2);
-      return;
-    }
-  }
-  let elegido = [bx, by, 3.4 / MARCA_LADO], mejorP = -1, mejorHalf = 0;
-  for (const half of [5.2, 4.2, 3.4, 2.8]) {
-    const paso = 1.0;
-    for (let yy = bb.y; yy <= bb.y + bb.height; yy += paso) {
-      for (let xx = bb.x; xx <= bb.x + bb.width; xx += paso) {
-        if (lb && xx + half + 0.6 > lb.x && xx - half - 0.6 < lb.x + lb.width && yy + half + 0.6 > lb.y && yy - half - 0.6 < lb.y + lb.height) continue;
-        const punt = puntajeDentro(svg, path, xx, yy, half);
-        const mejor = punt > mejorP + 0.02 || (punt >= mejorP - 0.02 && half > mejorHalf);
-        if (mejor) { mejorP = Math.max(mejorP, punt); mejorHalf = half; elegido = [xx, yy, half / MARCA_LADO]; }
-      }
-    }
-    if (mejorP >= 0.9) break;
-  }
-  g.dataset.half = (elegido[2] * MARCA_LADO).toFixed(2);
-  g.dataset.fallback = "1";
-  g.setAttribute("transform", "translate(" + elegido[0].toFixed(1) + "," + elegido[1].toFixed(1) + ") scale(" + elegido[2].toFixed(3) + ")");
-}
-function colocarIconosSil() {
-  const svg = document.getElementById("mapa-sil");
-  if (!svg) return;
-  svg.querySelectorAll("g.sil-ico-justicia").forEach((g) => {
-    const path = svg.querySelector('path.estado[data-cve="' + g.dataset.cve + '"]');
-    if (path) colocarMarcador(svg, g, path, null);
-  });
-}
 function colorearMapa(svg, colorFn, sel) {
   $$("path.estado", svg).forEach((p) => { p.setAttribute("fill", colorFn(p.dataset.cve)); p.classList.toggle("sel", p.dataset.cve === sel); });
   if (svg.id === "mapa-cal") {
@@ -304,8 +205,6 @@ function colorearMapa(svg, colorFn, sel) {
       t.classList.toggle("lbl-claro", [COL_CAL_MAPA.legal, COL_CAL_MAPA.no_calificada_de_legal, COL_CAL_MAPA.sin_materia].includes(colorCal(t.dataset.cve)));
     });
     renderLeyendaCal();
-    syncIconosCal();
-    separarEtiquetasDeMarcadores();
   }
 }
 const titulo = (s) => (s || "").toLowerCase().replace(/(^|\s)(\S)/g, (m) => m.toUpperCase()).replace(/\b(De|Del|La|Las)\b/g, (m) => m.toLowerCase());
@@ -1119,106 +1018,6 @@ function legalCalMapa(cve) {
   if (F.ids) return 0;
   return baseMapaCal().filter((r) => r.cve_ent === cve && r.categoria_calificacion === "calificada_de_legal").length;
 }
-function syncIconosCal() {
-  const svg = $("#mapa-cal");
-  $$("#mapa-cal g.cal-ico-rombos").forEach((g) => {
-    if (legalCalMapa(g.dataset.cve) > 0) g.removeAttribute("display");
-    else g.setAttribute("display", "none");
-  });
-  $$("#mapa-cal g.cal-ico-rombos").forEach((g) => {
-    if (g.getAttribute("display") === "none") return;
-    const cve = g.dataset.cve;
-    const path = svg.querySelector('path.estado[data-cve="' + cve + '"]');
-    const lbl = svg.querySelector('text.lbl[data-cve="' + cve + '"]');
-    let lb = null;
-    if (lbl && lbl.textContent.trim()) {
-      try { lb = lbl.getBBox(); } catch (e) { lb = null; }
-    }
-    if (lbl && !lbl.dataset.ox) { lbl.dataset.ox = lbl.getAttribute("x"); lbl.dataset.oy = lbl.getAttribute("y"); }
-    if (lbl && lbl.dataset.ox) { lbl.setAttribute("x", lbl.dataset.ox); lbl.setAttribute("y", lbl.dataset.oy); }
-    if (lbl && lbl.textContent.trim()) { try { lb = lbl.getBBox(); } catch (e) { lb = null; } }
-    if (path) colocarMarcador(svg, g, path, lb);
-    if (path && lbl && lb && g.dataset.fallback === "1") {
-      const m = g.transform.baseVal.consolidate().matrix;
-      const half = (Number(g.dataset.half) || 3.4);
-      const mx = m.e, my = m.f;
-      const sep = 1.2;
-      const choca = (bb) => mx + half + sep > bb.x && mx - half - sep < bb.x + bb.width && my + half + sep > bb.y && my - half - sep < bb.y + bb.height;
-      if (choca(lb) || g.dataset.cve === "09") {
-        colocarMarcador(svg, g, path, null);
-        const m2 = g.transform.baseVal.consolidate().matrix;
-        const half2 = Number(g.dataset.half) || 3.4;
-        const cx = m2.e, cy = m2.f;
-        const otros = [...svg.querySelectorAll("text.lbl")].filter((t) => t !== lbl && t.textContent.trim()).map((t) => t.getBBox());
-        const otrosM = [...svg.querySelectorAll("g.cal-ico-rombos")].filter((o) => o !== g && o.getAttribute("display") !== "none").map((o) => {
-          const mm = o.transform.baseVal.consolidate().matrix;
-          const hh = Number(o.dataset.half) || 12;
-          return {x: mm.e - hh, y: mm.f - hh, width: hh * 2, height: hh * 2};
-        });
-        const cruza = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
-        const baseX = Number(lbl.dataset.ox), baseY = Number(lbl.dataset.oy);
-        let mejor = null, mejorD = Infinity;
-        for (let dy = -22; dy <= 22; dy += 1.5) {
-          for (let dx = -22; dx <= 22; dx += 1.5) {
-            lbl.setAttribute("x", (baseX + dx).toFixed(1));
-            lbl.setAttribute("y", (baseY + dy).toFixed(1));
-            const bb = lbl.getBBox();
-            const marca = {x: cx - half2, y: cy - half2, width: half2 * 2, height: half2 * 2};
-            if (cruza(bb, marca)) continue;
-            if (otros.some((o) => cruza(bb, o))) continue;
-            if (otrosM.some((o) => cruza(bb, o))) continue;
-            const d = dx * dx + dy * dy;
-            if (d < mejorD) { mejorD = d; mejor = [dx, dy]; }
-          }
-        }
-        if (mejor) {
-          lbl.setAttribute("x", (baseX + mejor[0]).toFixed(1));
-          lbl.setAttribute("y", (baseY + mejor[1]).toFixed(1));
-        } else {
-          lbl.setAttribute("x", baseX.toFixed(1));
-          lbl.setAttribute("y", baseY.toFixed(1));
-        }
-      }
-    }
-  });
-}
-function separarEtiquetasDeMarcadores() {
-  const svg = $("#mapa-cal");
-  if (!svg) return;
-  const marcadores = [...svg.querySelectorAll("g.cal-ico-rombos")].filter((g) => g.getAttribute("display") !== "none").map((g) => {
-    const m = g.transform.baseVal.consolidate().matrix;
-    const half = 12 * Math.abs(m.a);
-    return {x: m.e - half, y: m.f - half, width: half * 2, height: half * 2};
-  });
-  const cruza = (a, b) => a.x < b.x + b.width + 0.8 && a.x + a.width + 0.8 > b.x && a.y < b.y + b.height + 0.8 && a.y + a.height + 0.8 > b.y;
-  const etiquetas = [...svg.querySelectorAll("text.lbl")].filter((t) => t.textContent.trim());
-  etiquetas.forEach((lbl) => {
-    let bb;
-    try { bb = lbl.getBBox(); } catch (e) { return; }
-    if (!marcadores.some((m) => cruza(bb, m))) return;
-    const baseX = Number(lbl.getAttribute("x")), baseY = Number(lbl.getAttribute("y"));
-    const otras = etiquetas.filter((t) => t !== lbl).map((t) => t.getBBox());
-    let mejor = null, mejorD = Infinity;
-    for (let dy = -18; dy <= 18; dy += 1) {
-      for (let dx = -18; dx <= 18; dx += 1) {
-        lbl.setAttribute("x", (baseX + dx).toFixed(1));
-        lbl.setAttribute("y", (baseY + dy).toFixed(1));
-        const cand = lbl.getBBox();
-        if (marcadores.some((m) => cruza(cand, m))) continue;
-        if (otras.some((o) => cruza(cand, o))) continue;
-        const d = dx * dx + dy * dy;
-        if (d < mejorD) { mejorD = d; mejor = [dx, dy]; }
-      }
-    }
-    if (mejor) {
-      lbl.setAttribute("x", (baseX + mejor[0]).toFixed(1));
-      lbl.setAttribute("y", (baseY + mejor[1]).toFixed(1));
-    } else {
-      lbl.setAttribute("x", baseX.toFixed(1));
-      lbl.setAttribute("y", baseY.toFixed(1));
-    }
-  });
-}
 function actualizarKpisCal(rs) {
   const box = $("#kpis-cal"); if (!box) return;
   const cnt = (k, v) => rs.filter((r) => r[k] === v).length;
@@ -1305,10 +1104,6 @@ function initCalificaciones() {
   $("#nota-guatemala").textContent = fuera.length ? "Nota: " + fuera.length + " registro (" + fuera.map((x) => x.id_caso).join(", ") + ") tiene “" + fuera[0].entidad_original + "” como entidad en la fuente original, por lo que no se ubica en el mapa; puede consultarse con el botón “Fuera de catálogo”." : "";
 
   dibujarMapa($("#mapa-cal"), DB.geo, {
-    iconos: (cve) => legalCalMapa(cve) > 0,
-    iconosDinamicos: true,
-    iconosClase: "cal-ico-rombos",
-    iconosJuntoEtiqueta: true,
     onClick: (cve) => seleccionarEstadoCal(F.cve === cve ? "" : cve),
     tooltip: (cve) => "<strong>" + esc(titulo(nombreEnt(cve))) + "</strong><br>" + conteoCalMapa(cve) + " personas" + (F.cat ? " · " + CAT[F.cat] : ""),
     etiqueta: (cve) => conteoCalMapa(cve) ? String(conteoCalMapa(cve)) : "",
@@ -1689,10 +1484,6 @@ function syncMapaSil() {
     path.classList.toggle("sil-hl", Boolean(coincide));
     path.classList.toggle("sil-dim", Boolean(hayFiltro && !coincide));
   });
-  $$("#mapa-sil g.sil-ico-justicia").forEach((g) => {
-    const coincide = hayFiltro && ids.has(g.dataset.cve);
-    g.classList.toggle("sil-dim", Boolean(hayFiltro && !coincide));
-  });
   const total = FS.cve ? 1 : filtradas.length;
   $("#sil-conteo").textContent = total === 1 ? "1 entidad" : total + " de 32 entidades";
 }
@@ -1989,7 +1780,6 @@ function initSilalerm() {
   });
 
   dibujarMapa($("#mapa-sil"), DB.geo, {
-    iconos: (cve) => { const r = S.find((x) => x.cve_ent === cve); return Boolean(r && r.estatus_legislativo === "con_ley"); },
     onClick: (cve) => seleccionarEstadoSil(FS.cve === cve ? "" : cve),
     tooltip: (cve) => {
       const r = S.find((x) => x.cve_ent === cve);

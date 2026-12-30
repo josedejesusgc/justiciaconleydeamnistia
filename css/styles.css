@@ -5827,50 +5827,15 @@ header.topbar .tabs .tab::after{
   .map-pie .map-attr-bar.map-attr-in{grid-column:auto;padding:4px 12px 10px}
 }
 
-/* Icono de justicia en las entidades con ley publicada (mapa de Amnistía Estatal) */
-#mapa-sil g.sil-ico-justicia{pointer-events:none;color:#fff;transition:opacity .2s ease}
-#mapa-sil g.sil-ico-justicia .sil-ico-fondo{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.85);stroke-width:.9}
-#mapa-sil g.sil-ico-justicia.sil-dim{opacity:.22}
-
 /* Estudio normativo comparado: cajón plegable */
 details.sil-analisis-card>summary.sil-analisis-head{cursor:pointer;list-style:none;margin-bottom:0}
 details.sil-analisis-card>summary.sil-analisis-head::-webkit-details-marker{display:none}
 details.sil-analisis-card[open]>summary.sil-analisis-head{margin-bottom:12px}
 details.sil-analisis-card>summary.sil-analisis-head #sil-descargar{margin-right:6px}
 
-/* Rombos del ícono del sitio en el mapa de Amnistía Estatal */
-#mapa-sil g.sil-ico-justicia .sil-ico-fondo{fill:#ffffff;fill-opacity:.92;stroke:#3d0058;stroke-opacity:.55;stroke-width:.8}
-#mapa-sil g.sil-ico-justicia .sil-ico-rombos path{fill:#6a12ad;stroke:#470085;stroke-opacity:.9;stroke-width:1.4;stroke-linejoin:round}
-#mapa-sil g.sil-ico-justicia .sil-ico-rombos path:nth-of-type(1){fill-opacity:.45}
-#mapa-sil g.sil-ico-justicia .sil-ico-rombos path:nth-of-type(2){fill-opacity:.45}
-#mapa-sil g.sil-ico-justicia .sil-ico-rombos path:nth-of-type(3){fill-opacity:.9}
-
 /* Comunicados de prensa: accesos al comunicado oficial y a las publicaciones en X */
 .com-accesos .com-acc{white-space:normal;margin:1px 0}
 .com-accesos .com-acc-k{font-weight:700;color:#4a3b5c;margin-right:2px}
-
-/* Rombos en el mapa de Amnistía Federal: entidades con casos calificados de legal */
-#mapa-cal g.sil-ico-justicia{pointer-events:none;transition:opacity .2s ease}
-#mapa-cal g.sil-ico-justicia .sil-ico-fondo{fill:#ffffff;fill-opacity:.92;stroke:#3d0058;stroke-opacity:.55;stroke-width:.8}
-#mapa-cal g.sil-ico-justicia .sil-ico-rombos path{fill:#6a12ad;stroke:#470085;stroke-opacity:.9;stroke-width:1.4;stroke-linejoin:round}
-#mapa-cal g.sil-ico-justicia .sil-ico-rombos path:nth-of-type(1){fill-opacity:.45}
-#mapa-cal g.sil-ico-justicia .sil-ico-rombos path:nth-of-type(2){fill-opacity:.45}
-#mapa-cal g.sil-ico-justicia .sil-ico-rombos path:nth-of-type(3){fill-opacity:.9}
-
-/* Marcadores: rombos blancos del ícono sobre el morado del ícono */
-#mapa-sil g.sil-ico-justicia .sil-ico-fondo,
-#mapa-cal g.sil-ico-justicia .sil-ico-fondo{fill:#5b0aa0;fill-opacity:1;stroke:#ffffff;stroke-opacity:.95;stroke-width:1.1}
-#mapa-sil g.sil-ico-justicia .sil-ico-rombos path,
-#mapa-cal g.sil-ico-justicia .sil-ico-rombos path{stroke:none}
-
-#mapa-sil g.sil-ico-justicia .sil-ico-rombos path,
-#mapa-cal g.sil-ico-justicia .sil-ico-rombos path{fill:#ffffff;stroke:none}
-#mapa-sil g.sil-ico-justicia .sil-ico-rombos path:nth-of-type(1),
-#mapa-cal g.sil-ico-justicia .sil-ico-rombos path:nth-of-type(1){fill-opacity:.55}
-#mapa-sil g.sil-ico-justicia .sil-ico-rombos path:nth-of-type(2),
-#mapa-cal g.sil-ico-justicia .sil-ico-rombos path:nth-of-type(2){fill-opacity:.62}
-#mapa-sil g.sil-ico-justicia .sil-ico-rombos path:nth-of-type(3),
-#mapa-cal g.sil-ico-justicia .sil-ico-rombos path:nth-of-type(3){fill-opacity:.95}
 
 /* GEN-55: Segundo Transitorio, fuentes estatales y pie de gráficas federales */
 .sil-transitorio-btn{vertical-align:middle;margin-left:4px}
@@ -5891,18 +5856,6 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
 
 @media (max-width:760px){
   .chart-card-pie .chart-pie{margin:auto -14px -16px}
-}
-
-/* GEN-56: rombo único translúcido y pie morado continuo en ambos mapas */
-#mapa-sil g.sil-ico-justicia,
-#mapa-cal g.sil-ico-justicia{pointer-events:none}
-#mapa-sil g.sil-ico-justicia .rombo-unico,
-#mapa-cal g.sil-ico-justicia .rombo-unico{
-  fill:#ffffff;fill-opacity:.48;
-  stroke:#ffffff;stroke-width:1.25;stroke-linejoin:round;
-  vector-effect:non-scaling-stroke;
-  filter:drop-shadow(0 0 .7px rgba(38,0,58,.95)) drop-shadow(0 0 1.2px rgba(38,0,58,.8));
-  pointer-events:none;
 }
 .map-pie:not(.chart-pie){
   background:
