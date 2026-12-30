@@ -45,6 +45,19 @@ Además de las bases de seguimiento, el repositorio publica:
 - datos/json/operatividad_ley_amnistia.json: base del Explorador interactivo de
   Operatividad de la Ley de Amnistía (supuestos, criterios y requisitos), de
   Amnistía Federal.
+- datos/resultados/resultados.csv y datos/json/resultados.json: Resultados
+  (cifras principales, bloques temáticos, cotejo por sesión y Conclusiones).
+- datos/dgsila/hallazgos.csv y datos/json/hallazgos.json: hallazgos de
+  Amnistía Federal.
+- datos/dgsila/comunicados_sesiones.csv y datos/json/comunicados_sesiones.json:
+  comunicados y publicaciones oficiales de difusión de las sesiones.
+- datos/dgsila/segundo_transitorio.csv y datos/json/segundo_transitorio.json:
+  texto del artículo Segundo Transitorio de la Ley de Amnistía.
+- datos/amnistia_estatal/amnistia_estatal_fuentes.csv y
+  datos/json/amnistia_estatal_fuentes.json: fuentes de referencia de
+  Amnistía Estatal.
+- datos/metodologia.csv y datos/json/metodologia.json: Metodología publicada
+  en Acerca del sitio.
 - assets/diagramas/: diagramas de flujo y macroprocesos en PDF (Ley de Amnistía
   (2020), Amnistía Directa (Reforma 2024), Calificación de Amnistía y Reinserción
   Social).

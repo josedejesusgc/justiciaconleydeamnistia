@@ -101,20 +101,47 @@ function observarConteoCalificaciones() {
 }
 
 /* ---------------- Pestañas ---------------- */
-const TABS = ["amnistia", "seguimiento", "silalerm", "resultados", "acerca"];
+const TABS = ["que-es-la-ley-de-amnistia", "amnistia-federal", "amnistia-estatal", "resultados", "acerca-del-sitio"];
 /* Alias de rutas anteriores o alternativas: la antigua pestaña “Calificaciones de Amnistía” quedó fusionada en “Comisión de Amnistía (Federal)”. */
-const TAB_ALIAS = { "acerca-resultados": "resultados",  calificaciones: "seguimiento", comision: "seguimiento", "comision-federal": "seguimiento", "calificaciones-de-amnistia": "seguimiento", descargas: "acerca", blog: "acerca", "datos-abiertos": "acerca", "blog-y-datos-abiertos": "acerca" };
-const ANCLAS_FUSION = { calificaciones: "bloque-calificaciones", "calificaciones-de-amnistia": "bloque-calificaciones", descargas: "descargas", blog: "descargas", "datos-abiertos": "descargas", "blog-y-datos-abiertos": "descargas" };
+const TAB_ALIAS = { "acerca-resultados": "resultados",  calificaciones: "amnistia-federal", comision: "amnistia-federal", "comision-federal": "amnistia-federal", "calificaciones-de-amnistia": "amnistia-federal", descargas: "acerca-del-sitio", blog: "acerca-del-sitio", "datos-abiertos": "acerca-del-sitio", "blog-y-datos-abiertos": "acerca-del-sitio" };
+/* Nombres anteriores de apartados y cajones: siguen funcionando y se redirigen al nombre actual. */
+Object.assign(TAB_ALIAS, { amnistia: "que-es-la-ley-de-amnistia", inicio: "que-es-la-ley-de-amnistia", seguimiento: "amnistia-federal", silalerm: "amnistia-estatal", acerca: "acerca-del-sitio" });
+const ANCLA_ALIAS = { "fed-seguimiento": "fed-determinaciones-comision", "fed-determinaciones": "fed-operatividad", "sil-analisis": "estatal-analisis", "sil-fuentes": "estatal-fuentes", "acerca-metodologia": "metodologia" };
+const ANCLAS_FUSION = { calificaciones: "bloque-calificaciones", "calificaciones-de-amnistia": "bloque-calificaciones", descargas: "datos-abiertos", blog: "datos-abiertos", "datos-abiertos": "datos-abiertos", "blog-y-datos-abiertos": "datos-abiertos" };
 function activarTab(nombre, actualizarHash = true) {
   nombre = String(nombre || "").trim();
+  try { nombre = decodeURIComponent(nombre); } catch (e) {}
   const alias = Object.prototype.hasOwnProperty.call(TAB_ALIAS, nombre) ? nombre : null;
   if (alias) nombre = TAB_ALIAS[alias];
-  if (!TABS.includes(nombre)) nombre = "amnistia"; /* inicio (sin hash o #inicio): ¿Qué es la Ley de Amnistía? */
+  /* Anclas de cajones o subapartados (#fed-hallazgos, #metodologia, #res-conclusiones…): abre el apartado que las contiene. */
+  let ancla = null;
+  const pedida = Object.prototype.hasOwnProperty.call(ANCLA_ALIAS, nombre) ? ANCLA_ALIAS[nombre] : nombre;
+  if (!TABS.includes(nombre) && pedida && pedida !== "contenido") {
+    const el = document.getElementById(pedida);
+    const panel = el && el.closest ? el.closest("section.panel") : null;
+    if (panel) { ancla = el; nombre = panel.id; }
+  }
+  if (!TABS.includes(nombre)) nombre = "que-es-la-ley-de-amnistia"; /* inicio (sin hash o #inicio): ¿Qué es la Ley de Amnistía? */
   $$(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === nombre ? "true" : "false"));
   $$(".panel").forEach((p) => { p.hidden = p.id !== nombre; });
-  const pan = $("#" + nombre); if (pan) { animarConteo(pan, 900); if (nombre === "seguimiento") prepararConteoCalificaciones(); if (window._refrescarRevelado) window._refrescarRevelado(pan); } if (window._actualizarBarraLectura) window._actualizarBarraLectura();
+  const pan = $("#" + nombre); if (pan) { animarConteo(pan, 900); if (nombre === "amnistia-federal") prepararConteoCalificaciones(); if (window._refrescarRevelado) window._refrescarRevelado(pan); } if (window._actualizarBarraLectura) window._actualizarBarraLectura();
   if (actualizarHash) history.replaceState(null, "", "#" + nombre);
-  else if (alias) history.replaceState(null, "", "#" + nombre);
+  else if (alias && !(alias && ANCLAS_FUSION[alias])) history.replaceState(null, "", "#" + nombre);
+  if (ancla) {
+    const original = decodeURIComponent(location.hash.replace("#", ""));
+    if (Object.prototype.hasOwnProperty.call(ANCLA_ALIAS, original)) history.replaceState(null, "", "#" + ancla.id);
+    if (ancla instanceof HTMLDetailsElement) ancla.open = true;
+    for (let padre = ancla.parentElement; padre && padre !== pan; padre = padre.parentElement) {
+      if (padre instanceof HTMLDetailsElement) padre.open = true;
+      if (padre.classList && padre.classList.contains("subpanel") && padre.hidden) {
+        const sub = $$(".subtab").find((x) => "sub-" + x.dataset.sub === padre.id);
+        if (sub) sub.click();
+      }
+    }
+    if (nombre === "amnistia-estatal" && (ancla.id === "estatal-analisis" || ancla.closest("#estatal-analisis"))) { const d = $("#estatal-analisis"); if (d) d.open = true; }
+    requestAnimationFrame(() => ancla.scrollIntoView({ block: "start", behavior: "instant" }));
+    setTimeout(() => ancla.scrollIntoView({ block: "start", behavior: "instant" }), 350);
+  }
   window.dispatchEvent(new Event("resize"));
   const franja = $("#tabs-in"), activa = $$(".tab").find((t) => t.dataset.tab === nombre);
   if (franja && activa && franja.scrollWidth > franja.clientWidth + 1) {
@@ -132,7 +159,7 @@ function activarTab(nombre, actualizarHash = true) {
   if (alias && ANCLAS_FUSION[alias]) {
     const destino = document.getElementById(ANCLAS_FUSION[alias]);
     if (destino) {
-      /* “Datos abiertos” (antes Centro de Descargas) está contraído: abrirlo al llegar por #descargas, #blog, etc. */
+      /* “Datos abiertos” (antes Centro de Descargas) está contraído: abrirlo al llegar por #datos-abiertos, #blog, etc. */
       if (destino instanceof HTMLDetailsElement) destino.open = true;
       for (let padre = destino.parentElement; padre; padre = padre.parentElement) {
         if (padre instanceof HTMLDetailsElement) padre.open = true;
@@ -156,7 +183,7 @@ $$("[data-res-ir]").forEach((b) => b.addEventListener("click", () => {
 window.addEventListener("hashchange", () => activarTab(location.hash.replace("#", ""), false));
 $$(".brand").forEach((b) => b.addEventListener("click", (e) => {
   e.preventDefault();
-  activarTab("amnistia", true);
+  activarTab("que-es-la-ley-de-amnistia", true);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }));
 $$(".subtab").forEach((b) => b.addEventListener("click", () => {
@@ -1906,12 +1933,12 @@ function initSilalerm() {
 }
 
 /* Al entrar a Amnistía Estatal, el Estudio normativo comparado se muestra desplegado (puede contraerse). */
-$$('.tab[data-tab="silalerm"]').forEach((t) => t.addEventListener("click", () => {
-  const d = $("#sil-analisis");
+$$('.tab[data-tab="amnistia-estatal"]').forEach((t) => t.addEventListener("click", () => {
+  const d = $("#estatal-analisis");
   if (d) d.open = true;
 }));
 window.addEventListener("hashchange", () => {
-  if (location.hash.replace("#", "") === "silalerm") { const d = $("#sil-analisis"); if (d) d.open = true; }
+  if (["amnistia-estatal", "silalerm"].includes(location.hash.replace("#", ""))) { const d = $("#estatal-analisis"); if (d) d.open = true; }
 });
 
 /* ======================= 4. BLOG Y DESCARGAS ======================= */
@@ -1929,20 +1956,28 @@ function initBlog() {
 
   const grupos = [
     ["Seguimiento de casos de Amnistía", [
-      ["datos/dgsila/sesiones_ca.csv", "Sesiones de la Comisión de Amnistía (17)", "CSV"],
+      ["datos/dgsila/sesiones_ca.csv", "Sesiones de la Comisión de Amnistía (18 registros: 17 al corte del Informe Anual 2026 y la Décima Quinta Sesión Ordinaria del 16/12/2026)", "CSV"],
       ["datos/dgsila/estatus_expedientes.csv", "Estatus de expedientes", "CSV"],
       ["datos/dgsila/matriz_informes_anuales.csv", "Matriz de determinaciones y Calificaciones judiciales por sesión e informe anual (2021–2026)", "CSV"],
       ["datos/dgsila/discrepancias_informes_anuales.csv", "Discrepancias entre informes anuales, valores que debieron reportarse y fundamento", "CSV"],
       ["datos/dgsila/solicitudes_pnt.csv", "Solicitudes de información PNT", "CSV"],
       ["datos/dgsila/marco_normativo.csv", "Marco normativo", "CSV"],
-      ["datos/dgsila/informes_colaboracion.csv", "Informes y colaboración", "CSV"]]],
+      ["datos/dgsila/informes_colaboracion.csv", "Informes y colaboración", "CSV"],
+      ["datos/dgsila/hallazgos.csv", "Hallazgos de Amnistía Federal (36)", "CSV"],
+      ["datos/dgsila/comunicados_sesiones.csv", "Comunicados y difusión oficial de las sesiones (16)", "CSV"],
+      ["datos/dgsila/segundo_transitorio.csv", "Artículo Segundo Transitorio de la Ley de Amnistía", "CSV"]]],
+    ["Resultados", [
+      ["datos/resultados/resultados.csv", "Resultados: cifras principales, bloques temáticos, cotejo por sesión y Conclusiones (104 registros)", "CSV"]]],
     ["¿Qué es la Amnistía? (marco conceptual, línea de tiempo y fuentes)", [
       ["datos/json/que_es_la_amnistia_catalogo.json", "Catálogo de contenidos y fuentes primarias de ¿Qué es la Amnistía? (marco conceptual, justicia transicional, línea de tiempo de antecedentes en México, exposición de motivos de 2020, ejemplos Interamericanos y 38 fuentes de consulta únicas por rubro)", "JSON"]]],
     ["Calificaciones (caso testigo)", [["datos/calificaciones/calificaciones_3a_sesion.csv", "Calificaciones, corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria (152 personas)", "CSV"]]],
     ["Amnistía Estatal", [
-      ["datos/silalerm/silalerm_entidades.csv", "32 entidades: estatus de Amnistía Estatal (Informe Anual 2026)", "CSV"],
-      ["datos/silalerm/silalerm_solicitudes_pnt.csv", "Solicitudes PNT de Amnistía Estatal (plantilla)", "CSV"],
+      ["datos/amnistia_estatal/amnistia_estatal_entidades.csv", "32 entidades: estatus de Amnistía Estatal (Informe Anual 2026)", "CSV"],
+      ["datos/amnistia_estatal/amnistia_estatal_solicitudes_pnt.csv", "Solicitudes PNT de Amnistía Estatal (plantilla)", "CSV"],
+      ["datos/amnistia_estatal/amnistia_estatal_fuentes.csv", "Fuentes de referencia de Amnistía Estatal (58)", "CSV"],
       ["datos/diccionario_variables.csv", "Diccionario de variables", "CSV"]]],
+    ["Acerca del sitio", [
+      ["datos/metodologia.csv", "Metodología", "CSV"]]],
     ["Licencia y cómo citar (dentro del repositorio)", [
       ["datos/COMO_CITAR.txt", "Guía de cita sugerida para plataforma y bases de datos (APA / datos abiertos)", "TXT"],
       ["LICENSE", "Licencia de uso: CC BY 4.0 (datos y contenido) y MIT (código fuente)", "TXT"]]],
@@ -1953,7 +1988,13 @@ function initBlog() {
       ["datos/json/discrepancias_informes_anuales.json", "discrepancias_informes_anuales.json", "JSON"],
       ["datos/json/calificaciones_3a_sesion.json", "calificaciones_3a_sesion.json", "JSON"],
       ["datos/json/calificaciones_por_entidad.json", "calificaciones_por_entidad.json", "JSON"],
-      ["datos/json/silalerm_entidades.json", "silalerm_entidades.json", "JSON"],
+      ["datos/json/amnistia_estatal_entidades.json", "amnistia_estatal_entidades.json", "JSON"],
+      ["datos/json/amnistia_estatal_fuentes.json", "amnistia_estatal_fuentes.json", "JSON"],
+      ["datos/json/resultados.json", "resultados.json", "JSON"],
+      ["datos/json/hallazgos.json", "hallazgos.json", "JSON"],
+      ["datos/json/comunicados_sesiones.json", "comunicados_sesiones.json", "JSON"],
+      ["datos/json/segundo_transitorio.json", "segundo_transitorio.json", "JSON"],
+      ["datos/json/metodologia.json", "metodologia.json", "JSON"],
       ["datos/json/resumen_general.json", "resumen_general.json", "JSON"],
       ["datos/json/blog_posts.json", "blog_posts.json", "JSON"],
       ["datos/json/mexico_estados.geojson", "Mapa de México (GeoJSON, claves INEGI)", "GEOJSON"]]],
@@ -2032,7 +2073,7 @@ async function main() {
   try {
     const [sesiones, estatus, cal, calEnt, sil, geo, marco, informes, pnt, blog] = await Promise.all([
       cargar("sesiones_ca.json"), cargar("estatus_expedientes.json"), cargar("calificaciones_3a_sesion.json"),
-      cargar("calificaciones_por_entidad.json"), cargar("silalerm_entidades.json"), cargar("mexico_estados.geojson"),
+      cargar("calificaciones_por_entidad.json"), cargar("amnistia_estatal_entidades.json"), cargar("mexico_estados.geojson"),
       cargarCSV("datos/dgsila/marco_normativo.csv"), cargarCSV("datos/dgsila/informes_colaboracion.csv"),
       cargarCSV("datos/dgsila/solicitudes_pnt.csv"), cargar("blog_posts.json"),
     ]);
@@ -2892,7 +2933,7 @@ function renderPnt() {
 
 /* Ilustración del concepto de Amnistía: revelado al aparecer */
 (() => {
-  const arte = document.querySelector("#amnistia .qa-concepto-arte");
+  const arte = document.querySelector("#que-es-la-ley-de-amnistia .qa-concepto-arte");
   if (!arte) return;
   const reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reducido) { arte.classList.add("qa-arte-visible"); return; }
@@ -2936,7 +2977,7 @@ function renderPnt() {
 
 /* ---------------- GEN-45: micro-animaciones de los íconos de los cajones principales ---------------- */
 (() => {
-  const SEL = "#amnistia details.ped > summary > .ped-ico-anim, #seguimiento > details.fed-sec > summary > .ped-ico-anim, #resultados details.ped > summary > .ped-ico-anim, #acerca details.ped > summary > .ped-ico-anim";
+  const SEL = "#que-es-la-ley-de-amnistia details.ped > summary > .ped-ico-anim, #amnistia-federal > details.fed-sec > summary > .ped-ico-anim, #resultados details.ped > summary > .ped-ico-anim, #acerca-del-sitio details.ped > summary > .ped-ico-anim";
   const iconos = Array.from(document.querySelectorAll(SEL));
   if (!iconos.length) return;
   const mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;

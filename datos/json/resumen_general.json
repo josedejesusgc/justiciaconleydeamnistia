@@ -11,7 +11,14 @@
    "procedentes": 491,
    "improcedentes": 1353,
    "total": 2062
-  }
+  },
+  "posteriores_al_corte": [
+   {
+    "id_sesion": "S18",
+    "nombre_sesion": "Décima Quinta Sesión Ordinaria",
+    "fecha": "2026-12-16"
+   }
+  ]
  },
  "estatus_expedientes": [
   {
@@ -261,7 +268,7 @@
   "peso_sin_estandarizar": 15,
   "con_observaciones": 33
  },
- "silalerm": {
+ "amnistia_estatal": {
   "entidades": 32,
   "corte_vigente": "Informe Anual 2026 (31/08/2026)",
   "informe_2026": {
@@ -269,13 +276,7 @@
    "con_ley": 15,
    "sin_proyecto": 4,
    "iniciativa_desechada": 1
-  },
-  "seguimiento_corte_2022": {
-   "sin_proyecto": 10,
-   "con_iniciativa": 15,
-   "con_ley": 7
-  },
-  "avance_con_ley_2022_2026": 8
+  }
  },
  "inconsistencias_sesiones": [
   {

@@ -1960,7 +1960,7 @@ a.sil-src-item:hover{border-color:var(--p2);background:rgba(250,245,255,.88)}
   .sil-zoom-ctrl{top:64px}
 }
 /* Transparencia cristalina en el mapa interactivo de Amnistía Local para percibir el fondo de partículas */
-#silalerm > details.card{
+#amnistia-estatal > details.card{
   background:rgba(255,255,255,.36);
   backdrop-filter:blur(2.5px);
   -webkit-backdrop-filter:blur(2.5px);
@@ -2225,7 +2225,7 @@ details.ped-sub.intl,
 .sil-editorial,
 .sil-ed-panel,
 .sil-analisis-card,
-#silalerm > details.card,
+#amnistia-estatal > details.card,
 .map-canvas-box,
 .map-canvas-box.sil-map-box,
 .map-canvas-box.sil-map-box .legend,
@@ -2467,34 +2467,34 @@ img,svg{max-width:100%}
 
 
 /* Comisión de Amnistía (Federal): cinco secciones contraídas (mismo acordeón editorial que ¿Qué es la Amnistía? y Acerca del sitio) */
-#seguimiento > details.fed-sec{margin:14px 0;scroll-margin-top:96px}
-#seguimiento > .plegar-bar{margin:4px 0 2px}
-#seguimiento > details.fed-sec > .ped-body > :first-child{margin-top:0}
-#seguimiento > details.fed-sec .kpis{margin-top:4px}
-#seguimiento > details.fed-sec .card{margin-top:14px}
-#seguimiento > details.fed-sec .kpis + .card,
-#seguimiento > details.fed-sec .card:first-child{margin-top:0}
-#seguimiento > details.fed-sec .ped-body p{text-align:justify}
+#amnistia-federal > details.fed-sec{margin:14px 0;scroll-margin-top:96px}
+#amnistia-federal > .plegar-bar{margin:4px 0 2px}
+#amnistia-federal > details.fed-sec > .ped-body > :first-child{margin-top:0}
+#amnistia-federal > details.fed-sec .kpis{margin-top:4px}
+#amnistia-federal > details.fed-sec .card{margin-top:14px}
+#amnistia-federal > details.fed-sec .kpis + .card,
+#amnistia-federal > details.fed-sec .card:first-child{margin-top:0}
+#amnistia-federal > details.fed-sec .ped-body p{text-align:justify}
 #fed-desagregar .ejercicio-desag{margin:0}
 #fed-hallazgos .audit-grupos{margin-top:12px}
 #fed-documentos .subtabs{margin-top:0}
-#descargas{scroll-margin-top:96px}
-#descargas > .ped-body > p{text-align:justify}
+#datos-abiertos{scroll-margin-top:96px}
+#datos-abiertos > .ped-body > p{text-align:justify}
 details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
 @media (max-width:760px){
-  #seguimiento > details.fed-sec > summary{padding:14px 46px 14px 14px;gap:10px}
-  #seguimiento > details.fed-sec > .ped-body{padding:12px 12px 14px}
+  #amnistia-federal > details.fed-sec > summary{padding:14px 46px 14px 14px;gap:10px}
+  #amnistia-federal > details.fed-sec > .ped-body{padding:12px 12px 14px}
 }
 
 /* Comisión de Amnistía (Federal): 2. Determinaciones de solicitudes de Amnistía y macroproceso */
-#fed-determinaciones .det-intro{margin:0 0 14px}
-#fed-determinaciones details.det-sub{margin:12px 0;padding:0;border:1px solid rgba(123,44,191,.22);border-top:3px solid var(--p1);border-radius:12px;background:rgba(255,255,255,.56)}
-#fed-determinaciones details.det-sub > summary{padding:13px 16px;font-family:var(--serif);font-size:1.18rem;font-weight:600;color:#2a0d3d;line-height:1.3;align-items:flex-start}
-#fed-determinaciones details.det-sub > summary::before{margin-top:.05em}
-#fed-determinaciones .det-sub-body{padding:2px 18px 18px}
-#fed-determinaciones .det-sub-body p, #fed-determinaciones .det-sub-body li{text-align:justify;hyphens:auto}
-#fed-determinaciones details.det-directa{margin-top:18px;border-top-color:var(--p2)}
-#fed-determinaciones details.det-directa > summary{font-size:1.06rem}
+#fed-operatividad .det-intro{margin:0 0 14px}
+#fed-operatividad details.det-sub{margin:12px 0;padding:0;border:1px solid rgba(123,44,191,.22);border-top:3px solid var(--p1);border-radius:12px;background:rgba(255,255,255,.56)}
+#fed-operatividad details.det-sub > summary{padding:13px 16px;font-family:var(--serif);font-size:1.18rem;font-weight:600;color:#2a0d3d;line-height:1.3;align-items:flex-start}
+#fed-operatividad details.det-sub > summary::before{margin-top:.05em}
+#fed-operatividad .det-sub-body{padding:2px 18px 18px}
+#fed-operatividad .det-sub-body p, #fed-operatividad .det-sub-body li{text-align:justify;hyphens:auto}
+#fed-operatividad details.det-directa{margin-top:18px;border-top-color:var(--p2)}
+#fed-operatividad details.det-directa > summary{font-size:1.06rem}
 
 .man-ruta{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:6px 0 18px}
 .man-ruta li{display:flex;align-items:center;gap:8px;background:rgba(123,44,191,.09);border:1px solid rgba(123,44,191,.18);border-radius:999px;padding:5px 12px 5px 6px;font-size:.86rem;font-weight:600;color:var(--p1);text-align:left!important}
@@ -2575,8 +2575,8 @@ details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
   .man-grid, .man-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
-  #fed-determinaciones details.det-sub > summary{padding:12px;font-size:1.06rem}
-  #fed-determinaciones .det-sub-body{padding:2px 10px 14px}
+  #fed-operatividad details.det-sub > summary{padding:12px;font-size:1.06rem}
+  #fed-operatividad .det-sub-body{padding:2px 10px 14px}
   .man-grid, .man-grid-3, .man-supuestos, .mf-ramas{grid-template-columns:minmax(0,1fr)}
   .man-fase > h4{font-size:1.14rem}
   .mf-pasos{padding:12px 10px 14px}
@@ -3462,7 +3462,7 @@ h3{font-size:var(--fs-h3);line-height:1.28}
 .card h3,.dl-group h3{font-size:var(--fs-h3)}
 .man-bl-t{font-size:1.08rem}
 .man-fase>h4{font-size:var(--fs-h3)}
-#fed-determinaciones details.det-sub>summary,.det-sub-t{font-size:1.08rem}
+#fed-operatividad details.det-sub>summary,.det-sub-t{font-size:1.08rem}
 .mf-titulo{font-size:1.15rem;line-height:1.3}
 .man-crit-tit{font-size:1.08rem;line-height:1.3}
 .map-box-title{font-size:1.15rem;line-height:1.25}
@@ -3563,7 +3563,7 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
 /* GEN-40 · Ajustes de cierre de la escala: subtítulos que seguían por encima de su nivel
    y texto corrido en móvil que conservaba tamaños de escritorio por especificidad. */
 .man-bl-t{font-size:var(--fs-ped)}
-#fed-determinaciones details.det-sub>summary,.det-sub-t{font-size:var(--fs-ped)}
+#fed-operatividad details.det-sub>summary,.det-sub-t{font-size:var(--fs-ped)}
 @media (max-width:760px){
   .mf-titulo{font-size:1.06rem}
   .man-crit-tit{font-size:1rem}
@@ -4026,15 +4026,15 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
 }
 
 /* ===== GEN-43: ¿Qué es la Amnistía? — realce editorial de los rubros 1 a 5 ===== */
-#amnistia > details.ped,
-#amnistia > .ped-grid > details.ped{
+#que-es-la-ley-de-amnistia > details.ped,
+#que-es-la-ley-de-amnistia > .ped-grid > details.ped{
   border-top:0;
   border-color:rgba(123,44,191,.20);
   box-shadow:0 1px 2px rgba(40,10,60,.04), 0 10px 28px rgba(40,10,60,.06);
   position:relative;
 }
-#amnistia > details.ped::before,
-#amnistia > .ped-grid > details.ped::before{
+#que-es-la-ley-de-amnistia > details.ped::before,
+#que-es-la-ley-de-amnistia > .ped-grid > details.ped::before{
   content:"";
   position:absolute;
   left:0;right:0;top:0;
@@ -4043,14 +4043,14 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   z-index:1;
   pointer-events:none;
 }
-#amnistia details.ped > summary{padding-top:18px;padding-bottom:18px}
-#amnistia .ped-n{
+#que-es-la-ley-de-amnistia details.ped > summary{padding-top:18px;padding-bottom:18px}
+#que-es-la-ley-de-amnistia .ped-n{
   background:linear-gradient(135deg,var(--p1),var(--p2));
   color:#fff;
   box-shadow:0 0 0 3px rgba(201,162,74,.28);
 }
-#amnistia .ped-body{padding:20px 26px 24px}
-#amnistia .ped-body > h4{
+#que-es-la-ley-de-amnistia .ped-body{padding:20px 26px 24px}
+#que-es-la-ley-de-amnistia .ped-body > h4{
   font-family:var(--serif);
   font-weight:600;
   font-size:1.12rem;
@@ -4060,7 +4060,7 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   align-items:center;
   gap:10px;
 }
-#amnistia .ped-body > h4::after{
+#que-es-la-ley-de-amnistia .ped-body > h4::after{
   content:"";
   flex:1 1 auto;
   height:1px;
@@ -4068,7 +4068,7 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
 }
 
 /* Definición destacada */
-#amnistia .ped-destacado{
+#que-es-la-ley-de-amnistia .ped-destacado{
   position:relative;
   font-family:var(--serif);
   font-size:1.16rem!important;
@@ -4082,10 +4082,10 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   margin:0 0 16px;
   box-shadow:inset 0 -2px 0 rgba(201,162,74,.35);
 }
-#amnistia .ped-destacado strong{color:var(--p1)}
+#que-es-la-ley-de-amnistia .ped-destacado strong{color:var(--p1)}
 
 /* Lista de rasgos como fichas con acento lateral */
-#amnistia .ped-lista{
+#que-es-la-ley-de-amnistia .ped-lista{
   list-style:none;
   padding:0;
   margin:0 0 6px;
@@ -4093,7 +4093,7 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   grid-template-columns:1fr;
   gap:8px;
 }
-#amnistia .ped-lista > li{
+#que-es-la-ley-de-amnistia .ped-lista > li{
   position:relative;
   margin:0;
   padding:11px 16px 11px 34px;
@@ -4103,7 +4103,7 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   border-radius:4px 10px 10px 4px;
   line-height:1.62;
 }
-#amnistia .ped-lista > li::before{
+#que-es-la-ley-de-amnistia .ped-lista > li::before{
   content:"";
   position:absolute;
   left:14px;top:1.15em;
@@ -4112,11 +4112,11 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   background:#c9a24a;
   box-shadow:0 0 0 3px rgba(201,162,74,.18);
 }
-#amnistia .ped-lista > li > strong:first-child{color:var(--p1)}
+#que-es-la-ley-de-amnistia .ped-lista > li > strong:first-child{color:var(--p1)}
 
 /* Efectos principales */
-#amnistia .efectos{counter-reset:efecto;gap:12px;margin:10px 0 14px}
-#amnistia .efecto{
+#que-es-la-ley-de-amnistia .efectos{counter-reset:efecto;gap:12px;margin:10px 0 14px}
+#que-es-la-ley-de-amnistia .efecto{
   counter-increment:efecto;
   position:relative;
   background:linear-gradient(180deg,#ffffff 0%,#fbf8fd 100%);
@@ -4127,7 +4127,7 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   gap:6px;
   box-shadow:0 2px 8px rgba(40,10,60,.05);
 }
-#amnistia .efecto::after{
+#que-es-la-ley-de-amnistia .efecto::after{
   content:counter(efecto,decimal-leading-zero);
   position:absolute;
   top:10px;right:12px;
@@ -4135,16 +4135,16 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   color:#c9a24a;
   letter-spacing:.04em;
 }
-#amnistia .efecto strong{font-family:var(--serif);font-size:1.06rem;font-weight:600;padding-right:26px}
-#amnistia .efecto span{font-size:.92rem;line-height:1.55;color:#3a2d45;text-align:justify;text-justify:inter-word;hyphens:auto}
-#amnistia .qa-efectos > p.small.muted{
+#que-es-la-ley-de-amnistia .efecto strong{font-family:var(--serif);font-size:1.06rem;font-weight:600;padding-right:26px}
+#que-es-la-ley-de-amnistia .efecto span{font-size:.92rem;line-height:1.55;color:#3a2d45;text-align:justify;text-justify:inter-word;hyphens:auto}
+#que-es-la-ley-de-amnistia .qa-efectos > p.small.muted{
   border-top:1px dashed rgba(123,44,191,.22);
   padding-top:10px;
   margin-top:12px;
 }
 
 /* Bloque agrupado: Efectos principales + 4 cuadros + nota sobre el olvido jurídico */
-#amnistia .qa-efectos{
+#que-es-la-ley-de-amnistia .qa-efectos{
   margin:20px 0 0;
   padding:16px 20px 16px;
   border:1px solid rgba(123,44,191,.16);
@@ -4152,7 +4152,7 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   background:linear-gradient(135deg,rgba(253,249,240,.7),rgba(255,255,255,.88) 55%,rgba(246,238,251,.7));
   position:relative;
 }
-#amnistia .qa-efectos::before{
+#que-es-la-ley-de-amnistia .qa-efectos::before{
   content:"";
   position:absolute;
   left:20px;right:20px;top:0;
@@ -4161,27 +4161,27 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   background:linear-gradient(90deg,rgba(201,162,74,0),#c9a24a 30%,var(--p2) 70%,rgba(123,44,191,0));
   opacity:.7;
 }
-#amnistia .qa-efectos > h4{
+#que-es-la-ley-de-amnistia .qa-efectos > h4{
   font-family:var(--serif);
   font-weight:600;
   font-size:1.22rem;
   color:#2a0d3d;
   margin:0 0 4px;
 }
-#amnistia .qa-efectos .efectos{margin:10px 0 12px}
-#amnistia .qa-efectos > p.small.muted{
+#que-es-la-ley-de-amnistia .qa-efectos .efectos{margin:10px 0 12px}
+#que-es-la-ley-de-amnistia .qa-efectos > p.small.muted{
   border-top:1px dashed rgba(123,44,191,.22);
   padding-top:10px;
   margin:10px 0 0;
 }
 /* Dimensión de la figura: ejes I-IV unidos visualmente al encabezado */
-#amnistia .qa-jt-ejes{
+#que-es-la-ley-de-amnistia .qa-jt-ejes{
   padding-top:14px;
   border-top:1px dashed rgba(201,162,74,.45);
 }
 
 /* Bloque: justicia transicional */
-#amnistia .qa-jt{
+#que-es-la-ley-de-amnistia .qa-jt{
   margin:22px 0 0;
   padding:18px 20px 20px;
   border:1px solid rgba(123,44,191,.16);
@@ -4196,8 +4196,8 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   color:#9a7a2e;
   text-align:left!important;
 }
-#amnistia .qa-jt-cab{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-#amnistia .qa-jt-ico{
+#que-es-la-ley-de-amnistia .qa-jt-cab{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+#que-es-la-ley-de-amnistia .qa-jt-ico{
   flex:none;
   display:inline-grid;place-items:center;
   width:40px;height:40px;border-radius:12px;
@@ -4205,29 +4205,29 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   color:var(--p1);
   border:1px solid rgba(201,162,74,.45);
 }
-#amnistia .qa-jt h4,
-#amnistia .qa-concepto h4{
+#que-es-la-ley-de-amnistia .qa-jt h4,
+#que-es-la-ley-de-amnistia .qa-concepto h4{
   font-family:var(--serif);
   font-weight:600;
   font-size:1.22rem;
   color:#2a0d3d;
   margin:0;
 }
-#amnistia .qa-jt > p,#amnistia .qa-jt .qa-sub-cuerpo > p{margin:.4em 0 0;line-height:1.68}
-#amnistia .qa-jt-ejes{
+#que-es-la-ley-de-amnistia .qa-jt > p,#que-es-la-ley-de-amnistia .qa-jt .qa-sub-cuerpo > p{margin:.4em 0 0;line-height:1.68}
+#que-es-la-ley-de-amnistia .qa-jt-ejes{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
   margin-top:14px;
 }
-#amnistia .qa-eje{
+#que-es-la-ley-de-amnistia .qa-eje{
   position:relative;
   background:#fff;
   border:1px solid rgba(123,44,191,.12);
   border-radius:10px;
   padding:12px 14px 12px 46px;
 }
-#amnistia .qa-eje-n{
+#que-es-la-ley-de-amnistia .qa-eje-n{
   position:absolute;
   left:12px;top:12px;
   display:inline-grid;place-items:center;
@@ -4237,11 +4237,11 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   background:var(--p-soft);
   border:1px solid rgba(201,162,74,.5);
 }
-#amnistia .qa-eje strong{display:block;color:var(--p1);font-size:.95rem;margin-bottom:3px}
-#amnistia .qa-eje p{margin:0;font-size:.92rem;line-height:1.58;text-align:justify;text-justify:inter-word;hyphens:auto}
+#que-es-la-ley-de-amnistia .qa-eje strong{display:block;color:var(--p1);font-size:.95rem;margin-bottom:3px}
+#que-es-la-ley-de-amnistia .qa-eje p{margin:0;font-size:.92rem;line-height:1.58;text-align:justify;text-justify:inter-word;hyphens:auto}
 
 /* Concepto propuesto por José de Jesús González Cruz */
-#amnistia .qa-concepto{
+#que-es-la-ley-de-amnistia .qa-concepto{
   position:relative;
   margin:22px 0 0;
   padding:22px 28px 20px;
@@ -4253,14 +4253,14 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   box-shadow:0 12px 32px rgba(61,0,88,.08);
   overflow:hidden;
 }
-#amnistia .qa-concepto::before{
+#que-es-la-ley-de-amnistia .qa-concepto::before{
   content:"";
   position:absolute;
   left:0;top:0;bottom:0;
   width:5px;
   background:linear-gradient(180deg,var(--p1) 0%,var(--p2) 60%,#c9a24a 100%);
 }
-#amnistia .qa-concepto::after{
+#que-es-la-ley-de-amnistia .qa-concepto::after{
   content:"\201C";
   position:absolute;
   right:22px;top:64px;
@@ -4269,7 +4269,7 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   pointer-events:none;
 }
 /* Ilustración del concepto (kintsugi, balanza y olivo): marca de agua al fondo, a la derecha, detrás del pie */
-#amnistia .qa-concepto-arte{
+#que-es-la-ley-de-amnistia .qa-concepto-arte{
   position:absolute;
   right:-4px;
   bottom:-6px;
@@ -4285,8 +4285,8 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   mask-image:linear-gradient(100deg,transparent 0%,rgba(0,0,0,.35) 22%,#000 52%),linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 14%,#000 38%);
   mask-composite:intersect;
 }
-#amnistia .qa-concepto-arte img{display:block;width:100%;height:auto}
-#amnistia .qa-concepto-arte::after{
+#que-es-la-ley-de-amnistia .qa-concepto-arte img{display:block;width:100%;height:auto}
+#que-es-la-ley-de-amnistia .qa-concepto-arte::after{
   content:"";
   position:absolute;
   inset:0;
@@ -4296,16 +4296,16 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   opacity:0;
 }
 /* Estado inicial oculto solo si JS está activo (html.qa-arte-js); sin JS la ilustración siempre se ve */
-html.qa-arte-js #amnistia .qa-concepto-arte{
+html.qa-arte-js #que-es-la-ley-de-amnistia .qa-concepto-arte{
   opacity:0;
   transform:translateY(12px) scale(.97);
   transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.22,.7,.25,1);
 }
-html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible{
+html.qa-arte-js #que-es-la-ley-de-amnistia .qa-concepto-arte.qa-arte-visible{
   opacity:.46;
   transform:translateY(0) scale(1);
 }
-html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
+html.qa-arte-js #que-es-la-ley-de-amnistia .qa-concepto-arte.qa-arte-visible::after{
   animation:qaArteBrillo 1.6s ease-in-out .4s 1 both;
 }
 @keyframes qaArteBrillo{
@@ -4314,23 +4314,23 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   100%{opacity:0;transform:translateX(130%)}
 }
 @media (prefers-reduced-motion:reduce){
-  html.qa-arte-js #amnistia .qa-concepto-arte,
-  html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible{
+  html.qa-arte-js #que-es-la-ley-de-amnistia .qa-concepto-arte,
+  html.qa-arte-js #que-es-la-ley-de-amnistia .qa-concepto-arte.qa-arte-visible{
     opacity:.46;
     transform:none;
     transition:none;
   }
-  html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{animation:none;opacity:0}
+  html.qa-arte-js #que-es-la-ley-de-amnistia .qa-concepto-arte.qa-arte-visible::after{animation:none;opacity:0}
 }
-#amnistia .qa-concepto h4{
+#que-es-la-ley-de-amnistia .qa-concepto h4{
   font-size:1.42rem;
   padding-bottom:10px;
   margin-bottom:12px;
   border-bottom:1px solid rgba(201,162,74,.4);
   position:relative;
 }
-#amnistia .qa-concepto-texto{position:relative;z-index:1}
-#amnistia .qa-concepto-texto p{
+#que-es-la-ley-de-amnistia .qa-concepto-texto{position:relative;z-index:1}
+#que-es-la-ley-de-amnistia .qa-concepto-texto p{
   font-family:var(--serif);
   font-size:1.12rem;
   line-height:1.7;
@@ -4340,8 +4340,8 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   text-justify:inter-word;
   hyphens:auto;
 }
-#amnistia .qa-concepto-texto p + p{text-indent:2.2em}
-#amnistia .qa-concepto-pie{
+#que-es-la-ley-de-amnistia .qa-concepto-texto p + p{text-indent:2.2em}
+#que-es-la-ley-de-amnistia .qa-concepto-pie{
   position:relative;
   isolation:isolate;
   margin-top:14px;
@@ -4351,8 +4351,8 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   flex-direction:column;
   gap:6px;
 }
-#amnistia .qa-concepto-pie > :not(.qa-concepto-arte){position:relative;z-index:1}
-#amnistia .qa-autor{
+#que-es-la-ley-de-amnistia .qa-concepto-pie > :not(.qa-concepto-arte){position:relative;z-index:1}
+#que-es-la-ley-de-amnistia .qa-autor{
   margin:0!important;
   display:flex;
   align-items:center;
@@ -4364,8 +4364,8 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   color:var(--p1);
   text-align:right!important;
 }
-#amnistia .qa-autor-linea{display:inline-block;width:42px;height:1px;background:linear-gradient(90deg,rgba(201,162,74,0),#c9a24a)}
-#amnistia .qa-fuente{
+#que-es-la-ley-de-amnistia .qa-autor-linea{display:inline-block;width:42px;height:1px;background:linear-gradient(90deg,rgba(201,162,74,0),#c9a24a)}
+#que-es-la-ley-de-amnistia .qa-fuente{
   margin:0!important;
   font-size:.82rem;
   line-height:1.5;
@@ -4373,11 +4373,11 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   text-align:justify;
   text-justify:inter-word;
 }
-#amnistia .qa-concepto-pie .hito-links .doc-link{display:inline-flex;align-items:center;gap:5px}
-#amnistia .qa-concepto-pie .hito-lupa{flex:0 0 auto;opacity:.88}
+#que-es-la-ley-de-amnistia .qa-concepto-pie .hito-links .doc-link{display:inline-flex;align-items:center;gap:5px}
+#que-es-la-ley-de-amnistia .qa-concepto-pie .hito-lupa{flex:0 0 auto;opacity:.88}
 
 /* Lupa junto a “Núcleo jurídico…” en el pie del concepto */
-#amnistia .qa-fuente .qa-fuente-lupa{
+#que-es-la-ley-de-amnistia .qa-fuente .qa-fuente-lupa{
   position:relative;
   z-index:1;
   display:inline-flex;
@@ -4393,30 +4393,30 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   text-decoration:none;
   transition:background .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease;
 }
-#amnistia .qa-fuente .qa-fuente-lupa svg{display:block}
-#amnistia .qa-fuente .qa-fuente-lupa:hover{
+#que-es-la-ley-de-amnistia .qa-fuente .qa-fuente-lupa svg{display:block}
+#que-es-la-ley-de-amnistia .qa-fuente .qa-fuente-lupa:hover{
   background:var(--p1);
   color:#fff;
   box-shadow:0 2px 8px rgba(85,0,122,.22);
   transform:translateY(-1px);
 }
-#amnistia .qa-fuente .qa-fuente-lupa:focus-visible{outline:3px solid var(--p3);outline-offset:2px}
+#que-es-la-ley-de-amnistia .qa-fuente .qa-fuente-lupa:focus-visible{outline:3px solid var(--p3);outline-offset:2px}
 
 /* Subcajas contraíbles: Efectos principales y Dimensión de la figura */
-#amnistia details.qa-efectos > summary,
-#amnistia details.qa-jt > summary{
+#que-es-la-ley-de-amnistia details.qa-efectos > summary,
+#que-es-la-ley-de-amnistia details.qa-jt > summary{
   cursor:pointer;
   list-style:none;
   position:relative;
   padding-right:44px;
   border-radius:10px;
 }
-#amnistia details.qa-efectos > summary::-webkit-details-marker,
-#amnistia details.qa-jt > summary::-webkit-details-marker{display:none}
-#amnistia details.qa-efectos > summary::marker,
-#amnistia details.qa-jt > summary::marker{content:""}
-#amnistia details.qa-efectos > summary::after,
-#amnistia details.qa-jt > summary::after{
+#que-es-la-ley-de-amnistia details.qa-efectos > summary::-webkit-details-marker,
+#que-es-la-ley-de-amnistia details.qa-jt > summary::-webkit-details-marker{display:none}
+#que-es-la-ley-de-amnistia details.qa-efectos > summary::marker,
+#que-es-la-ley-de-amnistia details.qa-jt > summary::marker{content:""}
+#que-es-la-ley-de-amnistia details.qa-efectos > summary::after,
+#que-es-la-ley-de-amnistia details.qa-jt > summary::after{
   content:"+";
   position:absolute;
   right:0;top:50%;
@@ -4431,93 +4431,93 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   box-shadow:0 1px 4px rgba(61,0,88,.08);
   transition:background .18s ease,color .18s ease;
 }
-#amnistia details.qa-efectos[open] > summary::after,
-#amnistia details.qa-jt[open] > summary::after{content:"\2013"}
-#amnistia details.qa-efectos > summary:hover::after,
-#amnistia details.qa-jt > summary:hover::after{background:var(--p1);color:#fff}
-#amnistia details.qa-efectos > summary:focus-visible,
-#amnistia details.qa-jt > summary:focus-visible{outline:3px solid var(--p3);outline-offset:3px}
-#amnistia details.qa-efectos > summary h4{margin:0}
-#amnistia details.qa-jt > summary.qa-jt-cab{margin-bottom:0}
-#amnistia details.qa-jt[open] > summary.qa-jt-cab{margin-bottom:8px}
-#amnistia details.qa-efectos:not([open]),
-#amnistia details.qa-jt:not([open]){padding-top:14px;padding-bottom:14px}
-#amnistia .qa-sub-cuerpo{display:block}
+#que-es-la-ley-de-amnistia details.qa-efectos[open] > summary::after,
+#que-es-la-ley-de-amnistia details.qa-jt[open] > summary::after{content:"\2013"}
+#que-es-la-ley-de-amnistia details.qa-efectos > summary:hover::after,
+#que-es-la-ley-de-amnistia details.qa-jt > summary:hover::after{background:var(--p1);color:#fff}
+#que-es-la-ley-de-amnistia details.qa-efectos > summary:focus-visible,
+#que-es-la-ley-de-amnistia details.qa-jt > summary:focus-visible{outline:3px solid var(--p3);outline-offset:3px}
+#que-es-la-ley-de-amnistia details.qa-efectos > summary h4{margin:0}
+#que-es-la-ley-de-amnistia details.qa-jt > summary.qa-jt-cab{margin-bottom:0}
+#que-es-la-ley-de-amnistia details.qa-jt[open] > summary.qa-jt-cab{margin-bottom:8px}
+#que-es-la-ley-de-amnistia details.qa-efectos:not([open]),
+#que-es-la-ley-de-amnistia details.qa-jt:not([open]){padding-top:14px;padding-bottom:14px}
+#que-es-la-ley-de-amnistia .qa-sub-cuerpo{display:block}
 @media (prefers-reduced-motion:reduce){
-  #amnistia .qa-fuente .qa-fuente-lupa{transition:none}
+  #que-es-la-ley-de-amnistia .qa-fuente .qa-fuente-lupa{transition:none}
 }
 
 /* Tabla comparativa del rubro 2 */
-#amnistia table.comparativa{
+#que-es-la-ley-de-amnistia table.comparativa{
   border-collapse:separate;
   border-spacing:0;
   border:1px solid rgba(123,44,191,.16);
   border-radius:12px;
   overflow:hidden;
 }
-#amnistia table.comparativa th,
-#amnistia table.comparativa td{
+#que-es-la-ley-de-amnistia table.comparativa th,
+#que-es-la-ley-de-amnistia table.comparativa td{
   padding:11px 14px;
   line-height:1.55;
   vertical-align:top;
 }
-#amnistia table.comparativa thead th{
+#que-es-la-ley-de-amnistia table.comparativa thead th{
   font-family:var(--serif);
   font-weight:600;
   font-size:.98rem;
   letter-spacing:.01em;
   border-bottom:2px solid rgba(201,162,74,.55);
 }
-#amnistia table.comparativa thead th.cmp-amnistia{
+#que-es-la-ley-de-amnistia table.comparativa thead th.cmp-amnistia{
   background:linear-gradient(135deg,#3d0058,var(--p1) 60%,var(--p2))!important;
   color:#fff!important;
   border-bottom-color:#c9a24a;
 }
-#amnistia table.comparativa tbody td.cmp-amnistia{
+#que-es-la-ley-de-amnistia table.comparativa tbody td.cmp-amnistia{
   background:#f6eefb;
   border-left:2px solid rgba(85,0,122,.35);
   border-right:2px solid rgba(85,0,122,.18);
   color:#2a0d3d;
 }
-#amnistia table.comparativa tbody tr:last-child td.cmp-amnistia{border-bottom:2px solid rgba(201,162,74,.55)}
-#amnistia table.comparativa tbody td:first-child{background:rgba(251,247,254,.8)}
-#amnistia table.comparativa tbody td:first-child strong{color:var(--p1)}
-#amnistia .figuras details.ped-sub{border-left:3px solid rgba(123,44,191,.35)}
+#que-es-la-ley-de-amnistia table.comparativa tbody tr:last-child td.cmp-amnistia{border-bottom:2px solid rgba(201,162,74,.55)}
+#que-es-la-ley-de-amnistia table.comparativa tbody td:first-child{background:rgba(251,247,254,.8)}
+#que-es-la-ley-de-amnistia table.comparativa tbody td:first-child strong{color:var(--p1)}
+#que-es-la-ley-de-amnistia .figuras details.ped-sub{border-left:3px solid rgba(123,44,191,.35)}
 
 @media (max-width:760px){
-  #amnistia .ped-body{padding:14px 14px 18px}
-  #amnistia .ped-destacado{font-size:1.04rem!important;padding:13px 14px 13px 16px}
-  #amnistia .ped-lista > li{padding:10px 12px 10px 30px}
-  #amnistia .ped-lista > li::before{left:11px}
-  #amnistia .qa-jt{padding:14px 12px 14px}
-  #amnistia .qa-efectos{padding:14px 12px 14px}
-  #amnistia .qa-efectos::before{left:12px;right:12px}
-  #amnistia .qa-efectos > h4{font-size:1.12rem}
-  #amnistia .qa-jt-ejes{grid-template-columns:1fr}
-  #amnistia .qa-concepto{padding:18px 16px 16px 18px}
-  #amnistia .qa-concepto h4{font-size:1.22rem}
-  #amnistia .qa-concepto-texto p{font-size:1.02rem}
-  #amnistia .qa-concepto::after{display:none}
-  #amnistia .qa-concepto-texto p + p{text-indent:2em}
-  #amnistia .qa-concepto-arte{width:min(90%,350px);right:-4px;bottom:-4px;opacity:.4}
-  html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible{opacity:.4}
-  #amnistia .qa-concepto-pie{padding-bottom:6px}
-  #amnistia table.comparativa th,
-  #amnistia table.comparativa td{padding:9px 10px}
+  #que-es-la-ley-de-amnistia .ped-body{padding:14px 14px 18px}
+  #que-es-la-ley-de-amnistia .ped-destacado{font-size:1.04rem!important;padding:13px 14px 13px 16px}
+  #que-es-la-ley-de-amnistia .ped-lista > li{padding:10px 12px 10px 30px}
+  #que-es-la-ley-de-amnistia .ped-lista > li::before{left:11px}
+  #que-es-la-ley-de-amnistia .qa-jt{padding:14px 12px 14px}
+  #que-es-la-ley-de-amnistia .qa-efectos{padding:14px 12px 14px}
+  #que-es-la-ley-de-amnistia .qa-efectos::before{left:12px;right:12px}
+  #que-es-la-ley-de-amnistia .qa-efectos > h4{font-size:1.12rem}
+  #que-es-la-ley-de-amnistia .qa-jt-ejes{grid-template-columns:1fr}
+  #que-es-la-ley-de-amnistia .qa-concepto{padding:18px 16px 16px 18px}
+  #que-es-la-ley-de-amnistia .qa-concepto h4{font-size:1.22rem}
+  #que-es-la-ley-de-amnistia .qa-concepto-texto p{font-size:1.02rem}
+  #que-es-la-ley-de-amnistia .qa-concepto::after{display:none}
+  #que-es-la-ley-de-amnistia .qa-concepto-texto p + p{text-indent:2em}
+  #que-es-la-ley-de-amnistia .qa-concepto-arte{width:min(90%,350px);right:-4px;bottom:-4px;opacity:.4}
+  html.qa-arte-js #que-es-la-ley-de-amnistia .qa-concepto-arte.qa-arte-visible{opacity:.4}
+  #que-es-la-ley-de-amnistia .qa-concepto-pie{padding-bottom:6px}
+  #que-es-la-ley-de-amnistia table.comparativa th,
+  #que-es-la-ley-de-amnistia table.comparativa td{padding:9px 10px}
 }
 
 /* ===== GEN-44: homologación editorial de Amnistía Federal y Acerca del sitio con ¿Qué es la Amnistía? ===== */
 
 /* Cajones principales: filete superior morado-dorado, borde crema-lila y sombra editorial */
-#seguimiento > details.fed-sec,
-#acerca details.ped{
+#amnistia-federal > details.fed-sec,
+#acerca-del-sitio details.ped{
   border-top:0;
   border-color:rgba(123,44,191,.20);
   box-shadow:0 1px 2px rgba(40,10,60,.04), 0 10px 28px rgba(40,10,60,.06);
   position:relative;
 }
-#seguimiento > details.fed-sec::before,
-#acerca details.ped::before{
+#amnistia-federal > details.fed-sec::before,
+#acerca-del-sitio details.ped::before{
   content:"";
   position:absolute;
   left:0;right:0;top:0;
@@ -4526,54 +4526,54 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   z-index:1;
   pointer-events:none;
 }
-#amnistia details.ped > summary,
-#seguimiento > details.fed-sec > summary,
-#acerca details.ped > summary{
+#que-es-la-ley-de-amnistia details.ped > summary,
+#amnistia-federal > details.fed-sec > summary,
+#acerca-del-sitio details.ped > summary{
   padding-top:18px;
   padding-bottom:18px;
   transition:background .18s ease;
 }
-#amnistia details.ped > summary:hover,
-#seguimiento > details.fed-sec > summary:hover,
-#acerca details.ped > summary:hover{
+#que-es-la-ley-de-amnistia details.ped > summary:hover,
+#amnistia-federal > details.fed-sec > summary:hover,
+#acerca-del-sitio details.ped > summary:hover{
   background:linear-gradient(90deg,rgba(246,238,251,.92),rgba(253,249,240,.70));
 }
-#amnistia details.ped[open] > summary,
-#seguimiento > details.fed-sec[open] > summary,
-#acerca details.ped[open] > summary{
+#que-es-la-ley-de-amnistia details.ped[open] > summary,
+#amnistia-federal > details.fed-sec[open] > summary,
+#acerca-del-sitio details.ped[open] > summary{
   background:linear-gradient(90deg,rgba(246,238,251,.95),rgba(255,255,255,.78) 70%,rgba(253,249,240,.70));
   border-bottom:1px solid rgba(201,162,74,.35);
 }
-#amnistia details.ped > summary .ped-ico,
-#seguimiento > details.fed-sec > summary .ped-ico,
-#acerca details.ped > summary .ped-ico{
+#que-es-la-ley-de-amnistia details.ped > summary .ped-ico,
+#amnistia-federal > details.fed-sec > summary .ped-ico,
+#acerca-del-sitio details.ped > summary .ped-ico{
   background:#fff;
   border:1px solid rgba(201,162,74,.45);
   box-shadow:0 0 0 3px rgba(201,162,74,.12);
 }
-#amnistia details.ped > summary .ped-t,
-#seguimiento > details.fed-sec > summary .ped-t,
-#acerca details.ped > summary .ped-t{
+#que-es-la-ley-de-amnistia details.ped > summary .ped-t,
+#amnistia-federal > details.fed-sec > summary .ped-t,
+#acerca-del-sitio details.ped > summary .ped-t{
   font-family:var(--serif);
   font-weight:600;
   letter-spacing:-.01em;
 }
-#seguimiento > details.fed-sec > .ped-body,
-#acerca details.ped > .ped-body{padding:20px 26px 24px}
+#amnistia-federal > details.fed-sec > .ped-body,
+#acerca-del-sitio details.ped > .ped-body{padding:20px 26px 24px}
 
 /* Botón “Contraer todo” con el mismo acento dorado */
-#seguimiento > .plegar-bar .btn-plegar,
-#acerca .plegar-bar .btn-plegar{
+#amnistia-federal > .plegar-bar .btn-plegar,
+#acerca-del-sitio .plegar-bar .btn-plegar{
   border-color:rgba(201,162,74,.50);
   background:rgba(255,255,255,.85);
   box-shadow:0 1px 4px rgba(61,0,88,.06);
 }
-#seguimiento > .plegar-bar .btn-plegar:hover,
-#acerca .plegar-bar .btn-plegar:hover{background:var(--p-soft);border-color:var(--p2)}
+#amnistia-federal > .plegar-bar .btn-plegar:hover,
+#acerca-del-sitio .plegar-bar .btn-plegar:hover{background:var(--p-soft);border-color:var(--p2)}
 
 /* Tarjetas internas: filete superior editorial y fondo claro */
-#seguimiento details.fed-sec .card,
-#seguimiento details.fed-sec .cal-explica{
+#amnistia-federal details.fed-sec .card,
+#amnistia-federal details.fed-sec .cal-explica{
   position:relative;
   border-color:rgba(123,44,191,.16);
   border-top:3px solid transparent;
@@ -4581,8 +4581,8 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   background-image:linear-gradient(180deg,rgba(255,255,255,.92),rgba(251,248,253,.80));
   box-shadow:0 1px 2px rgba(40,10,60,.04), 0 6px 18px rgba(40,10,60,.05);
 }
-#seguimiento details.fed-sec .card::before,
-#seguimiento details.fed-sec .cal-explica::before{
+#amnistia-federal details.fed-sec .card::before,
+#amnistia-federal details.fed-sec .cal-explica::before{
   content:"";
   position:absolute;
   left:-1px;right:-1px;top:-3px;
@@ -4591,9 +4591,9 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   background:linear-gradient(90deg,rgba(85,0,122,.55) 0%,rgba(123,44,191,.45) 55%,rgba(201,162,74,.75) 100%);
   pointer-events:none;
 }
-#seguimiento details.fed-sec .card > h3,
-#seguimiento details.fed-sec .card h3,
-#seguimiento details.fed-sec .cal-explica h3{
+#amnistia-federal details.fed-sec .card > h3,
+#amnistia-federal details.fed-sec .card h3,
+#amnistia-federal details.fed-sec .cal-explica h3{
   font-family:var(--serif);
   font-weight:600;
   color:#2a0d3d;
@@ -4601,46 +4601,46 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
 }
 
 /* Indicadores KPI: cifra serif y sombra suave (se conservan los acentos de color superiores) */
-#seguimiento .kpi{
+#amnistia-federal .kpi{
   box-shadow:0 1px 2px rgba(40,10,60,.04), 0 6px 16px rgba(40,10,60,.05);
   border-color:rgba(123,44,191,.14);
 }
-#seguimiento .kpi .v{font-family:var(--serif);font-weight:600}
-#seguimiento .kpi .l{color:#3a2d45}
+#amnistia-federal .kpi .v{font-family:var(--serif);font-weight:600}
+#amnistia-federal .kpi .l{color:#3a2d45}
 
 /* Bloques de gráficas: marco crema-lila */
-#seguimiento .chart-scroll-wrap,
-#seguimiento .chart-box{
+#amnistia-federal .chart-scroll-wrap,
+#amnistia-federal .chart-box{
   border-radius:12px;
 }
 
 /* Tablas: encabezados serif con remate dorado */
-#seguimiento table.data thead th,
-#seguimiento table.mini-tabla thead th,
-#seguimiento .man-tabla thead th,
-#seguimiento .dv-tabla thead th,
-#seguimiento .dv-tabla caption{
+#amnistia-federal table.data thead th,
+#amnistia-federal table.mini-tabla thead th,
+#amnistia-federal .man-tabla thead th,
+#amnistia-federal .dv-tabla thead th,
+#amnistia-federal .dv-tabla caption{
   font-family:var(--serif);
   font-weight:600;
   letter-spacing:.01em;
 }
-#seguimiento table.data thead th{border-bottom:2px solid rgba(201,162,74,.60)}
-#seguimiento table.mini-tabla thead th,
-#seguimiento .man-tabla thead th,
-#seguimiento .dv-tabla thead th{border-bottom:2px solid rgba(201,162,74,.50)}
-#seguimiento .table-scroll,
-#seguimiento .man-tabla-wrap,
-#seguimiento .dv-tabla-wrap{border-radius:12px}
+#amnistia-federal table.data thead th{border-bottom:2px solid rgba(201,162,74,.60)}
+#amnistia-federal table.mini-tabla thead th,
+#amnistia-federal .man-tabla thead th,
+#amnistia-federal .dv-tabla thead th{border-bottom:2px solid rgba(201,162,74,.50)}
+#amnistia-federal .table-scroll,
+#amnistia-federal .man-tabla-wrap,
+#amnistia-federal .dv-tabla-wrap{border-radius:12px}
 
 /* Subcajones internos (3.1, 3.2, 3.2.1–3.2.4, bloques del análisis jurídico, hallazgos): sin tocar 3.3 */
-#seguimiento details.ped-sub:not(#fed-operatividad-explorador){
+#amnistia-federal details.ped-sub:not(#fed-operatividad-explorador){
   border-color:rgba(123,44,191,.16);
 }
-#seguimiento details.ped-sub:not(#fed-operatividad-explorador) > summary{
+#amnistia-federal details.ped-sub:not(#fed-operatividad-explorador) > summary{
   font-family:var(--serif);
   letter-spacing:-.005em;
 }
-#seguimiento #fed-determinaciones details.det-sub:not(#fed-operatividad-explorador){
+#amnistia-federal #fed-operatividad details.det-sub:not(#fed-operatividad-explorador){
   border-color:rgba(123,44,191,.18);
   border-top:0;
   position:relative;
@@ -4648,7 +4648,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   background:linear-gradient(135deg,rgba(253,249,240,.55),rgba(255,255,255,.88) 55%,rgba(246,238,251,.65));
   box-shadow:0 1px 2px rgba(40,10,60,.04), 0 6px 16px rgba(40,10,60,.05);
 }
-#seguimiento #fed-determinaciones details.det-sub:not(#fed-operatividad-explorador)::before{
+#amnistia-federal #fed-operatividad details.det-sub:not(#fed-operatividad-explorador)::before{
   content:"";
   position:absolute;
   left:0;right:0;top:0;
@@ -4657,35 +4657,35 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   opacity:.85;
   pointer-events:none;
 }
-#seguimiento #fed-determinaciones details.det-directa:not(#fed-operatividad-explorador)::before{
+#amnistia-federal #fed-operatividad details.det-directa:not(#fed-operatividad-explorador)::before{
   background:linear-gradient(90deg,var(--p2) 0%,rgba(123,44,191,.6) 55%,rgba(201,162,74,.8) 100%);
 }
-#seguimiento .audit details.audit-grupo-plegable{
+#amnistia-federal .audit details.audit-grupo-plegable{
   border-color:rgba(123,44,191,.16);
   background:linear-gradient(135deg,rgba(255,255,255,.80),rgba(246,238,251,.55));
 }
-#seguimiento .audit details.audit-grupo-plegable > summary.audit-grupo-t{
+#amnistia-federal .audit details.audit-grupo-plegable > summary.audit-grupo-t{
   font-family:var(--serif);
   font-weight:600;
   font-size:1.08rem;
   letter-spacing:-.005em;
 }
-#seguimiento .audit .audit-grupo-n{box-shadow:0 0 0 3px rgba(201,162,74,.24)}
+#amnistia-federal .audit .audit-grupo-n{box-shadow:0 0 0 3px rgba(201,162,74,.24)}
 
 /* Notas, fuentes y acotaciones */
-#seguimiento .note,
-#acerca .note{
+#amnistia-federal .note,
+#acerca-del-sitio .note{
   background:linear-gradient(100deg,#f6eefb 0%,#fbf7fe 70%,#fdf9f0 100%);
   border-color:rgba(123,44,191,.14);
 }
-#seguimiento .chart-filtro-nota,
-#seguimiento .mapa-nota,
-#seguimiento .dv-fuente,
-#seguimiento .man-tabla-nota{line-height:1.55}
+#amnistia-federal .chart-filtro-nota,
+#amnistia-federal .mapa-nota,
+#amnistia-federal .dv-fuente,
+#amnistia-federal .man-tabla-nota{line-height:1.55}
 
 /* Pestañas de documentos */
-#seguimiento .subtab{font-family:var(--serif);font-size:1.02rem}
-#seguimiento .subtab.active{border-bottom-color:#c9a24a}
+#amnistia-federal .subtab{font-family:var(--serif);font-size:1.02rem}
+#amnistia-federal .subtab.active{border-bottom-color:#c9a24a}
 
 /* ---------- 2. Calificaciones: “¿Qué es la Calificación de Amnistía?” y sus tres sentidos, contraíbles ---------- */
 #fed-calificaciones details.cal-explica-plegable{padding:0;overflow:hidden}
@@ -4766,7 +4766,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
 #fed-calificaciones details.cal-concepto-plegable > p + p{margin-top:.55rem}
 
 /* ---------- Acerca del sitio ---------- */
-#acerca .autor-card{
+#acerca-del-sitio .autor-card{
   position:relative;
   overflow:hidden;
   border-top:0;
@@ -4774,7 +4774,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   background-image:linear-gradient(135deg,rgba(255,255,255,.88),rgba(246,238,251,.55) 60%,rgba(253,249,240,.55));
   box-shadow:0 1px 2px rgba(40,10,60,.04), 0 10px 28px rgba(40,10,60,.06);
 }
-#acerca .autor-card::before{
+#acerca-del-sitio .autor-card::before{
   content:"";
   position:absolute;
   left:0;right:0;top:0;
@@ -4783,24 +4783,24 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   pointer-events:none;
   z-index:1;
 }
-#acerca .autor-txt .eyebrow{color:#9a7a2e;letter-spacing:.14em}
-#acerca .autor-txt h3{font-family:var(--serif);font-weight:600;color:#2a0d3d}
-#acerca .autor-txt p{text-align:justify;text-justify:inter-word}
-#acerca .acerca-hero{
+#acerca-del-sitio .autor-txt .eyebrow{color:#9a7a2e;letter-spacing:.14em}
+#acerca-del-sitio .autor-txt h3{font-family:var(--serif);font-weight:600;color:#2a0d3d}
+#acerca-del-sitio .autor-txt p{text-align:justify;text-justify:inter-word}
+#acerca-del-sitio .acerca-hero{
   border:1px solid rgba(201,162,74,.38);
   box-shadow:0 12px 32px rgba(61,0,88,.14), inset 0 3px 0 rgba(201,162,74,.0);
 }
-#acerca .acerca-hero h3{font-family:var(--serif);font-weight:600}
-#acerca .acerca-hero .eyebrow{color:#e8cf86;letter-spacing:.14em}
-#acerca .acerca-hero p{text-align:justify;text-justify:inter-word}
-#acerca .acerca-dato-cita{
+#acerca-del-sitio .acerca-hero h3{font-family:var(--serif);font-weight:600}
+#acerca-del-sitio .acerca-hero .eyebrow{color:#e8cf86;letter-spacing:.14em}
+#acerca-del-sitio .acerca-hero p{text-align:justify;text-justify:inter-word}
+#acerca-del-sitio .acerca-dato-cita{
   border-left:3px solid rgba(201,162,74,.70);
   background:rgba(255,255,255,.10);
 }
-#acerca .acerca-dato-cita p{font-family:var(--serif);font-size:.9rem;line-height:1.55}
+#acerca-del-sitio .acerca-dato-cita p{font-family:var(--serif);font-size:.9rem;line-height:1.55}
 
 /* Listas de Acerca del sitio como fichas con acento lateral (igual que los rasgos en ¿Qué es la Amnistía?) */
-#acerca .ped-lista{
+#acerca-del-sitio .ped-lista{
   list-style:none;
   padding:0;
   margin:0 0 6px;
@@ -4808,7 +4808,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   grid-template-columns:1fr;
   gap:8px;
 }
-#acerca .ped-lista > li{
+#acerca-del-sitio .ped-lista > li{
   position:relative;
   margin:0;
   padding:11px 16px 11px 34px;
@@ -4820,7 +4820,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   text-align:justify;
   text-justify:inter-word;
 }
-#acerca .ped-lista > li::before{
+#acerca-del-sitio .ped-lista > li::before{
   content:"";
   position:absolute;
   left:14px;top:1.15em;
@@ -4829,30 +4829,30 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   background:#c9a24a;
   box-shadow:0 0 0 3px rgba(201,162,74,.18);
 }
-#acerca .ped-lista > li > strong:first-child{color:var(--p1)}
-#acerca .ped-body > p{text-align:justify;text-justify:inter-word;line-height:1.68}
-#acerca .ped-body h4{
+#acerca-del-sitio .ped-lista > li > strong:first-child{color:var(--p1)}
+#acerca-del-sitio .ped-body > p{text-align:justify;text-justify:inter-word;line-height:1.68}
+#acerca-del-sitio .ped-body h4{
   font-family:var(--serif);
   font-weight:600;
   color:#2a0d3d;
 }
-#acerca .ejes .chip{border:1px solid rgba(201,162,74,.40)}
-#acerca .certamen-constancia{
+#acerca-del-sitio .ejes .chip{border:1px solid rgba(201,162,74,.40)}
+#acerca-del-sitio .certamen-constancia{
   border-color:rgba(123,44,191,.16);
   background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(253,249,240,.55));
   box-shadow:0 2px 8px rgba(40,10,60,.05);
 }
 /* Separador antes de Participación en el Certamen 2022, idéntico al de Datos abiertos */
-#acerca .certamen-sep{margin-top:2rem;padding-top:1.2rem;border-top:0;position:relative}
-#acerca .certamen-sep::before{
+#acerca-del-sitio .certamen-sep{margin-top:2rem;padding-top:1.2rem;border-top:0;position:relative}
+#acerca-del-sitio .certamen-sep::before{
   content:"";
   position:absolute;
   left:0;right:0;top:0;
   height:1px;
   background:linear-gradient(90deg,rgba(201,162,74,.65),rgba(123,44,191,.18) 45%,rgba(123,44,191,0));
 }
-#acerca .descargas-acerca{border-top:0;position:relative;padding-top:1.2rem}
-#acerca .descargas-acerca::before{
+#acerca-del-sitio .descargas-acerca{border-top:0;position:relative;padding-top:1.2rem}
+#acerca-del-sitio .descargas-acerca::before{
   content:"";
   position:absolute;
   left:0;right:0;top:0;
@@ -4861,7 +4861,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
 }
 
 /* Datos abiertos: grupos de descarga */
-#acerca details.dl-group{
+#acerca-del-sitio details.dl-group{
   position:relative;
   overflow:hidden;
   border-top:0;
@@ -4869,7 +4869,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(251,248,253,.80));
   box-shadow:0 1px 2px rgba(40,10,60,.04), 0 6px 16px rgba(40,10,60,.05);
 }
-#acerca details.dl-group::before{
+#acerca-del-sitio details.dl-group::before{
   content:"";
   position:absolute;
   left:0;right:0;top:0;
@@ -4877,29 +4877,29 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   background:linear-gradient(90deg,rgba(85,0,122,.70) 0%,rgba(123,44,191,.55) 55%,rgba(201,162,74,.80) 100%);
   pointer-events:none;
 }
-#acerca details.dl-group > summary{padding-top:4px}
-#acerca details.dl-group > summary h3{
+#acerca-del-sitio details.dl-group > summary{padding-top:4px}
+#acerca-del-sitio details.dl-group > summary h3{
   font-family:var(--serif);
   font-weight:600;
   color:#2a0d3d;
   letter-spacing:-.005em;
 }
-#acerca details.dl-group li{border-bottom-color:rgba(123,44,191,.14)}
+#acerca-del-sitio details.dl-group li{border-bottom-color:rgba(123,44,191,.14)}
 
 @media (max-width:760px){
-  #seguimiento > details.fed-sec > summary,
-  #acerca details.ped > summary{padding:15px 46px 15px 14px;gap:10px}
-  #seguimiento > details.fed-sec > .ped-body,
-  #acerca details.ped > .ped-body{padding:14px 14px 18px}
-  #acerca .ped-lista > li{padding:10px 12px 10px 30px}
-  #acerca .ped-lista > li::before{left:11px}
+  #amnistia-federal > details.fed-sec > summary,
+  #acerca-del-sitio details.ped > summary{padding:15px 46px 15px 14px;gap:10px}
+  #amnistia-federal > details.fed-sec > .ped-body,
+  #acerca-del-sitio details.ped > .ped-body{padding:14px 14px 18px}
+  #acerca-del-sitio .ped-lista > li{padding:10px 12px 10px 30px}
+  #acerca-del-sitio .ped-lista > li::before{left:11px}
   #fed-calificaciones details.cal-explica-plegable > summary.cal-explica-sum{padding:14px 52px 14px 14px}
   #fed-calificaciones details.cal-explica-plegable > .cal-explica-cuerpo{padding:12px 14px 16px}
-  #acerca .autor-txt p{text-align:justify}
+  #acerca-del-sitio .autor-txt p{text-align:justify}
 }
 @media (prefers-reduced-motion:reduce){
-  #seguimiento > details.fed-sec > summary,
-  #acerca details.ped > summary,
+  #amnistia-federal > details.fed-sec > summary,
+  #acerca-del-sitio details.ped > summary,
   #fed-calificaciones details.cal-explica-plegable > summary.cal-explica-sum,
   #fed-calificaciones details.cal-explica-plegable > summary.cal-explica-sum::after,
   #fed-calificaciones details.cal-concepto-plegable > summary.cal-concepto-sum::after{transition:none}
@@ -4908,7 +4908,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
 /* 4. Evaluación de variables: introducción en dos párrafos y leyenda de los botones de filtro */
 #fed-desagregar .ejercicio-intro p + p{margin-top:.7em}
 #fed-desagregar .cal-cat-leyenda,
-#silalerm .cal-cat-leyenda{
+#amnistia-estatal .cal-cat-leyenda{
   display:flex;
   align-items:flex-start;
   gap:10px;
@@ -4925,7 +4925,7 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   text-justify:inter-word;
 }
 #fed-desagregar .cal-cat-leyenda-ico,
-#silalerm .cal-cat-leyenda-ico{
+#amnistia-estatal .cal-cat-leyenda-ico{
   flex:none;
   display:inline-grid;place-items:center;
   width:28px;height:28px;
@@ -4935,97 +4935,97 @@ html.qa-arte-js #amnistia .qa-concepto-arte.qa-arte-visible::after{
   border:1px solid rgba(201,162,74,.55);
 }
 #fed-desagregar .cal-cat-leyenda-ico svg,
-#silalerm .cal-cat-leyenda-ico svg{display:block}
-#silalerm .sil-kpi-leyenda{margin:0 0 12px}
+#amnistia-estatal .cal-cat-leyenda-ico svg{display:block}
+#amnistia-estatal .sil-kpi-leyenda{margin:0 0 12px}
 
 /* Transparencia en 4. Evaluación de variables homologada con Amnistía Estatal (sin backdrop-filter) */
-#seguimiento #fed-desagregar{
+#amnistia-federal #fed-desagregar{
   background:rgba(255,255,255,.36);
 }
-#seguimiento #fed-desagregar > .ped-body{
+#amnistia-federal #fed-desagregar > .ped-body{
   background:transparent;
 }
-#seguimiento #fed-desagregar .card{
+#amnistia-federal #fed-desagregar .card{
   background:rgba(255,255,255,.36);
 }
-#seguimiento #fed-desagregar .kpi{
+#amnistia-federal #fed-desagregar .kpi{
   background:rgba(255,255,255,.68);
 }
-#seguimiento #fed-desagregar .map-canvas-box{
+#amnistia-federal #fed-desagregar .map-canvas-box{
   background:rgba(255,255,255,.14);
   border-color:rgba(123,44,191,.18);
   box-shadow:0 8px 24px rgba(42,16,68,.06),inset 0 1px 0 rgba(255,255,255,.65);
 }
-#seguimiento #fed-desagregar .map-canvas-box .map-box-head{
+#amnistia-federal #fed-desagregar .map-canvas-box .map-box-head{
   background:linear-gradient(180deg,rgba(255,255,255,.54),rgba(248,244,253,.24));
   border-bottom-color:rgba(123,44,191,.12);
 }
-#seguimiento #fed-desagregar .map-canvas-box svg#mapa-cal{
+#amnistia-federal #fed-desagregar .map-canvas-box svg#mapa-cal{
   background:transparent;
 }
-#seguimiento #fed-desagregar .map-canvas-box .legend,
-#seguimiento #fed-desagregar .map-canvas-box .map-attr-bar{
+#amnistia-federal #fed-desagregar .map-canvas-box .legend,
+#amnistia-federal #fed-desagregar .map-canvas-box .map-attr-bar{
   background:rgba(255,255,255,.68);
 }
-#seguimiento #fed-desagregar #dialogo-cal{
+#amnistia-federal #fed-desagregar #dialogo-cal{
   background:rgba(255,255,255,.72);
 }
 /* Tablas vinculadas con el mapa de Calificaciones: translúcidas para dejar ver el fondo de partículas */
-#seguimiento #fed-desagregar .table-wrap,
-#seguimiento #fed-desagregar .table-scroll,
-#seguimiento #fed-desagregar .mini-tabla-wrap,
-#seguimiento #fed-desagregar table,
-#seguimiento #fed-desagregar table tbody,
-#seguimiento #fed-desagregar table tr,
-#seguimiento #fed-desagregar table td{
+#amnistia-federal #fed-desagregar .table-wrap,
+#amnistia-federal #fed-desagregar .table-scroll,
+#amnistia-federal #fed-desagregar .mini-tabla-wrap,
+#amnistia-federal #fed-desagregar table,
+#amnistia-federal #fed-desagregar table tbody,
+#amnistia-federal #fed-desagregar table tr,
+#amnistia-federal #fed-desagregar table td{
   background:transparent;
 }
-#seguimiento #fed-desagregar .table-wrap,
-#seguimiento #fed-desagregar .table-scroll{
+#amnistia-federal #fed-desagregar .table-wrap,
+#amnistia-federal #fed-desagregar .table-scroll{
   background:rgba(255,255,255,.24);
   border-radius:10px;
 }
-#seguimiento #fed-desagregar table thead th{
+#amnistia-federal #fed-desagregar table thead th{
   background:rgba(248,244,253,.62);
 }
-#seguimiento #fed-desagregar table tbody tr:nth-child(even) td{
+#amnistia-federal #fed-desagregar table tbody tr:nth-child(even) td{
   background:rgba(248,244,253,.26);
 }
-#seguimiento #fed-desagregar table tbody tr:hover td{
+#amnistia-federal #fed-desagregar table tbody tr:hover td{
   background:rgba(235,216,252,.38);
 }
 /* Botones de filtro debajo de Contraste de desagregación: nunca texto blanco al seleccionarlos */
-#seguimiento #fed-desagregar .cal-cat-btn.active,
-#seguimiento #fed-desagregar .cal-cat-btn[aria-pressed="true"],
-#seguimiento #fed-desagregar .cal-cat-btn.active .cal-cat-t,
-#seguimiento #fed-desagregar .cal-cat-btn.active .cal-cat-n,
-#seguimiento #fed-desagregar .cal-cat-btn[aria-pressed="true"] .cal-cat-t,
-#seguimiento #fed-desagregar .cal-cat-btn[aria-pressed="true"] .cal-cat-n{
+#amnistia-federal #fed-desagregar .cal-cat-btn.active,
+#amnistia-federal #fed-desagregar .cal-cat-btn[aria-pressed="true"],
+#amnistia-federal #fed-desagregar .cal-cat-btn.active .cal-cat-t,
+#amnistia-federal #fed-desagregar .cal-cat-btn.active .cal-cat-n,
+#amnistia-federal #fed-desagregar .cal-cat-btn[aria-pressed="true"] .cal-cat-t,
+#amnistia-federal #fed-desagregar .cal-cat-btn[aria-pressed="true"] .cal-cat-n{
   color:#2a0d3d;
 }
-#seguimiento #fed-desagregar .cal-cat-btn.sin_materia.active,
-#seguimiento #fed-desagregar .cal-cat-btn.sin_materia[aria-pressed="true"]{
+#amnistia-federal #fed-desagregar .cal-cat-btn.sin_materia.active,
+#amnistia-federal #fed-desagregar .cal-cat-btn.sin_materia[aria-pressed="true"]{
   background:rgba(229,231,235,.92);
   border-color:#4b5563;
   color:#1f2937;
   box-shadow:0 0 0 2px rgba(75,85,99,.22);
 }
-#seguimiento #fed-desagregar .cal-cat-btn.calificada_de_legal.active,
-#seguimiento #fed-desagregar .cal-cat-btn.calificada_de_legal[aria-pressed="true"]{
+#amnistia-federal #fed-desagregar .cal-cat-btn.calificada_de_legal.active,
+#amnistia-federal #fed-desagregar .cal-cat-btn.calificada_de_legal[aria-pressed="true"]{
   background:rgba(221,214,254,.92);
   border-color:#55007a;
   color:#2a0d3d;
   box-shadow:0 0 0 2px rgba(85,0,122,.22);
 }
-#seguimiento #fed-desagregar .cal-cat-btn.no_calificada_de_legal.active,
-#seguimiento #fed-desagregar .cal-cat-btn.no_calificada_de_legal[aria-pressed="true"]{
+#amnistia-federal #fed-desagregar .cal-cat-btn.no_calificada_de_legal.active,
+#amnistia-federal #fed-desagregar .cal-cat-btn.no_calificada_de_legal[aria-pressed="true"]{
   background:rgba(254,202,202,.92);
   border-color:#b91c1c;
   color:#7f1d1d;
   box-shadow:0 0 0 2px rgba(185,28,28,.22);
 }
-#seguimiento #fed-desagregar .cal-cat-btn.cal-cat-todas.active,
-#seguimiento #fed-desagregar .cal-cat-btn.cal-cat-todas[aria-pressed="true"]{
+#amnistia-federal #fed-desagregar .cal-cat-btn.cal-cat-todas.active,
+#amnistia-federal #fed-desagregar .cal-cat-btn.cal-cat-todas[aria-pressed="true"]{
   background:rgba(246,238,251,.95);
   border-color:#55007a;
   color:#2a0d3d;
@@ -5249,10 +5249,10 @@ html.ped-ico-js .ped-ico-play .da-flujo{animation:g45-flujo .6s ease-out calc(va
 
 
 /* ===== GEN-45c: destello suave que recorre el filete superior morado-dorado de los cajones principales ===== */
-#amnistia > details.ped::after,
-#amnistia > .ped-grid > details.ped::after,
-#seguimiento > details.fed-sec::after,
-#acerca details.ped::after{
+#que-es-la-ley-de-amnistia > details.ped::after,
+#que-es-la-ley-de-amnistia > .ped-grid > details.ped::after,
+#amnistia-federal > details.fed-sec::after,
+#acerca-del-sitio details.ped::after{
   content:"";
   position:absolute;
   top:0;left:0;
@@ -5267,41 +5267,41 @@ html.ped-ico-js .ped-ico-play .da-flujo{animation:g45-flujo .6s ease-out calc(va
   animation-delay:var(--filete-delay,0s);
   will-change:transform;
 }
-#amnistia > details.ped:hover::after,
-#amnistia > details.ped[open]::after,
-#amnistia > .ped-grid > details.ped:hover::after,
-#amnistia > .ped-grid > details.ped[open]::after,
-#seguimiento > details.fed-sec:hover::after,
-#seguimiento > details.fed-sec[open]::after,
-#acerca details.ped:hover::after,
-#acerca details.ped[open]::after{opacity:1;filter:brightness(1.15) saturate(1.15)}
-#amnistia > details.ped:hover::before,
-#amnistia > details.ped[open]::before,
-#amnistia > .ped-grid > details.ped:hover::before,
-#amnistia > .ped-grid > details.ped[open]::before,
-#seguimiento > details.fed-sec:hover::before,
-#seguimiento > details.fed-sec[open]::before,
-#acerca details.ped:hover::before,
-#acerca details.ped[open]::before{filter:brightness(1.12) saturate(1.1)}
+#que-es-la-ley-de-amnistia > details.ped:hover::after,
+#que-es-la-ley-de-amnistia > details.ped[open]::after,
+#que-es-la-ley-de-amnistia > .ped-grid > details.ped:hover::after,
+#que-es-la-ley-de-amnistia > .ped-grid > details.ped[open]::after,
+#amnistia-federal > details.fed-sec:hover::after,
+#amnistia-federal > details.fed-sec[open]::after,
+#acerca-del-sitio details.ped:hover::after,
+#acerca-del-sitio details.ped[open]::after{opacity:1;filter:brightness(1.15) saturate(1.15)}
+#que-es-la-ley-de-amnistia > details.ped:hover::before,
+#que-es-la-ley-de-amnistia > details.ped[open]::before,
+#que-es-la-ley-de-amnistia > .ped-grid > details.ped:hover::before,
+#que-es-la-ley-de-amnistia > .ped-grid > details.ped[open]::before,
+#amnistia-federal > details.fed-sec:hover::before,
+#amnistia-federal > details.fed-sec[open]::before,
+#acerca-del-sitio details.ped:hover::before,
+#acerca-del-sitio details.ped[open]::before{filter:brightness(1.12) saturate(1.1)}
 /* Desfase escalonado entre cajones */
-#amnistia > .ped-grid > details.ped:nth-of-type(1)::after{--filete-delay:0s}
-#amnistia > .ped-grid > details.ped:nth-of-type(2)::after{--filete-delay:1.1s}
-#amnistia > details.ped:nth-of-type(1)::after,#seguimiento > details.fed-sec:nth-of-type(1)::after,#acerca details.ped:nth-of-type(1)::after{--filete-delay:.6s}
-#amnistia > details.ped:nth-of-type(2)::after,#seguimiento > details.fed-sec:nth-of-type(2)::after,#acerca details.ped:nth-of-type(2)::after{--filete-delay:1.7s}
-#amnistia > details.ped:nth-of-type(3)::after,#seguimiento > details.fed-sec:nth-of-type(3)::after,#acerca details.ped:nth-of-type(3)::after{--filete-delay:2.8s}
-#seguimiento > details.fed-sec:nth-of-type(4)::after{--filete-delay:3.9s}
-#seguimiento > details.fed-sec:nth-of-type(5)::after{--filete-delay:5s}
-#seguimiento > details.fed-sec:nth-of-type(6)::after{--filete-delay:6.1s}
+#que-es-la-ley-de-amnistia > .ped-grid > details.ped:nth-of-type(1)::after{--filete-delay:0s}
+#que-es-la-ley-de-amnistia > .ped-grid > details.ped:nth-of-type(2)::after{--filete-delay:1.1s}
+#que-es-la-ley-de-amnistia > details.ped:nth-of-type(1)::after,#amnistia-federal > details.fed-sec:nth-of-type(1)::after,#acerca-del-sitio details.ped:nth-of-type(1)::after{--filete-delay:.6s}
+#que-es-la-ley-de-amnistia > details.ped:nth-of-type(2)::after,#amnistia-federal > details.fed-sec:nth-of-type(2)::after,#acerca-del-sitio details.ped:nth-of-type(2)::after{--filete-delay:1.7s}
+#que-es-la-ley-de-amnistia > details.ped:nth-of-type(3)::after,#amnistia-federal > details.fed-sec:nth-of-type(3)::after,#acerca-del-sitio details.ped:nth-of-type(3)::after{--filete-delay:2.8s}
+#amnistia-federal > details.fed-sec:nth-of-type(4)::after{--filete-delay:3.9s}
+#amnistia-federal > details.fed-sec:nth-of-type(5)::after{--filete-delay:5s}
+#amnistia-federal > details.fed-sec:nth-of-type(6)::after{--filete-delay:6.1s}
 @keyframes g45-filete{
   0%{transform:translateX(-110%)}
   45%{transform:translateX(460%)}
   100%{transform:translateX(460%)}
 }
 @media (prefers-reduced-motion:reduce){
-  #amnistia > details.ped::after,
-  #amnistia > .ped-grid > details.ped::after,
-  #seguimiento > details.fed-sec::after,
-  #acerca details.ped::after{animation:none;opacity:0}
+  #que-es-la-ley-de-amnistia > details.ped::after,
+  #que-es-la-ley-de-amnistia > .ped-grid > details.ped::after,
+  #amnistia-federal > details.fed-sec::after,
+  #acerca-del-sitio details.ped::after{animation:none;opacity:0}
 }
 
 /* =====================================================================
@@ -5324,8 +5324,8 @@ html.ped-ico-js .ped-ico-play .da-flujo{animation:g45-flujo .6s ease-out calc(va
 h3,.card h3,.dl-group h3,
 #fed-calificaciones details.cal-explica-plegable > summary h3,
 #contraste-desagregacion > summary h3,
-#silalerm details.card > summary h3,
-#silalerm .sil-analisis-head h3{font-size:var(--fs-h3);line-height:1.28}
+#amnistia-estatal details.card > summary h3,
+#amnistia-estatal .sil-analisis-head h3{font-size:var(--fs-h3);line-height:1.28}
 h4,.audit-item h4,.audit .audit-item h4,.mini-titulo,.contraste-sub,
 .reflexion-hist h4,.sil-hallazgo h4,
 #fed-calificaciones details.cal-concepto-plegable > summary h4{font-size:var(--fs-h4);line-height:1.3}
@@ -5334,46 +5334,46 @@ h5,h6,.man-card h5,.man-sup h5,.man-crit-card h6,#fed-manual .man-tesis h6,.lgds
 
 /* ---------- 3. Subcajones plegables: títulos de un mismo nivel, mismo tamaño ---------- */
 /* Primer nivel dentro de un cajón principal */
-#seguimiento #fed-determinaciones details.det-sub > summary,
-#seguimiento #fed-determinaciones details.det-sub > summary .det-sub-t,
-#seguimiento .audit details.audit-grupo-plegable > summary.audit-grupo-t,
-#amnistia details.qa-efectos > summary h4,
-#amnistia details.qa-jt > summary h4{font-size:var(--fs-subcajon);line-height:1.3}
+#amnistia-federal #fed-operatividad details.det-sub > summary,
+#amnistia-federal #fed-operatividad details.det-sub > summary .det-sub-t,
+#amnistia-federal .audit details.audit-grupo-plegable > summary.audit-grupo-t,
+#que-es-la-ley-de-amnistia details.qa-efectos > summary h4,
+#que-es-la-ley-de-amnistia details.qa-jt > summary h4{font-size:var(--fs-subcajon);line-height:1.3}
 /* Segundo nivel y siguientes */
 details.ped-sub > summary,
-#amnistia details.ped-sub > summary,
-#seguimiento details.ped-sub > summary,
+#que-es-la-ley-de-amnistia details.ped-sub > summary,
+#amnistia-federal details.ped-sub > summary,
 .audit #hallazgos-calificaciones details.ped-sub > summary,
 details.ped-sub .man-bl-t,
 details.ped-sub .man-sub-t,
 details.ped-sub .intl-pais,
 details.hito-d .hito-t,
-#acerca details.dl-group > summary h3{font-size:var(--fs-sub);line-height:1.35}
+#acerca-del-sitio details.dl-group > summary h3{font-size:var(--fs-sub);line-height:1.35}
 
 /* ---------- 4. Cuerpo de texto: un solo tamaño por nivel ---------- */
 main p:not(.small):not(.eyebrow):not(.qa-kicker):not(.man-etq):not(.lgds-grupo-t):not(.qa-fuente):not(.ped-destacado):not(.lgds-cita):not(.cita),
 main li:not(.small),
 main dd,
-#amnistia .efecto span,
-#amnistia .qa-eje p,
-#seguimiento .audit .audit-item p,
-#seguimiento .audit #hallazgos-calificaciones details.ped-sub .ped-body p,
-#seguimiento .audit #hallazgos-calificaciones details.ped-sub .ped-body li,
+#que-es-la-ley-de-amnistia .efecto span,
+#que-es-la-ley-de-amnistia .qa-eje p,
+#amnistia-federal .audit .audit-item p,
+#amnistia-federal .audit #hallazgos-calificaciones details.ped-sub .ped-body p,
+#amnistia-federal .audit #hallazgos-calificaciones details.ped-sub .ped-body li,
 #fed-manual .man-tesis p,
 #fed-manual .man-tesis .man-tesis-rubro,
 #fed-manual .man-tesis .man-tesis-meta,
 #fed-manual .lgds-card p,
-#silalerm .sil-hallazgo p,
-#silalerm .sil-prose,
-#silalerm .sil-analisis-prosa p{
+#amnistia-estatal .sil-hallazgo p,
+#amnistia-estatal .sil-prose,
+#amnistia-estatal .sil-analisis-prosa p{
   font-size:var(--fs-body);
   line-height:var(--lh-body);
 }
 /* Destacados de lectura: se conserva su jerarquía, igual en escritorio y móvil */
 blockquote.cita,.lgds-cita{font-size:var(--fs-cita);line-height:1.6}
-#amnistia .ped-destacado{font-size:1.16rem!important;line-height:1.55}
-#seguimiento .ped-destacado,#seguimiento .ped-destacado p{font-size:1.02rem;line-height:1.6}
-#silalerm .sil-hallazgos-lead p{font-size:var(--fs-cita);line-height:1.6}
+#que-es-la-ley-de-amnistia .ped-destacado{font-size:1.16rem!important;line-height:1.55}
+#amnistia-federal .ped-destacado,#amnistia-federal .ped-destacado p{font-size:1.02rem;line-height:1.6}
+#amnistia-estatal .sil-hallazgos-lead p{font-size:var(--fs-cita);line-height:1.6}
 
 /* ---------- 5. Filtros y controles ---------- */
 .btn-plegar,
@@ -5397,7 +5397,7 @@ blockquote.cita,.lgds-cita{font-size:var(--fs-cita);line-height:1.6}
   min-height:38px;
   border-radius:8px;
 }
-#seguimiento .subtab{font-size:1rem;line-height:1.3;min-height:40px}
+#amnistia-federal .subtab{font-size:1rem;line-height:1.3;min-height:40px}
 .cal-cat-btn,.cal-cat-btn.cal-cat-todas{font-size:var(--fs-body);line-height:1.4}
 
 /* ---------- 6. Tablas dinámicas ---------- */
@@ -5416,7 +5416,7 @@ main table.mini-tabla th,main table.mini-tabla td,
 main table.man-tabla th,main table.man-tabla td,
 main .dv-tabla th,main .dv-tabla td,
 main table.ox-mx th,main table.ox-mx td,
-#amnistia table.comparativa th,#amnistia table.comparativa td,
+#que-es-la-ley-de-amnistia table.comparativa th,#que-es-la-ley-de-amnistia table.comparativa td,
 #fed-operatividad-explorador table th,#fed-operatividad-explorador table td{
   font-size:var(--fs-tabla);
   line-height:1.45;
@@ -5446,39 +5446,39 @@ main table .sil-tbl-ent{font-size:.96rem}
   body{font-size:var(--fs-body);line-height:var(--lh-body)}
   .ped-t{font-size:var(--fs-ped)}
   /* Cajones principales: mismo relleno en ¿Qué es la Amnistía?, Amnistía Federal y Acerca del sitio */
-  #amnistia details.ped > summary,
-  #seguimiento > details.fed-sec > summary,
-  #acerca details.ped > summary{padding:15px 46px 15px 14px;gap:10px}
-  #amnistia details.ped > .ped-body,
-  #seguimiento > details.fed-sec > .ped-body,
-  #acerca details.ped > .ped-body{padding:14px 14px 18px}
-  #amnistia details.ped > summary .ped-ico,
-  #seguimiento > details.fed-sec > summary .ped-ico,
-  #acerca details.ped > summary .ped-ico{width:36px;height:36px}
+  #que-es-la-ley-de-amnistia details.ped > summary,
+  #amnistia-federal > details.fed-sec > summary,
+  #acerca-del-sitio details.ped > summary{padding:15px 46px 15px 14px;gap:10px}
+  #que-es-la-ley-de-amnistia details.ped > .ped-body,
+  #amnistia-federal > details.fed-sec > .ped-body,
+  #acerca-del-sitio details.ped > .ped-body{padding:14px 14px 18px}
+  #que-es-la-ley-de-amnistia details.ped > summary .ped-ico,
+  #amnistia-federal > details.fed-sec > summary .ped-ico,
+  #acerca-del-sitio details.ped > summary .ped-ico{width:36px;height:36px}
 
   /* Texto corrido: tamaño único, venciendo reglas de componente */
   body main p:not(.small):not(.eyebrow):not(.qa-kicker):not(.man-etq):not(.lgds-grupo-t):not(.qa-fuente):not(.ped-destacado):not(.lgds-cita):not(.cita),
   body main li:not(.small),
   body main dd,
-  #amnistia .efecto span,
-  #amnistia .qa-eje p,
-  #silalerm .sil-hallazgo p,
-  #silalerm .sil-prose,
-  #silalerm .sil-analisis-prosa p{
+  #que-es-la-ley-de-amnistia .efecto span,
+  #que-es-la-ley-de-amnistia .qa-eje p,
+  #amnistia-estatal .sil-hallazgo p,
+  #amnistia-estatal .sil-prose,
+  #amnistia-estatal .sil-analisis-prosa p{
     font-size:var(--fs-body)!important;
     line-height:var(--lh-body)!important;
   }
   main p.small,main li.small,main .small,main small,main .muted.small,
   main .mapa-nota,main .chart-filtro-nota,main .chart-hint,main .man-etq{font-size:.8rem;line-height:1.45}
   body blockquote.cita,body .lgds-cita{font-size:var(--fs-cita)!important}
-  #amnistia .ped-destacado{font-size:1.04rem!important}
-  #amnistia .qa-concepto h4{font-size:1.22rem}
-  #amnistia .qa-concepto-texto p{font-size:1rem!important;line-height:1.62!important}
-  #amnistia .qa-autor{font-size:.95rem!important}
+  #que-es-la-ley-de-amnistia .ped-destacado{font-size:1.04rem!important}
+  #que-es-la-ley-de-amnistia .qa-concepto h4{font-size:1.22rem}
+  #que-es-la-ley-de-amnistia .qa-concepto-texto p{font-size:1rem!important;line-height:1.62!important}
+  #que-es-la-ley-de-amnistia .qa-autor{font-size:.95rem!important}
 
   /* Subcajones en móvil */
-  #seguimiento #fed-determinaciones details.det-sub > summary{padding:12px 14px}
-  #seguimiento .audit details.audit-grupo-plegable > summary.audit-grupo-t,
+  #amnistia-federal #fed-operatividad details.det-sub > summary{padding:12px 14px}
+  #amnistia-federal .audit details.audit-grupo-plegable > summary.audit-grupo-t,
   details.audit-grupo-plegable > summary.audit-grupo-t{font-size:var(--fs-subcajon)}
   #fed-calificaciones details.cal-concepto-plegable > summary.cal-concepto-sum{padding-right:36px}
   details.ped-sub{max-width:100%}
@@ -5494,7 +5494,7 @@ main table .sil-tbl-ent{font-size:.96rem}
   .controls,.sil-ed-controls,.sil-ed-selects,.ox-filtros{flex-wrap:wrap}
   .controls .ctrl{min-width:0;max-width:100%}
   .controls .ctrl input,.controls .ctrl select,.sil-ed-field input,.sil-ed-field select{max-width:100%}
-  #seguimiento .subtab{font-size:.95rem;min-height:42px}
+  #amnistia-federal .subtab{font-size:.95rem;min-height:42px}
   .cal-cat-btn,.cal-cat-btn.cal-cat-todas{font-size:var(--fs-body)}
 
   /* Tablas en móvil */
@@ -5503,7 +5503,7 @@ main table .sil-tbl-ent{font-size:.96rem}
   body main table.mini-tabla th,body main table.mini-tabla td,
   body main table.man-tabla th,body main table.man-tabla td,
   #fed-macroproceso .dv-tabla th,#fed-macroproceso .dv-tabla td,
-  #amnistia table.comparativa th,#amnistia table.comparativa td{
+  #que-es-la-ley-de-amnistia table.comparativa th,#que-es-la-ley-de-amnistia table.comparativa td{
     font-size:var(--fs-tabla);
     line-height:1.42;
     padding:7px 8px;
@@ -5513,18 +5513,18 @@ main table .sil-tbl-ent{font-size:.96rem}
   .man-tabla-wrap{overflow-x:auto}
 }
 @media (max-width:520px){
-  #amnistia details.ped > summary,
-  #seguimiento > details.fed-sec > summary,
-  #acerca details.ped > summary{padding:14px 44px 14px 12px;gap:9px}
-  #amnistia details.ped > .ped-body,
-  #seguimiento > details.fed-sec > .ped-body,
-  #acerca details.ped > .ped-body{padding:13px 12px 16px}
-  #amnistia details.qa-efectos,#amnistia details.qa-jt{padding-left:12px;padding-right:12px}
+  #que-es-la-ley-de-amnistia details.ped > summary,
+  #amnistia-federal > details.fed-sec > summary,
+  #acerca-del-sitio details.ped > summary{padding:14px 44px 14px 12px;gap:9px}
+  #que-es-la-ley-de-amnistia details.ped > .ped-body,
+  #amnistia-federal > details.fed-sec > .ped-body,
+  #acerca-del-sitio details.ped > .ped-body{padding:13px 12px 16px}
+  #que-es-la-ley-de-amnistia details.qa-efectos,#que-es-la-ley-de-amnistia details.qa-jt{padding-left:12px;padding-right:12px}
 }
 
 /* GEN-46 · Cierre: reglas de componente con identificador o !important que seguían fuera de la escala */
 #fed-calificaciones details.cal-concepto-plegable > summary.cal-concepto-sum h4{font-size:var(--fs-h4);line-height:1.3}
-#amnistia table.comparativa thead th{font-size:var(--fs-tabla)}
+#que-es-la-ley-de-amnistia table.comparativa thead th{font-size:var(--fs-tabla)}
 #fed-macroproceso .dv-tabla th,#fed-macroproceso .dv-tabla td,
 #fed-macroproceso .dv-tabla thead th,
 #fed-operatividad-explorador table.ox-mx th,#fed-operatividad-explorador table.ox-mx td{font-size:var(--fs-tabla);line-height:1.45}
@@ -5533,7 +5533,7 @@ main table .sil-tbl-ent{font-size:.96rem}
 .lgds-card p:not(.man-etq),
 #fed-calificaciones details.cal-concepto-plegable > p,
 #fed-manual .man-sub-intro,
-#seguimiento .audit .audit-item p,
+#amnistia-federal .audit .audit-item p,
 .man-crit-card p,.man-crit-card li,
 details.ped-sub p,details.ped-sub li,
 details.hito-d p,.reflexion-hist p{font-size:var(--fs-body)!important;line-height:var(--lh-body)!important}
@@ -5542,7 +5542,7 @@ details.hito-d p,.reflexion-hist p{font-size:var(--fs-body)!important;line-heigh
 #fed-operatividad-explorador .ox-filtros select,#fed-operatividad-explorador .ox-filtros input{font-size:var(--fs-ctrl)}
 main p.qa-kicker{font-size:.72rem!important;line-height:1.3!important}
 @media (max-width:768px){
-  #amnistia table.comparativa thead th{font-size:var(--fs-tabla)}
+  #que-es-la-ley-de-amnistia table.comparativa thead th{font-size:var(--fs-tabla)}
   #fed-macroproceso .dv-tabla th,#fed-macroproceso .dv-tabla thead th{font-size:var(--fs-tabla)}
   #fed-operatividad-explorador .ox-filtros select,#fed-operatividad-explorador .ox-filtros input{font-size:16px}
   .lgds-card p.man-etq{font-size:.72rem!important}
@@ -5697,7 +5697,7 @@ body main p.qa-kicker:not(.small):not(.eyebrow){font-size:.72rem!important;line-
 details.hito-d .hito-contexto.mx-ficha p + p{margin-top:0!important;padding-top:0;border-top:0}
 .fc-grupos{display:flex;flex-direction:column;gap:14px;margin-top:10px}
 .fc-grupo{padding:12px 16px 10px;border:1px solid rgba(123,44,191,.16);border-left:3px solid rgba(201,162,74,.75);border-radius:12px;background:rgba(255,255,255,.55)}
-#amnistia .fc-tit{margin:0 0 6px;font-size:1rem;color:var(--p1)}
+#que-es-la-ley-de-amnistia .fc-tit{margin:0 0 6px;font-size:1rem;color:var(--p1)}
 .fc-lista{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:7px}
 .fc-lista li{line-height:1.55;font-size:.93rem}
 .fc-lista li .doc-link{display:inline-flex;align-items:center;gap:5px;margin-left:4px}
@@ -5712,12 +5712,12 @@ html.ped-ico-js .ped-ico-play .fu-r3{animation-delay:calc(var(--ico-delay,0ms) +
 @media (max-width:600px){.fc-grupo{padding:10px 12px 8px}}
 
 /* Nota de acceso al decreto de 1872 */
-#amnistia .nota-acceso{display:block;flex-basis:100%;margin-top:2px;font-size:.8rem;line-height:1.45;font-style:italic;color:#6b5d73;text-align:justify;text-justify:inter-word}
-#amnistia .fc-tema{color:#4b3d55}
-#amnistia .fc-lista li .doc-link,#amnistia .hito-texto .doc-link{text-align:left;max-width:100%;box-sizing:border-box}
-#amnistia .fc-lista li{overflow-wrap:break-word}
-#amnistia .fc-enlaces{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin-top:2px;text-align:left}
-#amnistia .fc-lista li .fc-enlaces .doc-link{margin-left:0}
+#que-es-la-ley-de-amnistia .nota-acceso{display:block;flex-basis:100%;margin-top:2px;font-size:.8rem;line-height:1.45;font-style:italic;color:#6b5d73;text-align:justify;text-justify:inter-word}
+#que-es-la-ley-de-amnistia .fc-tema{color:#4b3d55}
+#que-es-la-ley-de-amnistia .fc-lista li .doc-link,#que-es-la-ley-de-amnistia .hito-texto .doc-link{text-align:left;max-width:100%;box-sizing:border-box}
+#que-es-la-ley-de-amnistia .fc-lista li{overflow-wrap:break-word}
+#que-es-la-ley-de-amnistia .fc-enlaces{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin-top:2px;text-align:left}
+#que-es-la-ley-de-amnistia .fc-lista li .fc-enlaces .doc-link{margin-left:0}
 
 /* Menú principal en forma de cápsula en todos los dispositivos */
 header.topbar .tabs .tab,
@@ -5840,7 +5840,7 @@ details.sil-analisis-card>summary.sil-analisis-head #sil-descargar{margin-right:
 /* GEN-55: Segundo Transitorio, fuentes estatales y pie de gráficas federales */
 .sil-transitorio-btn{vertical-align:middle;margin-left:4px}
 #dialogo-segundo-transitorio blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid rgba(201,162,74,.85);line-height:1.6}
-#sil-fuentes .sil-fuentes-body a{overflow-wrap:anywhere}
+#estatal-fuentes .sil-fuentes-body a{overflow-wrap:anywhere}
 article.card.chart-card-pie{display:flex;flex-direction:column}
 .chart-card-pie .chart-pie{
   display:block;
@@ -5875,8 +5875,8 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
   border:1.5px solid rgba(255,255,255,.95);
   box-shadow:0 0 0 .5px rgba(38,0,58,.35);
 }
-#seguimiento #fed-desagregar .map-canvas-box .map-pie .legend,
-#seguimiento #fed-desagregar .map-canvas-box .map-pie .map-attr-bar{
+#amnistia-federal #fed-desagregar .map-canvas-box .map-pie .legend,
+#amnistia-federal #fed-desagregar .map-canvas-box .map-pie .map-attr-bar{
   background:transparent;
 }
 
@@ -5884,10 +5884,10 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
 #mapa-cal text.lbl.lbl-claro{fill:#fff;stroke:#2a0d3d;stroke-width:2.5px;font-weight:700}
 
 /* GEN-59: criterios para analizar iniciativas estatales */
-#silalerm .sil-hallazgos-grid .sil-hallazgo-amplo{grid-column:1 / -1}
-#silalerm .sil-criterios{margin:10px 0;padding-left:1.5em;display:flex;flex-direction:column;gap:8px;color:inherit}
-#silalerm .sil-criterios li{padding-left:3px}
-#silalerm .sil-criterios li p{margin:0}
+#amnistia-estatal .sil-hallazgos-grid .sil-hallazgo-amplo{grid-column:1 / -1}
+#amnistia-estatal .sil-criterios{margin:10px 0;padding-left:1.5em;display:flex;flex-direction:column;gap:8px;color:inherit}
+#amnistia-estatal .sil-criterios li{padding-left:3px}
+#amnistia-estatal .sil-criterios li p{margin:0}
 
 /* Fondo del pie de los mapas igual al de la barra de menú del sitio */
 .map-canvas-box .map-pie:not(.chart-pie){
@@ -6077,3 +6077,125 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
 #resultados .res-conclusiones>li::before{content:counter(conclusion);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:#eee5f4;color:#470085;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
 #resultados .res-conclusiones>li>strong{color:#470085}
 @media(max-width:480px){#resultados .res-conclusiones>li{padding-left:35px}#resultados .res-conclusiones>li::before{width:26px;height:26px}}
+
+/* ===== GEN-68: homologación de Resultados con los demás apartados ===== */
+
+/* Cajones principales de Resultados: mismo filete, borde, sombra, relleno y encabezado que los demás apartados */
+#resultados > details.res-bloque{
+  border-top:0;
+  border-color:rgba(123,44,191,.20);
+  box-shadow:0 1px 2px rgba(40,10,60,.04), 0 10px 28px rgba(40,10,60,.06);
+  position:relative;
+}
+#resultados > details.res-bloque::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--p1) 0%,var(--p2) 55%,#c9a24a 100%);
+  z-index:1;
+  pointer-events:none;
+}
+#resultados > details.res-bloque > summary{padding-top:18px;padding-bottom:18px;transition:background .18s ease}
+#resultados > details.res-bloque > summary:hover{background:linear-gradient(90deg,rgba(246,238,251,.92),rgba(253,249,240,.70))}
+#resultados > details.res-bloque[open] > summary{
+  background:linear-gradient(90deg,rgba(246,238,251,.95),rgba(255,255,255,.78) 70%,rgba(253,249,240,.70));
+  border-bottom:1px solid rgba(201,162,74,.35);
+}
+#resultados > details.res-bloque > summary .ped-ico{background:#fff;border:1px solid rgba(201,162,74,.45);box-shadow:0 0 0 3px rgba(201,162,74,.12)}
+#resultados > details.res-bloque > summary .ped-t{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+#resultados > details.res-bloque > .ped-body{padding:20px 26px 24px}
+#resultados > details.res-bloque::after{
+  content:"";
+  position:absolute;
+  top:0;left:0;
+  width:22%;
+  height:3px;
+  z-index:2;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,244,214,0) 0%,rgba(255,236,180,.85) 40%,rgba(255,255,255,.95) 50%,rgba(232,200,255,.8) 60%,rgba(255,244,214,0) 100%);
+  opacity:.75;
+  transform:translateX(-110%);
+  animation:g45-filete 7.2s cubic-bezier(.45,.05,.55,.95) infinite;
+  animation-delay:var(--filete-delay,0s);
+  will-change:transform;
+}
+#resultados > details.res-bloque:hover::after,
+#resultados > details.res-bloque[open]::after{opacity:1;filter:brightness(1.15) saturate(1.15)}
+#resultados > details.res-bloque:hover::before,
+#resultados > details.res-bloque[open]::before{filter:brightness(1.12) saturate(1.1)}
+#resultados > details.res-bloque:nth-of-type(1)::after{--filete-delay:.6s}
+#resultados > details.res-bloque:nth-of-type(2)::after{--filete-delay:1.7s}
+#resultados > details.res-bloque:nth-of-type(3)::after{--filete-delay:2.8s}
+#resultados > details.res-bloque:nth-of-type(4)::after{--filete-delay:3.9s}
+#resultados > details.res-bloque:nth-of-type(5)::after{--filete-delay:5s}
+#resultados > details.res-bloque:nth-of-type(6)::after{--filete-delay:6.1s}
+@media (prefers-reduced-motion:reduce){#resultados > details.res-bloque::after{animation:none;opacity:0}}
+@media (max-width:760px){
+  #resultados > details.res-bloque > summary{padding:15px 46px 15px 14px;gap:10px}
+  #resultados > details.res-bloque > .ped-body{padding:14px 14px 18px}
+  #resultados > details.res-bloque > summary .ped-ico{width:36px;height:36px}
+}
+@media (max-width:520px){
+  #resultados > details.res-bloque > summary{padding:14px 44px 14px 12px;gap:9px}
+  #resultados > details.res-bloque > .ped-body{padding:13px 12px 16px}
+}
+
+/* Tablas de Resultados: encabezado lila con texto morado y filete dorado, como las tablas de datos del resto del sitio */
+#resultados .cmp-table thead th,
+#resultados .cmp-matrix thead th,
+#resultados .res-table thead th{
+  font-family:var(--serif);
+  font-weight:600;
+  background:#f1e7fa;
+  color:#3a0d5e;
+  border-bottom:2px solid rgba(201,162,74,.6);
+}
+#resultados .cmp-table th,#resultados .cmp-table td{padding:8px 10px}
+#resultados .res-table thead th{padding:8px 10px}
+#resultados h4{color:#2a0d3d;font-size:.98rem}
+#res-principal h3{color:#2a0d3d}
+#resultados .res-conclusiones>li>strong{color:var(--p1)}
+
+/* Listas de Resultados con el mismo formato de tarjeta que las listas de Acerca del sitio y ¿Qué es la Amnistía? */
+#resultados .ped-lista{list-style:none;padding-left:0;display:flex;flex-direction:column;gap:8px}
+#resultados .ped-lista > li{
+  position:relative;
+  margin:0;
+  padding:11px 16px 11px 34px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(123,44,191,.12);
+  border-left:3px solid rgba(123,44,191,.45);
+  border-radius:4px 10px 10px 4px;
+  line-height:1.62;
+}
+#resultados .ped-lista > li::before{content:"";position:absolute;left:14px;top:1.15em;width:8px;height:8px;border-radius:50%;background:#c9a24a;box-shadow:0 0 0 3px rgba(201,162,74,.18)}
+#resultados .ped-lista > li > strong:first-child{color:var(--p1)}
+@media (max-width:760px){
+  #resultados .ped-lista > li{padding:10px 12px 10px 30px}
+  #resultados .ped-lista > li::before{left:11px}
+}
+
+/* Botones de acceso directo de Resultados con la forma y el tamaño de los botones del sitio */
+.res-nav .res-ir{border-color:rgba(201,162,74,.45);background:rgba(255,255,255,.85);color:var(--p1);padding:7px 14px;font-size:.875rem;font-weight:600}
+.res-nav .res-ir:hover,.res-nav .res-ir:focus-visible{background:var(--p-soft);border-color:var(--p2)}
+#resultados > .plegar-bar .btn-plegar{border-color:rgba(201,162,74,.45)}
+
+/* Encabezados de la tabla del Estudio normativo comparado: misma tipografía y remate dorado que las demás tablas de datos */
+#amnistia-estatal table.data thead th{
+  font-family:var(--serif);
+  font-weight:600;
+  letter-spacing:.01em;
+  border-bottom:2px solid rgba(201,162,74,.60);
+}
+/* Subcajones de cotejo y comparación en Resultados: títulos con la tipografía de los subcajones del resto del sitio */
+#resultados .res-cotejo-todas>summary,
+#resultados .res-cotejo-sesion>summary{
+  font-family:var(--serif);
+  font-size:1rem;
+  font-weight:600;
+  color:#3a0d5e;
+}
+/* Notas sobre determinaciones y personas: mismo tamaño en todos los apartados */
+#resultados .res-cotejo-sesion p.nota-personas,
+#resultados .nota-personas{font-size:.86rem}

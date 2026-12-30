@@ -251,7 +251,7 @@ def build_pnt():
         if any(ws2.cell(r, c).value is not None for c in range(1, 12)):
             vals = [ws2.cell(r, c).value for c in range(1, 12)]
             r2.append(dict(zip(PNT_COLS[:11], [s(vals[0])] + [s(x) for x in vals[1:6]] + [fecha_dmy(vals[6]), fecha_dmy(vals[7])] + [s(vals[8]), s(vals[9]), str(vals[10] or "").strip()])))
-    write_csv(D / "silalerm/silalerm_solicitudes_pnt.csv", PNT_COLS, r2)
+    write_csv(D / "amnistia_estatal/amnistia_estatal_solicitudes_pnt.csv", PNT_COLS, r2)
     return rows, r2
 
 def build_marco():
@@ -476,7 +476,7 @@ def build_silalerm():
             url_escudo=L(14), fecha_ultima_actualizacion=fult,
             fuente_verificacion="Seguimiento legislativo local sistematizado (corte 2022)", estatus_informe_2026=inf, observaciones=" ".join(obs)))
     rows.sort(key=lambda x: x["cve_ent"])
-    write_csv(D / "silalerm/silalerm_entidades.csv", SIL_COLS, rows)
+    write_csv(D / "amnistia_estatal/amnistia_estatal_entidades.csv", SIL_COLS, rows)
     return rows
 
 if __name__ == "__main__":

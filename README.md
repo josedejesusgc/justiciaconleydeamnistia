@@ -9,11 +9,12 @@ Sitio publicado: https://josedejesusgc.github.io/justiciaconleydeamnistia/
 ## Apartados
 
 1. **¿Qué es la Amnistía?:** marco conceptual de la figura (definición, efectos principales, dimensión de justicia transicional y concepto propuesto por el autor), diferencias con otras figuras jurídicas, línea de tiempo histórica de antecedentes de Leyes de Amnistía en México, exposición de motivos de la Ley de Amnistía (2020) y ejemplos de leyes de Amnistía a nivel Interamericano, con enlaces a sus fuentes primarias. Su contenido y fuentes se publican en `datos/json/que_es_la_amnistia_catalogo.json`.
-2. **Amnistía Federal · Seguimiento de casos de Amnistía (Comisión de Amnistía):** indicadores al 31/08/2026, gráfica y tabla de las 17 sesiones, auditoría de inconsistencias, marco normativo, informes y solicitudes PNT.
+2. **Amnistía Federal (Comisión de Amnistía):** indicadores al 31/08/2026, gráfica y tabla de las 17 sesiones, auditoría de inconsistencias, marco normativo, informes y solicitudes PNT.
    - Incluye la Operatividad de la Ley de Amnistía: diagramas de flujo y macroprocesos en PDF (`assets/diagramas/`) y el Explorador interactivo de Operatividad, cuya base se publica en `datos/json/operatividad_ley_amnistia.json`.
    - **Calificaciones de Amnistía (caso testigo con corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria; 152 personas):** mapa interactivo de México; al hacer clic en un estado se muestra el resumen por sexo y calificación y se filtra la tabla desagregada de abajo.
 3. **Amnistía Estatal (32 entidades, corte Informe 2026):** mapa interactivo por estatus legislativo (con ley publicada, iniciativa en proceso, sin iniciativa e iniciativa desechada) y estudio normativo comparado de las leyes locales.
-4. **Acerca del sitio · Blog y Datos abiertos:** artículos y descargas de todos los CSV, JSON, el GeoJSON del mapa, los Informes Anuales 2021–2026, los diagramas de flujo y macroprocesos, el expediente completo de transparencia (un solo ZIP con los 31 PDFs de las solicitudes PNT y los recursos ante el INAI) y la constancia del Certamen de Innovación en Transparencia 2022.
+4. **Resultados:** cifras principales del Informe Anual 2026 frente al análisis, comparación entre informes anuales (52 discrepancias y matriz por sesión), bloques de Amnistía Federal, Amnistía Estatal, variables, marco jurídico y plataforma, y Conclusiones. Se publica en `datos/resultados/resultados.csv` y `datos/json/resultados.json`.
+5. **Acerca del sitio · Blog y Datos abiertos:** artículos y descargas de todos los CSV, JSON, el GeoJSON del mapa, los Informes Anuales 2021–2026, los diagramas de flujo y macroprocesos, el expediente completo de transparencia (un solo ZIP con los 31 PDFs de las solicitudes PNT y los recursos ante el INAI) y la constancia del Certamen de Innovación en Transparencia 2022.
 
 ## Fuentes
 
@@ -31,11 +32,16 @@ Los datos son una sistematización propia construida directamente a partir de:
 
 ```text
 index.html, css/, js/, assets/      Sitio estático (GitHub Pages)
-datos/dgsila/                       sesiones_ca, estatus_expedientes, solicitudes_pnt, marco_normativo, informes_colaboracion (CSV)
+datos/dgsila/                       sesiones_ca, estatus_expedientes, solicitudes_pnt, marco_normativo, informes_colaboracion,
+                                    matriz_informes_anuales, discrepancias_informes_anuales, hallazgos, comunicados_sesiones, segundo_transitorio (CSV)
+datos/resultados/                   resultados.csv (cifras principales, bloques de Resultados, cotejo por sesión y Conclusiones)
+datos/metodologia.csv               Metodología publicada en Acerca del sitio
 datos/calificaciones/               calificaciones_3a_sesion.csv
-datos/silalerm/                     silalerm_entidades.csv, silalerm_solicitudes_pnt.csv
+datos/amnistia_estatal/             amnistia_estatal_entidades.csv, amnistia_estatal_solicitudes_pnt.csv, amnistia_estatal_fuentes.csv
 datos/diccionario_variables.csv     Diccionario de variables
-datos/json/                         JSON para el sitio, blog_posts.json, mexico_estados.geojson, que_es_la_amnistia_catalogo.json y operatividad_ley_amnistia.json
+datos/json/                         JSON para el sitio, blog_posts.json, mexico_estados.geojson, que_es_la_amnistia_catalogo.json,
+                                    operatividad_ley_amnistia.json, resultados.json, hallazgos.json, comunicados_sesiones.json,
+                                    segundo_transitorio.json, amnistia_estatal_fuentes.json y metodologia.json
 actas/                              Actas y minutas por sesión, con sus anexos, obtenidas por acceso a la información
 transparencia/                      PDFs de solicitudes PNT y recursos de revisión ante el INAI; expediente_transparencia_pnt_inai.zip (descarga única de los 31 PDFs)
 documentos/                         Informes Anuales 2021–2026 y constancia del Certamen de Innovación en Transparencia 2022
@@ -46,7 +52,7 @@ scripts/                            construir_bases.py, diccionario.py, validar_
 
 ## Cómo subir nuevas actas
 
-1. Nombra el acta con el identificador cronológico de la sesión: `S01_acta.pdf` … `S17_acta.pdf` (anexos: `Sxx_anexo_01.pdf`).
+1. Nombra el acta con el identificador cronológico de la sesión: `S01_acta.pdf` … `S18_acta.pdf` (anexos: `Sxx_anexo_01.pdf`).
 2. Súbela a `actas/` y anota la ruta en `archivo_acta_github` de `datos/dgsila/sesiones_ca.csv`.
 3. Sistematiza sus datos y registra en `observaciones_metodologicas` cualquier diferencia frente a comunicados, informes o respuestas PNT.
 4. Ejecuta la validación (abajo). Más detalle en [`actas/README.md`](actas/README.md).

@@ -53,7 +53,7 @@ a(T,"fuente_dato","texto","","Fuente.","nueva")
 a(T,"folio_pnt_fuente","texto","","Folio PNT de origen.","nueva")
 a(T,"observaciones","texto","","Notas y posibles inconsistencias internas de la fuente.","nueva")
 
-for T in ["solicitudes_pnt","silalerm_solicitudes_pnt"]:
+for T in ["solicitudes_pnt","amnistia_estatal_solicitudes_pnt"]:
     O = "Solicitudes PNT y resoluciones del INAI (transparencia/)" if T=="solicitudes_pnt" else "Solicitudes PNT a sujetos obligados locales (sin registros)"
     for v,d in [("no_folio","Folio de la solicitud PNT."),("tipo_solicitud","Tipo de solicitud."),("institucion","Sujeto obligado."),
                 ("estado_o_federacion","Ámbito."),("forma_recepcion_respuesta","Medio para recibir la respuesta."),("otro_medio_entrega","Otro medio de entrega."),
@@ -109,7 +109,7 @@ a(T,"peso_original","texto","","Peso neto aproximado tal como aparece en el orig
 a(T,"peso_total_gramos","decimal","","Peso estandarizado en gramos (kg×1000, g, dg×0.1, mg÷1000, t×1 000 000); suma si hay varias cantidades separadas por '/'.","derivada","Vacío cuando el original dice SIN DATO / NO APLICA o sólo da tabletas/pastillas sin equivalencia en peso; nunca se inventa un número.")
 a(T,"observaciones_consistencia","texto","","Datos incompletos, agrupados, atípicos o conversiones realizadas.","nueva", NOTA_DESAGREGACION)
 
-T="silalerm_entidades"; O="Seguimiento legislativo local sistematizado (corte 2022); Informe Anual 2026 (Tabla 5)"
+T="amnistia_estatal_entidades"; O="Seguimiento legislativo local sistematizado (corte 2022); Informe Anual 2026 (Tabla 5)"
 for v,tp,val,d,o,n in [
  ("cve_ent","texto","01..32","Clave INEGI de la entidad.","derivada",""),
  ("entidad_federativa","texto","","Entidad federativa.","ENTIDAD FEDERATIVA",""),
