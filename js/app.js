@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z170";
+const DATA_VER = "20261230z171";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -101,9 +101,9 @@ function observarConteoCalificaciones() {
 }
 
 /* ---------------- Pestañas ---------------- */
-const TABS = ["amnistia", "seguimiento", "silalerm", "acerca"];
+const TABS = ["amnistia", "seguimiento", "silalerm", "resultados", "acerca"];
 /* Alias de rutas anteriores o alternativas: la antigua pestaña “Calificaciones de Amnistía” quedó fusionada en “Comisión de Amnistía (Federal)”. */
-const TAB_ALIAS = { calificaciones: "seguimiento", comision: "seguimiento", "comision-federal": "seguimiento", "calificaciones-de-amnistia": "seguimiento", descargas: "acerca", blog: "acerca", "datos-abiertos": "acerca", "blog-y-datos-abiertos": "acerca" };
+const TAB_ALIAS = { "acerca-resultados": "resultados",  calificaciones: "seguimiento", comision: "seguimiento", "comision-federal": "seguimiento", "calificaciones-de-amnistia": "seguimiento", descargas: "acerca", blog: "acerca", "datos-abiertos": "acerca", "blog-y-datos-abiertos": "acerca" };
 const ANCLAS_FUSION = { calificaciones: "bloque-calificaciones", "calificaciones-de-amnistia": "bloque-calificaciones", descargas: "descargas", blog: "descargas", "datos-abiertos": "descargas", "blog-y-datos-abiertos": "descargas" };
 function activarTab(nombre, actualizarHash = true) {
   nombre = String(nombre || "").trim();
@@ -116,6 +116,19 @@ function activarTab(nombre, actualizarHash = true) {
   if (actualizarHash) history.replaceState(null, "", "#" + nombre);
   else if (alias) history.replaceState(null, "", "#" + nombre);
   window.dispatchEvent(new Event("resize"));
+  const franja = $("#tabs-in"), activa = $$(".tab").find((t) => t.dataset.tab === nombre);
+  if (franja && activa && franja.scrollWidth > franja.clientWidth + 1) {
+    const mostrarActiva = () => {
+      if (!activa.classList.contains("tab") || activa.getAttribute("aria-selected") !== "true") return;
+      const f = franja.getBoundingClientRect(), t = activa.getBoundingClientRect();
+      if (t.left < f.left || t.right > f.right) {
+        const pad = parseFloat(getComputedStyle(franja).paddingLeft) || 0;
+        franja.scrollTo({ left: franja.scrollLeft + t.left - f.left - pad, behavior: "instant" });
+      }
+    };
+    requestAnimationFrame(mostrarActiva);
+    setTimeout(mostrarActiva, 350);
+  }
   if (alias && ANCLAS_FUSION[alias]) {
     const destino = document.getElementById(ANCLAS_FUSION[alias]);
     if (destino) {
@@ -129,6 +142,13 @@ function activarTab(nombre, actualizarHash = true) {
   }
 }
 $$(".tab").forEach((t) => t.addEventListener("click", () => { activarTab(t.dataset.tab); window.scrollTo({ top: 0 }); }));
+$$("[data-ir-cotejo]").forEach((b) => b.addEventListener("click", () => {
+  setTimeout(() => { const d = document.getElementById(b.dataset.irCotejo); if (!d) return; for (let a = d.parentElement; a; a = a.parentElement) { if (a.tagName === "DETAILS") a.open = true; } d.scrollIntoView({ block: "start", behavior: "instant" }); }, 100);
+}));
+$$("[data-res-ir]").forEach((b) => b.addEventListener("click", () => {
+  const d = document.getElementById(b.dataset.resIr);
+  if (d) { if (d.tagName === "DETAILS") d.open = true; for (let a = d.parentElement; a; a = a.parentElement) { if (a.tagName === "DETAILS") a.open = true; } d.scrollIntoView({ block: "start", behavior: "instant" }); }
+}));
 window.addEventListener("hashchange", () => activarTab(location.hash.replace("#", ""), false));
 $$(".brand").forEach((b) => b.addEventListener("click", (e) => {
   e.preventDefault();
@@ -255,6 +275,7 @@ function renderSeguimiento() {
   animarConteo($("#kpis-federal"), 1050);
 
   const sesionPorId = new Map(S.map((s) => [s.id_sesion, s]));
+  $$("[data-abrir-sesion]").forEach((b) => b.addEventListener("click", () => abrirFichaSesion(sesionPorId.get(b.dataset.abrirSesion))));
   // Sesiones que se grafican: las 17, incluida la Sesión de Instalación (S01), que no tuvo determinaciones de fondo.
   const sesionesGrafica = S.slice();
   const esInstalacion = (s) => s.id_sesion === "S01";
@@ -310,6 +331,9 @@ function renderSeguimiento() {
       ? '<section class="ses-ed-block"><h5>Observaciones' + (s.inconsistencia_detectada === "si" ? " e inconsistencias" : "") + '</h5><p class="ses-ed-prose">' + (s.inconsistencia_detectada === "si" ? '<span class="badge warn">Inconsistencia</span> ' : "") + esc(s.observaciones_metodologicas) + "</p></section>"
       : "";
 
+    const cotejoHtml = [["Determinaciones de la Comisión: procedentes e improcedentes", s.cotejo_determinaciones], ["Calificaciones judiciales", s.cotejo_calificaciones_judiciales], ["Acuerdos, contexto y difusión", s.acuerdos_y_difusion]]
+      .filter((x) => x[1]).map((x) => '<section class="ses-ed-block"><h5>' + x[0] + '</h5><p class="ses-ed-prose">' + esc(x[1]) + "</p></section>").join("");
+
     // 2. Identificadores
     const esComSegob = !!(s.url_comunicado_prensa && !/x\.com\/|twitter\.com\//i.test(s.url_comunicado_prensa));
     const xPosts = Array.isArray(s.comunicados_x) ? s.comunicados_x : [];
@@ -363,7 +387,7 @@ function renderSeguimiento() {
       '<header class="ses-ed-head"><p class="ses-ed-eyebrow">Comisión de Amnistía · ' + esc(s.id_sesion) + " · " + esc(fecha(s.fecha_iso)) + "</p>" +
       '<h3 id="dialogo-sesion-t">' + esc(tituloTxt) + "</h3>" +
       '<div class="ses-ed-badges"><span class="ses-ed-pill' + (inst || sinCifras ? " inst" : "") + '">' + esc(tipoTxt) + "</span>" + (inst ? '<span class="ses-ed-pill inst">Sin determinaciones de fondo</span>' : (sinCifras ? '<span class="ses-ed-pill inst">Sin cifras públicas</span>' : "")) + "</div></header>" +
-      cifrasHtml + obsHtml + metaHtml + integrantesHtml + docsHtml;
+      cifrasHtml + obsHtml + cotejoHtml + metaHtml + integrantesHtml + docsHtml;
     dlg.classList.toggle("es-instalacion", inst);
     if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
     document.body.classList.add("modal-abierto");
@@ -2869,7 +2893,7 @@ function renderPnt() {
 
 /* ---------------- GEN-45: micro-animaciones de los íconos de los cajones principales ---------------- */
 (() => {
-  const SEL = "#amnistia details.ped > summary > .ped-ico-anim, #seguimiento > details.fed-sec > summary > .ped-ico-anim, #acerca details.ped > summary > .ped-ico-anim";
+  const SEL = "#amnistia details.ped > summary > .ped-ico-anim, #seguimiento > details.fed-sec > summary > .ped-ico-anim, #resultados details.ped > summary > .ped-ico-anim, #acerca details.ped > summary > .ped-ico-anim";
   const iconos = Array.from(document.querySelectorAll(SEL));
   if (!iconos.length) return;
   const mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;

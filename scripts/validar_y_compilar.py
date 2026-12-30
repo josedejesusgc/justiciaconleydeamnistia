@@ -53,7 +53,9 @@ for r in ses:
     if r["suma_verificada"] == "no": err(f"{r['id_sesion']}: suma_verificada = no")
     if r["inconsistencia_detectada"] == "si":
         incons.append({"id_sesion": r["id_sesion"], "nombre_sesion": r["nombre_sesion"], "tipo": r["tipo_inconsistencia"],
-                       "observaciones": r["observaciones_metodologicas"]})
+                       "observaciones": r["observaciones_metodologicas"],
+                       "cotejo_determinaciones": r.get("cotejo_determinaciones") or None,
+                       "cotejo_calificaciones_judiciales": r.get("cotejo_calificaciones_judiciales") or None})
     fa = r["archivo_acta_github"]
     if fa and not (REPO / fa).exists(): avisos.append(f"{r['id_sesion']}: acta {fa} aún no está en el repositorio")
     if fa and not (REPO / fa).exists(): err(f"{r['id_sesion']}: acta {fa} no está en el repositorio")
@@ -128,7 +130,16 @@ def guardar(nombre, obj):
         json.dump(obj, f, ensure_ascii=False, indent=1)
     print(f"  datos/json/{nombre}")
 
-guardar("sesiones_ca.json", [conv(r) for r in ses])
+prev_path = J / "sesiones_ca.json"
+prev = {r["id_sesion"]: r for r in json.loads(prev_path.read_text(encoding="utf-8"))} if prev_path.exists() else {}
+ses_json = []
+for r in ses:
+    o = conv(r)
+    for k, v in prev.get(r["id_sesion"], {}).items():
+        if k not in o:
+            o[k] = v  # Conserva campos exclusivos de JSON (participantes, difusión en X, etc.).
+    ses_json.append(o)
+guardar("sesiones_ca.json", ses_json)
 guardar("estatus_expedientes.json", [conv(r) for r in est])
 
 por_ent = {}

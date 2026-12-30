@@ -5938,4 +5938,77 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
   #mapa-cal path.estado.mapa-luz{animation:none}
 }
 
-#acerca-resultados h4{margin:1.2rem 0 .55rem;font-size:1rem;line-height:1.35;color:#470085}
+
+
+/* 3. Resultados */
+#resultados .res-bloque{margin:14px 0;scroll-margin-top:90px}
+#resultados h4{margin:1.35rem 0 .65rem;font-size:1.05rem;line-height:1.35;color:#470085}
+#resultados .ped-body > :first-child{margin-top:0}
+#resultados .ped-body p{line-height:1.55}
+.res-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.res-nav .res-ir{border:1px solid rgba(85,0,122,.25);border-radius:999px;background:rgba(85,0,122,.07);color:#470085;padding:7px 13px;font-size:.88rem;cursor:pointer}
+.res-nav .res-ir:hover,.res-nav .res-ir:focus-visible{background:rgba(85,0,122,.14)}
+.res-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+#resultados .res-table-scroll{max-width:100%;overflow-x:auto}
+#resultados .res-table{width:100%;border-collapse:collapse}
+#resultados .res-table caption{text-align:left;font-weight:600;padding:8px 4px;color:#470085}
+#resultados .res-table thead th{background:#470085;color:#fff;padding:9px 8px;text-align:center}
+#resultados .res-table td,#resultados .res-table tbody th,#resultados .res-table tfoot th{padding:8px;border-bottom:1px solid rgba(85,0,122,.14);text-align:center}
+#resultados .res-table th:first-child{text-align:left}
+#resultados .res-table tbody th{font-weight:500}
+#resultados .res-table tfoot{background:rgba(85,0,122,.09);font-weight:700}
+.res-nota{margin-top:14px;padding:2px 14px 12px;border-left:3px solid #c9a24a;border-radius:8px;background:rgba(85,0,122,.05)}
+@media (max-width:760px){
+ #resultados .res-kpis{gap:6px}
+ #resultados .res-kpis .kpi{padding:8px 5px}
+ #resultados .res-kpis .l{font-size:.75rem;line-height:1.25}
+ #resultados .res-table-scroll{max-height:none;overflow:visible}
+ #resultados .res-table,#resultados .res-table tbody,#resultados .res-table tfoot{display:block;width:100%}
+ #resultados .res-table caption{display:block}
+ #resultados .res-table thead{display:none}
+ #resultados .res-table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 6px;border-bottom:1px solid rgba(85,0,122,.16)}
+ #resultados .res-table tbody th{grid-column:1 / 3;text-align:left;font-weight:600}
+ #resultados .res-table tbody td:first-of-type{grid-column:3;text-align:right}
+ #resultados .res-table td,#resultados .res-table th{border-bottom:0;padding:3px 4px;font-size:.82rem}
+ #resultados .res-table td:not(:first-of-type)::before{display:block;font-size:.7rem;color:#5c4b6b;font-weight:500}
+ #resultados .res-table td:nth-child(3)::before{content:"Procedentes"}
+ #resultados .res-table td:nth-child(4)::before{content:"Improcedentes"}
+ #resultados .res-table td:nth-child(5)::before{content:"Total"}
+ #resultados .res-table tfoot td:first-of-type{visibility:hidden}
+}
+@media (max-width:760px){
+ #resultados .res-table{min-width:0;width:100%;box-sizing:border-box}
+ #resultados .res-table *{box-sizing:border-box}
+ #resultados .res-table tr{width:100%}
+}
+
+.res-sesion{background:none;border:0;padding:0;margin:0;font:inherit;font-weight:600;color:#55007a;text-align:left;text-decoration:underline;text-decoration-color:rgba(85,0,122,.35);text-underline-offset:3px;cursor:pointer;overflow-wrap:anywhere}
+.res-sesion:hover,.res-sesion:focus-visible{text-decoration-color:currentColor}
+.res-cotejo-todas{margin-top:16px}
+.res-cotejo-todas>summary,.res-cotejo-sesion>summary{cursor:pointer;color:#55007a;font-weight:600;padding:10px 0;line-height:1.4}
+.res-cotejo-sesion{border-bottom:1px solid rgba(85,0,122,.15)}
+.res-cotejo-sesion>div{padding:0 0 10px}
+.res-cotejo-sesion p{font-size:.9rem;line-height:1.55;margin:6px 0}
+#res-cotejo{scroll-margin-top:90px}
+
+@media (max-width:760px){
+ #resultados #res-cotejo-judicial .res-table tr{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #resultados #res-cotejo-judicial .res-table tbody th{grid-column:1 / -1}
+ #resultados #res-cotejo-judicial .res-table tfoot th{grid-column:1 / -1}
+ #resultados #res-cotejo-judicial .res-table td{grid-column:span 2;text-align:center}
+ #resultados #res-cotejo-judicial .res-table td:first-of-type{grid-column:span 2;text-align:center;visibility:visible}
+ #resultados #res-cotejo-judicial .res-table td::before{display:block;font-size:.7rem;color:#5c4b6b;font-weight:500;line-height:1.2}
+ #resultados #res-cotejo-judicial .res-table td:nth-child(2)::before{content:"De legal"}
+ #resultados #res-cotejo-judicial .res-table td:nth-child(3)::before{content:"De no legal"}
+ #resultados #res-cotejo-judicial .res-table td:nth-child(4)::before{content:"Pendientes"}
+ #resultados #res-cotejo-judicial .res-table td:nth-child(5)::before{content:"Sin materia o imposibilidad"}
+ #resultados #res-cotejo-judicial .res-table td:nth-child(6)::before{content:"Total"}
+ #resultados #res-cotejo-judicial .res-table td:nth-child(5){grid-column:span 3}
+ #resultados #res-cotejo-judicial .res-table td:nth-child(6){grid-column:span 3}
+ #resultados .res-bloque p,#resultados .res-bloque li,dialogo-sesion,.ses-ed-prose{text-align:left}
+}
+@media (max-width:380px){
+ .ses-ed-cifras{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ses-ed-cifra{min-width:0;padding:7px 2px;box-sizing:border-box}
+ .ses-ed-cifra .t{font-size:.5rem;letter-spacing:0;overflow-wrap:normal;word-break:normal}
+}
