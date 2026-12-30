@@ -5710,3 +5710,11 @@ html.ped-ico-js .ped-ico-play .fu-r1{animation-delay:calc(var(--ico-delay,0ms) +
 html.ped-ico-js .ped-ico-play .fu-r2{animation-delay:calc(var(--ico-delay,0ms) + 850ms)}
 html.ped-ico-js .ped-ico-play .fu-r3{animation-delay:calc(var(--ico-delay,0ms) + 1000ms)}
 @media (max-width:600px){.fc-grupo{padding:10px 12px 8px}}
+
+/* Nota de acceso al decreto de 1872 */
+#amnistia .nota-acceso{display:block;flex-basis:100%;margin-top:2px;font-size:.8rem;line-height:1.45;font-style:italic;color:#6b5d73;text-align:justify;text-justify:inter-word}
+#amnistia .fc-tema{color:#4b3d55}
+#amnistia .fc-lista li .doc-link,#amnistia .hito-texto .doc-link{text-align:left;max-width:100%;box-sizing:border-box}
+#amnistia .fc-lista li{overflow-wrap:break-word}
+#amnistia .fc-enlaces{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin-top:2px;text-align:left}
+#amnistia .fc-lista li .fc-enlaces .doc-link{margin-left:0}
