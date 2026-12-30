@@ -5926,3 +5926,6 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
 #seguimiento #fed-desagregar .map-canvas-box .map-pie .map-attr-bar{
   background:transparent;
 }
+
+/* GEN-57: cifras del mapa federal con rellenos uniformes */
+#mapa-cal text.lbl.lbl-claro{fill:#fff;stroke:#2a0d3d;stroke-width:2.5px;font-weight:700}

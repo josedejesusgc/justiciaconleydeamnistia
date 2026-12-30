@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z161";
+const DATA_VER = "20261230z162";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -298,7 +298,12 @@ function colocarIconosSil() {
 function colorearMapa(svg, colorFn, sel) {
   $$("path.estado", svg).forEach((p) => { p.setAttribute("fill", colorFn(p.dataset.cve)); p.classList.toggle("sel", p.dataset.cve === sel); });
   if (svg.id === "mapa-cal") {
-    $$("text.lbl", svg).forEach((t) => { const n = conteoCalMapa(t.dataset.cve); t.textContent = n ? String(n) : ""; });
+    $$("text.lbl", svg).forEach((t) => {
+      const n = conteoCalMapa(t.dataset.cve);
+      t.textContent = n ? String(n) : "";
+      t.classList.toggle("lbl-claro", [COL_CAL_MAPA.legal, COL_CAL_MAPA.no_calificada_de_legal, COL_CAL_MAPA.sin_materia].includes(colorCal(t.dataset.cve)));
+    });
+    renderLeyendaCal();
     syncIconosCal();
     separarEtiquetasDeMarcadores();
   }
@@ -1222,11 +1227,33 @@ function actualizarKpisCal(rs) {
   box.innerHTML = items.map(([v, l]) => '<div class="' + claseKpi(l).trim() + '"><div class="v" data-meta="' + Number(v) + '">' + fmt(v) + '</div><div class="l">' + l + "</div>" + (filtrado && l === "Personas" ? '<div class="d">de ' + DB.cal.length + " con los filtros activos</div>" : "") + "</div>").join("");
   animarConteo(box, 650);
 }
+const COL_CAL_MAPA = {
+  legal: COL_SIL.con_ley,
+  otros: "#c8b18a",
+  no_calificada_de_legal: "#8c6246",
+  sin_materia: "#657b86",
+  sin: "#eceaf0"
+};
 function colorCal(cve) {
   const n = conteoCalMapa(cve);
-  if (!n) return "#eceaf0";
-  const i = Math.min(RAMPA.length - 1, Math.ceil((n / maxCal) * (RAMPA.length - 1)));
-  return RAMPA[Math.max(1, i)];
+  if (!n) return COL_CAL_MAPA.sin;
+  if (F.cat === "no_calificada_de_legal" || F.cat === "sin_materia") return COL_CAL_MAPA[F.cat];
+  return legalCalMapa(cve) > 0 ? COL_CAL_MAPA.legal : COL_CAL_MAPA.otros;
+}
+function renderLeyendaCal() {
+  const lg = $("#leyenda-cal");
+  if (!lg) return;
+  const entrada = (color, texto) => '<span><i class="sw" style="background:' + color + '"></i>' + texto + "</span>";
+  let items;
+  if (F.cat === "no_calificada_de_legal") {
+    items = entrada(COL_CAL_MAPA.no_calificada_de_legal, "Con casos no calificados de legal");
+  } else if (F.cat === "sin_materia") {
+    items = entrada(COL_CAL_MAPA.sin_materia, "Con casos sin materia");
+  } else {
+    items = entrada(COL_CAL_MAPA.legal, "Con Calificación de legal");
+    if (!F.cat) items += entrada(COL_CAL_MAPA.otros, "Con casos, ninguno de legal");
+  }
+  lg.innerHTML = items + entrada(COL_CAL_MAPA.sin, "Sin casos");
 }
 
 /* Categorías de Calificación: botones principales, tarjetas conceptuales y mapa */
@@ -1242,8 +1269,7 @@ function sincronizarCategoria() {
     c.classList.toggle("destacado", !!F.cat && c.dataset.concepto === F.cat);
   });
   const conceptos = $("#cal-conceptos"); if (conceptos) conceptos.classList.remove("una");
-  const lg = $("#leyenda-cal .legend-title");
-  if (lg) lg.textContent = F.cat ? "Personas por entidad · " + CAT[F.cat] + ":" : "Personas por entidad:";
+  renderLeyendaCal();
 }
 let modalOrigen = null;
 function abrirModal(id, origen) {
@@ -1287,8 +1313,7 @@ function initCalificaciones() {
     tooltip: (cve) => "<strong>" + esc(titulo(nombreEnt(cve))) + "</strong><br>" + conteoCalMapa(cve) + " personas" + (F.cat ? " · " + CAT[F.cat] : ""),
     etiqueta: (cve) => conteoCalMapa(cve) ? String(conteoCalMapa(cve)) : "",
   });
-  $("#leyenda-cal").innerHTML = '<span class="legend-title">Personas por entidad:</span><span><i class="sw" style="background:#eceaf0"></i>0</span>' +
-    RAMPA.slice(1).map((c) => '<i class="sw" style="background:' + c + '"></i>').join("") + "<span>1 → " + maxCal + "</span>";
+  renderLeyendaCal();
 
   const selE = $("#cal-entidad");
   DB.sil.forEach((e) => selE.insertAdjacentHTML("beforeend", '<option value="' + e.cve_ent + '">' + esc(titulo(e.entidad_federativa)) + "</option>"));
