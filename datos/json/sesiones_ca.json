@@ -1,0 +1,1042 @@
+[
+  {
+    "id_sesion": "S01",
+    "numero_sesion": 1,
+    "tipo_sesion": "ordinaria",
+    "nombre_sesion": "Primera Sesión Ordinaria",
+    "fecha_texto": "Instalación y Primera Sesión de la Comisión de Amnistía celebrada el 23 de junio de 2020",
+    "fecha_iso": "2020-06-23",
+    "procedentes_casos": null,
+    "improcedentes_casos": null,
+    "total_determinadas_casos": null,
+    "concluidas_stca": null,
+    "total_sesion_informe": null,
+    "personas_procedentes": null,
+    "personas_totales": null,
+    "desechadas_stca": null,
+    "suma_verificada": "no_aplica",
+    "inconsistencia_detectada": "no",
+    "tipo_inconsistencia": null,
+    "observaciones_metodologicas": "Sesión de instalación; no se determinaron solicitudes.",
+    "cotejo_determinaciones": "La minuta de instalación (23/06/2020) y los informes anuales 2021–2026 coinciden: en esta sesión no se determinaron solicitudes procedentes ni improcedentes.",
+    "cotejo_calificaciones_judiciales": "No aplica: no hubo determinaciones procedentes que remitir a Calificación judicial.",
+    "acuerdos_y_difusion": "Se acordaron la designación de la Secretaría Técnica, la aprobación de los lineamientos, el nombramiento de suplentes y la invitación a la CNDH, al Instituto Federal de la Defensoría Pública y a la Fiscalía General de la República (minuta de instalación).",
+    "tipo_difusion_publica": "Comunicado oficial SEGOB",
+    "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/palabras-de-la-secretaria-de-gobernacion-olga-sanchez-cordero-en-la-instalacion-y-primera-sesion-de-la-comision-de-amnistia?idiom=es",
+    "url_difusion_extra": null,
+    "archivo_acta_github": "actas/S01_minuta.pdf",
+    "anexos_actas_github": null,
+    "folio_pnt_fuente": "330026222000896",
+    "fuente_dato": "Minutas y anexos de la sesión (solicitud PNT 330026222000896); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [
+      [
+        "Dra. Olga María del Carmen Sánchez Cordero Dávila",
+        "Secretaria de Gobernación · Presidenta de la Comisión de Amnistía"
+      ],
+      [
+        "Dr. Francisco Alfonso Durazo Montaño",
+        "Secretario de Seguridad y Protección Ciudadana"
+      ],
+      [
+        "Ing. María Luisa Albores González",
+        "Secretaria del Bienestar"
+      ],
+      [
+        "Dra. Nadine Flora Gasman Zylbermann",
+        "Presidenta del Instituto Nacional de las Mujeres"
+      ],
+      [
+        "Lic. Adelfo Regino Montes",
+        "Director General del Instituto Nacional de los Pueblos Indígenas"
+      ],
+      [
+        "Lic. Paulina Téllez Martínez",
+        "Secretaría Técnica de la Comisión de Amnistía (con voz)"
+      ]
+    ],
+    "participantes_fuente": "Según la minuta de Instalación y Primera Sesión de la Comisión de Amnistía (actas/S01_minuta.pdf).",
+    "comunicados_x": [
+      {
+        "fecha": "2020-06-23",
+        "cuenta": "@M_OlgaSCordero",
+        "url": "https://x.com/M_OlgaSCordero/status/1275579852494602240",
+        "resumen": "Instalación de la Comisión de Amnistía."
+      },
+      {
+        "fecha": "2020-06-23",
+        "cuenta": "@SEGOB_mx",
+        "url": "https://x.com/SEGOB_mx/status/1275586896954097667",
+        "resumen": "Instalación y primera sesión de la Comisión de Amnistía, presidida por Olga Sánchez Cordero."
+      },
+      {
+        "fecha": "2020-06-23",
+        "cuenta": "@A_Encinas_R",
+        "url": "https://x.com/A_Encinas_R/status/1275610836741087232",
+        "resumen": "Instalación y primera sesión de la Comisión de Amnistía."
+      }
+    ],
+    "nota_determinaciones_personas": null,
+    "solicitudes_repetidas": 0,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 no registra solicitudes repetidas identificables en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S02",
+    "numero_sesion": 2,
+    "tipo_sesion": "ordinaria",
+    "nombre_sesion": "Segunda Sesión Ordinaria",
+    "fecha_texto": "21 de diciembre de 2020",
+    "fecha_iso": "2020-12-21",
+    "procedentes_casos": 0,
+    "improcedentes_casos": 181,
+    "total_determinadas_casos": 181,
+    "concluidas_stca": 0,
+    "total_sesion_informe": 184,
+    "personas_procedentes": 0,
+    "personas_totales": 184,
+    "desechadas_stca": 0,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "si",
+    "tipo_inconsistencia": "casos_vs_personas",
+    "observaciones_metodologicas": "Diferencia 181 vs. 184 improcedentes: unidad de conteo (181 proyectos corresponden a 184 personas; 3 solicitudes se agruparon en un proyecto y 2 en otro).",
+    "cotejo_determinaciones": "La minuta de esta sesión informa que se presentaron 193 proyectos; se retiraron 12 del Instituto Federal de la Defensoría Pública para tratarlos con ese instituto (acuerdo CA/002.01.2020) y quedaron 181 improcedentes y 0 procedentes. El anexo numera 181 proyectos con 184 expedientes distintos. El Informe Anual 2021 cuenta 181 proyectos; los informes 2022–2026 cuentan 184 personas. La diferencia se explica por el agrupamiento de solicitudes en dos proyectos. La nota 1 del Informe Anual 2026 registra 2 solicitudes tratadas en esta sesión que también se trataron, respectivamente, en: Segunda Sesión Extraordinaria; Décima Primera Sesión Ordinaria. No precisa el sentido de cada una. En el conjunto del informe, la nota 1 suma 15 conteos repetidos: 2,062 − 15 = aproximadamente 2,047 solicitudes distintas.",
+    "cotejo_calificaciones_judiciales": "Sin Calificaciones judiciales, porque la Comisión no determinó asuntos procedentes. Los informes anuales 2022–2026 registran cero en las cuatro categorías: de legal, de no legal, pendientes y sin materia o imposibilidad para calificar.",
+    "acuerdos_y_difusion": "La Secretaría de Seguridad y Protección Ciudadana sostuvo que la pobreza, la marginación y la autoadscripción indígena debían constar desde una etapa procesal previa y que debía considerarse la cantidad de narcótico; también se informó de retrasos por la COVID-19 (minuta). El comunicado de SEGOB indicó que habían ingresado 1,062 casos y que 70 % carecía de información.",
+    "tipo_difusion_publica": "Comunicado oficial SEGOB",
+    "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/proceso-de-amnistia-beneficio-totalmente-gratuito-secretaria-olga-sanchez-cordero?idiom=es",
+    "url_difusion_extra": null,
+    "archivo_acta_github": "actas/S02_minuta.pdf",
+    "anexos_actas_github": "actas/S02_lista_improcedentes.pdf",
+    "folio_pnt_fuente": "330026222000896",
+    "fuente_dato": "Minutas y anexos de la sesión (solicitud PNT 330026222000896); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [
+      [
+        "Dra. Olga María del Carmen Sánchez Cordero Dávila",
+        "Secretaria de Gobernación · Presidió la sesión"
+      ]
+    ],
+    "participantes_fuente": "Según difusión oficial de @SEGOB_mx (21/12/2020); el detalle completo de asistencia puede consultarse en la minuta archivada.",
+    "comunicados_x": [
+      {
+        "fecha": "2020-12-21",
+        "cuenta": "@SEGOB_mx",
+        "url": "https://x.com/SEGOB_mx/status/1341198709871292417",
+        "resumen": "Segunda Sesión de la Comisión de Amnistía encabezada por Olga Sánchez Cordero."
+      }
+    ],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones. 184 determinaciones improcedentes = 184 personas (Informe Anual 2026, nota 2); total: 184 determinaciones = 184 personas.",
+    "solicitudes_repetidas": 2,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 2 solicitudes repetidas en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S03",
+    "numero_sesion": 3,
+    "tipo_sesion": "ordinaria",
+    "nombre_sesion": "Tercera Sesión Ordinaria",
+    "fecha_texto": "29 de marzo de 2021",
+    "fecha_iso": "2021-03-29",
+    "procedentes_casos": 38,
+    "improcedentes_casos": 169,
+    "total_determinadas_casos": 207,
+    "concluidas_stca": 0,
+    "total_sesion_informe": 208,
+    "personas_procedentes": 39,
+    "personas_totales": 208,
+    "desechadas_stca": 0,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "si",
+    "tipo_inconsistencia": "casos_vs_personas; calificaciones_judiciales",
+    "observaciones_metodologicas": "Diferencia 38 vs. 39 procedentes (207 vs. 208 en total): unidad de conteo (38 proyectos corresponden a 39 personas porque 2 solicitudes se incluyeron en un mismo proyecto).",
+    "cotejo_determinaciones": "La minuta y el anexo registran 38 proyectos procedentes aprobados por unanimidad y 169 improcedentes. El Informe Anual 2021 y el comunicado hablan de 38 procedentes; los informes 2022–2026 y la minuta de la Quinta Sesión precisan que esos 38 proyectos corresponden a 39 personas. Los 169 improcedentes coinciden en todas las fuentes. La nota 1 del Informe Anual 2026 registra 1 solicitud tratada en esta sesión que también se trató en: Primera Sesión Extraordinaria. No precisa el sentido de cada una. En el conjunto del informe, la nota 1 suma 15 conteos repetidos: 2,062 − 15 = aproximadamente 2,047 solicitudes distintas.",
+    "cotejo_calificaciones_judiciales": "El seguimiento informado en la Cuarta Sesión (28/06/2021) indicó 23 asuntos calificados como procedentes con libertad inmediata, además de pendientes y de algunos calificados judicialmente como improcedentes. El Informe Anual 2021 (corte 10/08/2021) reporta, sobre 38 asuntos, 35 calificados: 31 con beneficio y 4 sin beneficio, más 3 pendientes; su desglose de los 31 (21 + 1 + 1 + 7) suma 30. La Quinta Sesión (17/12/2021) y la Sexta (07/04/2022) informaron 34 personas beneficiadas, 4 a las que no se otorgó el beneficio y 1 pendiente. Los informes 2022, 2023, 2024 y 2026 registran 34 de legal, 5 de no legal, 0 pendientes y 0 sin materia. En 2025 la fila registra 35 de legal y 5 de no legal, es decir, 40 Calificaciones para 39 procedentes; el documento no explica esta diferencia. Los anexos de la minuta o acta registran las determinaciones de la Comisión, no las Calificaciones judiciales individuales.",
+    "acuerdos_y_difusion": "El comunicado se refiere a 38 personas. La minuta señala 10 juicios de amparo promovidos por el Instituto Federal de la Defensoría Pública y la ampliación del plazo de resolución a seis meses por la COVID-19. El anexo de procedentes desglosa vulnerabilidad, delito, modalidad, narcótico, entidad y peso; el de improcedentes agrega el motivo de improcedencia.",
+    "tipo_difusion_publica": "Comunicado oficial SEGOB",
+    "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/en-sesion-de-comision-de-amnistia-presidida-por-la-titular-de-gobernacion-se-informa-sobre-procedencia-de-38-solicitudes-en-la-materia?idiom=es",
+    "url_difusion_extra": null,
+    "archivo_acta_github": "actas/S03_minuta.pdf",
+    "anexos_actas_github": "actas/S03_lista_procedentes.pdf|actas/S03_lista_improcedentes.pdf",
+    "folio_pnt_fuente": "330026222000896",
+    "fuente_dato": "Minutas y anexos de la sesión (solicitud PNT 330026222000896); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [
+      [
+        "Dra. Olga María del Carmen Sánchez Cordero Dávila",
+        "Secretaria de Gobernación · Presidió la sesión"
+      ]
+    ],
+    "participantes_fuente": "Según difusión oficial de @SEGOB_mx (29/03/2021); el detalle completo de asistencia puede consultarse en la minuta archivada.",
+    "comunicados_x": [
+      {
+        "fecha": "2021-03-29",
+        "cuenta": "@SEGOB_mx",
+        "url": "https://x.com/SEGOB_mx/status/1376702255282405379",
+        "resumen": "Tercera Sesión presidida por Olga Sánchez Cordero; se informa procedencia de 38 solicitudes."
+      }
+    ],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones. 39 determinaciones procedentes = 39 personas (Informe Anual 2026, nota 3). No está disponible el número de personas de las 169 determinaciones improcedentes ni del total de 208.",
+    "solicitudes_repetidas": 1,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 1 solicitud repetida en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S04",
+    "numero_sesion": 4,
+    "tipo_sesion": "ordinaria",
+    "nombre_sesion": "Cuarta Sesión Ordinaria",
+    "fecha_texto": "28 de junio de 2021",
+    "fecha_iso": "2021-06-28",
+    "procedentes_casos": 9,
+    "improcedentes_casos": 171,
+    "total_determinadas_casos": 180,
+    "concluidas_stca": 0,
+    "total_sesion_informe": 180,
+    "personas_procedentes": 9,
+    "personas_totales": 180,
+    "desechadas_stca": 0,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "si",
+    "tipo_inconsistencia": "calificaciones_judiciales",
+    "observaciones_metodologicas": "Sin comunicado de prensa oficial.",
+    "cotejo_determinaciones": "La minuta indica que se propusieron 15 proyectos procedentes; se retiraron 6 a petición de la Secretaría de Seguridad y Protección Ciudadana para fortalecer los expedientes, sobre todo respecto de la cantidad de narcótico. Se aprobaron 9 procedentes por unanimidad y se informó de 171 improcedentes. Los anexos y los informes anuales 2021–2026 coinciden con esas cifras. La nota 1 del Informe Anual 2026 registra 1 solicitud tratada en esta sesión que también se trató en: Décima Primera Sesión Ordinaria. No precisa el sentido de cada una. En el conjunto del informe, la nota 1 suma 15 conteos repetidos: 2,062 − 15 = aproximadamente 2,047 solicitudes distintas.",
+    "cotejo_calificaciones_judiciales": "El Informe Anual 2021 reporta 3 Calificaciones positivas y 6 pendientes. La minuta de la Quinta Sesión (17/12/2021) desglosa sólo 8 de los 9 asuntos: 4 personas obtuvieron la libertad, 2 asuntos quedaron sin materia (uno por libertad anticipada y otro por fallecimiento) y 2 fueron calificados como improcedentes por la autoridad judicial. El acta de la Sexta Sesión (07/04/2022) completa los 9: 4 libertades, 2 sin materia por libertad anticipada, 1 por fallecimiento y 2 calificados como improcedentes, uno de ellos en amparo indirecto. El Informe Anual 2022 coincide con ese último corte (4 de legal, 2 de no legal, 0 pendientes y 3 sin materia). Desde el Informe Anual 2023 y hasta el de 2026 se registran 5 de legal, 1 de no legal, 0 pendientes y 3 sin materia. Los anexos de la minuta o acta registran las determinaciones de la Comisión, no las Calificaciones judiciales individuales.",
+    "acuerdos_y_difusion": "De los 6 proyectos retirados, la Quinta Sesión aprobó 3 como procedentes y determinó 2 como improcedentes; el restante se retiró de nuevo y se presentó como procedente en la Sexta Sesión. Se informó de 58 amparos al 25/06/2021 y de coordinación con el INPI y el INALI por problemas de traducción (minutas de la Cuarta y Quinta Sesiones).",
+    "tipo_difusion_publica": "Sin comunicado oficial",
+    "url_comunicado_prensa": null,
+    "url_difusion_extra": null,
+    "archivo_acta_github": "actas/S04_minuta.pdf",
+    "anexos_actas_github": "actas/S04_lista_procedentes.pdf|actas/S04_lista_improcedentes.pdf",
+    "folio_pnt_fuente": "330026222000896",
+    "fuente_dato": "Minutas y anexos de la sesión (solicitud PNT 330026222000896); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [],
+    "participantes_fuente": "Sin difusión pública oficial con relación nominal de participantes; el detalle de asistencia puede consultarse en la minuta archivada.",
+    "comunicados_x": [],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
+    "solicitudes_repetidas": 1,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 1 solicitud repetida en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S05",
+    "numero_sesion": 5,
+    "tipo_sesion": "ordinaria",
+    "nombre_sesion": "Quinta Sesión Ordinaria",
+    "fecha_texto": "17 de diciembre de 2021",
+    "fecha_iso": "2021-12-17",
+    "procedentes_casos": 55,
+    "improcedentes_casos": 376,
+    "total_determinadas_casos": 431,
+    "concluidas_stca": 13,
+    "total_sesion_informe": 444,
+    "personas_procedentes": 55,
+    "personas_totales": 431,
+    "desechadas_stca": 13,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "si",
+    "tipo_inconsistencia": "discrepancia_entre_anexo_e_informe",
+    "observaciones_metodologicas": null,
+    "cotejo_determinaciones": "La minuta registra 85 proyectos propuestos como procedentes; 30 se retiraron a propuesta de la Secretaría de Seguridad y Protección Ciudadana para reanalizarlos (otras causas penales, cantidad o valor del narcótico). Se aprobaron 55 procedentes y se informó de 376 improcedentes. Las listas anexas de procedentes e improcedentes y los informes anuales 2022–2026 coinciden. En otro rubro, la minuta y su anexo registran 14 expedientes cerrados por desistimiento, fallecimiento o liberación anticipada, mientras que los informes 2024–2026 registran 13; se conserva la cifra del informe más reciente y los documentos no explican la diferencia. La nota 1 del Informe Anual 2026 registra 5 solicitudes tratadas en esta sesión que también se trataron, respectivamente, en: Décima Primera Sesión Ordinaria; Décima Tercera Sesión Ordinaria; Décima Sesión Ordinaria y Primera Sesión Extraordinaria; Décima Segunda Sesión Ordinaria; Primera Sesión Extraordinaria. No precisa el sentido de cada una. En el conjunto del informe, la nota 1 suma 15 conteos repetidos: 2,062 − 15 = aproximadamente 2,047 solicitudes distintas. Entre 2023 y 2024, el total de esta sesión aumentó de 431 a 444 porque el Informe Anual 2024 incorporó 13 expedientes cerrados al total; los procedentes y los improcedentes no cambiaron.",
+    "cotejo_calificaciones_judiciales": "El acta de la Sexta Sesión (07/04/2022) informó: 40 personas obtuvieron la libertad, 8 fueron calificadas como improcedentes por la autoridad judicial, 6 seguían pendientes y 1 quedó en imposibilidad material de Calificación porque la persona fue deportada a Colombia (55 en total). El Informe Anual 2022 registra 46 de legal, 5 de no legal, 3 pendientes y 1 sin materia o con imposibilidad. Los informes 2023–2026 coinciden en 49 de legal, 5 de no legal, 0 pendientes y 1 sin materia o con imposibilidad. Entre el acta de la Sexta Sesión y el Informe Anual 2022, las Calificaciones de no legal disminuyeron de 8 a 5. Resolver asuntos pendientes no explica esa disminución: los documentos no identifican los tres asuntos ni mencionan una resolución que los haya revertido. Los anexos de la minuta o acta registran las determinaciones de la Comisión, no las Calificaciones judiciales individuales.",
+    "acuerdos_y_difusion": "Sesión presencial. Se designó a Crescencio Jiménez Núñez como Secretario Técnico y se aprobaron en general modificaciones a los lineamientos. La minuta precisa que una nueva solicitud después de una determinación improcedente requiere elementos distintos o una motivación adicional; se mantuvieron 10 expedientes en reserva por inactividad.",
+    "tipo_difusion_publica": "Comunicado oficial SEGOB",
+    "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/se-celebra-quinta-sesion-ordinaria-de-la-comision-de-amnistia?idiom=es",
+    "url_difusion_extra": null,
+    "archivo_acta_github": "actas/S05_minuta.pdf",
+    "anexos_actas_github": "actas/S05_lista_procedentes.pdf|actas/S05_lista_improcedentes.pdf|actas/S05_lista_expedientes_concluidos.pdf|actas/S05_lista_expedientes_reserva_inactividad.pdf|actas/S05_acuerdo_modificacion_lineamientos.pdf",
+    "folio_pnt_fuente": "330026222000896",
+    "fuente_dato": "Minutas y anexos de la sesión (solicitud PNT 330026222000896); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [
+      [
+        "Mtro. Alejandro Encinas Rodríguez",
+        "Subsecretario de Derechos Humanos, Población y Migración (SEGOB) · Presidió la sesión"
+      ]
+    ],
+    "participantes_fuente": "Según difusión oficial de @SEGOB_mx y @A_Encinas_R (17/12/2021); el detalle completo de asistencia puede consultarse en la minuta archivada.",
+    "comunicados_x": [
+      {
+        "fecha": "2021-12-17",
+        "cuenta": "@A_Encinas_R",
+        "url": "https://x.com/A_Encinas_R/status/1471866138602528769",
+        "resumen": "Quinta Sesión de la Comisión de Amnistía; se aprobaron 55 casos procedentes."
+      },
+      {
+        "fecha": "2021-12-17",
+        "cuenta": "@SEGOB_mx",
+        "url": "https://x.com/SEGOB_mx/status/1471932496199794688",
+        "resumen": "Boletín sobre la Quinta Sesión Ordinaria presidida por Alejandro Encinas."
+      },
+      {
+        "fecha": "2021-12-17",
+        "cuenta": "@A_Encinas_R",
+        "url": "https://x.com/A_Encinas_R/status/1471933422457159680",
+        "resumen": "Acumulado de 103 casos procedentes resueltos por la Comisión."
+      }
+    ],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
+    "solicitudes_repetidas": 5,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 5 solicitudes repetidas en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S06",
+    "numero_sesion": 6,
+    "tipo_sesion": "ordinaria",
+    "nombre_sesion": "Sexta Sesión Ordinaria",
+    "fecha_texto": "7 de abril de 2022",
+    "fecha_iso": "2022-04-07",
+    "procedentes_casos": 64,
+    "improcedentes_casos": 239,
+    "total_determinadas_casos": 303,
+    "concluidas_stca": 17,
+    "total_sesion_informe": 320,
+    "personas_procedentes": 64,
+    "personas_totales": 303,
+    "desechadas_stca": 17,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "si",
+    "tipo_inconsistencia": "calificaciones_judiciales",
+    "observaciones_metodologicas": "En procedentes, 35 asuntos nuevos + 29 reconsiderados de la 5ª Sesión = 64.",
+    "cotejo_determinaciones": "El acta y sus anexos registran 64 procedentes (35 nuevos y 29 reconsiderados de la Quinta Sesión) y 239 improcedentes, entre ellos uno de los 30 asuntos retirados en la Quinta Sesión. Los informes anuales 2022–2026 coinciden con esas cifras. La nota 1 del Informe Anual 2026 registra 2 solicitudes tratadas en esta sesión que también se trataron, respectivamente, en: Décima Segunda Sesión Ordinaria; Séptima Sesión Ordinaria. Según la nota 4, la solicitud que también se trató en la Séptima Sesión Ordinaria fue procedente en ambas sesiones. La nota 1 no precisa el sentido de la solicitud compartida con la Décima Segunda Sesión Ordinaria. En el conjunto del informe, la nota 1 suma 15 conteos repetidos: 2,062 − 15 = aproximadamente 2,047 solicitudes distintas. Entre 2023 y 2024, el total de esta sesión aumentó de 303 a 320 porque el Informe Anual 2024 incorporó 17 expedientes cerrados al total; los procedentes y los improcedentes no cambiaron.",
+    "cotejo_calificaciones_judiciales": "La propia acta no informa Calificaciones de los asuntos aprobados en esta sesión; registra el seguimiento judicial de las sesiones Tercera, Cuarta y Quinta. El Informe Anual 2024 y el de 2026 registran 55 de legal, 6 de no legal, 0 pendientes y 3 sin materia o con imposibilidad (64). En 2025 se registran 54 de legal, 6 de no legal, 0 pendientes y 2 sin materia o con imposibilidad (62). El Informe Anual 2026 vuelve a sumar 64, sin explicar la diferencia de 2025. Además, las Calificaciones de no legal disminuyeron de 9 en 2022 a 7 en 2023 y a 6 en 2024. Los informes mencionan en general revocaciones mediante apelaciones o amparos, pero no indican cuáles corresponden a esta sesión. Los anexos de la minuta o acta registran las determinaciones de la Comisión, no las Calificaciones judiciales individuales.",
+    "acuerdos_y_difusion": "Una publicación de difusión en X mencionó únicamente los 35 proyectos procedentes nuevos; el comunicado y publicaciones posteriores informaron de 64. El acta distingue 13 solicitudes desechadas de otros expedientes cerrados por desistimiento, fallecimiento o liberación, e informa de 6 expedientes en reserva. Se presentaron traducciones de la Ley a las lenguas maya y náhuatl de la Sierra Noreste de Puebla. Una determinación procedente de esta sesión fue devuelta por la autoridad judicial y se determinó nuevamente en la Séptima Sesión (Informe Anual 2026, nota 4).",
+    "tipo_difusion_publica": "Comunicado oficial SEGOB",
+    "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/beneficiadas-64-personas-privadas-de-su-libertad-en-sexta-sesion-de-la-comision-de-amnistia",
+    "url_difusion_extra": null,
+    "archivo_acta_github": "actas/S06_acta.pdf",
+    "anexos_actas_github": "actas/S06_lista_procedentes.pdf|actas/S06_lista_procedentes_retirados_5ta_reconsideracion.pdf|actas/S06_lista_improcedentes.pdf|actas/S06_lista_expedientes_concluidos.pdf|actas/S06_lista_expedientes_reserva.pdf|actas/S06_lista_solicitudes_desechadas.pdf",
+    "folio_pnt_fuente": "330026222000896",
+    "fuente_dato": "Minutas y anexos de la sesión (solicitud PNT 330026222000896); Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [
+      [
+        "Mtro. Alejandro Encinas Rodríguez",
+        "Subsecretario de Derechos Humanos, Población y Migración (SEGOB) · Presidió la sesión"
+      ]
+    ],
+    "participantes_fuente": "Según difusión oficial de @SEGOB_mx y @A_Encinas_R (07/04/2022); el detalle completo de asistencia puede consultarse en el acta archivada.",
+    "comunicados_x": [
+      {
+        "fecha": "2022-04-07",
+        "cuenta": "@A_Encinas_R",
+        "url": "https://x.com/A_Encinas_R/status/1512076921907019788",
+        "resumen": "Sexta Sesión de la Comisión de Amnistía."
+      },
+      {
+        "fecha": "2022-04-07",
+        "cuenta": "@A_Encinas_R",
+        "url": "https://x.com/A_Encinas_R/status/1512236031562633219",
+        "resumen": "Beneficiadas 64 personas privadas de su libertad en la Sexta Sesión."
+      },
+      {
+        "fecha": "2022-04-07",
+        "cuenta": "@SEGOB_mx",
+        "url": "https://x.com/SEGOB_mx/status/1512236227868733479",
+        "resumen": "Comunicado sobre la Sexta Sesión Ordinaria presidida por Alejandro Encinas."
+      }
+    ],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
+    "solicitudes_repetidas": 2,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 2 solicitudes repetidas en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S07",
+    "numero_sesion": 7,
+    "tipo_sesion": "ordinaria",
+    "nombre_sesion": "Séptima Sesión Ordinaria",
+    "fecha_texto": "30 de agosto de 2022",
+    "fecha_iso": "2022-08-30",
+    "procedentes_casos": 42,
+    "improcedentes_casos": 77,
+    "total_determinadas_casos": 119,
+    "concluidas_stca": 17,
+    "total_sesion_informe": 136,
+    "personas_procedentes": 42,
+    "personas_totales": 119,
+    "desechadas_stca": 17,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "si",
+    "tipo_inconsistencia": "calificaciones_judiciales",
+    "observaciones_metodologicas": "1 solicitud se determinó nuevamente como procedente por devolución judicial (acuerdo de 13/05/2022).",
+    "cotejo_determinaciones": "Este sitio no cuenta con la minuta o el acta de esta sesión ni con sus anexos. Las determinaciones procedentes e improcedentes coinciden entre el informe anual en que aparece por primera vez esta sesión y los informes posteriores, incluido el de 2026. La nota 1 del Informe Anual 2026 registra 1 solicitud tratada en esta sesión que también se trató en: Sexta Sesión Ordinaria. Según la nota 4, esta solicitud, devuelta por la autoridad judicial, fue procedente tanto en la Sexta Sesión Ordinaria como en esta sesión. En el conjunto del informe, la nota 1 suma 15 conteos repetidos: 2,062 − 15 = aproximadamente 2,047 solicitudes distintas. Entre 2023 y 2024, el total de esta sesión aumentó de 119 a 136 porque el Informe Anual 2024 incorporó 17 expedientes cerrados al total; los procedentes y los improcedentes no cambiaron.",
+    "cotejo_calificaciones_judiciales": "Este sitio no cuenta con la minuta ni los anexos de esta sesión para cotejar su seguimiento judicial. En el Informe Anual 2022, emitido el mismo día de esta sesión, las cuatro columnas aparecen en cero porque sus 42 determinaciones procedentes estaban en proceso de envío a la autoridad judicial. En 2025 se registran 39 de legal, 3 de no legal, 0 pendientes y 1 sin materia o con imposibilidad (43), una más que sus 42 procedentes. En 2024 y 2026 se registran 39 de legal, 3 de no legal, 0 pendientes y 0 sin materia (42). Informe Anual 2026: 39 de legal, 3 de no legal, 0 pendientes y 0 sin materia o con imposibilidad para calificar; suman 42, igual a las determinaciones procedentes de esta sesión en ese informe.",
+    "acuerdos_y_difusion": "El Informe Anual 2022 registra 209 determinaciones procedentes acumuladas correspondientes a 208 personas, y 1,425 determinaciones para 1,424 solicitudes debido a la solicitud devuelta por la autoridad judicial. Según ese informe, en esta sesión se presentaron seis traducciones adicionales. El comunicado de SEGOB informa de un plan de difusión, de la posibilidad de presentar una nueva solicitud con más elementos y de comentarios a iniciativas de Colima y Campeche.",
+    "tipo_difusion_publica": "Comunicado oficial SEGOB",
+    "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/a-la-fecha-209-personas-beneficiadas-por-la-comision-de-amnistia?idiom=es",
+    "url_difusion_extra": null,
+    "archivo_acta_github": null,
+    "anexos_actas_github": null,
+    "folio_pnt_fuente": "330026222000896",
+    "fuente_dato": "Información de la sesión obtenida mediante la solicitud PNT 330026222000896; Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [
+      [
+        "Mtro. Alejandro Encinas Rodríguez",
+        "Subsecretario de Derechos Humanos, Población y Migración (SEGOB) · Encabezó la sesión"
+      ],
+      [
+        "Representantes institucionales",
+        "SSPC, Secretaría del Bienestar, INPI e INMUJERES"
+      ]
+    ],
+    "participantes_fuente": "Según publicaciones oficiales de @SEGOB_mx y @A_Encinas_R (30/08/2022). Este sitio no cuenta con la minuta de esta sesión.",
+    "comunicados_x": [
+      {
+        "fecha": "2022-08-30",
+        "cuenta": "@A_Encinas_R",
+        "url": "https://x.com/A_Encinas_R/status/1564612518235975695",
+        "resumen": "Séptima Sesión de la Comisión de Amnistía con representantes de SSPC, Bienestar, INPI e INMUJERES."
+      },
+      {
+        "fecha": "2022-08-30",
+        "cuenta": "@SEGOB_mx",
+        "url": "https://x.com/SEGOB_mx/status/1564664528360570881",
+        "resumen": "Beneficio a 42 personas en la Séptima Sesión; acumulado de 209 personas beneficiadas."
+      },
+      {
+        "fecha": "2022-08-30",
+        "cuenta": "@SEGOB_mx",
+        "url": "https://x.com/SEGOB_mx/status/1564675347827793921",
+        "resumen": "Comunicado: a la fecha, 209 personas beneficiadas por la Comisión de Amnistía."
+      }
+    ],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
+    "solicitudes_repetidas": 1,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 1 solicitud repetida en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S08",
+    "numero_sesion": 8,
+    "tipo_sesion": "ordinaria",
+    "nombre_sesion": "Octava Sesión Ordinaria",
+    "fecha_texto": "24 octubre 2022",
+    "fecha_iso": "2022-10-24",
+    "procedentes_casos": null,
+    "improcedentes_casos": null,
+    "total_determinadas_casos": null,
+    "concluidas_stca": 4,
+    "total_sesion_informe": 68,
+    "personas_procedentes": 41,
+    "personas_totales": 64,
+    "desechadas_stca": 4,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "no",
+    "tipo_inconsistencia": null,
+    "observaciones_metodologicas": null,
+    "cotejo_determinaciones": "Este sitio no cuenta con la minuta o el acta de esta sesión ni con sus anexos. Las determinaciones procedentes e improcedentes coinciden entre el informe anual en que aparece por primera vez esta sesión y los informes posteriores, incluido el de 2026. Entre 2023 y 2024, el total de esta sesión aumentó de 64 a 68 porque el Informe Anual 2024 incorporó 4 expedientes cerrados al total; los procedentes y los improcedentes no cambiaron.",
+    "cotejo_calificaciones_judiciales": "Este sitio no cuenta con la minuta ni los anexos de esta sesión para cotejar su seguimiento judicial. Informe Anual 2026: 39 de legal, 2 de no legal, 0 pendientes y 0 sin materia o con imposibilidad para calificar; suman 41, igual a las determinaciones procedentes de esta sesión en ese informe. Al comparar por categoría los informes anuales desde 2023, ninguna de las categorías de legal, de no legal y sin materia o imposibilidad para calificar disminuye. Los informes presentan cifras agregadas y no permiten seguir cada asunto de un año a otro.",
+    "acuerdos_y_difusion": "El comunicado de SEGOB informa de la presentación del micrositio de información pública y de una visita al Cefereso 16 Femenil Morelos para atender a 141 personas. Según el Informe Anual 2023, sólo 3 de esas 141 podían obtener el beneficio.",
+    "tipo_difusion_publica": "Comunicado oficial SEGOB",
+    "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/250-personas-beneficiadas-por-la-comision-de-amnistia",
+    "url_difusion_extra": null,
+    "archivo_acta_github": null,
+    "anexos_actas_github": null,
+    "folio_pnt_fuente": null,
+    "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [
+      [
+        "Mtro. Alejandro Encinas Rodríguez",
+        "Subsecretario de Derechos Humanos, Población y Migración (SEGOB)"
+      ]
+    ],
+    "participantes_fuente": "Según publicación oficial de @A_Encinas_R (24/10/2022). Este sitio no cuenta con la minuta de esta sesión ni con la lista completa de asistentes.",
+    "comunicados_x": [
+      {
+        "fecha": "2022-10-24",
+        "cuenta": "@A_Encinas_R",
+        "url": "https://x.com/A_Encinas_R/status/1584543216950353921",
+        "resumen": "Octava Sesión de la Comisión de Amnistía."
+      },
+      {
+        "fecha": "2022-10-24",
+        "cuenta": "@SEGOB_mx",
+        "url": "https://x.com/SEGOB_mx/status/1584634881317142528",
+        "resumen": "Beneficio a 41 personas en la Octava Sesión; acumulado de 250 personas beneficiadas."
+      },
+      {
+        "fecha": "2022-10-24",
+        "cuenta": "@A_Encinas_R",
+        "url": "https://x.com/A_Encinas_R/status/1584647086972104705",
+        "resumen": "Comunicado: 250 personas beneficiadas por la Comisión de Amnistía."
+      }
+    ],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
+    "solicitudes_repetidas": 0,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 no registra solicitudes repetidas identificables en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S09",
+    "numero_sesion": 9,
+    "tipo_sesion": "ordinaria",
+    "nombre_sesion": "Novena Sesión Ordinaria",
+    "fecha_texto": "16 diciembre 2022",
+    "fecha_iso": "2022-12-16",
+    "procedentes_casos": null,
+    "improcedentes_casos": null,
+    "total_determinadas_casos": null,
+    "concluidas_stca": 11,
+    "total_sesion_informe": 70,
+    "personas_procedentes": 42,
+    "personas_totales": 59,
+    "desechadas_stca": 11,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "no",
+    "tipo_inconsistencia": null,
+    "observaciones_metodologicas": null,
+    "cotejo_determinaciones": "Este sitio no cuenta con la minuta o el acta de esta sesión ni con sus anexos. Las determinaciones procedentes e improcedentes coinciden entre el informe anual en que aparece por primera vez esta sesión y los informes posteriores, incluido el de 2026. Entre 2023 y 2024, el total de esta sesión aumentó de 59 a 70 porque el Informe Anual 2024 incorporó 11 expedientes cerrados al total; los procedentes y los improcedentes no cambiaron.",
+    "cotejo_calificaciones_judiciales": "Este sitio no cuenta con la minuta ni los anexos de esta sesión para cotejar su seguimiento judicial. Una semana después de la sesión, el 23/12/2022, @SEGOB_mx informó en X que la autoridad judicial había otorgado el beneficio a 11 personas. Informe Anual 2026: 37 de legal, 3 de no legal, 0 pendientes y 2 sin materia o con imposibilidad para calificar; suman 42, igual a las determinaciones procedentes de esta sesión en ese informe. Al comparar por categoría los informes anuales desde 2023, ninguna de las categorías de legal, de no legal y sin materia o imposibilidad para calificar disminuye. Los informes presentan cifras agregadas y no permiten seguir cada asunto de un año a otro.",
+    "acuerdos_y_difusion": "El comunicado de SEGOB informa del acuerdo para que las instituciones integrantes enlazaran sus páginas oficiales al micrositio de la Unidad de Apoyo al Sistema de Justicia. El Informe Anual 2023 registra la presentación, en esta sesión, de la traducción al otomí de la Sierra Huasteca Baja Veracruzana.",
+    "tipo_difusion_publica": "Comunicado oficial SEGOB",
+    "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/a-la-fecha-292-personas-beneficiadas-por-la-comision-de-amnistia",
+    "url_difusion_extra": null,
+    "archivo_acta_github": null,
+    "anexos_actas_github": null,
+    "folio_pnt_fuente": null,
+    "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [
+      [
+        "Mtro. Alejandro Encinas Rodríguez",
+        "Subsecretario de Derechos Humanos, Población y Migración (SEGOB)"
+      ]
+    ],
+    "participantes_fuente": "Según publicación oficial de @A_Encinas_R (16/12/2022). Este sitio no cuenta con la minuta de esta sesión ni con la lista completa de asistentes.",
+    "comunicados_x": [
+      {
+        "fecha": "2022-12-16",
+        "cuenta": "@A_Encinas_R",
+        "url": "https://x.com/A_Encinas_R/status/1603766986554630145",
+        "resumen": "Novena Sesión de la Comisión de Amnistía; acuerdo de difusión de resultados."
+      },
+      {
+        "fecha": "2022-12-16",
+        "cuenta": "@SEGOB_mx",
+        "url": "https://x.com/SEGOB_mx/status/1603778020619288577",
+        "resumen": "Beneficio a 42 personas en la Novena Sesión; acumulado de 292 beneficiadas."
+      },
+      {
+        "fecha": "2022-12-16",
+        "cuenta": "@SEGOB_mx",
+        "url": "https://x.com/SEGOB_mx/status/1603812656602763265",
+        "resumen": "Comunicado: a la fecha, 292 personas beneficiadas por la Comisión de Amnistía."
+      }
+    ],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
+    "solicitudes_repetidas": 0,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 no registra solicitudes repetidas identificables en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S10",
+    "numero_sesion": 10,
+    "tipo_sesion": "ordinaria",
+    "nombre_sesion": "Décima Sesión Ordinaria",
+    "fecha_texto": "13 abril 2023",
+    "fecha_iso": "2023-04-13",
+    "procedentes_casos": null,
+    "improcedentes_casos": null,
+    "total_determinadas_casos": null,
+    "concluidas_stca": 13,
+    "total_sesion_informe": 78,
+    "personas_procedentes": 40,
+    "personas_totales": 65,
+    "desechadas_stca": 13,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "no",
+    "tipo_inconsistencia": null,
+    "observaciones_metodologicas": null,
+    "cotejo_determinaciones": "Este sitio no cuenta con la minuta o el acta de esta sesión ni con sus anexos. Las determinaciones procedentes e improcedentes coinciden entre el informe anual en que aparece por primera vez esta sesión y los informes posteriores, incluido el de 2026. La nota 1 del Informe Anual 2026 registra 2 solicitudes tratadas en esta sesión que también se trataron, respectivamente, en: Primera Sesión Extraordinaria; Quinta Sesión Ordinaria y Primera Sesión Extraordinaria. Según la nota 5, la solicitud tratada sólo en esta sesión y en la Primera Sesión Extraordinaria fue procedente en ambas. La nota 1 no precisa el sentido de la otra solicitud, tratada también en la Quinta Sesión Ordinaria. En el conjunto del informe, la nota 1 suma 15 conteos repetidos: 2,062 − 15 = aproximadamente 2,047 solicitudes distintas. Entre 2023 y 2024, el total de esta sesión aumentó de 65 a 78 porque el Informe Anual 2024 incorporó 13 expedientes cerrados al total; los procedentes y los improcedentes no cambiaron.",
+    "cotejo_calificaciones_judiciales": "Este sitio no cuenta con la minuta ni los anexos de esta sesión para cotejar su seguimiento judicial. El comunicado de SEGOB informa de un acumulado general de 249 personas liberadas por la autoridad judicial, sin desglosarlo por sesión. Informe Anual 2026: 37 de legal, 2 de no legal, 0 pendientes y 1 sin materia o con imposibilidad para calificar; suman 40, igual a las determinaciones procedentes de esta sesión en ese informe. Al comparar por categoría los informes anuales desde 2023, ninguna de las categorías de legal, de no legal y sin materia o imposibilidad para calificar disminuye. Los informes presentan cifras agregadas y no permiten seguir cada asunto de un año a otro.",
+    "acuerdos_y_difusion": "El comunicado de SEGOB llama “personas liberadas” a las 40 personas con determinación procedente (8 mujeres y 32 hombres), aunque en ese momento la Comisión sólo había determinado la procedencia. La mayoría correspondía al Centro Penitenciario de Aguaruto, en Culiacán. Una de estas determinaciones fue devuelta por la autoridad judicial y se determinó nuevamente en la Primera Sesión Extraordinaria (Informe Anual 2026, nota 5).",
+    "tipo_difusion_publica": "Comunicado oficial SEGOB",
+    "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/suman-332-personas-beneficiadas-por-la-comision-de-amnistia?state=published",
+    "url_difusion_extra": null,
+    "archivo_acta_github": null,
+    "anexos_actas_github": null,
+    "folio_pnt_fuente": null,
+    "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [
+      [
+        "Mtro. Alejandro Encinas Rodríguez",
+        "Subsecretario de Derechos Humanos, Población y Migración (SEGOB)"
+      ]
+    ],
+    "participantes_fuente": "Según publicación oficial de @A_Encinas_R (13/04/2023). Este sitio no cuenta con la minuta de esta sesión ni con la lista completa de asistentes.",
+    "comunicados_x": [
+      {
+        "fecha": "2023-04-13",
+        "cuenta": "@A_Encinas_R",
+        "url": "https://x.com/A_Encinas_R/status/1646521748576436226",
+        "resumen": "Décima Sesión de la Comisión de Amnistía."
+      },
+      {
+        "fecha": "2023-04-13",
+        "cuenta": "@A_Encinas_R",
+        "url": "https://x.com/A_Encinas_R/status/1646601710188769280",
+        "resumen": "Comunicado: suman 332 personas beneficiadas por la Comisión de Amnistía."
+      },
+      {
+        "fecha": "2023-04-13",
+        "cuenta": "@SEGOB_mx",
+        "url": "https://x.com/SEGOB_mx/status/1646603035949563904",
+        "resumen": "Comunicado oficial: suman 332 personas beneficiadas por la Comisión de Amnistía."
+      }
+    ],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
+    "solicitudes_repetidas": 2,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 2 solicitudes repetidas en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S11",
+    "numero_sesion": 1,
+    "tipo_sesion": "extraordinaria",
+    "nombre_sesion": "Primera Sesión Extraordinaria",
+    "fecha_texto": "24 julio 2023",
+    "fecha_iso": "2023-07-24",
+    "procedentes_casos": null,
+    "improcedentes_casos": null,
+    "total_determinadas_casos": null,
+    "concluidas_stca": 0,
+    "total_sesion_informe": 65,
+    "personas_procedentes": 45,
+    "personas_totales": 65,
+    "desechadas_stca": 0,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "si",
+    "tipo_inconsistencia": "discrepancia_entre_informes; calificaciones_judiciales",
+    "observaciones_metodologicas": "Inconsistencia 44 vs. 45 procedentes: el comunicado reporta 44 nuevos casos (acumulado 376) frente a 45 en el Informe Anual. Además, 1 solicitud se devolvió por autoridad judicial y 3 asuntos se sesionaron más de una vez por cumplimiento de amparo.",
+    "cotejo_determinaciones": "Este sitio no cuenta con la minuta o el acta de esta sesión ni con sus anexos. Discrepancia no resuelta: el comunicado, la difusión en X y los informes anuales 2023, 2024 y 2025 registran 44 procedentes y 20 improcedentes (64); el Informe Anual 2026 registra 45 procedentes y 20 improcedentes (65). Los informes 2023–2025 ya mencionaban la solicitud devuelta por la autoridad judicial, por lo que esa nota no explica por sí sola el cambio. Se conserva la cifra del Informe Anual 2026. La nota 1 del Informe Anual 2026 registra 4 solicitudes tratadas en esta sesión que también se trataron, respectivamente, en: Décima Sesión Ordinaria; Quinta Sesión Ordinaria y Décima Sesión Ordinaria; Tercera Sesión Ordinaria; Quinta Sesión Ordinaria. Según la nota 5, la solicitud tratada sólo en la Décima Sesión Ordinaria y en esta sesión fue procedente en ambas. La nota 1 no precisa el sentido de las otras tres solicitudes. En el conjunto del informe, la nota 1 suma 15 conteos repetidos: 2,062 − 15 = aproximadamente 2,047 solicitudes distintas.",
+    "cotejo_calificaciones_judiciales": "Este sitio no cuenta con la minuta ni los anexos de esta sesión para cotejar su seguimiento judicial. Los informes 2023 y 2024 suman 44 Calificaciones para esta sesión, en concordancia con los 44 procedentes que reportaban esos informes. Los informes 2025 y 2026 registran 39 de legal, 6 de no legal, 0 pendientes y 0 sin materia (45), en concordancia con los 45 procedentes del Informe Anual 2026. En 2025, sin embargo, la Tabla 1 todavía registraba 44 procedentes. Informe Anual 2026: 39 de legal, 6 de no legal, 0 pendientes y 0 sin materia o con imposibilidad para calificar; suman 45, igual a las determinaciones procedentes de esta sesión en ese informe. Entre 2023 y 2024, los asuntos sin materia o con imposibilidad para calificar disminuyeron de 3 a 0, mientras que los de no legal aumentaron de 5 a 6. Los informes no explican qué ocurrió con esos tres asuntos.",
+    "acuerdos_y_difusion": "El comunicado indica que los 44 nuevos casos correspondían a 10 mujeres y 34 hombres, principalmente de Sinaloa, Chiapas y Guerrero.",
+    "tipo_difusion_publica": "Comunicado oficial SEGOB",
+    "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/procedentes-por-la-comision-de-amnistia-44-nuevos-casos-a-la-fecha-suman-376?state=published",
+    "url_difusion_extra": null,
+    "archivo_acta_github": null,
+    "anexos_actas_github": null,
+    "folio_pnt_fuente": null,
+    "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [
+      [
+        "Mtro. Alejandro Encinas Rodríguez",
+        "Subsecretario de Derechos Humanos, Población y Migración (SEGOB) · Encabezó la sesión"
+      ]
+    ],
+    "participantes_fuente": "Según publicaciones oficiales de @SEGOB_mx y @A_Encinas_R (24/07/2023). Este sitio no cuenta con la minuta de esta sesión ni con la lista completa de asistentes.",
+    "comunicados_x": [
+      {
+        "fecha": "2023-07-24",
+        "cuenta": "@A_Encinas_R",
+        "url": "https://x.com/A_Encinas_R/status/1683595391416299520",
+        "resumen": "Primera Sesión Extraordinaria; suman 376 asuntos procedentes aprobados."
+      },
+      {
+        "fecha": "2023-07-24",
+        "cuenta": "@SEGOB_mx",
+        "url": "https://x.com/SEGOB_mx/status/1683623354828484608",
+        "resumen": "Primera Sesión Extraordinaria encabezada por Alejandro Encinas; 44 nuevos casos procedentes (376 acumulados)."
+      }
+    ],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
+    "solicitudes_repetidas": 4,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 4 solicitudes repetidas en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S12",
+    "numero_sesion": 11,
+    "tipo_sesion": "ordinaria",
+    "nombre_sesion": "Décima Primera Sesión Ordinaria",
+    "fecha_texto": "16 noviembre 2023",
+    "fecha_iso": "2023-11-16",
+    "procedentes_casos": null,
+    "improcedentes_casos": null,
+    "total_determinadas_casos": null,
+    "concluidas_stca": 56,
+    "total_sesion_informe": 114,
+    "personas_procedentes": 37,
+    "personas_totales": 58,
+    "desechadas_stca": 56,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "no",
+    "tipo_inconsistencia": null,
+    "observaciones_metodologicas": null,
+    "cotejo_determinaciones": "Este sitio no cuenta con la minuta o el acta de esta sesión ni con sus anexos. Las determinaciones procedentes e improcedentes coinciden entre el informe anual en que aparece por primera vez esta sesión y los informes posteriores, incluido el de 2026. La nota 1 del Informe Anual 2026 registra 3 solicitudes tratadas en esta sesión que también se trataron, respectivamente, en: Segunda Sesión Ordinaria; Quinta Sesión Ordinaria; Cuarta Sesión Ordinaria. No precisa el sentido de cada una. En el conjunto del informe, la nota 1 suma 15 conteos repetidos: 2,062 − 15 = aproximadamente 2,047 solicitudes distintas.",
+    "cotejo_calificaciones_judiciales": "Este sitio no cuenta con la minuta ni los anexos de esta sesión para cotejar su seguimiento judicial. El comunicado de SEGOB informa de un acumulado general de 328 personas liberadas por la autoridad judicial, sin desglosarlo por sesión. Informe Anual 2026: 31 de legal, 5 de no legal, 0 pendientes y 1 sin materia o con imposibilidad para calificar; suman 37, igual a las determinaciones procedentes de esta sesión en ese informe. Al comparar por categoría los informes anuales desde 2024, ninguna de las categorías de legal, de no legal y sin materia o imposibilidad para calificar disminuye. Los informes presentan cifras agregadas y no permiten seguir cada asunto de un año a otro.",
+    "acuerdos_y_difusion": "Según el comunicado de SEGOB, los 37 asuntos procedentes correspondieron a 9 mujeres y 28 hombres; el INPI envió siete traducciones validadas por el INALI.",
+    "tipo_difusion_publica": "Comunicado oficial SEGOB",
+    "url_comunicado_prensa": "https://www.gob.mx/segob/prensa/a-la-fecha-413-personas-beneficiadas-por-la-comision-de-amnistia",
+    "url_difusion_extra": null,
+    "archivo_acta_github": null,
+    "anexos_actas_github": null,
+    "folio_pnt_fuente": null,
+    "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [
+      [
+        "Lic. Félix Arturo Medina Padilla",
+        "Subsecretario de Derechos Humanos, Población y Migración (SEGOB) · Presidió la sesión"
+      ],
+      [
+        "Dr. Crescencio Jiménez Núñez",
+        "Secretario Técnico de la Comisión · Titular de la Unidad de Apoyo al Sistema de Justicia (SEGOB)"
+      ]
+    ],
+    "participantes_fuente": "Según publicación oficial de @SEGOB_mx (17/11/2023). Este sitio no cuenta con la minuta de esta sesión.",
+    "comunicados_x": [
+      {
+        "fecha": "2023-11-17",
+        "cuenta": "@SEGOB_mx",
+        "url": "https://x.com/SEGOB_mx/status/1725648161275072846",
+        "resumen": "Décima Primera Sesión Ordinaria presidida por Arturo Medina; 413 personas beneficiadas."
+      }
+    ],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
+    "solicitudes_repetidas": 3,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 3 solicitudes repetidas en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S13",
+    "numero_sesion": 2,
+    "tipo_sesion": "extraordinaria",
+    "nombre_sesion": "Segunda Sesión Extraordinaria",
+    "fecha_texto": "25 enero 2024",
+    "fecha_iso": "2024-01-25",
+    "procedentes_casos": null,
+    "improcedentes_casos": null,
+    "total_determinadas_casos": null,
+    "concluidas_stca": 0,
+    "total_sesion_informe": 15,
+    "personas_procedentes": 11,
+    "personas_totales": 15,
+    "desechadas_stca": 0,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "no",
+    "tipo_inconsistencia": null,
+    "observaciones_metodologicas": null,
+    "cotejo_determinaciones": "Este sitio no cuenta con la minuta o el acta de esta sesión ni con sus anexos. Las determinaciones procedentes e improcedentes coinciden entre el informe anual en que aparece por primera vez esta sesión y los informes posteriores, incluido el de 2026. La nota 1 del Informe Anual 2026 registra 1 solicitud tratada en esta sesión que también se trató en: Segunda Sesión Ordinaria. No precisa el sentido de cada una. En el conjunto del informe, la nota 1 suma 15 conteos repetidos: 2,062 − 15 = aproximadamente 2,047 solicitudes distintas.",
+    "cotejo_calificaciones_judiciales": "Este sitio no cuenta con la minuta ni los anexos de esta sesión para cotejar su seguimiento judicial. Informe Anual 2026: 10 de legal, 0 de no legal, 0 pendientes y 1 sin materia o con imposibilidad para calificar; suman 11, igual a las determinaciones procedentes de esta sesión en ese informe. Al comparar por categoría los informes anuales desde 2024, ninguna de las categorías de legal, de no legal y sin materia o imposibilidad para calificar disminuye. Los informes presentan cifras agregadas y no permiten seguir cada asunto de un año a otro.",
+    "acuerdos_y_difusion": "La difusión en X informa que la sesión fue encabezada por Arturo Medina. No se localizó comunicado de prensa.",
+    "tipo_difusion_publica": "Publicación de titular (X)",
+    "url_comunicado_prensa": "https://x.com/arturomedinap/status/1750644816222793941",
+    "url_difusion_extra": null,
+    "archivo_acta_github": null,
+    "anexos_actas_github": null,
+    "folio_pnt_fuente": null,
+    "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [
+      [
+        "Lic. Félix Arturo Medina Padilla",
+        "Subsecretario de Derechos Humanos, Población y Migración (SEGOB) · Encabezó por instrucciones de la Secretaria de Gobernación"
+      ],
+      [
+        "Dr. Crescencio Jiménez Núñez",
+        "Secretario Técnico de la Comisión de Amnistía (SEGOB)"
+      ],
+      [
+        "Lic. Hugo Aguilar Ortiz",
+        "Coordinador General de Derechos Indígenas (INPI)"
+      ],
+      [
+        "Lic. Federico Hidalgo Huchim Gamboa",
+        "Titular de la Unidad General de Asuntos Jurídicos y Transparencia (SSPC)"
+      ],
+      [
+        "Lic. Alejandro Polanco Mireles",
+        "Abogado General y Comisionado para la Transparencia (Secretaría del Bienestar)"
+      ],
+      [
+        "Lic. Miguel Ángel González Muñoz",
+        "Coordinador de Asuntos Jurídicos (INMUJERES)"
+      ]
+    ],
+    "participantes_fuente": "Según publicación oficial de @arturomedinap en X (25/01/2024). Este sitio no cuenta con la minuta de esta sesión.",
+    "comunicados_x": [
+      {
+        "fecha": "2024-01-25",
+        "cuenta": "@arturomedinap",
+        "url": "https://x.com/arturomedinap/status/1750644816222793941",
+        "resumen": "Segunda Sesión Extraordinaria encabezada por Arturo Medina por instrucciones de Luisa María Alcalde."
+      }
+    ],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
+    "solicitudes_repetidas": 1,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 1 solicitud repetida en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S14",
+    "numero_sesion": 12,
+    "tipo_sesion": "ordinaria",
+    "nombre_sesion": "Décima Segunda Sesión Ordinaria",
+    "fecha_texto": "17 julio 2024",
+    "fecha_iso": "2024-07-17",
+    "procedentes_casos": null,
+    "improcedentes_casos": null,
+    "total_determinadas_casos": null,
+    "concluidas_stca": 31,
+    "total_sesion_informe": 80,
+    "personas_procedentes": 34,
+    "personas_totales": 49,
+    "desechadas_stca": 31,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "si",
+    "tipo_inconsistencia": "calificaciones_judiciales",
+    "observaciones_metodologicas": null,
+    "cotejo_determinaciones": "Este sitio no cuenta con la minuta o el acta de esta sesión ni con sus anexos. Las determinaciones procedentes e improcedentes coinciden entre el informe anual en que aparece por primera vez esta sesión y los informes posteriores, incluido el de 2026. La nota 1 del Informe Anual 2026 registra 2 solicitudes tratadas en esta sesión que también se trataron, respectivamente, en: Sexta Sesión Ordinaria; Quinta Sesión Ordinaria. No precisa el sentido de cada una. En el conjunto del informe, la nota 1 suma 15 conteos repetidos: 2,062 − 15 = aproximadamente 2,047 solicitudes distintas. La misma nota incluye otra solicitud de esta sesión (punto 9), cuyo dato sobre la primera sesión está parcialmente cubierto por una marca en el documento.",
+    "cotejo_calificaciones_judiciales": "Este sitio no cuenta con la minuta ni los anexos de esta sesión para cotejar su seguimiento judicial. En 2025 se registran 26 de legal, 4 de no legal, 1 pendiente y 2 sin materia o con imposibilidad (33), una menos que sus 34 procedentes. En 2026 se registran 26 de legal, 5 de no legal, 1 pendiente y 2 sin materia o con imposibilidad (34). Informe Anual 2026: 26 de legal, 5 de no legal, 1 pendiente y 2 sin materia o con imposibilidad para calificar; suman 34, igual a las determinaciones procedentes de esta sesión en ese informe.",
+    "acuerdos_y_difusion": "La difusión en X se refiere a 34 Amnistías para personas en pobreza extrema, situación de vulnerabilidad, personas indígenas y mujeres forzadas o víctimas de violencia, cifra que coincide con los informes anuales.",
+    "tipo_difusion_publica": "Informe de Secretaría (SDHPM)",
+    "url_comunicado_prensa": "https://derechoshumanos.segob.gob.mx/es/SDHPM/JULIO_2024",
+    "url_difusion_extra": null,
+    "archivo_acta_github": null,
+    "anexos_actas_github": null,
+    "folio_pnt_fuente": null,
+    "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [
+      [
+        "Lic. Félix Arturo Medina Padilla",
+        "Subsecretario de Derechos Humanos, Población y Migración (SEGOB) · Encabezó por instrucciones de la Secretaria de Gobernación"
+      ],
+      [
+        "Dr. Crescencio Jiménez Núñez",
+        "Titular de la Unidad de Apoyo al Sistema de Justicia (SEGOB)"
+      ],
+      [
+        "Lic. Alejandro Polanco Mireles",
+        "Secretaría del Bienestar"
+      ],
+      [
+        "Lic. Miguel Ángel González Muñoz",
+        "Instituto Nacional de las Mujeres (INMUJERES)"
+      ],
+      [
+        "Violeta Hernández Andrés",
+        "Instituto Nacional de los Pueblos Indígenas (INPI)"
+      ],
+      [
+        "Representación institucional",
+        "Secretaría de Seguridad y Protección Ciudadana (SSPC)"
+      ]
+    ],
+    "participantes_fuente": "Según publicación oficial de @arturomedinap en X (17/07/2024). Este sitio no cuenta con la minuta de esta sesión.",
+    "comunicados_x": [
+      {
+        "fecha": "2024-07-17",
+        "cuenta": "@arturomedinap",
+        "url": "https://x.com/arturomedinap/status/1813659584239652966",
+        "resumen": "Décima Segunda Sesión Ordinaria encabezada por Arturo Medina; se aprobaron 34 amnistías."
+      }
+    ],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
+    "solicitudes_repetidas": 3,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 3 solicitudes repetidas en esta sesión. Incluye el punto 9, cuya primera sesión está parcialmente cubierta en el documento. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S15",
+    "numero_sesion": 13,
+    "tipo_sesion": "ordinaria",
+    "nombre_sesion": "Décima Tercera Sesión Ordinaria",
+    "fecha_texto": "28 abril 2025",
+    "fecha_iso": "2025-04-28",
+    "procedentes_casos": null,
+    "improcedentes_casos": null,
+    "total_determinadas_casos": null,
+    "concluidas_stca": 34,
+    "total_sesion_informe": 47,
+    "personas_procedentes": 10,
+    "personas_totales": 13,
+    "desechadas_stca": 34,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "no",
+    "tipo_inconsistencia": null,
+    "observaciones_metodologicas": null,
+    "cotejo_determinaciones": "Este sitio no cuenta con la minuta o el acta de esta sesión ni con sus anexos. Las determinaciones procedentes e improcedentes coinciden entre el informe anual en que aparece por primera vez esta sesión y los informes posteriores, incluido el de 2026. La nota 1 del Informe Anual 2026 registra 2 solicitudes tratadas en esta sesión que también se trataron, respectivamente, en: Quinta Sesión Ordinaria; Tercera Sesión Extraordinaria. No precisa el sentido de cada una. En el conjunto del informe, la nota 1 suma 15 conteos repetidos: 2,062 − 15 = aproximadamente 2,047 solicitudes distintas.",
+    "cotejo_calificaciones_judiciales": "Este sitio no cuenta con la minuta ni los anexos de esta sesión para cotejar su seguimiento judicial. Informe Anual 2026: 8 de legal, 2 de no legal, 0 pendientes y 0 sin materia o con imposibilidad para calificar; suman 10, igual a las determinaciones procedentes de esta sesión en ese informe. Al comparar por categoría los informes anuales desde 2025, ninguna de las categorías de legal, de no legal y sin materia o imposibilidad para calificar disminuye. Los informes presentan cifras agregadas y no permiten seguir cada asunto de un año a otro.",
+    "acuerdos_y_difusion": "Según el Informe Anual 2026, en esta sesión se aprobaron los lineamientos para la Amnistía directa del artículo 9, publicados el 4 de junio de 2025. El Informe Anual 2025 indica que en esta sesión se presentaron traducciones de la Ley de Amnistía a nueve lenguas, que se sumaron a las 18 aprobadas anteriormente; el Informe Anual 2026 atribuye la aprobación de las 27 traducciones a la Sexta, Séptima, Octava, Novena y Décima Primera Sesiones, sin mencionar esta sesión.",
+    "tipo_difusion_publica": "Publicación de titular (X)",
+    "url_comunicado_prensa": "https://x.com/arturomedinap/status/1917054121850347893",
+    "url_difusion_extra": null,
+    "archivo_acta_github": null,
+    "anexos_actas_github": null,
+    "folio_pnt_fuente": null,
+    "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [
+      [
+        "Lic. Félix Arturo Medina Padilla",
+        "Subsecretario de Derechos Humanos, Población y Migración (SEGOB) · Encabezó por instrucciones de la Secretaria de Gobernación"
+      ],
+      [
+        "Dr. Crescencio Jiménez Núñez",
+        "Titular de la Unidad de Apoyo al Sistema de Justicia (SEGOB)"
+      ],
+      [
+        "Ingrid Gómez Saracíbar (@GomezSaracibar)",
+        "Subsecretaria del Derecho a una Vida Libre de Violencias (Secretaría de las Mujeres)"
+      ],
+      [
+        "Violeta Hernández Andrés",
+        "Instituto Nacional de los Pueblos Indígenas (INPI)"
+      ],
+      [
+        "Lic. Alejandro Polanco Mireles",
+        "Abogado General y Comisionado para la Transparencia (Secretaría del Bienestar)"
+      ],
+      [
+        "Lic. David Boone de la Garza",
+        "Titular de la Unidad General de Asuntos Jurídicos y Transparencia (SSPC)"
+      ]
+    ],
+    "participantes_fuente": "Según publicación oficial de @arturomedinap en X (28/04/2025). Este sitio no cuenta con la minuta de esta sesión.",
+    "comunicados_x": [
+      {
+        "fecha": "2025-04-28",
+        "cuenta": "@arturomedinap",
+        "url": "https://x.com/arturomedinap/status/1917054121850347893",
+        "resumen": "Décima Tercera Sesión Ordinaria encabezada por Arturo Medina por instrucciones de Rosa Icela Rodríguez."
+      }
+    ],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
+    "solicitudes_repetidas": 2,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 2 solicitudes repetidas en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S16",
+    "numero_sesion": 3,
+    "tipo_sesion": "extraordinaria",
+    "nombre_sesion": "Tercera Sesión Extraordinaria",
+    "fecha_texto": "25 julio 2025",
+    "fecha_iso": "2025-07-25",
+    "procedentes_casos": null,
+    "improcedentes_casos": null,
+    "total_determinadas_casos": null,
+    "concluidas_stca": 0,
+    "total_sesion_informe": 16,
+    "personas_procedentes": 11,
+    "personas_totales": 16,
+    "desechadas_stca": 0,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "no",
+    "tipo_inconsistencia": null,
+    "observaciones_metodologicas": null,
+    "cotejo_determinaciones": "Este sitio no cuenta con la minuta o el acta de esta sesión ni con sus anexos. Las determinaciones procedentes e improcedentes coinciden entre el informe anual en que aparece por primera vez esta sesión y los informes posteriores, incluido el de 2026. La nota 1 del Informe Anual 2026 registra 1 solicitud tratada en esta sesión que también se trató en: Décima Tercera Sesión Ordinaria. No precisa el sentido de cada una. En el conjunto del informe, la nota 1 suma 15 conteos repetidos: 2,062 − 15 = aproximadamente 2,047 solicitudes distintas.",
+    "cotejo_calificaciones_judiciales": "Este sitio no cuenta con la minuta ni los anexos de esta sesión para cotejar su seguimiento judicial. Informe Anual 2026: 8 de legal, 1 de no legal, 1 pendiente y 1 sin materia o con imposibilidad para calificar; suman 11, igual a las determinaciones procedentes de esta sesión en ese informe. Al comparar por categoría los informes anuales desde 2025, ninguna de las categorías de legal, de no legal y sin materia o imposibilidad para calificar disminuye. Los informes presentan cifras agregadas y no permiten seguir cada asunto de un año a otro.",
+    "acuerdos_y_difusion": "Sólo se conoce por los informes anuales 2025 y 2026; no se localizó comunicado de prensa ni publicación oficial en X sobre esta sesión.",
+    "tipo_difusion_publica": "Solo informe anual",
+    "url_comunicado_prensa": null,
+    "url_difusion_extra": null,
+    "archivo_acta_github": null,
+    "anexos_actas_github": null,
+    "folio_pnt_fuente": null,
+    "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [],
+    "participantes_fuente": "No se localizó minuta, comunicado oficial de SEGOB ni publicación oficial en X con relación de participantes.",
+    "comunicados_x": [],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
+    "solicitudes_repetidas": 1,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 registra 1 solicitud repetida en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S17",
+    "numero_sesion": 14,
+    "tipo_sesion": "ordinaria",
+    "nombre_sesion": "Décima Cuarta Sesión Ordinaria",
+    "fecha_texto": "14/05/2026",
+    "fecha_iso": "2026-05-14",
+    "procedentes_casos": null,
+    "improcedentes_casos": null,
+    "total_determinadas_casos": null,
+    "concluidas_stca": 22,
+    "total_sesion_informe": 37,
+    "personas_procedentes": 11,
+    "personas_totales": 15,
+    "desechadas_stca": 22,
+    "suma_verificada": "si",
+    "inconsistencia_detectada": "no",
+    "tipo_inconsistencia": null,
+    "observaciones_metodologicas": null,
+    "cotejo_determinaciones": "Este sitio no cuenta con la minuta o el acta de esta sesión ni con sus anexos. Las determinaciones procedentes e improcedentes coinciden entre el informe anual en que aparece por primera vez esta sesión y los informes posteriores, incluido el de 2026.",
+    "cotejo_calificaciones_judiciales": "Este sitio no cuenta con la minuta ni los anexos de esta sesión para cotejar su seguimiento judicial. Informe Anual 2026: 8 de legal, 0 de no legal, 3 pendientes y 0 sin materia o con imposibilidad para calificar; suman 11, igual a las determinaciones procedentes de esta sesión en ese informe. Sólo aparece en el Informe Anual 2026, por lo que todavía no puede compararse su evolución entre informes anuales.",
+    "acuerdos_y_difusion": "Según el Informe Anual 2026, se solicitó al INPI traducir al tzotzil el proyecto de resolución, el acta de la sesión y la resolución judicial de una persona indígena beneficiada. También se sesionó un desechamiento en cumplimiento de una ejecutoria de amparo (nota 1).",
+    "tipo_difusion_publica": "Solo informe anual",
+    "url_comunicado_prensa": null,
+    "url_difusion_extra": null,
+    "archivo_acta_github": null,
+    "anexos_actas_github": null,
+    "folio_pnt_fuente": null,
+    "fuente_dato": "Informe Anual 2026 Comisión de Amnistía (STCA/722/2026), Tabla 1",
+    "participantes": [
+      [
+        "Lic. Félix Arturo Medina Padilla",
+        "Subsecretario de Derechos Humanos, Población y Migración (SEGOB)"
+      ]
+    ],
+    "participantes_fuente": "Según publicación oficial de @arturomedinap en X (14/05/2026). Este sitio no cuenta con la minuta de esta sesión ni con la lista completa de asistentes.",
+    "comunicados_x": [
+      {
+        "fecha": "2026-05-14",
+        "cuenta": "@arturomedinap",
+        "url": "https://x.com/arturomedinap/status/2055036239624151485",
+        "resumen": "Décima Cuarta Sesión Ordinaria de la Comisión de Amnistía."
+      }
+    ],
+    "nota_determinaciones_personas": "Las cifras cuentan determinaciones; no está disponible el número de personas de esta sesión.",
+    "solicitudes_repetidas": 0,
+    "nota_solicitudes_repetidas": "La nota 1 del Informe Anual 2026 no registra solicitudes repetidas identificables en esta sesión. En total, la nota 1 implica 15 conteos repetidos (13 solicitudes contadas dos veces y una, tres veces): 2,062 − 15 = aproximadamente 2,047 solicitudes distintas."
+  },
+  {
+    "id_sesion": "S18",
+    "numero_sesion": 15,
+    "tipo_sesion": "ordinaria",
+    "nombre_sesion": "Décima Quinta Sesión Ordinaria",
+    "fecha_texto": "16/12/2026",
+    "fecha_iso": "2026-12-16",
+    "procedentes_casos": null,
+    "improcedentes_casos": null,
+    "total_determinadas_casos": null,
+    "concluidas_stca": null,
+    "total_sesion_informe": null,
+    "personas_procedentes": null,
+    "personas_totales": null,
+    "desechadas_stca": null,
+    "suma_verificada": "no_aplica",
+    "inconsistencia_detectada": "no",
+    "tipo_inconsistencia": null,
+    "observaciones_metodologicas": "Celebrada el miércoles 16 de diciembre de 2026. No se reportaron públicamente cifras de determinaciones ni casos resueltos. En la difusión oficial se informó que se mantiene coordinación permanente con los gobiernos de los estados para identificar a personas privadas de la libertad adultas mayores, indígenas, con discapacidad, con enfermedades crónico-degenerativas o en condición de pobreza extrema susceptibles de acogerse a la Amnistía, y se reconoció la labor de la Unidad de Apoyo a la Justicia.",
+    "cotejo_determinaciones": "Este sitio no cuenta con la minuta o el acta de esta sesión. Esta sesión es posterior al corte del Informe Anual 2026 (31/08/2026), por lo que no es posible cotejar determinaciones procedentes e improcedentes con un informe anual.",
+    "cotejo_calificaciones_judiciales": "Sin información pública sobre Calificaciones judiciales (de legal, de no legal, pendientes o sin materia). Es posterior al corte del Informe Anual 2026.",
+    "acuerdos_y_difusion": null,
+    "tipo_difusion_publica": "Publicaciones oficiales en X (@rosaicela_ y @arturomedinap)",
+    "url_comunicado_prensa": "https://x.com/rosaicela_/status/2133311727362101314",
+    "url_difusion_extra": "https://x.com/arturomedinap/status/2133353847716511807",
+    "archivo_acta_github": null,
+    "anexos_actas_github": null,
+    "folio_pnt_fuente": null,
+    "fuente_dato": "Publicaciones oficiales en X de Rosa Icela Rodríguez (@rosaicela_) y Arturo Medina (@arturomedinap), 16/12/2026",
+    "participantes": [
+      [
+        "Lic. Rosa Icela Rodríguez Velázquez",
+        "Secretaria de Gobernación · Encabezó la sesión"
+      ],
+      [
+        "Lic. Félix Arturo Medina Padilla",
+        "Subsecretario de Derechos Humanos, Población y Migración (SEGOB)"
+      ],
+      [
+        "Titular de la Unidad de Apoyo al Sistema de Justicia (@monderh73)",
+        "Secretaría de Gobernación"
+      ],
+      [
+        "Ingrid Gómez Saracíbar (@GomezSaracibar)",
+        "Subsecretaria del Derecho a una Vida Libre de Violencias (Secretaría de las Mujeres)"
+      ],
+      [
+        "Representantes institucionales",
+        "SSPC, Secretaría del Bienestar e INPI"
+      ]
+    ],
+    "participantes_fuente": "Según publicaciones oficiales en X de @rosaicela_ y @arturomedinap (16/12/2026). Este sitio no cuenta con la minuta de esta sesión.",
+    "comunicados_x": [
+      {
+        "fecha": "2026-12-16",
+        "cuenta": "@rosaicela_",
+        "url": "https://x.com/rosaicela_/status/2133311727362101314",
+        "resumen": "Décima Quinta Sesión Ordinaria encabezada por Rosa Icela Rodríguez."
+      },
+      {
+        "fecha": "2026-12-16",
+        "cuenta": "@arturomedinap",
+        "url": "https://x.com/arturomedinap/status/2133353847716511807",
+        "resumen": "Décima Quinta Sesión Ordinaria con participación de SEGOB, Secretaría de las Mujeres, SSPC, Bienestar e INPI."
+      }
+    ],
+    "nota_determinaciones_personas": null,
+    "solicitudes_repetidas": null,
+    "nota_solicitudes_repetidas": null
+  }
+]

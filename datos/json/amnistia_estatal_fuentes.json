@@ -1,0 +1,408 @@
+[
+  {
+    "no": 1,
+    "rubro": "Informe Anual 2026 y fundamento federal",
+    "cita": "Comisión de Amnistía, Informe Anual 2026 sobre solicitudes de Amnistía. Corte al 31 de agosto de 2026.",
+    "sustenta": "Estatus legislativo de las 32 entidades federativas (Tabla 5).",
+    "enlaces": "documentos/informe_anual_amnistia_2026.pdf"
+  },
+  {
+    "no": 2,
+    "rubro": "Informe Anual 2026 y fundamento federal",
+    "cita": "Ley de Amnistía, artículo Segundo Transitorio. Diario Oficial de la Federación, 22 de abril de 2020.",
+    "sustenta": "Promoción de leyes de Amnistía en las entidades federativas.",
+    "enlaces": "https://www.dof.gob.mx/nota_detalle.php?codigo=5592105&fecha=22/04/2020"
+  },
+  {
+    "no": 3,
+    "rubro": "Leyes de Amnistía publicadas",
+    "cita": "Baja California. Ley de Amnistía para el Estado de Baja California. Publicación: 21/10/2022.",
+    "sustenta": "Ley de Amnistía local publicada.",
+    "enlaces": "https://docs.mexico.justia.com/estatales/baja-california/leyes/ley-de-amnistia-para-el-estado-de-baja-california.pdf"
+  },
+  {
+    "no": 4,
+    "rubro": "Leyes de Amnistía publicadas",
+    "cita": "Campeche. Ley de Amnistía del Estado de Campeche. Publicación: 27/07/2023.",
+    "sustenta": "Ley de Amnistía local publicada.",
+    "enlaces": "https://docs.mexico.justia.com/estatales/campeche/leyes/ley-de-amnistia-del-estado-de-campeche.pdf"
+  },
+  {
+    "no": 5,
+    "rubro": "Leyes de Amnistía publicadas",
+    "cita": "Durango. Ley de Amnistía para el Estado de Durango. Publicación: 04/07/2021.",
+    "sustenta": "Ley de Amnistía local publicada.",
+    "enlaces": "https://docs.mexico.justia.com/estatales/durango/leyes/ley-de-amnistia-para-el-estado-de-durango.pdf"
+  },
+  {
+    "no": 6,
+    "rubro": "Leyes de Amnistía publicadas",
+    "cita": "Estado de México. Ley de Amnistía del Estado de México. Publicación: 05/01/2021.",
+    "sustenta": "Ley de Amnistía local publicada.",
+    "enlaces": "https://bibliolex.gob.mx/leyes/wp-content/uploads/2024/05/LEY-DE-AMNISTIA-DEL-ESTADO-DE-MEXICO.pdf"
+  },
+  {
+    "no": 7,
+    "rubro": "Leyes de Amnistía publicadas",
+    "cita": "Guerrero. Ley Número 851 de Amnistía del Estado de Guerrero. Publicación: 02/08/2024.",
+    "sustenta": "Ley de Amnistía local publicada.",
+    "enlaces": "https://www.guerrero.gob.mx/wp-content/uploads/2024/08/L851AMNISTIAGRO.pdf"
+  },
+  {
+    "no": 8,
+    "rubro": "Leyes de Amnistía publicadas",
+    "cita": "Hidalgo. Ley de Amnistía para el Estado de Hidalgo. Publicación: 20/07/2020.",
+    "sustenta": "Ley de Amnistía local publicada.",
+    "enlaces": "https://docs.mexico.justia.com/estatales/hidalgo/leyes/ley-de-amnistia-para-el-estado-de-hidalgo.pdf"
+  },
+  {
+    "no": 9,
+    "rubro": "Leyes de Amnistía publicadas",
+    "cita": "Morelos. Ley de Amnistía para el Estado Libre y Soberano de Morelos. Publicación: 19/07/2023.",
+    "sustenta": "Ley de Amnistía local publicada.",
+    "enlaces": "https://marcojuridico.morelos.gob.mx/documentos/2852/pdf"
+  },
+  {
+    "no": 10,
+    "rubro": "Leyes de Amnistía publicadas",
+    "cita": "Nayarit. Ley de Amnistía del Estado de Nayarit. Publicación: 08/12/2021.",
+    "sustenta": "Ley de Amnistía local publicada.",
+    "enlaces": "https://docs.mexico.justia.com/estatales/nayarit/leyes/ley-de-amnistia-del-estado-de-nayarit.pdf"
+  },
+  {
+    "no": 11,
+    "rubro": "Leyes de Amnistía publicadas",
+    "cita": "Nuevo León. Ley de Amnistía para el Estado de Nuevo León. Publicación: 21/11/2022.",
+    "sustenta": "Ley de Amnistía local publicada.",
+    "enlaces": "https://docs.mexico.justia.com/estatales/nuevo-leon/leyes/ley-de-amnistia-para-el-estado-de-nuevo-leon.pdf"
+  },
+  {
+    "no": 12,
+    "rubro": "Leyes de Amnistía publicadas",
+    "cita": "Oaxaca. Ley de Amnistía para el Estado de Oaxaca. Publicación: 05/01/2022.",
+    "sustenta": "Ley de Amnistía local publicada.",
+    "enlaces": "https://www.congresooaxaca.gob.mx/docs66.congresooaxaca.gob.mx/legislacion_estatal/Ley_de_Amnistia_para_el_Estado_de_Oaxaca_(Decreto_numero_4_Partes_Observadas_del_decreto_2903_PO_Extra_5_enero_2022).pdf"
+  },
+  {
+    "no": 13,
+    "rubro": "Leyes de Amnistía publicadas",
+    "cita": "Puebla. Ley de Amnistía para el Estado de Puebla. Publicación: 03/10/2024.",
+    "sustenta": "Ley de Amnistía local publicada.",
+    "enlaces": "https://docs.mexico.justia.com/estatales/puebla/leyes/ley-de-amnistia-para-el-estado-de-puebla.pdf"
+  },
+  {
+    "no": 14,
+    "rubro": "Leyes de Amnistía publicadas",
+    "cita": "Quintana Roo. Ley de Amnistía para el Estado de Quintana Roo. Publicación: 22/12/2021.",
+    "sustenta": "Ley de Amnistía local publicada.",
+    "enlaces": "https://docs.mexico.justia.com/estatales/quintana-roo/leyes/ley-de-amnistia-para-el-estado-de-quintana-roo.pdf"
+  },
+  {
+    "no": 15,
+    "rubro": "Leyes de Amnistía publicadas",
+    "cita": "Sinaloa. Ley de Amnistía del Estado de Sinaloa. Publicación: 31/03/2021.",
+    "sustenta": "Ley de Amnistía local publicada.",
+    "enlaces": "https://gaceta.congresosinaloa.gob.mx:3001/pdfs/leyes/Ley_161.pdf"
+  },
+  {
+    "no": 16,
+    "rubro": "Leyes de Amnistía publicadas",
+    "cita": "Tamaulipas. Ley de Amnistía del Estado de Tamaulipas. Publicación: 29/09/2022.",
+    "sustenta": "Ley de Amnistía local publicada.",
+    "enlaces": "https://po.tamaulipas.gob.mx/wp-content/uploads/2022/09/Ley_Amnistia.pdf"
+  },
+  {
+    "no": 17,
+    "rubro": "Leyes de Amnistía publicadas",
+    "cita": "Tlaxcala. Ley de Amnistía para el Estado de Tlaxcala. Publicación: 28/05/2021.",
+    "sustenta": "Ley de Amnistía local publicada.",
+    "enlaces": "https://congresodetlaxcala.gob.mx/archivo/leyes2020/pdf/9_Ley_de_Amnistia_.pdf"
+  },
+  {
+    "no": 18,
+    "rubro": "Iniciativas en proceso de dictamen",
+    "cita": "Aguascalientes. Iniciativa de Ley de Amnistía del Estado de Aguascalientes (Congreso del Estado, LXIV Legislatura).",
+    "sustenta": "Iniciativa en proceso de dictamen.",
+    "enlaces": "https://congresoags.gob.mx/agenda_legislativa/descargar_pdf/1312"
+  },
+  {
+    "no": 19,
+    "rubro": "Iniciativas en proceso de dictamen",
+    "cita": "Baja California Sur. Iniciativa con proyecto de decreto por el que se crea la Ley de Amnistía para el Estado de Baja California Sur (Congreso del Estado).",
+    "sustenta": "Iniciativa en proceso de dictamen.",
+    "enlaces": "https://www.cbcs.gob.mx/SESIONES/PORDINARIO21XVI/29-SEPTIEMBRE-2022/VIIPUNTO.pdf"
+  },
+  {
+    "no": 20,
+    "rubro": "Iniciativas en proceso de dictamen",
+    "cita": "Chihuahua. Diario de los Debates del 15 de diciembre de 2022: Acuerdo 456/2022, que determina que no es de aprobarse la iniciativa para expedir la Ley de Amnistía para el Estado de Chihuahua (Congreso del Estado).",
+    "sustenta": "Iniciativa en proceso de dictamen.",
+    "enlaces": "https://www.congresochihuahua2.gob.mx/biblioteca/debates/archivosDebates/3591.pdf"
+  },
+  {
+    "no": 21,
+    "rubro": "Iniciativas en proceso de dictamen",
+    "cita": "Ciudad de México. Proponen en el Congreso de la CDMX la Ley de Amnistía local (Congreso de la Ciudad de México).",
+    "sustenta": "Iniciativa en proceso de dictamen.",
+    "enlaces": "https://www.congresocdmx.gob.mx/comsoc-proponen-congreso-cdmx-ley-amnistia-local-2172-1.html"
+  },
+  {
+    "no": 22,
+    "rubro": "Iniciativas en proceso de dictamen",
+    "cita": "Coahuila. Iniciativa con proyecto de decreto por la que se crea la Ley de Amnistía del Estado de Coahuila de Zaragoza (Congreso del Estado).",
+    "sustenta": "Iniciativa en proceso de dictamen.",
+    "enlaces": "https://congresocoahuila.gob.mx/transparencia/03/Iniciativas-2021-2023/20211117_116_MORENA.docx"
+  },
+  {
+    "no": 23,
+    "rubro": "Iniciativas en proceso de dictamen",
+    "cita": "Michoacán de Ocampo. Iniciativa de decreto de Ley de Amnistía del Estado de Michoacán de Ocampo (Congreso del Estado).",
+    "sustenta": "Iniciativa en proceso de dictamen.",
+    "enlaces": "http://congresomich.gob.mx/file/Iniciativa-Decreto-de-Ley-de-Amnistia-del-Estado-de-Michoac%C3%A1n-de-Ocampo-JUAN-CARLOS-BARRAG%C3%81N-27-10-2021.pdf"
+  },
+  {
+    "no": 24,
+    "rubro": "Iniciativas en proceso de dictamen",
+    "cita": "Querétaro. Informe legislativo que señala como pendiente de aprobar la ley de Amnistía (Poder Legislativo del Estado de Querétaro).",
+    "sustenta": "Iniciativa en proceso de dictamen.",
+    "enlaces": "http://legislaturaqueretaro.gob.mx/el-diputado-armando-sinecio-presento-informe-sobre-las-actividades-legislativas-realizadas-durante-su-segundo-ano/"
+  },
+  {
+    "no": 25,
+    "rubro": "Iniciativas en proceso de dictamen",
+    "cita": "San Luis Potosí. Sesión ordinaria n.º 29 del 4 de mayo de 2022: iniciativa para crear la Ley de Amnistía para el Estado de San Luis Potosí (Congreso del Estado).",
+    "sustenta": "Iniciativa en proceso de dictamen.",
+    "enlaces": "http://congresosanluis.gob.mx/sites/default/files/unpload/tl/dd/2022/06/Sesi%C3%B3n%20Ordinaria%20No.%2029-4Mayo2022.pdf"
+  },
+  {
+    "no": 26,
+    "rubro": "Iniciativas en proceso de dictamen",
+    "cita": "Yucatán. Iniciativa con proyecto de decreto por el que se expide la Ley de Amnistía para el Estado de Yucatán (Congreso del Estado, consulta ciudadana).",
+    "sustenta": "Iniciativa en proceso de dictamen.",
+    "enlaces": "https://www.congresoyucatan.gob.mx/vistas/micrositios/index.php?page=ZGV0YWxsZQ==&id=MTE="
+  },
+  {
+    "no": 27,
+    "rubro": "Iniciativas en proceso de dictamen",
+    "cita": "Zacatecas. Gaceta Parlamentaria del 1 de febrero de 2022: lectura de la iniciativa por la que se expide la Ley de Amnistía del Estado de Zacatecas (Legislatura del Estado).",
+    "sustenta": "Iniciativa en proceso de dictamen.",
+    "enlaces": "https://www.congresozac.gob.mx/coz/images/uploads/20220201114055.pdf"
+  },
+  {
+    "no": 28,
+    "rubro": "Iniciativa desechada",
+    "cita": "Guanajuato. Dictamen del Congreso del Estado sobre la iniciativa de Ley de Amnistía.",
+    "sustenta": "Iniciativa desechada.",
+    "enlaces": "https://congreso-gto.s3.amazonaws.com/uploads/dictamen/archivo/4341/977.pdf"
+  },
+  {
+    "no": 29,
+    "rubro": "Iniciativas de entidades que actualmente cuentan con ley",
+    "cita": "Campeche. Documento legislativo relativo a la iniciativa de Ley de Amnistía.",
+    "sustenta": "Antecedente legislativo.",
+    "enlaces": "https://www.congresocam.gob.mx/wp-content/uploads/adjuntos_sitio/SG/LXIV/GACETAS/PRIMER_ANO_LEGISLATIVO/003_SEGUNDO_PERIODO_ORDINARIO/029_GACETA_03MARZO2022.pdf"
+  },
+  {
+    "no": 30,
+    "rubro": "Iniciativas de entidades que actualmente cuentan con ley",
+    "cita": "Guerrero. Documento legislativo relativo a la iniciativa de Ley de Amnistía.",
+    "sustenta": "Antecedente legislativo.",
+    "enlaces": "https://congresogro.gob.mx/63/inicio/2022/01/14/ley-de-amnistia-para-el-estado-de-guerrero-propone-leticia-castro/"
+  },
+  {
+    "no": 31,
+    "rubro": "Iniciativas de entidades que actualmente cuentan con ley",
+    "cita": "Morelos. Documento legislativo relativo a la iniciativa de Ley de Amnistía.",
+    "sustenta": "Antecedente legislativo.",
+    "enlaces": "http://congresomorelos.gob.mx/archivos/9906"
+  },
+  {
+    "no": 32,
+    "rubro": "Iniciativas de entidades que actualmente cuentan con ley",
+    "cita": "Nuevo León. Documento legislativo relativo a la iniciativa de Ley de Amnistía.",
+    "sustenta": "Antecedente legislativo.",
+    "enlaces": "https://www.hcnl.gob.mx/trabajo_legislativo/iniciativas/pdf/LXXVI-2021-EXP14698.pdf"
+  },
+  {
+    "no": 33,
+    "rubro": "Iniciativas de entidades que actualmente cuentan con ley",
+    "cita": "Oaxaca. Documento legislativo relativo a la iniciativa de Ley de Amnistía.",
+    "sustenta": "Antecedente legislativo.",
+    "enlaces": "https://www.congresooaxaca.gob.mx/docs65.congresooaxaca.gob.mx/decretos/POLXV_0004.pdf"
+  },
+  {
+    "no": 34,
+    "rubro": "Iniciativas de entidades que actualmente cuentan con ley",
+    "cita": "Tamaulipas. Documento legislativo relativo a la iniciativa de Ley de Amnistía.",
+    "sustenta": "Antecedente legislativo.",
+    "enlaces": "https://www.congresotamaulipas.gob.mx/Parlamentario/Archivos/Decretos/Dec%2065-123%20LEY%20DE%20AMNISTIA.pdf"
+  },
+  {
+    "no": 35,
+    "rubro": "Reglamentos, lineamientos e implementación",
+    "cita": "Estado de México. Lineamientos del Consejo de la Judicatura del Estado de México (P.O. 20/12/2021).",
+    "sustenta": "Reglamentación de la ley local.",
+    "enlaces": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/gct/2021/diciembre/dic201/dic201r.pdf"
+  },
+  {
+    "no": 36,
+    "rubro": "Reglamentos, lineamientos e implementación",
+    "cita": "Estado de México. Lineamientos de la CODHEM para regular el procedimiento de Amnistía (P.O. 26/08/2026).",
+    "sustenta": "Lineamientos complementarios.",
+    "enlaces": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/gct/2026/agosto/ago261/ago261d.pdf"
+  },
+  {
+    "no": 37,
+    "rubro": "Reglamentos, lineamientos e implementación",
+    "cita": "Estado de México. Micrositio de Amnistía · CODHEM (pronunciamientos y lineamientos).",
+    "sustenta": "Implementación estatal.",
+    "enlaces": "https://amnistia.codhem.org.mx/"
+  },
+  {
+    "no": 38,
+    "rubro": "Reglamentos, lineamientos e implementación",
+    "cita": "Estado de México. Sección de Ley de Amnistía · Poder Judicial del Estado de México.",
+    "sustenta": "Seguimiento de la implementación.",
+    "enlaces": "https://segundoinformesodi.pjedomex.gob.mx/lineasprioritarias/amnistia"
+  },
+  {
+    "no": 39,
+    "rubro": "Reglamentos, lineamientos e implementación",
+    "cita": "Hidalgo. Reglamento de la Ley de Amnistía para el Estado de Hidalgo (P.O. 29/03/2021).",
+    "sustenta": "Reglamentación de la ley local.",
+    "enlaces": "https://periodico.hidalgo.gob.mx/POEHpdfpublic/2021_mar_29_alc1_13.pdf"
+  },
+  {
+    "no": 40,
+    "rubro": "Reglamentos, lineamientos e implementación",
+    "cita": "Morelos. Lineamientos para sustanciar el procedimiento de la Ley de Amnistía de Morelos (P.O. ref. 27/11/2024).",
+    "sustenta": "Reglamentación de la ley local.",
+    "enlaces": "https://marcojuridico.morelos.gob.mx/documentos/5162/pdf"
+  },
+  {
+    "no": 41,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Baja California. Aprueban diputados Ley de Amnistía para Baja California. Uniradio Informa.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://www.uniradioinforma.com/baja-california/aprueban-diputados-ley-amnistia-baja-california-n627522"
+  },
+  {
+    "no": 42,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Campeche. Congreso de Campeche aprueba Ley de Amnistía. Proceso.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://www.proceso.com.mx/nacional/2022/3/29/congreso-de-campeche-aprueba-ley-de-amnistia-promovida-por-morena-282931.html"
+  },
+  {
+    "no": 43,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Colima. Morena presentará iniciativa de Amnistía en el Congreso, para liberar narcomenudistas (Colima Noticias, 14 de diciembre de 2022).",
+    "sustenta": "Iniciativa en proceso de dictamen.",
+    "enlaces": "https://www.colimanoticias.com/morena-presentara-iniciativa-de-amnistia-en-el-congreso-para-liberar-narcomenudistas/"
+  },
+  {
+    "no": 44,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Durango. Aprueba Congreso Ley de Amnistía en Durango. Notigram.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://notigram.com/durango/local/aprueba-congreso-ley-de-amnistia-en-durango-20210527-512963"
+  },
+  {
+    "no": 45,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Estado de México. Publican lineamientos de la CODHEM para tramitar solicitudes de Amnistía en Edomex. Síntesis Informativa · Yo por la Justicia.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://sintesis.yoporlajusticia.gob.mx/2026/08/29/publican-lineamientos-de-la-codhem-para-tramitar-solicitudes-de-amnistia-en-edomex/"
+  },
+  {
+    "no": 46,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Guanajuato. Congreso del Estado desecha iniciativa de Ley de Amnistía. Periódico Correo.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://periodicocorreo.com.mx/vida-publica/2021/mar/25/congreso-del-estado-desecha-iniciativa-de-ley-de-amnistia-16278.html"
+  },
+  {
+    "no": 47,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Guerrero. El Congreso de Guerrero aprobó la Ley de Amnistía. Congreso del Estado de Guerrero.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://congresogro.gob.mx/63/inicio/2024/06/12/el-congreso-de-guerrero-aprobo-la-ley-de-amnistia/"
+  },
+  {
+    "no": 48,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Hidalgo. Aprueba Congreso de Hidalgo Ley de Amnistía. News Hidalgo.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://www.newshidalgo.com.mx/aprueba-congreso-ley-de-amnistia-presentada-por-fayad/"
+  },
+  {
+    "no": 49,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Morelos. En vigor, la Ley de Amnistía estatal en Morelos. La Unión de Morelos.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://www.launion.com.mx/morelos/politica/noticias/231534-en-vigor-la-ley-de-amnistia-estatal.html"
+  },
+  {
+    "no": 50,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Nayarit. Congreso de Nayarit aprueba Ley de Amnistía. El Heraldo de México.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://heraldodemexico.com.mx/nacional/2021/12/9/congreso-de-nayarit-aprueba-ley-de-amnistia-361170.html"
+  },
+  {
+    "no": 51,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Nuevo León. Congreso de Nuevo León aprueba Ley de Amnistía. Milenio.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://www.milenio.com/politica/congreso-de-nuevo-leon-aprueba-ley-de-amnistia"
+  },
+  {
+    "no": 52,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Oaxaca. Aprueba Congreso de Oaxaca Ley de Amnistía. Quadratín Oaxaca.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://oaxaca.quadratin.com.mx/aprueba-congreso-de-oaxaca-ley-de-amnistia/"
+  },
+  {
+    "no": 53,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Puebla. Congreso de Puebla aprueba la Ley de Amnistía. Municipios Puebla.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://archivo.municipiospuebla.mx/nota/2024-09-02/puebla/congreso-de-puebla-aprueba-la-ley-de-amnist%C3%ADa"
+  },
+  {
+    "no": 54,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Quintana Roo. Diputados aprueban Ley de Amnistía en Quintana Roo. Proceso.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://www.proceso.com.mx/nacional/estados/2021/12/14/diputados-aprueban-ley-de-amnistia-en-quintana-roo-277184.html"
+  },
+  {
+    "no": 55,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Sinaloa. Expide Congreso Ley de Amnistía del Estado de Sinaloa. H. Congreso del Estado de Sinaloa.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://www.congresosinaloa.gob.mx/comunicados/expide-congreso-ley-de-amnistia-del-estado-de-sinaloa/"
+  },
+  {
+    "no": 56,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Sonora. Morena en el Congreso de Sonora promueve la Ley de Amnistía (Radio Sonora, 22 de septiembre de 2022).",
+    "sustenta": "Iniciativa en proceso de dictamen.",
+    "enlaces": "https://www.radiosonora.com.mx/morena-en-el-congreso-de-sonora-promueve-la-ley-de-amnistia/"
+  },
+  {
+    "no": 57,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Tamaulipas. Dictamen y Decreto 65-123 por el que se expide la Ley de Amnistía. H. Congreso del Estado de Tamaulipas.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://www.congresotamaulipas.gob.mx/TrabajoLegislativo/Decretos/VerDictamen.asp?IdDecreto=24600"
+  },
+  {
+    "no": 58,
+    "rubro": "Notas de prensa y comunicados",
+    "cita": "Tlaxcala. Aprueba el Congreso de Tlaxcala la nueva Ley de Amnistía. Intolerancia Diario.",
+    "sustenta": "Información sobre el proceso legislativo local.",
+    "enlaces": "https://intoleranciadiario.com/tlax/articles/2021/02/18/974748-aprueba-el-congreso-de-tlaxcala-la-nueva-ley-de-amnistia.html"
+  }
+]

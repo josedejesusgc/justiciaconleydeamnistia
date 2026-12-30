@@ -1,0 +1,75 @@
+CÓMO CITAR — JUSTICIA CON LEY DE AMNISTÍA (DATOS ABIERTOS)
+==========================================================
+
+Sitio web:    https://josedejesusgc.github.io/justiciaconleydeamnistia/
+Repositorio:  https://github.com/josedejesusgc/justiciaconleydeamnistia
+Autor:        José de Jesús González Cruz
+Licencia:     Creative Commons Atribución 4.0 Internacional (CC BY 4.0)
+              https://creativecommons.org/licenses/by/4.0/deed.es
+
+1. CITA SUGERIDA DE LA PLATAFORMA (FORMATO APA)
+-----------------------------------------------
+González Cruz, J. de J. (2026). Justicia con Ley de Amnistía: observatorio de datos
+abiertos sobre la aplicación de la Ley de Amnistía en los Estados Unidos Mexicanos.
+Recuperado de https://josedejesusgc.github.io/justiciaconleydeamnistia/
+
+2. CITA SUGERIDA PARA UNA BASE DE DATOS DESCARGADA (CSV / JSON / GeoJSON)
+-------------------------------------------------------------------------
+González Cruz, J. de J. (2026). [Nombre de la base de datos o archivo], en Justicia
+con Ley de Amnistía [Conjunto de datos]. Repositorio abierto en GitHub.
+https://github.com/josedejesusgc/justiciaconleydeamnistia (Licencia CC BY 4.0).
+
+3. CITA DE LA MEMORIA DE TRABAJO PROFESIONAL (MARCO TEÓRICO Y MODELO)
+---------------------------------------------------------------------
+González Cruz, J. de J. (2026). La Amnistía como proceso de pacificación. Análisis de
+su implementación en el ámbito federal y propuestas para el fortalecimiento y mejora
+institucional [Memoria de trabajo profesional, Facultad de Estudios Superiores
+Acatlán, Universidad Nacional Autónoma de México].
+
+4. NOTA SOBRE DOCUMENTOS PÚBLICOS OFICIALES
+-------------------------------------------
+La licencia CC BY 4.0 cubre la sistematización, metodología, limpieza, estructura de
+variables, textos originales y visualizaciones creados por el autor. Los documentos oficiales
+anexos (leyes, actas, minutas, informes anuales, respuestas vía PNT y resoluciones
+del INAI) son información pública oficial emitida por las autoridades responsables en
+los Estados Unidos Mexicanos. Ninguna base contiene datos confidenciales, reservados
+ni datos personales identificables.
+
+5. CONTENIDOS CONCEPTUALES Y OPERATIVOS PUBLICADOS
+--------------------------------------------------
+Además de las bases de seguimiento, el repositorio publica:
+- datos/json/que_es_la_amnistia_catalogo.json: catálogo de contenidos y fuentes
+  primarias del apartado “¿Qué es la Amnistía?” (marco conceptual, diferencias con
+  otras figuras jurídicas, línea de tiempo histórica de antecedentes en México,
+  exposición de motivos de la Ley de Amnistía (2020) y experiencias Interamericanas).
+- datos/json/operatividad_ley_amnistia.json: base del Explorador interactivo de
+  Operatividad de la Ley de Amnistía (supuestos, criterios y requisitos), de
+  Amnistía Federal.
+- datos/resultados/resultados.csv y datos/json/resultados.json: Resultados
+  (cifras principales, bloques temáticos, cotejo por sesión y Conclusiones).
+- datos/dgsila/hallazgos.csv y datos/json/hallazgos.json: hallazgos de
+  Amnistía Federal.
+- datos/dgsila/comunicados_sesiones.csv y datos/json/comunicados_sesiones.json:
+  comunicados y publicaciones oficiales de difusión de las sesiones.
+- datos/dgsila/segundo_transitorio.csv y datos/json/segundo_transitorio.json:
+  texto del artículo Segundo Transitorio de la Ley de Amnistía.
+- datos/amnistia_estatal/amnistia_estatal_fuentes.csv y
+  datos/json/amnistia_estatal_fuentes.json: fuentes de referencia de
+  Amnistía Estatal.
+- datos/metodologia.csv y datos/json/metodologia.json: Metodología publicada
+  en Acerca del sitio.
+- assets/diagramas/: diagramas de flujo y macroprocesos en PDF (Ley de Amnistía
+  (2020), Amnistía Directa (Reforma 2024), Calificación de Amnistía y Reinserción
+  Social).
+- transparencia/expediente_transparencia_pnt_inai.zip: expediente completo de
+  transparencia con los 31 PDFs de las solicitudes PNT y los recursos de revisión
+  ante el INAI.
+
+6. CRÉDITO DE LAS ILUSTRACIONES EDITORIALES
+-------------------------------------------
+Las ilustraciones editoriales alojadas en assets/hitos/ (concepto de Amnistía, línea
+de tiempo histórica y experiencias Interamericanas) fueron generadas con Grok Imagine
+bajo los prompts diseñados por el autor José de Jesús González Cruz.
+Cita sugerida: González Cruz, J. de J. (2026). [Nombre de la ilustración], en
+Justicia con Ley de Amnistía. Ilustración editorial generada con Grok Imagine bajo
+prompt del autor. https://github.com/josedejesusgc/justiciaconleydeamnistia

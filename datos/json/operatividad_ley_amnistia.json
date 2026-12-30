@@ -1,0 +1,2533 @@
+{
+ "titulo": "Explorador interactivo de Operatividad de la Ley de Amnistía (supuestos, criterios y requisitos)",
+ "sitio": "https://josedejesusgc.github.io/justiciaconleydeamnistia/",
+ "apartado": "Amnistía Federal · 3. Operatividad de la Ley de Amnistía · 3.3 Explorador interactivo de Operatividad",
+ "autor": "José de Jesús González Cruz",
+ "licencia": "CC BY 4.0",
+ "fuente": "Datos tomados del explorador publicado en el sitio (js/operatividad.js), construido exclusivamente a partir del manual pedagógico (3.1, bloques A–D y C.1–C.9) y de los diagramas de flujo y macroprocesos (3.2).",
+ "nota": "Carácter pedagógico y orientador; no sustituye un dictamen oficial ni una resolución jurisdiccional. Se conservan los nombres internos de cada conjunto de datos (por ejemplo SUPUESTOS o CRIT) para facilitar su relación con el código del explorador.",
+ "supuestos_y_fases": {
+  "descripcion": "Supuestos del artículo 1 y del artículo 9 (Amnistía Directa, Reforma 2024) y fases del análisis",
+  "conjuntos": {
+   "SUPUESTOS": [
+    {
+     "id": "I",
+     "corto": "Fracción I",
+     "deshab": true,
+     "nombre": "Fracción I · Aborto",
+     "desc": "Delito de aborto, en cualquiera de sus modalidades, previsto en el Código Penal Federal, imputado a la madre del producto del embarazo interrumpido; al personal de servicios de la salud que auxilió en la interrupción, sin violencia y con el consentimiento de la madre; o a los familiares de la madre que auxiliaron. No se documentan casos en materia federal por estos delitos."
+    },
+    {
+     "id": "II",
+     "corto": "Fracción II",
+     "deshab": true,
+     "nombre": "Fracción II · Homicidio por razón de parentesco",
+     "desc": "Procede cuando el sujeto pasivo sea el producto de la concepción en cualquier momento de la preñez, en los mismos supuestos de la fracción I. No se documentan casos en materia federal por estos delitos."
+    },
+    {
+     "id": "III",
+     "corto": "Fracción III",
+     "nombre": "Fracción III · Delitos contra la salud",
+     "desc": "Por los delitos contra la salud a que se refieren los artículos 194, fracciones I y II, 195, 195 Bis y 198 del Código Penal Federal, siempre que sean de competencia federal, en términos del artículo 474 de la Ley General de Salud, cuando: a) Quien los haya cometido se encuentre en situación de pobreza, o de extrema vulnerabilidad por su condición de exclusión y discriminación, por tener una discapacidad permanente, o cuando el delito se haya cometido por indicación de su cónyuge, concubinario o concubina, pareja sentimental, pariente consanguíneo o por afinidad sin limitación de grado, o por temor fundado, así como quien haya sido obligado por grupos de la delincuencia organizada a cometer el delito; b) Quien pertenezca a un pueblo o comunidad indígena o afromexicana, en términos del artículo 2 de la Constitución Política de los Estados Unidos Mexicanos, y se encuentre en alguna de las hipótesis mencionadas en el inciso anterior; c) Las personas consumidoras que hayan poseído narcóticos en cantidades superiores hasta en dos tantos a la dosis máxima de consumo personal e inmediato, a que se refiere el artículo 479 de la Ley General de Salud, siempre que no haya sido con fines de distribución o venta."
+    },
+    {
+     "id": "IV",
+     "corto": "Fracción IV",
+     "nombre": "Fracción IV · Personas indígenas",
+     "desc": "Por cualquier delito, a personas pertenecientes a los pueblos y comunidades indígenas que durante su proceso no hayan accedido plenamente a la jurisdicción del Estado, por no haber sido garantizado el derecho a contar con intérpretes o defensores que tuvieran conocimiento de su lengua y cultura."
+    },
+    {
+     "id": "V",
+     "corto": "Fracción V",
+     "nombre": "Fracción V · Robo simple sin violencia",
+     "desc": "Por el delito de robo simple y sin violencia, siempre que no amerite pena privativa de la libertad de más de cuatro años."
+    },
+    {
+     "id": "VI",
+     "corto": "Fracción VI",
+     "deshab": true,
+     "nombre": "Fracción VI · Sedición",
+     "desc": "Por el delito de sedición, o porque hayan invitado, instigado o incitado a la comisión de este delito formando parte de grupos impulsados por razones políticas con el propósito de alterar la vida institucional, siempre que no se trate de terrorismo, y que en los hechos no se haya producido la privación de la vida, lesiones graves a otra persona o se hayan empleado o utilizado armas de fuego. No se documentan casos en materia federal por estos delitos."
+    },
+    {
+     "id": "AD",
+     "corto": "Art. 9",
+     "nombre": "Art. 9 · Amnistía Directa (Reforma 2024)",
+     "desc": "Facultad exclusiva del titular del Poder Ejecutivo Federal, adicionada por la reforma publicada el 14 de junio de 2024, para otorgar de manera directa la Amnistía por cualquier delito a personas que aporten elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano."
+    }
+   ],
+   "FASES": [
+    {
+     "id": "f1",
+     "nombre": "Filtros de entrada y notoria improcedencia"
+    },
+    {
+     "id": "f2",
+     "nombre": "Análisis de fondo y vulnerabilidad"
+    },
+    {
+     "id": "f3",
+     "nombre": "Integración del expediente"
+    },
+    {
+     "id": "f4",
+     "nombre": "Competencia judicial y Calificación"
+    },
+    {
+     "id": "f5",
+     "nombre": "Impugnación y efectos plenos"
+    },
+    {
+     "id": "f6",
+     "nombre": "Reinserción social"
+    }
+   ],
+   "CORTOS": {
+    "f1": "Filtros de entrada",
+    "f2": "Fondo y vulnerabilidad",
+    "f3": "Integración del expediente",
+    "f4": "Competencia y Calificación",
+    "f5": "Impugnación y efectos",
+    "f6": "Reinserción social"
+   }
+  }
+ },
+ "matriz_supuestos_fases": {
+  "descripcion": "Matriz de supuestos × fases: pregunta orientadora (q), autoridades y actores (a), fundamentos (f) y salida (s) de cada celda",
+  "conjuntos": {
+   "M": {
+    "I": {
+     "f1": {
+      "q": "Verificar la competencia federal, la temporalidad, la no reincidencia y que no se actualice una causal de exclusión. El artículo 2 excluye los delitos contra la vida o la integridad corporal, salvo lo establecido en el artículo 1, fracciones I y II.",
+      "a": [
+       "Persona solicitante y constancias certificadas de la causa penal.",
+       "Juzgados federales que conozcan de la causa.",
+       "OADPRS, para antecedentes penales."
+      ],
+      "f": [
+       "Artículos 1 y 2 de la Ley de Amnistía.",
+       "Registro digital 313614 (temporalidad)."
+      ],
+      "s": "Si falla un filtro, la solicitud se determina como notoriamente improcedente; si se superan, se analiza el supuesto de aborto."
+     },
+     "f2": {
+      "q": "Identificar si el delito de aborto se imputa a la madre, al personal de servicios de la salud que auxilió sin violencia y con el consentimiento de la madre, o a los familiares que auxiliaron. Valorar el contexto de relaciones de dependencia, presión o violencia.",
+      "a": [
+       "Constancias de la causa penal.",
+       "Estudios socioeconómicos o dictámenes psicológicos, si hay indicios de violencia familiar."
+      ],
+      "f": [
+       "Artículo 1, fracción I, de la Ley de Amnistía.",
+       "Perspectiva de género: 1a./J. 22/2016 (10a.), Registro digital 2011430.",
+       "Convención de Belém do Pará."
+      ],
+      "s": "En materia federal no se han registrado causas penales por este delito, por lo que el supuesto ha resultado inoperante en ese ámbito."
+     },
+     "f3": {
+      "q": "Reunir las constancias procesales que acrediten la modalidad imputada y la situación jurídica.",
+      "a": [
+       "Persona solicitante: puede aportar documentos, constancias o aclaraciones que complementen su solicitud.",
+       "Poder Judicial de la Federación y juzgados que conozcan de la causa penal o del expediente de ejecución penal: constancias procesales y de ejecución.",
+       "Órgano Administrativo Desconcentrado Prevención y Readaptación Social (OADPRS): antecedentes penales y estatus jurídico, útiles para revisar el requisito de no reincidencia.",
+       "Centros de Reinserción Social (estatales) y Centros Federales de Readaptación Social: ficha jurídica y estudios socioeconómicos.",
+       "Instituto Federal de Defensoría Pública (IFDP): ficha jurídica y estudios socioeconómicos practicados por trabajo social.",
+       "Órganos de las entidades federativas, cuando puedan remitir información complementaria."
+      ],
+      "f": [
+       "Fase 4 del manual: integración del expediente.",
+       "Lineamientos para el procedimiento de atención de las solicitudes de Amnistía."
+      ],
+      "s": "Con el expediente integrado se elabora el proyecto fundado y motivado."
+     },
+     "f4": {
+      "q": "Identificar el órgano jurisdiccional federal que tramita y resuelve la solicitud y seguir el macroproceso para las Calificaciones de Amnistía.",
+      "a": [
+       "Secretaría Técnica de la Comisión de Amnistía.",
+       "Comisión de Amnistía.",
+       "Juzgado federal competente."
+      ],
+      "f": [
+       "Acuerdo General 21/2020 del CJF, artículos 37 y 38.",
+       "Artículos 3 y 7 de la Ley de Amnistía."
+      ],
+      "s": "Si la Comisión determina la procedencia, la somete a la Calificación de un juez federal."
+     },
+     "f5": {
+      "q": "Revisar las vías frente a una negativa o negativa ficta y los efectos plenos de la Amnistía.",
+      "a": [
+       "Persona solicitante.",
+       "Juez de ejecución penal o Juzgado de Distrito de Amparo en Materia Penal."
+      ],
+      "f": [
+       "c2029343",
+       "c2026770",
+       "c2026769",
+       "c330276"
+      ],
+      "s": "Efectos plenos: inmediata libertad, en su caso, y eliminación de los antecedentes penales."
+     },
+     "f6": {
+      "q": "Ubicar a la persona beneficiaria en las siete etapas del proceso de reinserción social.",
+      "a": [
+       "Secretaría de Gobernación (UASJ).",
+       "Dependencias federales y estatales."
+      ],
+      "f": [
+       "Artículo 8 de la Ley de Amnistía.",
+       "Artículo 18 constitucional y artículos 4 y 207 de la LNEP."
+      ],
+      "s": "Vinculación interinstitucional y acompañamiento postpenal."
+     }
+    },
+    "II": {
+     "f1": {
+      "q": "Verificar la competencia federal, la temporalidad, la no reincidencia y las causales de exclusión. El artículo 2 excluye los delitos contra la vida o la integridad corporal, salvo lo establecido en el artículo 1, fracciones I y II.",
+      "a": [
+       "Constancias certificadas de la causa penal.",
+       "OADPRS, para antecedentes penales."
+      ],
+      "f": [
+       "Artículos 1 y 2 de la Ley de Amnistía.",
+       "Registro digital 313614 (temporalidad)."
+      ],
+      "s": "Si falla un filtro, notoria improcedencia; si se superan, se analiza el supuesto."
+     },
+     "f2": {
+      "q": "Verificar que el sujeto pasivo sea el producto de la concepción en cualquier momento de la preñez, en los mismos supuestos de la fracción I, y valorar el contexto de relaciones asimétricas de poder.",
+      "a": [
+       "Constancias de la causa penal.",
+       "Estudios socioeconómicos o dictámenes psicológicos."
+      ],
+      "f": [
+       "Artículo 1, fracción II, de la Ley de Amnistía.",
+       "1a./J. 22/2016 (10a.), Registro digital 2011430.",
+       "Convención de Belém do Pará."
+      ],
+      "s": "Comparte la misma situación de inoperancia en el ámbito federal que el delito de aborto."
+     },
+     "f3": {
+      "q": "Reunir las constancias procesales que acrediten el supuesto y la situación jurídica.",
+      "a": [
+       "Persona solicitante: puede aportar documentos, constancias o aclaraciones que complementen su solicitud.",
+       "Poder Judicial de la Federación y juzgados que conozcan de la causa penal o del expediente de ejecución penal: constancias procesales y de ejecución.",
+       "Órgano Administrativo Desconcentrado Prevención y Readaptación Social (OADPRS): antecedentes penales y estatus jurídico, útiles para revisar el requisito de no reincidencia.",
+       "Centros de Reinserción Social (estatales) y Centros Federales de Readaptación Social: ficha jurídica y estudios socioeconómicos.",
+       "Instituto Federal de Defensoría Pública (IFDP): ficha jurídica y estudios socioeconómicos practicados por trabajo social.",
+       "Órganos de las entidades federativas, cuando puedan remitir información complementaria."
+      ],
+      "f": [
+       "Fase 4 del manual: integración del expediente."
+      ],
+      "s": "Con el expediente integrado se elabora el proyecto fundado y motivado."
+     },
+     "f4": {
+      "q": "Identificar el órgano jurisdiccional federal competente y seguir el macroproceso para las Calificaciones de Amnistía.",
+      "a": [
+       "Secretaría Técnica y Comisión de Amnistía.",
+       "Juzgado federal competente."
+      ],
+      "f": [
+       "Acuerdo General 21/2020 del CJF, artículos 37 y 38."
+      ],
+      "s": "La determinación favorable se somete a la Calificación de un juez federal."
+     },
+     "f5": {
+      "q": "Revisar las vías de impugnación y los efectos plenos.",
+      "a": [
+       "Persona solicitante.",
+       "Juez de ejecución penal o Juzgado de Distrito de Amparo en Materia Penal."
+      ],
+      "f": [
+       "c2029343",
+       "c2026770",
+       "c2026769",
+       "c330276"
+      ],
+      "s": "Efectos plenos: inmediata libertad, en su caso, y eliminación de los antecedentes penales."
+     },
+     "f6": {
+      "q": "Ubicar a la persona beneficiaria en las siete etapas del proceso de reinserción social.",
+      "a": [
+       "Secretaría de Gobernación (UASJ)."
+      ],
+      "f": [
+       "Artículo 8 de la Ley de Amnistía."
+      ],
+      "s": "Vinculación interinstitucional y acompañamiento postpenal."
+     }
+    },
+    "III": {
+     "f1": {
+      "q": "Verificar la competencia federal, también respecto de la cantidad del narcótico (artículo 474 de la Ley General de Salud), la temporalidad y la no reincidencia. La exclusión del artículo 2 no se aplica a los casos que la propia fracción III comprende.",
+      "a": [
+       "Constancias de la causa penal con la cantidad y el tipo de narcótico.",
+       "OADPRS, para antecedentes penales."
+      ],
+      "f": [
+       "Artículos 1 y 2 de la Ley de Amnistía.",
+       "Artículos 474 y 479 de la Ley General de Salud.",
+       "Registro digital 313614 (temporalidad)."
+      ],
+      "s": "Si falla un filtro, notoria improcedencia; si se superan, se identifican la conducta y el inciso aplicable."
+     },
+     "f2": {
+      "q": "Identificar la conducta (producir, transportar, traficar, comerciar, suministrar, poseer, entre otras) y el inciso: a) pobreza o extrema vulnerabilidad, indicación de una persona cercana, temor fundado u obligación por la delincuencia organizada; b) pueblo o comunidad indígena o afromexicana; c) personas consumidoras, con cantidades superiores a la dosis del artículo 479 hasta en dos tantos. Valorar la pobreza con los 9 indicadores del artículo 36 de la LGDS: ingreso corriente per cápita frente a la LPI y la LPEI, seis carencias sociales y dos indicadores de contexto territorial. Hay pobreza cuando el ingreso es inferior a la LPI y existe al menos una carencia social, y pobreza extrema cuando el ingreso es inferior a la LPEI y existen 3 o más carencias. Considerar además los factores interseccionales (pertenencia indígena o afromexicana, persona adulta mayor, mujer, dependientes económicos, violencia familiar o relación asimétrica de poder y condición migrante) y el mínimo vital.",
+      "a": [
+       "Constancias de programas sociales y certificados de pobreza.",
+       "Peritajes socioeconómicos de trabajo social de los centros de reinserción social o de la Defensoría Pública.",
+       "Dictamen de cantidad y tipo de narcótico."
+      ],
+      "f": [
+       "Artículo 1, fracción III, de la Ley de Amnistía.",
+       "Artículo 36 de la LGDS (9 indicadores).",
+       "Mínimo vital: Registros digitales 172545 y 159820.",
+       "P./J. 85/2009 y P./J. 86/2009 (Registros digitales 166608 y 166607)."
+      ],
+      "s": "Si se acredita alguno de los incisos, se elabora un proyecto de procedencia; si no, de improcedencia."
+     },
+     "f3": {
+      "q": "Integrar las constancias procesales, los antecedentes y los estudios socioeconómicos que acrediten la pobreza, la vulnerabilidad o la calidad de persona consumidora. Ordenar los datos del estudio socioeconómico del IFDP o de los centros penitenciarios conforme a los 9 indicadores del artículo 36 de la LGDS, para distinguir pobreza (ingreso inferior a la LPI y al menos 1 carencia social) de pobreza extrema (ingreso inferior a la LPEI y 3 o más carencias sociales).",
+      "a": [
+       "Persona solicitante: puede aportar documentos, constancias o aclaraciones que complementen su solicitud.",
+       "Poder Judicial de la Federación y juzgados que conozcan de la causa penal o del expediente de ejecución penal: constancias procesales y de ejecución.",
+       "Órgano Administrativo Desconcentrado Prevención y Readaptación Social (OADPRS): antecedentes penales y estatus jurídico, útiles para revisar el requisito de no reincidencia.",
+       "Centros de Reinserción Social (estatales) y Centros Federales de Readaptación Social: ficha jurídica y estudios socioeconómicos.",
+       "Instituto Federal de Defensoría Pública (IFDP): ficha jurídica y estudios socioeconómicos practicados por trabajo social.",
+       "Órganos de las entidades federativas, cuando puedan remitir información complementaria."
+      ],
+      "f": [
+       "Fase 4 del manual: integración del expediente."
+      ],
+      "s": "Si el expediente no está completo, se amplía el plazo, hasta por dos meses."
+     },
+     "f4": {
+      "q": "Identificar el órgano jurisdiccional federal competente y seguir el macroproceso para las Calificaciones de Amnistía (prevención de 72 h en el auto inicial).",
+      "a": [
+       "Secretaría Técnica y Comisión de Amnistía.",
+       "Juzgado de Ejecución de Sentencias u órgano competente."
+      ],
+      "f": [
+       "Acuerdo General 21/2020 del CJF, artículos 37 y 38.",
+       "Artículos 3 y 7 de la Ley de Amnistía."
+      ],
+      "s": "La Calificación confirma o no la determinación de la Comisión de Amnistía."
+     },
+     "f5": {
+      "q": "Revisar las vías de impugnación y los efectos plenos, en especial la eliminación de los antecedentes penales, que cobra relevancia en delitos contra la salud.",
+      "a": [
+       "Persona solicitante.",
+       "Juez de ejecución penal o Juzgado de Distrito de Amparo en Materia Penal."
+      ],
+      "f": [
+       "c2029343",
+       "c2026770",
+       "c2026769",
+       "c330276",
+       "ar637"
+      ],
+      "s": "Si hubo libertad anticipada, la Calificación no debe omitir pronunciarse sobre la cancelación de antecedentes, ante el precedente del Amparo en Revisión 637/2023 (Registro digital 34038)."
+     },
+     "f6": {
+      "q": "Ubicar a la persona beneficiaria en las siete etapas del proceso de reinserción social.",
+      "a": [
+       "Secretaría de Gobernación (UASJ).",
+       "STPS, SEP, IMSS, SS, INEA, entre otras."
+      ],
+      "f": [
+       "Artículo 8 de la Ley de Amnistía.",
+       "Artículos 4 y 207 de la LNEP."
+      ],
+      "s": "Vinculación con trabajo, capacitación, educación, salud y deporte."
+     }
+    },
+    "IV": {
+     "f1": {
+      "q": "Verificar la competencia federal, la temporalidad y la no reincidencia, y revisar las causales de exclusión del artículo 2 de la Ley de Amnistía: la expresión “cualquier delito” no es absoluta, pues si el delito está excluido (por ejemplo, delincuencia organizada, homicidio, secuestro o uso de armas de fuego), la solicitud resulta improcedente aunque la persona sea indígena y no haya contado con intérprete o defensor.",
+      "a": [
+       "Constancias certificadas de la causa penal, para identificar el delito.",
+       "OADPRS, para antecedentes penales."
+      ],
+      "f": [
+       "Artículos 1, fracción IV, y 2 de la Ley de Amnistía.",
+       "Registro digital 2025793 (criterio orientador y comparativo desde la Ley de Amnistía del Estado de México).",
+       "Registro digital 313614 (temporalidad)."
+      ],
+      "s": "Si se actualiza una exclusión del artículo 2, notoria improcedencia; si no, se analiza el fondo."
+     },
+     "f2": {
+      "q": "Reconocer la pertenencia a un pueblo o comunidad indígena a partir de la autoadscripción y comprobar que durante el proceso no se garantizó intérprete o defensor con conocimiento de la lengua y la cultura, y que esa omisión afectó sustancialmente el derecho de defensa.",
+      "a": [
+       "Constancias del proceso penal sobre intérprete y defensa.",
+       "Constancia de la comunidad, registro del INPI o reconocimiento jurisdiccional, sin que sean indispensables."
+      ],
+      "f": [
+       "Artículo 2o., apartado A, fracción VIII, constitucional.",
+       "1a./J. 57/2022 (11a.), Registro digital 2024732.",
+       "1a./J. 60/2013 (10a.) y 1a./J. 59/2013 (10a.).",
+       "Convenio 169 de la OIT; casos Rosendo Cantú y Fernández Ortega vs. México."
+      ],
+      "s": "En este supuesto no se juzga sólo la conducta, sino la legitimidad del procedimiento penal."
+     },
+     "f3": {
+      "q": "Integrar las constancias del proceso que permitan verificar la asistencia de intérprete o defensor con conocimiento de la lengua y la cultura.",
+      "a": [
+       "Persona solicitante: puede aportar documentos, constancias o aclaraciones que complementen su solicitud.",
+       "Poder Judicial de la Federación y juzgados que conozcan de la causa penal o del expediente de ejecución penal: constancias procesales y de ejecución.",
+       "Órgano Administrativo Desconcentrado Prevención y Readaptación Social (OADPRS): antecedentes penales y estatus jurídico, útiles para revisar el requisito de no reincidencia.",
+       "Centros de Reinserción Social (estatales) y Centros Federales de Readaptación Social: ficha jurídica y estudios socioeconómicos.",
+       "Instituto Federal de Defensoría Pública (IFDP): ficha jurídica y estudios socioeconómicos practicados por trabajo social.",
+       "Órganos de las entidades federativas, cuando puedan remitir información complementaria."
+      ],
+      "f": [
+       "Fase 4 del manual: integración del expediente."
+      ],
+      "s": "Con el expediente integrado se elabora el proyecto fundado y motivado."
+     },
+     "f4": {
+      "q": "Identificar el órgano jurisdiccional federal competente y seguir el macroproceso para las Calificaciones de Amnistía.",
+      "a": [
+       "Secretaría Técnica y Comisión de Amnistía.",
+       "Juzgado federal competente."
+      ],
+      "f": [
+       "Acuerdo General 21/2020 del CJF, artículos 37 y 38."
+      ],
+      "s": "La determinación favorable se somete a la Calificación de un juez federal."
+     },
+     "f5": {
+      "q": "Revisar las vías de impugnación y los efectos plenos.",
+      "a": [
+       "Persona solicitante.",
+       "Juez de ejecución penal o Juzgado de Distrito de Amparo en Materia Penal."
+      ],
+      "f": [
+       "c2029343",
+       "c2026770",
+       "c2026769",
+       "c330276"
+      ],
+      "s": "Efectos plenos: inmediata libertad, en su caso, y eliminación de los antecedentes penales."
+     },
+     "f6": {
+      "q": "Ubicar a la persona beneficiaria en las siete etapas del proceso de reinserción social, considerando su lengua y contexto comunitario.",
+      "a": [
+       "Secretaría de Gobernación (UASJ).",
+       "Sistemas Estatales de Reinserción."
+      ],
+      "f": [
+       "Artículo 8 de la Ley de Amnistía."
+      ],
+      "s": "Vinculación interinstitucional y acompañamiento postpenal."
+     }
+    },
+    "V": {
+     "f1": {
+      "q": "Verificar la competencia federal, la temporalidad, la no reincidencia y las causales de exclusión del artículo 2, en especial el uso de violencia o de armas de fuego.",
+      "a": [
+       "Constancias certificadas de la causa penal.",
+       "OADPRS, para antecedentes penales."
+      ],
+      "f": [
+       "Artículos 1 y 2 de la Ley de Amnistía.",
+       "Registro digital 313614 (temporalidad)."
+      ],
+      "s": "Si falla un filtro, notoria improcedencia; si se superan, se analiza el supuesto."
+     },
+     "f2": {
+      "q": "Verificar que se trate de robo simple y sin violencia, y que no amerite pena privativa de la libertad de más de cuatro años.",
+      "a": [
+       "Sentencia o constancias que precisen la modalidad y la pena."
+      ],
+      "f": [
+       "Artículo 1, fracción V, de la Ley de Amnistía."
+      ],
+      "s": "Si el robo fue con violencia o la pena excede cuatro años, el supuesto no se actualiza."
+     },
+     "f3": {
+      "q": "Reunir las constancias que acrediten la modalidad del robo y la pena.",
+      "a": [
+       "Persona solicitante: puede aportar documentos, constancias o aclaraciones que complementen su solicitud.",
+       "Poder Judicial de la Federación y juzgados que conozcan de la causa penal o del expediente de ejecución penal: constancias procesales y de ejecución.",
+       "Órgano Administrativo Desconcentrado Prevención y Readaptación Social (OADPRS): antecedentes penales y estatus jurídico, útiles para revisar el requisito de no reincidencia.",
+       "Centros de Reinserción Social (estatales) y Centros Federales de Readaptación Social: ficha jurídica y estudios socioeconómicos.",
+       "Instituto Federal de Defensoría Pública (IFDP): ficha jurídica y estudios socioeconómicos practicados por trabajo social.",
+       "Órganos de las entidades federativas, cuando puedan remitir información complementaria."
+      ],
+      "f": [
+       "Fase 4 del manual: integración del expediente."
+      ],
+      "s": "Con el expediente integrado se elabora el proyecto fundado y motivado."
+     },
+     "f4": {
+      "q": "Identificar el órgano jurisdiccional federal competente y seguir el macroproceso para las Calificaciones de Amnistía.",
+      "a": [
+       "Secretaría Técnica y Comisión de Amnistía.",
+       "Juzgado federal competente."
+      ],
+      "f": [
+       "Acuerdo General 21/2020 del CJF, artículos 37 y 38."
+      ],
+      "s": "La determinación favorable se somete a la Calificación de un juez federal."
+     },
+     "f5": {
+      "q": "Revisar las vías de impugnación y los efectos plenos.",
+      "a": [
+       "Persona solicitante.",
+       "Juez de ejecución penal o Juzgado de Distrito de Amparo en Materia Penal."
+      ],
+      "f": [
+       "c2029343",
+       "c2026770",
+       "c2026769",
+       "c330276"
+      ],
+      "s": "Efectos plenos: inmediata libertad, en su caso, y eliminación de los antecedentes penales."
+     },
+     "f6": {
+      "q": "Ubicar a la persona beneficiaria en las siete etapas del proceso de reinserción social.",
+      "a": [
+       "Secretaría de Gobernación (UASJ)."
+      ],
+      "f": [
+       "Artículo 8 de la Ley de Amnistía."
+      ],
+      "s": "Vinculación interinstitucional y acompañamiento postpenal."
+     }
+    },
+    "VI": {
+     "f1": {
+      "q": "Verificar la competencia federal, la temporalidad, la no reincidencia y las causales de exclusión del artículo 2.",
+      "a": [
+       "Constancias certificadas de la causa penal.",
+       "OADPRS, para antecedentes penales."
+      ],
+      "f": [
+       "Artículos 1 y 2 de la Ley de Amnistía.",
+       "Registro digital 313614 (temporalidad)."
+      ],
+      "s": "Si falla un filtro, notoria improcedencia; si se superan, se analiza el supuesto."
+     },
+     "f2": {
+      "q": "Verificar que se trate de sedición, o de invitar, instigar o incitar a cometerla formando parte de grupos impulsados por razones políticas, siempre que no se trate de terrorismo y que no se haya producido la privación de la vida, lesiones graves o el uso de armas de fuego.",
+      "a": [
+       "Constancias de la causa penal sobre los hechos y su contexto."
+      ],
+      "f": [
+       "Artículo 1, fracción VI, de la Ley de Amnistía."
+      ],
+      "s": "Si concurre terrorismo, privación de la vida, lesiones graves o armas de fuego, el supuesto no se actualiza."
+     },
+     "f3": {
+      "q": "Reunir las constancias que acrediten los hechos y la ausencia de las condiciones excluyentes del supuesto.",
+      "a": [
+       "Persona solicitante: puede aportar documentos, constancias o aclaraciones que complementen su solicitud.",
+       "Poder Judicial de la Federación y juzgados que conozcan de la causa penal o del expediente de ejecución penal: constancias procesales y de ejecución.",
+       "Órgano Administrativo Desconcentrado Prevención y Readaptación Social (OADPRS): antecedentes penales y estatus jurídico, útiles para revisar el requisito de no reincidencia.",
+       "Centros de Reinserción Social (estatales) y Centros Federales de Readaptación Social: ficha jurídica y estudios socioeconómicos.",
+       "Instituto Federal de Defensoría Pública (IFDP): ficha jurídica y estudios socioeconómicos practicados por trabajo social.",
+       "Órganos de las entidades federativas, cuando puedan remitir información complementaria."
+      ],
+      "f": [
+       "Fase 4 del manual: integración del expediente."
+      ],
+      "s": "Con el expediente integrado se elabora el proyecto fundado y motivado."
+     },
+     "f4": {
+      "q": "Identificar el órgano jurisdiccional federal competente y seguir el macroproceso para las Calificaciones de Amnistía.",
+      "a": [
+       "Secretaría Técnica y Comisión de Amnistía.",
+       "Juzgado federal competente."
+      ],
+      "f": [
+       "Acuerdo General 21/2020 del CJF, artículos 37 y 38."
+      ],
+      "s": "La determinación favorable se somete a la Calificación de un juez federal."
+     },
+     "f5": {
+      "q": "Revisar las vías de impugnación y los efectos plenos.",
+      "a": [
+       "Persona solicitante.",
+       "Juez de ejecución penal o Juzgado de Distrito de Amparo en Materia Penal."
+      ],
+      "f": [
+       "c2029343",
+       "c2026770",
+       "c2026769",
+       "c330276"
+      ],
+      "s": "Efectos plenos: inmediata libertad, en su caso, y eliminación de los antecedentes penales."
+     },
+     "f6": {
+      "q": "Ubicar a la persona beneficiaria en las siete etapas del proceso de reinserción social.",
+      "a": [
+       "Secretaría de Gobernación (UASJ)."
+      ],
+      "f": [
+       "Artículo 8 de la Ley de Amnistía."
+      ],
+      "s": "Vinculación interinstitucional y acompañamiento postpenal."
+     }
+    },
+    "AD": {
+     "f1": {
+      "q": "Revisar los requisitos formales mínimos en la evaluación preliminar. Si aplica, se previene por única vez y la persona debe contestar en 5 días hábiles; si no contesta o no cumple lo prevenido, se desecha la solicitud.",
+      "a": [
+       "Persona interesada, familiar, representante legal u organismo público de derechos humanos.",
+       "Secretaría Técnica de la Comisión de Amnistía."
+      ],
+      "f": [
+       "Artículo 9 de la Ley de Amnistía (reforma del 14 de junio de 2024).",
+       "Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa (4 de junio de 2024)."
+      ],
+      "s": "Si se cumplen los requisitos de procedencia, se emite el acuerdo de admisión y se notifica."
+     },
+     "f2": {
+      "q": "Valorar si la persona aporta elementos comprobables útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano; la Amnistía Directa (Reforma 2024) puede otorgarse por cualquier delito.",
+      "a": [
+       "Elementos aportados por la persona interesada o peticionaria.",
+       "Información de autoridades competentes, en vía de colaboración."
+      ],
+      "f": [
+       "Artículo 9 de la Ley de Amnistía.",
+       "Criterios para el análisis de fondo de los Lineamientos de Amnistía Directa."
+      ],
+      "s": "La Secretaría Técnica elabora el proyecto de resolución y lo turna a la Comisión de Amnistía."
+     },
+     "f3": {
+      "q": "Integrar un expediente por cada solicitud; pueden crearse grupos de trabajo.",
+      "a": [
+       "La solicitud puede presentarla la persona interesada, un familiar, su representante legal o un organismo público de derechos humanos.",
+       "La Secretaría Técnica integra un expediente por cada solicitud y puede solicitar información, en vía de colaboración, a las autoridades competentes, así como información adicional a la persona interesada o peticionaria; pueden crearse grupos de trabajo.",
+       "Prevención por única vez: la persona debe contestar en 5 días hábiles; si no contesta o no cumple lo prevenido, se desecha la solicitud."
+      ],
+      "f": [
+       "Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa."
+      ],
+      "s": "Con el expediente integrado se realiza el análisis de fondo."
+     },
+     "f4": {
+      "q": "La Comisión de Amnistía delibera y vota. Si aprueba el proyecto favorable, lo remite a la Consejería Jurídica, que lo valida y lo remite al Ejecutivo Federal para su suscripción; no sigue la ruta de Calificación judicial de las solicitudes ordinarias.",
+      "a": [
+       "Comisión de Amnistía.",
+       "Consejería Jurídica.",
+       "Persona titular del Poder Ejecutivo Federal.",
+       "Poder Judicial Federal, para el cumplimiento y la ejecución."
+      ],
+      "f": [
+       "Artículo 9 de la Ley de Amnistía.",
+       "Diagrama de flujo de Ley de Amnistía Directa (Reforma 2024) (3.2.2)."
+      ],
+      "s": "La autoridad judicial ejecuta lo resuelto (liberación, cierre del proceso, entre otros efectos)."
+     },
+     "f5": {
+      "q": "Revisar los efectos de la Amnistía y las vías para controvertir una determinación negativa.",
+      "a": [
+       "Persona interesada.",
+       "Autoridad judicial."
+      ],
+      "f": [
+       "c330276",
+       "c2029343",
+       "c2026770",
+       "c2026769"
+      ],
+      "s": "Efectos plenos: inmediata libertad, en su caso, y eliminación de los antecedentes penales."
+     },
+     "f6": {
+      "q": "Ubicar a la persona beneficiaria en las siete etapas del proceso de reinserción social.",
+      "a": [
+       "Secretaría de Gobernación (UASJ)."
+      ],
+      "f": [
+       "Artículo 8 de la Ley de Amnistía."
+      ],
+      "s": "Vinculación interinstitucional y acompañamiento postpenal."
+     }
+    }
+   },
+   "FILTROS_COMUNES": "Competencia federal y situación jurídica (artículo 1); fecha de comisión anterior a la entrada en vigor (hasta el 22 de abril de 2020); ausencia de reincidencia respecto del delito; y ausencia de causales de exclusión del artículo 2.",
+   "IMPUG": [
+    "c2029343",
+    "c2026770",
+    "c2026769"
+   ]
+  }
+ },
+ "criterios_juridicos": {
+  "descripcion": "Criterios jurisprudenciales, precedentes y normativa citados en el explorador",
+  "conjuntos": {
+   "CRIT": {
+    "c330276": {
+     "id": "330276",
+     "tipo": "Tesis aislada · Segunda Sala · 5a. Época",
+     "clave": "Registro digital 330276",
+     "rubro": "AMNISTIA, NATURALEZA JURIDICA Y EFECTOS DE LA",
+     "uso": "Ilustra los efectos plenos de la Amnistía: si la persona está privada de la libertad, debe recobrar su inmediata libertad, y el órgano jurisdiccional debe ordenar que se apliquen todos sus efectos, entre ellos la eliminación de los antecedentes penales."
+    },
+    "c313614": {
+     "id": "313614",
+     "tipo": "Tesis aislada · Primera Sala · 5a. Época",
+     "clave": "Registro digital 313614",
+     "rubro": "AMNISTIA",
+     "uso": "La Amnistía sólo produce efectos respecto de los hechos pasados; invocarla para hechos posteriores a la entrada en vigor de la Ley resulta notoriamente improcedente y desnaturalizaría la figura y sus efectos."
+    },
+    "c2029343": {
+     "id": "2029343",
+     "tipo": "Jurisprudencia · Primera Sala · 11a. Época",
+     "clave": "1a./J. 135/2024 (11a.) · Registro digital 2029343",
+     "rubro": "SOLICITUD DE AMNISTÍA EN EL ÁMBITO FEDERAL. VÍAS PARA IMPUGNAR LA NEGATIVA POR PARTE DE LA COMISIÓN DE AMNISTÍA",
+     "uso": "Frente a una negativa de la Comisión de Amnistía, la persona puede elegir entre la vía ordinaria ante el juez de ejecución penal y el juicio de amparo, sin que se le exija agotar antes el principio de definitividad."
+    },
+    "c2026770": {
+     "id": "2026770",
+     "tipo": "Jurisprudencia · Primera Sala · 11a. Época",
+     "clave": "1a./J. 90/2023 (11a.) · Registro digital 2026770",
+     "rubro": "NEGATIVA FICTA O TÁCITA DEL BENEFICIO DE AMNISTÍA. ANTE LA FALTA DE REGULACIÓN EN LA LEY DE AMNISTÍA SOBRE EL RECURSO EFECTIVO EN SU CONTRA, RESULTA PROCEDENTE EL JUICIO DE AMPARO INDIRECTO",
+     "uso": "Si transcurren cuatro meses sin que la Comisión notifique su determinación, la solicitud se entiende resuelta en sentido negativo y procede el amparo indirecto ante el Juzgado de Distrito de Amparo en Materia Penal."
+    },
+    "c2026769": {
+     "id": "2026769",
+     "tipo": "Jurisprudencia · Primera Sala · 11a. Época",
+     "clave": "1a./J. 91/2023 (11a.) · Registro digital 2026769",
+     "rubro": "NEGATIVA FICTA O TÁCITA DEL BENEFICIO DE AMNISTÍA. EL ARTÍCULO 3 DE LA LEY DE AMNISTÍA VULNERA LOS DERECHOS DE SEGURIDAD JURÍDICA Y ACCESO A UN RECURSO EFECTIVO AL NO ESPECIFICAR EL MEDIO DE IMPUGNACIÓN APLICABLE",
+     "uso": "El artículo 3 de la Ley de Amnistía no identifica con claridad el recurso contra la negativa ficta, y esa falta de precisión no puede convertirse en un obstáculo para controvertir la negativa."
+    },
+    "c2025793": {
+     "id": "2025793",
+     "tipo": "Tesis aislada · Tercer Tribunal Colegiado en Materia Penal del Segundo Circuito · 11a. Época",
+     "clave": "II.3o.P.42 P (11a.) · Registro digital 2025793",
+     "rubro": "AMNISTÍA. ES IMPROCEDENTE CONCEDERLA A LAS PERSONAS SENTENCIADAS POR DELITOS QUE ATENTEN CONTRA LA VIDA, LA LIBERTAD O LA INTEGRIDAD PERSONAL, NO OBSTANTE QUE MANIFIESTEN TENER LA CALIDAD DE INDÍGENAS Y QUE DURANTE EL JUICIO NO CONTARON CON LA ASISTENCIA DE UN ABOGADO ESPECIALIZADO EN CULTURA INDÍGENA NI DE UN INTÉRPRETE",
+     "uso": "Criterio orientador y comparativo: interpreta la Ley de Amnistía del Estado de México, pero refuerza que la calidad indígena y la falta de intérprete o de defensor especializado no tornan procedente el beneficio cuando el delito encuadra en las causales de exclusión del artículo 2 de la Ley federal."
+    },
+    "ar637": {
+     "cita": false,
+     "id": "34038",
+     "tipo": "Precedente (Sentencia) · SCJN",
+     "clave": "Amparo en Revisión 637/2023 · Registro digital 34038",
+     "rubro": "AMPARO EN REVISIÓN 637/2023",
+     "uso": "Considera constitucional, conforme al artículo 27, fracción V, inciso G), de la Ley Nacional de Ejecución Penal, mantener los registros de antecedentes penales por delitos graves aun después de compurgada la pena; por ello importa que la Calificación ordene la Amnistía con todos sus efectos, incluida la cancelación de antecedentes."
+    },
+    "ag212020": {
+     "id": "ag212020",
+     "tipo": "Normativa del PJF / CJF",
+     "clave": "Acuerdo General 21/2020 del Pleno del Consejo de la Judicatura Federal · arts. 37 y 38",
+     "rubro": "Órganos jurisdiccionales que tramitan y resuelven las solicitudes de Amnistía",
+     "uso": "El artículo 37 atribuye el trámite y la resolución prioritaria a los Juzgados Especializados en Materia de Ejecución con competencia en todo el país y domicilio en la Ciudad de México, los Juzgados de Procesos Penales Federales y las y los jueces de Distrito Especializados en el Sistema Penal Acusatorio en funciones de Ejecución; tratándose de personas sujetas a proceso o indiciadas, pero prófugas (artículo 3, fracción I), conocen los Juzgados de Distrito de Procesos Penales Federales o las y los jueces de control o de enjuiciamiento. El artículo 38 prevé la distribución entre los 41 Centros de Justicia Penal Federal cuando las cargas de trabajo lo ameriten.",
+     "enlace": "https://apps.cjf.gob.mx/normativa/Recursos/2020-21-0-AC_V05.PDF"
+    },
+    "c172545": {
+     "cita": false,
+     "id": "172545",
+     "tipo": "Tesis aislada · Primera Sala",
+     "clave": "1a. XCVII/2007 · Registro digital 172545",
+     "rubro": "Derecho al mínimo vital (criterio de la Primera Sala de la SCJN)",
+     "uso": "Parámetro de dignidad: la pobreza no se reduce a una cifra de ingreso, sino a la falta de condiciones materiales para una vida digna."
+    },
+    "c159820": {
+     "id": "159820",
+     "tipo": "Tesis aislada · Pleno",
+     "clave": "P. VII/2013 (9a.) · Registro digital 159820",
+     "rubro": "DERECHO AL MÍNIMO VITAL. SU CONTENIDO TRASCIENDE A TODOS LOS ÁMBITOS QUE PREVEAN MEDIDAS ESTATALES QUE PERMITAN RESPETAR LA DIGNIDAD HUMANA",
+     "uso": "El mínimo vital comprende también las condiciones para una existencia libre y digna, útil para valorar la pobreza o la extrema vulnerabilidad."
+    },
+    "c166608": {
+     "id": "166608",
+     "tipo": "Jurisprudencia · Pleno",
+     "clave": "P./J. 85/2009 · Registro digital 166608",
+     "rubro": "POBREZA, MARGINACIÓN Y VULNERABILIDAD. CONFORME A LO ESTABLECIDO EN LA LEY GENERAL DE DESARROLLO SOCIAL NO CONSTITUYEN SINÓNIMOS",
+     "uso": "La extrema vulnerabilidad por exclusión y discriminación puede acreditarse aunque la persona no esté por debajo de una línea de pobreza."
+    },
+    "c166607": {
+     "id": "166607",
+     "tipo": "Jurisprudencia · Pleno",
+     "clave": "P./J. 86/2009 · Registro digital 166607",
+     "rubro": "POBREZA Y VULNERABILIDAD. SUS DIFERENCIAS Y RELACIONES EN LA LEY GENERAL DE DESARROLLO SOCIAL",
+     "uso": "Permite ordenar los factores de vulnerabilidad que concurren en la persona (origen étnico, género, edad, discapacidad, condición social o de salud)."
+    },
+    "c2011430": {
+     "id": "2011430",
+     "tipo": "Jurisprudencia · Primera Sala",
+     "clave": "1a./J. 22/2016 (10a.) · Registro digital 2011430",
+     "rubro": "ACCESO A LA JUSTICIA EN CONDICIONES DE IGUALDAD. ELEMENTOS PARA JUZGAR CON PERSPECTIVA DE GÉNERO",
+     "uso": "Orienta la revisión de las constancias para detectar relaciones de poder, dependencia económica o presión que expliquen una participación inducida o secundaria."
+    },
+    "c2008545": {
+     "id": "2008545",
+     "tipo": "Tesis aislada · Primera Sala",
+     "clave": "1a. LXXIX/2015 (10a.) · Registro digital 2008545",
+     "rubro": "IMPARTICIÓN DE JUSTICIA CON PERSPECTIVA DE GÉNERO. DEBE APLICARSE ESTE MÉTODO ANALÍTICO EN TODOS LOS CASOS QUE INVOLUCREN RELACIONES ASIMÉTRICAS, PREJUICIOS Y PATRONES ESTEREOTÍPICOS, INDEPENDIENTEMENTE DEL GÉNERO DE LAS PERSONAS INVOLUCRADAS",
+     "uso": "Permite analizar la asimetría de poder sin presumirla ni descartarla por el sexo de la persona solicitante."
+    },
+    "c2009998": {
+     "id": "2009998",
+     "tipo": "Tesis aislada · Pleno",
+     "clave": "P. XX/2015 (10a.) · Registro digital 2009998",
+     "rubro": "IMPARTICIÓN DE JUSTICIA CON PERSPECTIVA DE GÉNERO. OBLIGACIONES QUE DEBE CUMPLIR EL ESTADO MEXICANO EN LA MATERIA",
+     "uso": "Ayuda a valorar de manera conjunta la pobreza, la pertenencia a un pueblo indígena y la condición de mujer."
+    },
+    "c2015678": {
+     "id": "2015678",
+     "tipo": "Jurisprudencia · Primera Sala",
+     "clave": "1a./J. 126/2017 (10a.) · Registro digital 2015678",
+     "rubro": "DERECHO HUMANO A LA IGUALDAD JURÍDICA. DIFERENCIAS ENTRE SUS MODALIDADES CONCEPTUALES",
+     "uso": "Explica por qué la Ley atiende a la situación real de la persona, y no sólo a la igualdad formal ante la norma penal."
+    },
+    "c2024635": {
+     "id": "2024635",
+     "tipo": "Jurisprudencia · Primera Sala",
+     "clave": "1a./J. 37/2022 (11a.) · Registro digital 2024635",
+     "rubro": "VIOLENCIA FAMILIAR. LAS PERSONAS JUZGADORAS DEBEN RECABAR Y ORDENAR LAS PRUEBAS NECESARIAS PARA ESCLARECER LOS HECHOS, CUANDO LA VIOLENCIA INVOLUCRE LOS DERECHOS DE LOS INTEGRANTES DE UN GRUPO VULNERABLE O EXISTA DESIGUALDAD POR RAZÓN DE GÉNERO",
+     "uso": "Si las constancias sugieren violencia familiar, conviene allegarse de estudios socioeconómicos, dictámenes psicológicos o informes de trabajo social."
+    },
+    "c2024732": {
+     "id": "2024732",
+     "tipo": "Jurisprudencia · Primera Sala",
+     "clave": "1a./J. 57/2022 (11a.) · Registro digital 2024732",
+     "rubro": "AUTOADSCRIPCIÓN INDÍGENA. NO ES NECESARIO DEMOSTRARLA A TRAVÉS DE DOCUMENTOS OFICIALES O QUE EXISTA UN REGISTRO O RECONOCIMIENTO PREVIO DE LAS AUTORIDADES PARA SU IDENTIFICACIÓN",
+     "uso": "La calidad indígena se reconoce a partir de la autoadscripción, sin exigir documentos oficiales."
+    },
+    "c2005027": {
+     "cita": false,
+     "id": "2005027",
+     "tipo": "Jurisprudencia · Primera Sala",
+     "clave": "1a./J. 58/2013 (10a.) · Registro digital 2005027",
+     "rubro": "Autoadscripción indígena y momento procesal",
+     "uso": "Consideró que la autoadscripción debía realizarse durante la averiguación previa o la preinstrucción; la Primera Sala aclaró después que una autoadscripción posterior no implica la pérdida de los derechos."
+    },
+    "c2010506": {
+     "id": "2010506",
+     "tipo": "Tesis aislada · Primera Sala",
+     "clave": "1a. CCCLXVII/2015 (10a.) · Registro digital 2010506",
+     "rubro": "PERSONAS INDÍGENAS. LAS PRERROGATIVAS PREVISTAS EN EL ARTÍCULO 2o. CONSTITUCIONAL TIENEN VIGENCIA DURANTE TODO EL PROCESO PENAL, SIN QUE OBSTE EL MOMENTO EN EL QUE SE REALICE LA AUTOADSCRIPCIÓN",
+     "uso": "Las prerrogativas de las personas indígenas rigen durante todo el proceso, cualquiera que sea el momento de la autoadscripción."
+    },
+    "c2005030": {
+     "id": "2005030",
+     "tipo": "Jurisprudencia · Primera Sala",
+     "clave": "1a./J. 60/2013 (10a.) · Registro digital 2005030",
+     "rubro": "PERSONAS INDÍGENAS. INTERPRETACIÓN DEL DERECHO FUNDAMENTAL DE SER ASISTIDOS POR INTÉRPRETES Y DEFENSORES QUE TENGAN CONOCIMIENTO DE SU LENGUA Y CULTURA",
+     "uso": "Precisa el alcance del derecho a intérprete y defensor con conocimiento de la lengua y la cultura."
+    },
+    "c2005031": {
+     "id": "2005031",
+     "tipo": "Jurisprudencia · Primera Sala",
+     "clave": "1a./J. 61/2013 (10a.) · Registro digital 2005031",
+     "rubro": "PERSONAS INDÍGENAS. MODALIDADES PARA EJERCER EL DERECHO FUNDAMENTAL DE DEFENSA ADECUADA CONSAGRADO EN EL ARTÍCULO 2o., APARTADO A, FRACCIÓN VIII, DE LA CONSTITUCIÓN POLÍTICA DE LOS ESTADOS UNIDOS MEXICANOS",
+     "uso": "Describe las modalidades de la defensa adecuada de las personas indígenas."
+    },
+    "c2005028": {
+     "id": "2005028",
+     "tipo": "Jurisprudencia · Primera Sala",
+     "clave": "1a./J. 114/2013 (10a.) · Registro digital 2005028",
+     "rubro": "PERSONAS INDÍGENAS BILINGÜES O MULTILINGÜES. ÁMBITO SUBJETIVO DE APLICACIÓN DEL ARTÍCULO 2o., APARTADO A, FRACCIÓN VIII, DE LA CONSTITUCIÓN POLÍTICA DE LOS ESTADOS UNIDOS MEXICANOS",
+     "uso": "El derecho no desaparece por el solo hecho de que la persona hable también español."
+    },
+    "c2005029": {
+     "id": "2005029",
+     "tipo": "Jurisprudencia · Primera Sala",
+     "clave": "1a./J. 115/2013 (10a.) · Registro digital 2005029",
+     "rubro": "PERSONAS INDÍGENAS. GRADO DE RELEVANCIA DEL CONOCIMIENTO DEL ESPAÑOL PARA LA APLICACIÓN DE LAS PREVISIONES DEL ARTÍCULO 2o. DE LA CONSTITUCIÓN POLÍTICA DE LOS ESTADOS UNIDOS MEXICANOS",
+     "uso": "El conocimiento del español no basta para negar la asistencia lingüística y cultural."
+    },
+    "c2005032": {
+     "id": "2005032",
+     "tipo": "Jurisprudencia · Primera Sala",
+     "clave": "1a./J. 59/2013 (10a.) · Registro digital 2005032",
+     "rubro": "PERSONAS INDÍGENAS. SU PROTECCIÓN ESPECIAL A CARGO DEL ESTADO SURGE A PARTIR DE LA AUTOADSCRIPCIÓN DEL SUJETO A UNA COMUNIDAD INDÍGENA O DE LA EVALUACIÓN OFICIOSA DE LA AUTORIDAD MINISTERIAL O JUDICIAL ANTE LA SOSPECHA FUNDADA DE QUE EL INCULPADO PERTENECE A AQUÉLLA",
+     "uso": "La protección surge desde la autoadscripción o desde la sospecha fundada que obliga a la autoridad a verificarla de oficio."
+    },
+    "c2024801": {
+     "id": "2024801",
+     "tipo": "Jurisprudencia · Primera Sala",
+     "clave": "1a./J. 79/2022 (11a.) · Registro digital 2024801",
+     "rubro": "MIGRACIÓN O MOVILIDAD INTERNACIONAL. ES UN FACTOR PROPIO DE VULNERABILIDAD POR EL CUAL SE PUEDE PADECER DISCRIMINACIÓN SISTÉMICA Y DESIGUALDAD, QUE REQUIERE DE LA ADOPCIÓN DE MEDIDAS TRANSFORMATIVAS PARA SER REMEDIADA",
+     "uso": "La condición migratoria puede sumarse a la pobreza y valorarse dentro de la extrema vulnerabilidad por exclusión y discriminación."
+    },
+    "c2015593": {
+     "id": "2015593",
+     "tipo": "Jurisprudencia · Primera Sala",
+     "clave": "1a./J. 94/2017 (10a.) · Registro digital 2015593",
+     "rubro": "DERECHO FUNDAMENTAL A LA NOTIFICACIÓN, CONTACTO Y ASISTENCIA CONSULAR. FINALIDAD DEL ARTÍCULO 36, PÁRRAFO PRIMERO, DE LA CONVENCIÓN DE VIENA SOBRE RELACIONES CONSULARES EN EL DERECHO INTERNACIONAL",
+     "uso": "Si la persona es extranjera, conviene revisar si se le informó de su derecho a comunicarse con el consulado y si contó con intérprete."
+    },
+    "c2007979": {
+     "id": "2007979",
+     "tipo": "Tesis aislada · Primera Sala",
+     "clave": "1a. CDII/2014 (10a.) · Registro digital 2007979",
+     "rubro": "CONTACTO Y ASISTENCIA CONSULAR. SE CUMPLE CON ESTA OBLIGACIÓN SI EL ESTADO RECEPTOR NOTIFICA A OTRO SOBRE LA DETENCIÓN DE UNO DE SUS NACIONALES, NO OBSTANTE QUE EL ESTADO NOTIFICADO DECIDA NO ASISTIR A LA PERSONA DETENIDA",
+     "uso": "Lo relevante es que la autoridad haya informado a la persona y notificado al consulado."
+    },
+    "c2030786": {
+     "id": "2030786",
+     "tipo": "Jurisprudencia · Primera Sala",
+     "clave": "1a./J. 147/2025 (11a.) · Registro digital 2030786",
+     "rubro": "ASISTENCIA INSTITUCIONAL DE LA COMISIÓN MEXICANA DE AYUDA A REFUGIADOS (COMAR). NO ES UNA GARANTÍA DEL DERECHO A LA ASISTENCIA CONSULAR EN MATERIA PENAL",
+     "uso": "Distingue el acompañamiento humanitario de la garantía procesal de asistencia consular."
+    },
+    "c2005042": {
+     "id": "2005042",
+     "tipo": "Jurisprudencia · Primera Sala",
+     "clave": "1a./J. 80/2013 (10a.) · Registro digital 2005042",
+     "rubro": "INDIVIDUALIZACIÓN DE LA PENA. LOS ANTECEDENTES PENALES DEL SENTENCIADO QUE LLEVEN A CONSIDERARLO COMO REINCIDENTE, DEBEN TOMARSE EN CUENTA PARA FIJAR LA PUNIBILIDAD",
+     "uso": "Un informe con antecedentes penales no basta para tener por acreditada la reincidencia: debe revisarse si hubo condena previa por sentencia ejecutoria y si se cumplen las condiciones del artículo 20 del Código Penal Federal."
+    },
+    "c2005918": {
+     "id": "2005918",
+     "tipo": "Jurisprudencia · Primera Sala",
+     "clave": "1a./J. 21/2014 (10a.) · Registro digital 2005918",
+     "rubro": "DERECHO PENAL DE ACTO. RAZONES POR LAS CUALES LA CONSTITUCIÓN POLÍTICA DE LOS ESTADOS UNIDOS MEXICANOS SE DECANTA POR DICHO PARADIGMA",
+     "uso": "La persona no debe valorarse por la etiqueta de “reincidente” en abstracto, sino por los hechos concretos y los requisitos objetivos de la Ley."
+    },
+    "c2003736": {
+     "id": "2003736",
+     "tipo": "Tesis aislada · Primera Sala",
+     "clave": "1a. CXLIII/2013 (10a.) · Registro digital 2003736",
+     "rubro": "REINCIDENCIA. EL ARTÍCULO 33 DEL CÓDIGO PENAL PARA EL ESTADO DE VERACRUZ QUE ESTABLECE CUÁNDO SE ACTUALIZA, NO VIOLA EL DERECHO FUNDAMENTAL NON BIS IN IDEM",
+     "uso": "La reincidencia parte siempre de una condena previa por sentencia ejecutoria."
+    },
+    "interCADH": {
+     "id": "cadh",
+     "tipo": "Sistema interamericano",
+     "clave": "Convención Americana sobre Derechos Humanos",
+     "rubro": "Artículos 1.1, 8.2.a y 24",
+     "uso": "El artículo 8.2.a se relaciona con la fracción IV; los artículos 1.1 y 24, con los supuestos de pobreza, exclusión y discriminación."
+    },
+    "interBelem": {
+     "id": "belem",
+     "tipo": "Sistema interamericano",
+     "clave": "Convención de Belém do Pará",
+     "rubro": "Convención Interamericana para Prevenir, Sancionar y Erradicar la Violencia contra la Mujer",
+     "uso": "Orienta el análisis de las fracciones I y II y del inciso a) de la fracción III cuando la conducta se relaciona con violencia familiar, presión de la pareja o estereotipos de género."
+    },
+    "interOIT": {
+     "id": "oit169",
+     "tipo": "Sistema interamericano",
+     "clave": "Convenio 169 de la OIT",
+     "rubro": "Convenio 169 de la OIT sobre pueblos indígenas y tribales",
+     "uso": "Sustenta que la pertenencia indígena se reconozca a partir de la autoadscripción, sin exigir pruebas documentales rígidas."
+    },
+    "interRosendo": {
+     "cita": false,
+     "id": "rosendo",
+     "tipo": "Corte IDH",
+     "clave": "Caso Rosendo Cantú y otra vs. México",
+     "rubro": "Falta de intérprete y acceso a la justicia",
+     "uso": "Muestra que la falta de intérprete en los momentos iniciales del procedimiento puede impedir el acceso efectivo a la justicia, útil para la fracción IV."
+    },
+    "interFernandez": {
+     "cita": false,
+     "id": "fernandez",
+     "tipo": "Corte IDH",
+     "clave": "Caso Fernández Ortega y otros vs. México",
+     "rubro": "Vulnerabilidad concurrente",
+     "uso": "Ilustra cómo la pertenencia indígena, la pobreza y el género pueden concurrir como factores de vulnerabilidad."
+    },
+    "interOC16": {
+     "id": "oc16",
+     "tipo": "Corte IDH",
+     "clave": "OC-16/99",
+     "rubro": "El derecho a la información sobre la asistencia consular en el marco de las garantías del debido proceso legal",
+     "uso": "Sirve para revisar, en casos de personas extranjeras, si se respetaron las garantías de defensa."
+    },
+    "interOC18": {
+     "id": "oc18",
+     "tipo": "Corte IDH",
+     "clave": "OC-18/03",
+     "rubro": "Condición jurídica y derechos de los migrantes indocumentados",
+     "uso": "La condición migratoria no justifica un trato desigual; la vulnerabilidad de la persona migrante puede valorarse dentro de los supuestos de pobreza o exclusión."
+    },
+    "interBrasilia": {
+     "id": "brasilia",
+     "tipo": "Sistema interamericano",
+     "clave": "Reglas de Brasilia",
+     "rubro": "Reglas de Brasilia sobre Acceso a la Justicia de las Personas en Condición de Vulnerabilidad",
+     "uso": "Refuerzan la necesidad de identificar las condiciones de vulnerabilidad que la Ley reconoce en sus supuestos."
+    }
+   }
+  }
+ },
+ "recorrido_guiado": {
+  "descripcion": "Pasos del recorrido de un caso hipotético",
+  "conjuntos": {
+   "PASOS": [
+    "Competencia y situación territorial/jurídica",
+    "Temporalidad de los hechos",
+    "Reincidencia y causales de exclusión",
+    "Supuesto aplicable",
+    "Situación procesal y salida integral"
+   ],
+   "PASOS_AD": [
+    "Filtros de entrada y notoria improcedencia",
+    "Análisis de fondo, relevancia e información aportada",
+    "Situación procesal actual y Ficha integral"
+   ]
+  }
+ },
+ "filtros_y_exclusiones": {
+  "descripcion": "Causales de exclusión y opciones que las actualizan",
+  "conjuntos": {
+   "EXCLUSIONES": [
+    {
+     "id": "vida",
+     "t": "Delitos contra la vida o la integridad corporal",
+     "d": "Salvo lo establecido en el artículo 1, fracciones I y II."
+    },
+    {
+     "id": "secuestro",
+     "t": "Secuestro",
+     "d": "Excluido de manera expresa."
+    },
+    {
+     "id": "armas",
+     "t": "Uso de armas de fuego",
+     "d": "Cuando se utilizaron en la comisión del delito."
+    },
+    {
+     "id": "do",
+     "t": "Delincuencia organizada",
+     "d": "Delito comprendido entre los que excluye el artículo 2."
+    },
+    {
+     "id": "art19",
+     "t": "Delitos del artículo 19 constitucional, segundo párrafo",
+     "d": "Personas indiciadas por esos delitos, u otros delitos graves del orden federal."
+    }
+   ],
+   "OPC_EXCLUSION": {
+    "ox-comp": [
+     "comun",
+     "extranjero"
+    ],
+    "ox-temp": [
+     "despues"
+    ],
+    "ox-reinc": [
+     "si"
+    ],
+    "ox-i-mod": [
+     "otra"
+    ],
+    "ox-ii-mod": [
+     "otra"
+    ],
+    "ox-v-viol": [
+     "si",
+     "agravado"
+    ],
+    "ox-v-pena": [
+     "excede"
+    ],
+    "ox-vi-pol": [
+     "no"
+    ],
+    "ox-inf-res-sspc": [
+     "reporta"
+    ],
+    "ox-inf-res-shcp": [
+     "reporta"
+    ],
+    "ox-ad-comp": [
+     "comun"
+    ],
+    "ox-ad-accion": [
+     "no"
+    ],
+    "ox-ad-fecha": [
+     "vigor"
+    ],
+    "ox-ad-reinc": [
+     "si"
+    ]
+   }
+  }
+ },
+ "macroprocesos": {
+  "descripcion": "Etapas de integración del expediente, Calificación de Amnistía y reinserción social",
+  "conjuntos": {
+   "EXPEDIENTE": [
+    "Persona solicitante: puede aportar documentos, constancias o aclaraciones que complementen su solicitud.",
+    "Poder Judicial de la Federación y juzgados que conozcan de la causa penal o del expediente de ejecución penal: constancias procesales y de ejecución.",
+    "Órgano Administrativo Desconcentrado Prevención y Readaptación Social (OADPRS): antecedentes penales y estatus jurídico, útiles para revisar el requisito de no reincidencia.",
+    "Centros de Reinserción Social (estatales) y Centros Federales de Readaptación Social: ficha jurídica y estudios socioeconómicos.",
+    "Instituto Federal de Defensoría Pública (IFDP): ficha jurídica y estudios socioeconómicos practicados por trabajo social.",
+    "Órganos de las entidades federativas, cuando puedan remitir información complementaria."
+   ],
+   "EXPEDIENTE_AD": [
+    "La solicitud puede presentarla la persona interesada, un familiar, su representante legal o un organismo público de derechos humanos.",
+    "La Secretaría Técnica integra un expediente por cada solicitud y puede solicitar información, en vía de colaboración, a las autoridades competentes, así como información adicional a la persona interesada o peticionaria; pueden crearse grupos de trabajo.",
+    "Prevención por única vez: la persona debe contestar en 5 días hábiles; si no contesta o no cumple lo prevenido, se desecha la solicitud."
+   ],
+   "CALIFICACION": [
+    "Presentación por escrito de la solicitud de extinción de la pena (Secretaría Técnica de la Comisión de Amnistía; art. 122 LNEP).",
+    "Registro de la causa y turno al Juez de Ejecución (Administración del Juzgado de Ejecución; art. 123, párrafo 1, LNEP).",
+    "Auto inicial: admite, previene (la parte promovente subsana en 72 h) o desecha (art. 123, fracciones I a III, LNEP).",
+    "Auto admisorio y sustanciación: traslado a las partes, contestación y ofrecimiento de pruebas e informe a la autoridad penitenciaria (arts. 123, párrafo 6, y 124 LNEP).",
+    "Fijación de fecha para la audiencia, mínimo 3 y máximo 10 días después de la notificación (art. 124, párrafo 4, LNEP).",
+    "Celebración de la audiencia bajo principios orales y adversariales (arts. 125 y 126 LNEP).",
+    "Resolución en la misma audiencia, redacción por escrito y notificación (arts. 126, fracción VIII, y 127 LNEP).",
+    "Ejecución por la autoridad penitenciaria (art. 129, párrafo 1, LNEP)."
+   ],
+   "REINSERCION": [
+    "Identificación de personas beneficiarias de Amnistía (Comisión de Amnistía / SEGOB - UASJ).",
+    "Notificación e invitación a participar en programas de reinserción (SEGOB - UASJ).",
+    "Evaluación diagnóstica de necesidades en trabajo, educación, salud, deporte y documentación (UASJ / Sistemas Estatales de Reinserción).",
+    "Vinculación con instituciones: Trabajo, Capacitación para el Trabajo, Educación, Salud y Deporte, con dependencias federales y estatales (SEGOB (UASJ) + STPS, SNDIF, SEP, IMSS, SS, INEA, INJUVE, INMUJERES, entre otras).",
+    "Restitución de derechos civiles y políticos y trámite de documentos de identidad, como CURP, INE y acta de nacimiento (UASJ / INE).",
+    "Seguimiento y acompañamiento postpenal (UASJ / Sistemas Estatales de Reinserción).",
+    "Evaluación de resultados e impacto social (SEGOB)."
+   ]
+  }
+ },
+ "delitos_contra_la_salud": {
+  "descripcion": "Narcóticos, dosis de referencia (artículo 479 de la Ley General de Salud) y unidades",
+  "conjuntos": {
+   "NARCOTICOS": [
+    {
+     "id": "opio",
+     "nombre": "Opio",
+     "dosis": 2,
+     "u": "g",
+     "dosisTxt": "2 g",
+     "dobleTxt": "4 g",
+     "fedTxt": "≥ 2 kg (2,000 g)"
+    },
+    {
+     "id": "heroina",
+     "nombre": "Diacetilmorfina o heroína",
+     "dosis": 50,
+     "u": "mg",
+     "dosisTxt": "50 mg",
+     "dobleTxt": "100 mg",
+     "fedTxt": "≥ 50 g (50,000 mg)"
+    },
+    {
+     "id": "cannabis",
+     "nombre": "Cannabis sativa, índica o mariguana",
+     "dosis": 5,
+     "u": "g",
+     "dosisTxt": "5 g",
+     "dobleTxt": "10 g",
+     "fedTxt": "≥ 5 kg (5,000 g)"
+    },
+    {
+     "id": "cocaina",
+     "nombre": "Cocaína",
+     "dosis": 500,
+     "u": "mg",
+     "dosisTxt": "500 mg",
+     "dobleTxt": "1 g (1,000 mg)",
+     "fedTxt": "≥ 500 g (500,000 mg)"
+    },
+    {
+     "id": "lsd",
+     "nombre": "Lisergida (LSD)",
+     "dosis": 0.015,
+     "u": "mg",
+     "dosisTxt": "0.015 mg (15 µg)",
+     "dobleTxt": "0.030 mg (30 µg)",
+     "fedTxt": "≥ 15 mg (15,000 µg)"
+    },
+    {
+     "id": "mda",
+     "nombre": "MDA, metilendioxianfetamina (polvo, granulado o cristal: 40 mg; tabletas o cápsulas: una unidad con peso no mayor a 200 mg)",
+     "dosis": 40,
+     "u": "mg",
+     "dosisTxt": "40 mg en polvo, granulado o cristal",
+     "dobleTxt": "80 mg",
+     "fedTxt": "≥ 40 g (40,000 mg)",
+     "tabletas": true
+    },
+    {
+     "id": "mdma",
+     "nombre": "MDMA, dl-34-metilendioxi-n-dimetilfeniletilamina (polvo, granulado o cristal: 40 mg; tabletas o cápsulas: una unidad con peso no mayor a 200 mg)",
+     "dosis": 40,
+     "u": "mg",
+     "dosisTxt": "40 mg en polvo, granulado o cristal",
+     "dobleTxt": "80 mg",
+     "fedTxt": "≥ 40 g (40,000 mg)",
+     "tabletas": true
+    },
+    {
+     "id": "meta",
+     "nombre": "Metanfetamina (polvo, granulado o cristal: 40 mg; tabletas o cápsulas: una unidad con peso no mayor a 200 mg)",
+     "dosis": 40,
+     "u": "mg",
+     "dosisTxt": "40 mg en polvo, granulado o cristal",
+     "dobleTxt": "80 mg",
+     "fedTxt": "≥ 40 g (40,000 mg)",
+     "tabletas": true
+    },
+    {
+     "id": "fentanilo",
+     "nombre": "Fentanilo y análogos de fentanilo (estupefacientes, artículo 234)",
+     "otro": true
+    },
+    {
+     "id": "morfina",
+     "nombre": "Morfina (estupefaciente, artículo 234)",
+     "otro": true
+    },
+    {
+     "id": "codeina",
+     "nombre": "Codeína (estupefaciente, artículo 234)",
+     "otro": true
+    },
+    {
+     "id": "hidrocodona",
+     "nombre": "Hidrocodona (estupefaciente, artículo 234)",
+     "otro": true
+    },
+    {
+     "id": "oxicodona",
+     "nombre": "Oxicodona (estupefaciente, artículo 234)",
+     "otro": true
+    },
+    {
+     "id": "metadona",
+     "nombre": "Metadona (estupefaciente, artículo 234)",
+     "otro": true
+    },
+    {
+     "id": "amapola",
+     "nombre": "Amapola o adormidera (Papaver somniferum) y paja de adormidera (estupefacientes, artículo 234)",
+     "otro": true
+    },
+    {
+     "id": "benzodiacepinas",
+     "nombre": "Clonazepam, diazepam o alprazolam (benzodiacepinas; psicotrópicos, artículo 245)",
+     "otro": true
+    },
+    {
+     "id": "anfetamina",
+     "nombre": "Anfetamina (psicotrópico, artículo 245)",
+     "otro": true
+    },
+    {
+     "id": "ketamina",
+     "nombre": "Ketamina (psicotrópico, artículo 245)",
+     "otro": true
+    },
+    {
+     "id": "psilocibina",
+     "nombre": "Psilocibina u hongos alucinógenos (psicotrópicos, artículo 245)",
+     "otro": true
+    },
+    {
+     "id": "peyote",
+     "nombre": "Peyote (mescalina; psicotrópico, artículo 245)",
+     "otro": true
+    },
+    {
+     "id": "otro",
+     "nombre": "Otro narcótico o psicotrópico de la Ley General de Salud no contemplado en la tabla del artículo 479",
+     "otro": true
+    }
+   ],
+   "NARC_CORTO": {
+    "opio": "Opio",
+    "heroina": "Diacetilmorfina o heroína",
+    "cannabis": "Cannabis sativa, índica o mariguana",
+    "cocaina": "Cocaína",
+    "lsd": "Lisergida (LSD)",
+    "mda": "MDA (metilendioxianfetamina)",
+    "mdma": "MDMA",
+    "meta": "Metanfetamina",
+    "fentanilo": "Fentanilo y análogos",
+    "morfina": "Morfina",
+    "codeina": "Codeína",
+    "hidrocodona": "Hidrocodona",
+    "oxicodona": "Oxicodona",
+    "metadona": "Metadona",
+    "amapola": "Amapola o adormidera",
+    "benzodiacepinas": "Clonazepam, diazepam o alprazolam",
+    "anfetamina": "Anfetamina",
+    "ketamina": "Ketamina",
+    "psilocibina": "Psilocibina",
+    "peyote": "Peyote",
+    "otro": "Otro narcótico o psicotrópico"
+   },
+   "UNIDADES": {
+    "ug": 0.001,
+    "mg": 1,
+    "g": 1000,
+    "kg": 1000000,
+    "t": 1000000000
+   },
+   "ORDEN_UNIDADES": [
+    "ug",
+    "mg",
+    "g",
+    "kg",
+    "t"
+   ],
+   "NOMBRE_UNIDAD": {
+    "ug": "µg",
+    "mg": "mg",
+    "g": "g",
+    "kg": "kg",
+    "t": "t"
+   }
+  }
+ },
+ "vulnerabilidad_y_pobreza": {
+  "descripcion": "Indicadores de pobreza y vulnerabilidad (artículo 36 de la LGDS), hipótesis de la fracción III y variables socioeconómicas",
+  "conjuntos": {
+   "INDICADORES": [
+    {
+     "id": "pobreza",
+     "t": "Pobreza o extrema vulnerabilidad",
+     "d": "Indicadores del artículo 36 de la LGDS y derecho al mínimo vital."
+    },
+    {
+     "id": "genero",
+     "t": "Género, violencia familiar o relaciones asimétricas de poder",
+     "d": "Indicación de una persona cercana o temor fundado."
+    },
+    {
+     "id": "migrante",
+     "t": "Condición migrante",
+     "d": "Movilidad internacional, asistencia consular y defensa adecuada."
+    },
+    {
+     "id": "indigena",
+     "t": "Pueblo o comunidad indígena o afromexicana (inciso b)",
+     "d": "Identidad étnica y concurrencia de alguna hipótesis del inciso a)."
+    }
+   ],
+   "CARENCIAS": [
+    {
+     "id": "edu",
+     "n": "II",
+     "t": "Rezago educativo",
+     "d": "Rezago educativo promedio en el hogar."
+    },
+    {
+     "id": "salud",
+     "n": "III",
+     "t": "Acceso a los servicios de salud",
+     "d": "Sin adscripción ni derecho a recibir servicios médicos."
+    },
+    {
+     "id": "segsoc",
+     "n": "IV",
+     "t": "Acceso a la seguridad social",
+     "d": "Trabajo informal, sin prestaciones ni protección ante enfermedad, vejez o desempleo."
+    },
+    {
+     "id": "calidad",
+     "n": "V",
+     "t": "Calidad y espacios de la vivienda",
+     "d": "Materiales precarios de la vivienda o hacinamiento."
+    },
+    {
+     "id": "servicios",
+     "n": "VI",
+     "t": "Servicios básicos en la vivienda",
+     "d": "Falta de agua, drenaje, electricidad o combustible adecuado para cocinar."
+    },
+    {
+     "id": "alim",
+     "n": "VII",
+     "t": "Acceso a la alimentación nutritiva y de calidad",
+     "d": "Inseguridad alimentaria moderada o severa en el hogar."
+    }
+   ],
+   "TERRITORIALES": [
+    {
+     "id": "cohesion",
+     "n": "VIII",
+     "t": "Grado de cohesión social",
+     "d": "Contexto de baja cohesión social o marginación comunitaria."
+    },
+    {
+     "id": "carretera",
+     "n": "IX",
+     "t": "Grado de accesibilidad a carretera pavimentada",
+     "d": "Aislamiento o difícil acceso a servicios, escuelas, centros de salud y fuentes de ingreso."
+    }
+   ],
+   "INGRESOS": [
+    {
+     "id": "lpei",
+     "t": "Inferior a la Línea de Pobreza Extrema por Ingresos (LPEI, valor de la canasta alimentaria)"
+    },
+    {
+     "id": "lpi",
+     "t": "Inferior a la Línea de Pobreza por Ingresos (LPI, canasta alimentaria y no alimentaria), sin ubicarse por debajo de la LPEI"
+    },
+    {
+     "id": "sobre",
+     "t": "Superior a la LPI (no insuficiente por ingreso)"
+    },
+    {
+     "id": "sindato",
+     "t": "Sin dato de ingreso acreditado en el expediente"
+    }
+   ],
+   "HIPIII": [
+    {
+     "id": "pobreza",
+     "g": "a",
+     "t": "Pobreza o extrema vulnerabilidad",
+     "d": "Situación de pobreza, o de extrema vulnerabilidad por condición de exclusión y discriminación o por discapacidad permanente (se valora con la calculadora del artículo 36 de la LGDS)."
+    },
+    {
+     "id": "indicacion",
+     "g": "a",
+     "t": "Indicación de una persona cercana",
+     "d": "El delito se cometió por indicación del cónyuge, concubinario o concubina, pareja sentimental, o pariente consanguíneo o por afinidad sin limitación de grado."
+    },
+    {
+     "id": "temor",
+     "g": "a",
+     "t": "Temor fundado",
+     "d": "Amenaza concreta e inminente contra la vida o la integridad de la persona o de sus seres queridos, que influyó directamente en la comisión del delito."
+    },
+    {
+     "id": "do",
+     "g": "a",
+     "t": "Obligación por grupos de la delincuencia organizada",
+     "d": "La persona fue obligada por grupos de la delincuencia organizada a cometer el delito."
+    },
+    {
+     "id": "etnico",
+     "g": "b",
+     "t": "Persona perteneciente a pueblo o comunidad indígena o afromexicana",
+     "d": "En términos del artículo 2o. constitucional, siempre que concurra alguna hipótesis del inciso a)."
+    },
+    {
+     "id": "consumidor",
+     "g": "c",
+     "t": "Persona consumidora (hasta dos tantos de la dosis del artículo 479 de la Ley General de Salud)",
+     "d": "Posesión superior a la dosis máxima hasta en dos tantos, con calidad de persona consumidora y sin fines de distribución o venta."
+    }
+   ],
+   "HIPIII_INCISOS": [
+    {
+     "g": "a",
+     "titulo": "Inciso a)",
+     "legal": "Quien los haya cometido se encuentre en situación de pobreza, o de extrema vulnerabilidad por su condición de exclusión y discriminación, por tener una discapacidad permanente, o cuando el delito se haya cometido por indicación de su cónyuge, concubinario o concubina, pareja sentimental, pariente consanguíneo o por afinidad sin limitación de grado, o por temor fundado, así como quien haya sido obligado por grupos de la delincuencia organizada a cometer el delito;"
+    },
+    {
+     "g": "b",
+     "titulo": "Inciso b)",
+     "legal": "Quien pertenezca a un pueblo o comunidad indígena o afromexicana, en términos del artículo 2 de la Constitución Política de los Estados Unidos Mexicanos, y se encuentre en alguna de las hipótesis mencionadas en el inciso anterior;"
+    },
+    {
+     "g": "c",
+     "titulo": "Inciso c)",
+     "legal": "Las personas consumidoras que hayan poseído narcóticos en cantidades superiores hasta en dos tantos a la dosis máxima de consumo personal e inmediato, a que se refiere el artículo 479 de la Ley General de Salud, siempre que no haya sido con fines de distribución o venta;"
+    }
+   ],
+   "HIP_PRUEBA": [
+    {
+     "id": "indicacion",
+     "t": "Indicación de una persona cercana (cónyuge, concubinario o concubina, pareja sentimental o pariente)"
+    },
+    {
+     "id": "temor",
+     "t": "Temor fundado"
+    },
+    {
+     "id": "do",
+     "t": "Obligación por grupos de la delincuencia organizada"
+    }
+   ],
+   "PRUEBA_OPS": [
+    {
+     "id": "acreditado",
+     "t": "Acreditado sin discrepancia ni ambigüedad en el expediente",
+     "d": "Constancias consistentes y comprobables."
+    },
+    {
+     "id": "discrepancia",
+     "t": "Con discrepancia, ambigüedad o sin elementos comprobables suficientes",
+     "d": "Las constancias no son consistentes o no bastan para tener por acreditada la hipótesis."
+    }
+   ],
+   "INTERSEC": [
+    {
+     "id": "indigena",
+     "t": "Pertenencia a pueblo o comunidad indígena o afromexicana",
+     "d": "Identidad étnica reconocida a partir de la autoadscripción (Bloque C.3)."
+    },
+    {
+     "id": "mayor",
+     "t": "Persona adulta mayor (tercera edad)",
+     "d": "La edad es uno de los factores de vulnerabilidad que concurren en la persona (Bloque C.5)."
+    },
+    {
+     "id": "mujer",
+     "t": "Mujer (análisis con perspectiva de género)",
+     "d": "Valoración conjunta de la pobreza, la pertenencia indígena y la condición de mujer (Bloque C.4)."
+    },
+    {
+     "id": "dependientes",
+     "t": "Persona con dependientes económicos",
+     "d": "Personas bajo su cuidado o sustento económico, dato que suele constar en el estudio socioeconómico."
+    },
+    {
+     "id": "genero",
+     "t": "Violencia familiar o relación asimétrica de poder",
+     "d": "Indicación de una persona cercana, dependencia económica o presión (Bloque C.4)."
+    },
+    {
+     "id": "lgbt",
+     "t": "Población LGBT+",
+     "d": "Diversidad sexual y de género que puede concurrir como factor de exclusión o discriminación en el análisis de extrema vulnerabilidad (Bloque C.5)."
+    },
+    {
+     "id": "discapacidad",
+     "t": "Persona con discapacidad",
+     "d": "Deficiencias físicas, sensoriales, intelectuales o psicosociales que interactúan con barreras del entorno (Convención sobre los Derechos de las Personas con Discapacidad y Reglas de Brasilia)."
+    },
+    {
+     "id": "migrante",
+     "t": "Condición migrante",
+     "d": "Movilidad internacional, asistencia consular y defensa adecuada (Bloque C.6)."
+    }
+   ],
+   "DISCAPACIDADES": [
+    {
+     "id": "motriz",
+     "t": "Física o motriz",
+     "d": "Limitaciones en la movilidad, desplazamiento o destreza física."
+    },
+    {
+     "id": "visual",
+     "t": "Visual",
+     "d": "Ceguera o baja visión."
+    },
+    {
+     "id": "auditiva",
+     "t": "Auditiva",
+     "d": "Sordera o hipoacusia."
+    },
+    {
+     "id": "intelectual",
+     "t": "Intelectual",
+     "d": "Limitaciones en el funcionamiento intelectual y la conducta adaptativa."
+    },
+    {
+     "id": "psicosocial",
+     "t": "Psicosocial o mental",
+     "d": "Condiciones de salud mental que generan barreras de participación."
+    },
+    {
+     "id": "multiple",
+     "t": "Múltiple",
+     "d": "Concurrencia de dos o más tipos de discapacidad."
+    }
+   ],
+   "CIVIL": [
+    {
+     "id": "casada",
+     "t": "Casada(o)"
+    },
+    {
+     "id": "concubinato",
+     "t": "Concubinato / unión libre"
+    },
+    {
+     "id": "soltera",
+     "t": "Soltera(o)"
+    },
+    {
+     "id": "separada",
+     "t": "Separada(o) o divorciada(o)"
+    },
+    {
+     "id": "viuda",
+     "t": "Viuda(o)"
+    },
+    {
+     "id": "sindato",
+     "t": "Sin dato en el expediente"
+    }
+   ],
+   "AMBITOS": [
+    {
+     "id": "rural",
+     "t": "Rural"
+    },
+    {
+     "id": "urbano",
+     "t": "Urbano"
+    },
+    {
+     "id": "sinesp",
+     "t": "Sin especificar"
+    }
+   ],
+   "LABORAL": [
+    {
+     "id": "informal",
+     "t": "Trabajo informal sin prestaciones"
+    },
+    {
+     "id": "autoempleo",
+     "t": "Autoempleo o actividad agrícola/artesanal de subsistencia"
+    },
+    {
+     "id": "formal",
+     "t": "Empleo formal con salario mínimo o inferior"
+    },
+    {
+     "id": "eventual",
+     "t": "Ingresos eventuales o inestables"
+    },
+    {
+     "id": "desempleo",
+     "t": "Desempleo"
+    },
+    {
+     "id": "sindato",
+     "t": "Sin dato en el expediente"
+    }
+   ],
+   "RESPALDO_ING": [
+    {
+     "id": "estudio",
+     "t": "Estudio socioeconómico"
+    },
+    {
+     "id": "recibos",
+     "t": "Recibos o constancias laborales/fiscales"
+    },
+    {
+     "id": "manifestacion",
+     "t": "Manifestación de la persona solicitante"
+    },
+    {
+     "id": "sin",
+     "t": "Sin comprobante económico"
+    }
+   ],
+   "ESCOLARIDAD": [
+    {
+     "id": "sin",
+     "t": "Sin escolaridad"
+    },
+    {
+     "id": "pinc",
+     "t": "Primaria incompleta"
+    },
+    {
+     "id": "pcom",
+     "t": "Primaria completa"
+    },
+    {
+     "id": "sinc",
+     "t": "Secundaria incompleta"
+    },
+    {
+     "id": "scom",
+     "t": "Secundaria completa"
+    },
+    {
+     "id": "media",
+     "t": "Media superior o superior"
+    },
+    {
+     "id": "sindato",
+     "t": "Sin dato"
+    }
+   ],
+   "NIVEL_ESC": {
+    "sin": 0,
+    "pinc": 1,
+    "pcom": 2,
+    "sinc": 3,
+    "scom": 4,
+    "media": 5
+   },
+   "ESC_DEP_MEN": [
+    {
+     "id": "sin",
+     "t": "Sin escolaridad / primera infancia"
+    },
+    {
+     "id": "pre",
+     "t": "Preescolar"
+    },
+    {
+     "id": "pri",
+     "t": "Primaria"
+    },
+    {
+     "id": "sec",
+     "t": "Secundaria"
+    },
+    {
+     "id": "med",
+     "t": "Media superior"
+    },
+    {
+     "id": "noasiste",
+     "t": "En edad escolar sin asistir a la escuela"
+    },
+    {
+     "id": "sindato",
+     "t": "Sin dato"
+    }
+   ],
+   "ESC_DEP_MAY": [
+    {
+     "id": "sin",
+     "t": "Sin escolaridad"
+    },
+    {
+     "id": "pinc",
+     "t": "Primaria incompleta"
+    },
+    {
+     "id": "pcom",
+     "t": "Primaria completa"
+    },
+    {
+     "id": "sinc",
+     "t": "Secundaria incompleta"
+    },
+    {
+     "id": "scom",
+     "t": "Secundaria completa"
+    },
+    {
+     "id": "med",
+     "t": "Media superior"
+    },
+    {
+     "id": "sup",
+     "t": "Superior"
+    },
+    {
+     "id": "sindato",
+     "t": "Sin dato"
+    }
+   ],
+   "SUBVARS": {
+    "edu": [
+     {
+      "id": "noasisten",
+      "t": "Menores en edad escolar sin asistir a la escuela"
+     },
+     {
+      "id": "basico",
+      "t": "Nivel básico (preescolar/primaria)"
+     },
+     {
+      "id": "secundaria",
+      "t": "Nivel secundaria"
+     },
+     {
+      "id": "media",
+      "t": "Nivel media superior"
+     },
+     {
+      "id": "desercion",
+      "t": "Rezago o deserción escolar asociada a la privación de libertad"
+     }
+    ],
+    "salud": [
+     {
+      "id": "sinafil",
+      "t": "Sin afiliación a institución pública de salud (IMSS, ISSSTE, IMSS-Bienestar o servicios estatales)"
+     },
+     {
+      "id": "medicamentos",
+      "t": "Dificultad de acceso a medicamentos o atención médica"
+     },
+     {
+      "id": "cronica",
+      "t": "Enfermedad crónica o discapacidad sin atención suficiente"
+     }
+    ],
+    "segsoc": [
+     {
+      "id": "sinprest",
+      "t": "Empleo sin seguridad social ni prestaciones"
+     },
+     {
+      "id": "sinpension",
+      "t": "Sin pensión o jubilación (adulto mayor)"
+     },
+     {
+      "id": "sinahorro",
+      "t": "Sin ahorro para el retiro ni cobertura familiar"
+     }
+    ],
+    "calidad": [
+     {
+      "id": "tierra",
+      "t": "Piso de tierra"
+     },
+     {
+      "id": "endeble",
+      "t": "Techos o muros de material endeble/precario"
+     },
+     {
+      "id": "hacinamiento",
+      "t": "Hacinamiento (más de 2.5 personas por cuarto)"
+     }
+    ],
+    "servicios": [
+     {
+      "id": "agua",
+      "t": "Sin agua entubada"
+     },
+     {
+      "id": "drenaje",
+      "t": "Sin drenaje"
+     },
+     {
+      "id": "luz",
+      "t": "Sin energía eléctrica"
+     },
+     {
+      "id": "lena",
+      "t": "Combustible de leña o carbón sin chimenea"
+     }
+    ],
+    "alim": [
+     {
+      "id": "moderada",
+      "t": "Inseguridad alimentaria moderada"
+     },
+     {
+      "id": "severa",
+      "t": "Inseguridad alimentaria severa"
+     },
+     {
+      "id": "porciones",
+      "t": "Reducción de porciones u omisión de comidas por falta de recursos"
+     }
+    ],
+    "cohesion": [
+     {
+      "id": "marginacion",
+      "t": "Alta desigualdad o marginación en la localidad"
+     },
+     {
+      "id": "violencia",
+      "t": "Presencia de violencia comunitaria o inseguridad"
+     },
+     {
+      "id": "discriminacion",
+      "t": "Discriminación o exclusión social"
+     },
+     {
+      "id": "redes",
+      "t": "Falta de redes comunitarias o familiares de apoyo"
+     }
+    ],
+    "carretera": [
+     {
+      "id": "aislada",
+      "t": "Comunidad rural aislada"
+     },
+     {
+      "id": "traslado",
+      "t": "Traslado prolongado a escuelas, centros de salud o servicios básicos"
+     },
+     {
+      "id": "transporte",
+      "t": "Sin transporte público regular"
+     }
+    ]
+   }
+  }
+ },
+ "modalidades_por_supuesto": {
+  "descripcion": "Modalidades de las fracciones I y II, delitos y motivos de la fracción IV, negativas de la fracción VI, medios y titularidad",
+  "conjuntos": {
+   "MOD_I": [
+    {
+     "id": "madre",
+     "t": "Madre del producto del embarazo",
+     "d": "Artículo 1, fracción I, inciso a), de la Ley de Amnistía."
+    },
+    {
+     "id": "salud",
+     "t": "Personal médico, parteras o personal de servicios de salud",
+     "d": "Que haya auxiliado sin violencia y con el consentimiento de la madre (inciso b)."
+    },
+    {
+     "id": "familiar",
+     "t": "Familiares que auxiliaron a la madre",
+     "d": "Artículo 1, fracción I, inciso c), de la Ley de Amnistía."
+    },
+    {
+     "id": "otra",
+     "t": "No corresponde a ninguna de las modalidades del artículo 1, fracción I",
+     "d": "Improcedencia objetiva: la calidad o modalidad imputada queda fuera del supuesto."
+    }
+   ],
+   "MOD_II": [
+    {
+     "id": "madre",
+     "t": "Madre del producto del embarazo por homicidio en razón de parentesco respecto del producto",
+     "d": "Artículo 1, fracción II, de la Ley de Amnistía."
+    },
+    {
+     "id": "otra",
+     "t": "No corresponde al supuesto del artículo 1, fracción II",
+     "d": "Improcedencia objetiva: el delito o la calidad de la persona imputada queda fuera del supuesto."
+    }
+   ],
+   "DELITOS_IV": [
+    {
+     "id": "vida",
+     "ex": true,
+     "t": "Homicidio y otros delitos contra la vida o la integridad corporal",
+     "d": "Causal de exclusión del artículo 2, salvo lo establecido en el artículo 1, fracciones I y II."
+    },
+    {
+     "id": "secuestro",
+     "ex": true,
+     "t": "Secuestro",
+     "d": "Excluido de manera expresa por el artículo 2."
+    },
+    {
+     "id": "armasfuego",
+     "ex": true,
+     "t": "Delitos cometidos con uso de armas de fuego",
+     "d": "Excluidos cuando se utilizaron armas de fuego en la comisión del delito."
+    },
+    {
+     "id": "do",
+     "ex": true,
+     "t": "Delincuencia organizada",
+     "d": "Delito señalado en el artículo 19 constitucional, segundo párrafo."
+    },
+    {
+     "id": "feminicidio",
+     "ex": true,
+     "t": "Feminicidio",
+     "d": "Delito señalado en el artículo 19 constitucional, segundo párrafo."
+    },
+    {
+     "id": "violacion",
+     "ex": true,
+     "t": "Violación",
+     "d": "Delito señalado en el artículo 19 constitucional, segundo párrafo."
+    },
+    {
+     "id": "menores",
+     "ex": true,
+     "t": "Abuso o violencia sexual contra menores",
+     "d": "Delito señalado en el artículo 19 constitucional, segundo párrafo."
+    },
+    {
+     "id": "trata",
+     "ex": true,
+     "t": "Trata de personas",
+     "d": "Delito señalado en el artículo 19 constitucional, segundo párrafo."
+    },
+    {
+     "id": "desaparicion",
+     "ex": true,
+     "t": "Desaparición forzada de personas y desaparición cometida por particulares",
+     "d": "Delitos señalados en el artículo 19 constitucional, segundo párrafo."
+    },
+    {
+     "id": "hidrocarburos",
+     "ex": true,
+     "t": "Delitos en materia de hidrocarburos, petrolíferos o petroquímicos",
+     "d": "Delitos señalados en el artículo 19 constitucional, segundo párrafo."
+    },
+    {
+     "id": "extorsion",
+     "ex": true,
+     "t": "Extorsión",
+     "d": "Delito señalado en el artículo 19 constitucional, segundo párrafo."
+    },
+    {
+     "id": "robocasa",
+     "ex": true,
+     "t": "Robo de casa habitación",
+     "d": "Delito señalado en el artículo 19 constitucional, segundo párrafo."
+    },
+    {
+     "id": "robotransporte",
+     "ex": true,
+     "t": "Robo al transporte de carga",
+     "d": "Delito señalado en el artículo 19 constitucional, segundo párrafo."
+    },
+    {
+     "id": "terrorismo",
+     "ex": true,
+     "t": "Terrorismo",
+     "d": "Delito señalado en el artículo 19 constitucional, segundo párrafo."
+    },
+    {
+     "id": "armasuso",
+     "ex": true,
+     "t": "Delitos en materia de armas de fuego y explosivos de uso exclusivo del Ejército, la Armada y la Fuerza Aérea",
+     "d": "Delitos señalados en el artículo 19 constitucional, segundo párrafo."
+    },
+    {
+     "id": "precursores",
+     "ex": true,
+     "t": "Delitos relacionados con precursores químicos, drogas sintéticas, fentanilo y derivados",
+     "d": "Delitos señalados en el artículo 19 constitucional, segundo párrafo."
+    },
+    {
+     "id": "corrupcion",
+     "ex": true,
+     "t": "Corrupción: enriquecimiento ilícito y ejercicio abusivo de funciones",
+     "d": "Delitos señalados en el artículo 19 constitucional, segundo párrafo."
+    },
+    {
+     "id": "programas",
+     "ex": true,
+     "t": "Uso de programas sociales con fines electorales",
+     "d": "Delito señalado en el artículo 19 constitucional, segundo párrafo."
+    },
+    {
+     "id": "graves",
+     "ex": true,
+     "t": "Otros delitos graves del orden federal",
+     "d": "Categoría propia del sistema penal tradicional, referida por el artículo 2."
+    },
+    {
+     "id": "ambiental",
+     "ex": false,
+     "t": "Delitos ambientales o forestales federales",
+     "d": "Susceptible de análisis de fondo si no concurre una causal del artículo 2."
+    },
+    {
+     "id": "patrimonial",
+     "ex": false,
+     "t": "Delitos patrimoniales federales sin violencia",
+     "d": "Susceptible de análisis de fondo si no concurre una causal del artículo 2."
+    },
+    {
+     "id": "salud",
+     "ex": false,
+     "t": "Delitos contra la salud no excluidos",
+     "d": "La exclusión no se aplica a los casos que la propia fracción III comprende; valora también ese supuesto."
+    },
+    {
+     "id": "otro",
+     "ex": false,
+     "t": "Otro delito federal no comprendido en el artículo 2 ni en el artículo 19 constitucional",
+     "d": "Susceptible de análisis de fondo, previa verificación del delito concreto."
+    }
+   ],
+   "MOTIVOS_IV": [
+    {
+     "id": "defensor",
+     "t": "Falta de persona defensora con conocimiento de su lengua y cultura",
+     "d": "O defensa técnica deficiente durante el procedimiento."
+    },
+    {
+     "id": "interprete",
+     "t": "Falta de intérprete o traductor en su lengua y variante lingüística",
+     "d": "En alguna o en todas las etapas del procedimiento."
+    },
+    {
+     "id": "debido",
+     "t": "Violaciones al debido proceso constatables en el expediente",
+     "d": "Por ejemplo, falta de consideración de sus usos, costumbres y especificidades culturales; declaraciones rendidas sin intérprete ni defensa adecuada; falta de información comprensible de sus derechos; omisión de peritaje antropológico o cultural cuando resultaba necesario; o irregularidades procesales que afectaron su defensa."
+    }
+   ],
+   "NEG_VI": [
+    {
+     "id": "terrorismo",
+     "t": "Se trata de terrorismo"
+    },
+    {
+     "id": "vida",
+     "t": "En los hechos se produjo la privación de la vida"
+    },
+    {
+     "id": "lesiones",
+     "t": "En los hechos se produjeron lesiones graves a otra persona"
+    },
+    {
+     "id": "armas",
+     "t": "Se emplearon o utilizaron armas de fuego"
+    }
+   ],
+   "MEDIOS": [
+    {
+     "id": "vehiculo",
+     "t": "Vehículo automotor particular"
+    },
+    {
+     "id": "trailer",
+     "t": "Tráiler o transporte de carga pesada"
+    },
+    {
+     "id": "almacen",
+     "t": "Almacén, bodega o inmueble específico"
+    },
+    {
+     "id": "lancha",
+     "t": "Lancha o embarcación (marítima o fluvial)"
+    },
+    {
+     "id": "otro",
+     "t": "Otro medio de transporte o logística especializada"
+    },
+    {
+     "id": "ninguno",
+     "t": "Sin medio de transporte ni infraestructura logística (posesión o traslado personal/peatonal)",
+     "d": "Excluyente con las opciones anteriores."
+    }
+   ],
+   "TITULARIDAD": [
+    {
+     "id": "propia",
+     "t": "A nombre de la persona solicitante (propiedad acreditada en el expediente)"
+    },
+    {
+     "id": "tercero",
+     "t": "Propiedad de un tercero, empresa, arrendado o prestado"
+    },
+    {
+     "id": "sindato",
+     "t": "Sin titularidad acreditada o sin dato en la causa penal"
+    }
+   ]
+  }
+ },
+ "amnistia_directa_reforma_2024": {
+  "descripcion": "Requisitos, variables y criterios de la Amnistía Directa (Reforma 2024)",
+  "conjuntos": {
+   "AD_REQ": [
+    {
+     "id": "elementos",
+     "t": "Aportación de elementos comprobables que resulten útiles para conocer la verdad de los hechos en casos relevantes para el Estado Mexicano",
+     "d": "Artículo 9, fracción I, de la Ley de Amnistía."
+    },
+    {
+     "id": "situacion",
+     "t": "Confirmación de la situación jurídica de la persona (acción penal en curso, proceso o sentencia)",
+     "d": "Artículo 9, fracción II, de la Ley de Amnistía."
+    },
+    {
+     "id": "comisiones",
+     "t": "Necesidad de crear comisiones especiales o grupos técnicos interinstitucionales para el análisis y la verificación del caso",
+     "d": "La Secretaría Técnica puede crear grupos de trabajo para integrar y verificar el expediente."
+    },
+    {
+     "id": "informacion",
+     "t": "Necesidad de solicitar información o corroboración a autoridades competentes",
+     "d": "FGR, PJF, SSPC, comisiones de búsqueda o de la verdad, CNDH, CEAV o fiscalías estatales."
+    }
+   ],
+   "AD_REL": [
+    {
+     "id": "medios",
+     "t": "Caso mencionado recurrentemente en medios de comunicación de alcance nacional o internacional"
+    },
+    {
+     "id": "mananera",
+     "t": "Caso referido o planteado en la conferencia matutina presidencial (“la mañanera”) o en la agenda pública del Ejecutivo Federal"
+    },
+    {
+     "id": "trascendente",
+     "t": "Caso cuyo esclarecimiento resulta trascendente conforme a los supuestos normativos",
+     "d": "Verdad de los hechos en asuntos de alto impacto institucional, violaciones graves a derechos humanos o cadenas de responsabilidad aún no esclarecidas."
+    }
+   ],
+   "AD_EJEMPLOS": "Ejemplos orientadores de casos susceptibles de análisis: asuntos de grave trascendencia nacional con investigación abierta o comisión especial, y casos con cobertura recurrente en medios o planteados en conferencias oficiales en los que una persona procesada o sentenciada ofrezca información verificable para esclarecer la verdad de los hechos.",
+   "AD_COMP": [
+    {
+     "id": "federal",
+     "t": "Delito del orden federal (juzgado federal o causa federal)",
+     "d": "La causa penal está radicada ante un juzgado o tribunal del orden federal."
+    },
+    {
+     "id": "comun",
+     "t": "Delito exclusivo del fuero común (juzgado local)",
+     "d": "La causa penal se sigue exclusivamente ante tribunales de una entidad federativa."
+    },
+    {
+     "id": "pendiente",
+     "t": "Sin constancia aún / por verificar",
+     "d": "Todavía no obra en el expediente la constancia que permita identificar el fuero de la causa."
+    }
+   ],
+   "AD_ACCION": [
+    {
+     "id": "si",
+     "t": "Sí (acción penal ejercida, proceso penal en curso o sentencia)",
+     "d": "Existe acción penal ejercida, proceso penal en curso o sentencia respecto de la persona interesada."
+    },
+    {
+     "id": "no",
+     "t": "No existe acción penal, proceso ni sentencia",
+     "d": "No consta que se haya ejercido acción penal ni que la persona esté procesada o sentenciada."
+    },
+    {
+     "id": "pendiente",
+     "t": "Sin constancia aún / por verificar",
+     "d": "Todavía no obra el informe de situación jurídica actualizada de la autoridad judicial, ministerial o penitenciaria."
+    }
+   ],
+   "AD_FECHA": [
+    {
+     "id": "antes",
+     "t": "Antes del 23 de abril de 2020 (antes de la entrada en vigor de la Ley de Amnistía)",
+     "d": "Hechos cometidos hasta el 22 de abril de 2020."
+    },
+    {
+     "id": "franja",
+     "t": "Entre el 23 de abril de 2020 (inclusive) y el 14 de junio de 2024 (franja intermedia entre la vigencia de la Ley y la del artículo 9)",
+     "d": "Hechos cometidos desde la entrada en vigor de la Ley de Amnistía y antes de la entrada en vigor del artículo 9."
+    },
+    {
+     "id": "vigor",
+     "t": "El 15 de junio de 2024 (misma fecha de entrada en vigor del artículo 9) o con posterioridad",
+     "d": "Hechos cometidos el mismo día en que entró en vigor la adición del artículo 9 o después."
+    },
+    {
+     "id": "pendiente",
+     "t": "Sin constancia de fecha de los hechos / por verificar",
+     "d": "Todavía no obran las constancias de la causa penal que precisen la fecha de comisión."
+    }
+   ],
+   "AD_REINC": [
+    {
+     "id": "no",
+     "t": "No es reincidente respecto del delito",
+     "d": "No hay condena previa por sentencia ejecutoria por el mismo delito en las condiciones del artículo 20 del Código Penal Federal."
+    },
+    {
+     "id": "si",
+     "t": "Sí es reincidente respecto del delito",
+     "d": "Hay condena previa por sentencia ejecutoria por el mismo delito, dentro del término legal."
+    },
+    {
+     "id": "pendiente",
+     "t": "Sin constancia de antecedentes penales federales (OADPRS) / por verificar",
+     "d": "Todavía no obra el informe de antecedentes penales del Órgano Administrativo Desconcentrado Prevención y Readaptación Social."
+    }
+   ],
+   "AD_ATRIB": [
+    {
+     "id": "idoneidad",
+     "t": "Idoneidad",
+     "d": "Que sea pertinente y adecuada para los fines de la investigación, garantizando que exista relación entre la información aportada y el hecho de relevancia nacional."
+    },
+    {
+     "id": "trascendencia",
+     "t": "Trascendencia",
+     "d": "Que aporte datos, indicios o elementos relevantes que permitan lograr avances en la investigación y el esclarecimiento de los hechos."
+    },
+    {
+     "id": "veracidad",
+     "t": "Veracidad",
+     "d": "Que los datos proporcionados coincidan con la realidad, fiel a la verdad, sin alteraciones, y basada en hechos reales y comprobados."
+    },
+    {
+     "id": "verificabilidad",
+     "t": "Verificabilidad",
+     "d": "Que la información pueda ser sometida a comprobación y de la cual pueda corroborarse su autenticidad."
+    },
+    {
+     "id": "oportunidad",
+     "t": "Oportunidad",
+     "d": "Que se presente en un momento en el que aún sea factible su uso para la investigación, el esclarecimiento de los hechos y, en su caso, la determinación de la probable responsabilidad."
+    }
+   ],
+   "AD_REP": [
+    {
+     "id": "si",
+     "t": "Sí se contemplaron",
+     "d": "El expediente prevé medidas de reparación del daño, garantías de no repetición y el respeto a los derechos de la víctima u ofendido."
+    },
+    {
+     "id": "parcial",
+     "t": "Se contemplaron parcialmente o están por definirse",
+     "d": "Hay medidas en estudio, pero aún no se precisan la reparación del daño o las garantías de no repetición."
+    },
+    {
+     "id": "no",
+     "t": "No se contemplaron",
+     "d": "No consta que se hayan previsto medidas de reparación del daño ni garantías de no repetición."
+    },
+    {
+     "id": "pendiente",
+     "t": "Sin constancia aún / por verificar",
+     "d": "Todavía no obra información suficiente sobre las víctimas u ofendidos y la reparación del daño."
+    }
+   ],
+   "AD_NOTA_ART2": "En Amnistía Directa (Reforma 2024) no aplica el artículo 2 de la Ley de Amnistía por disposición expresa del artículo 9, pero por técnica jurídica y competencia constitucional sí deben verificarse los siguientes filtros previos.",
+   "AD_J": {
+    "comun": "Por el artículo 73, fracción XXII, de la Constitución Política de los Estados Unidos Mexicanos, una ley federal de Amnistía solo abarca delitos de competencia de los tribunales de la Federación; además, el Lineamiento Décimo Segundo, fracción II, de los Lineamientos y Criterios para la Recepción y Atención de las Solicitudes de Amnistía Directa (DOF 04/06/2025) exige señalar la causa penal y el juzgado federal en que está radicada. Por ello, si el delito es exclusivo del fuero común, la solicitud de Amnistía Directa (Reforma 2024) resulta notoriamente improcedente.",
+    "accion": "El artículo 9, fracción II, de la Ley de Amnistía y el Lineamiento Décimo Sexto, fracción II, de los Lineamientos de Amnistía Directa (DOF 04/06/2025) exigen acreditar que se ha ejercido acción penal o que la persona se encuentra procesada o sentenciada. Si no existe acción penal, proceso ni sentencia, la solicitud de Amnistía Directa (Reforma 2024) resulta notoriamente improcedente.",
+    "vigor": "Los hechos cometidos el 15 de junio de 2024, misma fecha de entrada en vigor del artículo 9, o con posterioridad, son causal de notoria improcedencia. El artículo 1 de la Ley de Amnistía establece que solo comprende delitos cometidos antes de la fecha de entrada en vigor, por lo que el mismo día de inicio de vigencia y los posteriores quedan excluidos. La Suprema Corte de Justicia de la Nación ha sostenido que la Amnistía, por su naturaleza, no puede amparar delitos futuros ni operar como impunidad anticipada (tesis de Registro digital 313614, Primera Sala, 5a. Época). Además, el Lineamiento Décimo Noveno de los Lineamientos de Amnistía Directa (DOF 04/06/2025) prohíbe que la determinación sea incentivo para la impunidad.",
+    "franja": "Franja intermedia (del 23 de abril de 2020, inclusive, al 14 de junio de 2024): existe una tensión interpretativa. Bajo la regla literal del artículo 1, que exige hechos anteriores al 23 de abril de 2020, incluso los cometidos el propio 23 de abril de 2020 quedarían fuera, por lo que habría causal de improcedencia. Bajo la vigencia de la adición del artículo 9 (15 de junio de 2024), se argumentaría que la Amnistía Directa (Reforma 2024) abarca los hechos previos a esa reforma. Por tanto, esta franja no descarta automáticamente la solicitud, pero activa una alerta jurídica de motivación reforzada y riesgo de impugnación: la determinación debe explicar cuál de las dos lecturas adopta y por qué.",
+    "reinc": "La reincidencia opera como causal de notoria improcedencia por técnica jurídica. El artículo 9 únicamente declaró inaplicable de forma expresa el artículo 2 de la Ley de Amnistía, sin excluir el artículo 1, cuyo párrafo primero exige “siempre que no sean reincidentes respecto del delito por el que están indiciadas o sentenciadas”. Además, el Lineamiento Décimo Noveno (DOF 04/06/2025) prohíbe que la Amnistía Directa (Reforma 2024) sea incentivo para la impunidad o genere un ambiente de inseguridad.",
+    "reincDebate": "Nota técnica: como los Lineamientos de junio de 2025 (Décimo Sexto y Décimo Noveno) no enlistan literalmente la no reincidencia entre sus requisitos de procedencia, existe debate doctrinal y operativo sobre si, en casos excepcionales del artículo 9, la reincidencia debe operar como corte automático o como impedimento que exige motivación reforzada. En este explorador, marcar “Sí es reincidente respecto del delito” activa la improcedencia objetiva / notoria por lectura sistemática del artículo 1.",
+    "pendComp": "Sin constancia del fuero: la competencia federal queda como variable clave pendiente; se recomienda diferir la determinación hasta contar con las constancias de la causa penal y del juzgado en que está radicada.",
+    "pendAccion": "Sin constancia de la situación jurídica: la existencia de acción penal, proceso o sentencia queda como variable clave pendiente; se recomienda diferir la determinación hasta contar con el informe de situación jurídica actualizada.",
+    "pendFecha": "Sin constancia de la fecha de los hechos: la temporalidad queda como variable clave pendiente; se recomienda diferir la determinación hasta contar con las constancias de la causa penal que precisen la fecha de comisión.",
+    "pendReinc": "Sin constancia de antecedentes penales federales (OADPRS): la reincidencia queda como variable clave pendiente; se recomienda diferir la determinación hasta contar con la constancia del OADPRS."
+   }
+  }
+ },
+ "riesgos_informes_y_constancias": {
+  "descripcion": "Riesgos, informes institucionales, constancias de autoadscripción, estudios socioeconómicos y pluralidad de causas",
+  "conjuntos": {
+   "RIESGOS": [
+    {
+     "id": "do",
+     "t": "Posible relación o vínculo con miembros de la delincuencia organizada o grupos delictivos violentos"
+    },
+    {
+     "id": "orpi",
+     "t": "Posibles indicios de operaciones con recursos de procedencia ilícita (ORPI / lavado de dinero)"
+    },
+    {
+     "id": "patrimonio",
+     "t": "Inconsistencias patrimoniales o financieras incompatibles con la condición de pobreza o vulnerabilidad alegada"
+    },
+    {
+     "id": "prensa",
+     "t": "Se localizaron en datos abiertos públicos o en comunicados de prensa datos que relacionan a la persona solicitante con miembros de la delincuencia organizada, ORPI o grupos generadores de violencia"
+    }
+   ],
+   "TXT_RIESGO_DESCARTADO": "Se constató que no se identificaron nexos con la delincuencia organizada, grupos generadores de violencia ni operaciones con recursos de procedencia ilícita (ORPI).",
+   "NOTA_PRENSA": "Los datos abiertos públicos y los comunicados de prensa son indicios de contexto que no constituyen prueba plena por sí solos, pero justifican solicitar y contrastar informes oficiales (SSPC / SSC y Fiscalía (FGR), o SHCP / UIF) y revisar las constancias de la causa penal.",
+   "INFORMES": [
+    {
+     "id": "sspc",
+     "t": "SSPC / SSC y Fiscalía (FGR)",
+     "d": "Informe de inteligencia, seguridad pública y causas o antecedentes ministeriales sobre vinculación con grupos delictivos."
+    },
+    {
+     "id": "shcp",
+     "t": "Secretaría de Hacienda y Crédito Público (SHCP / UIF)",
+     "d": "Informe financiero o fiscal ante posibles indicios de lavado de dinero / ORPI."
+    }
+   ],
+   "INF_RES": {
+    "shcp": [
+     {
+      "id": "pendiente",
+      "t": "Pendiente de respuesta"
+     },
+     {
+      "id": "descarta",
+      "t": "Sin hallazgos / descarta ORPI y movimientos incompatibles"
+     },
+     {
+      "id": "reporta",
+      "t": "Reporta indicios de ORPI (operaciones con recursos de procedencia ilícita) o movimientos financieros incompatibles"
+     }
+    ],
+    "sspc": [
+     {
+      "id": "pendiente",
+      "t": "Pendiente de respuesta"
+     },
+     {
+      "id": "descarta",
+      "t": "Sin hallazgos / descarta vínculos con grupos generadores de violencia o delincuencia organizada"
+     },
+     {
+      "id": "reporta",
+      "t": "Reporta vínculos, investigaciones o antecedentes ministeriales por delincuencia organizada o grupos generadores de violencia"
+     }
+    ]
+   },
+   "INF_CORTO": {
+    "sspc": "SSPC / SSC y Fiscalía (FGR)",
+    "shcp": "SHCP / UIF"
+   },
+   "AUTO_CONST": [
+    {
+     "id": "causa",
+     "t": "Constatada en actuaciones de la causa penal",
+     "d": "Declaraciones, actas de audiencia, sentencia o dictamen."
+    },
+    {
+     "id": "entidad",
+     "t": "Constancia remitida por la entidad federativa",
+     "d": "Gobierno estatal, instituto estatal de pueblos indígenas o autoridad municipal."
+    },
+    {
+     "id": "comunidad",
+     "t": "Constancia comunitaria o de autoridad tradicional / asamblea comunitaria",
+     "d": "O constancia del Instituto Nacional de los Pueblos Indígenas (INPI)."
+    },
+    {
+     "id": "manifestacion",
+     "t": "Manifestación directa en la solicitud de Amnistía o en entrevista de trabajo social",
+     "d": "Entrevista practicada por el IFDP o por el centro penitenciario."
+    }
+   ],
+   "NOTA_AUTO": "Conforme a la SCJN (1a./J. 57/2022 (11a.), Registro digital 2024732), la autoadscripción indígena no exige documentos oficiales ni registro previo; no obstante, constatar constancias en el expediente fortalece el análisis integral.",
+   "ESTUDIOS": [
+    {
+     "id": "cereso",
+     "t": "Estudio socioeconómico emitido por el centro de readaptación / reinserción social (CEFERESO / CERESO)"
+    },
+    {
+     "id": "ifdp",
+     "t": "Estudio socioeconómico elaborado por el Instituto Federal de Defensoría Pública (IFDP)"
+    },
+    {
+     "id": "particular",
+     "t": "Estudio socioeconómico elaborado por particular",
+     "d": "Aportado por la persona solicitante o por la defensa privada."
+    }
+   ],
+   "NUEVO_EST_TXT": "Es necesario practicar un nuevo estudio socioeconómico porque el actual no identifica las variables necesarias del artículo 36 de la LGDS o presenta inconsistencias",
+   "NUEVO_EST_A": [
+    {
+     "id": "ifdp",
+     "t": "Instituto Federal de Defensoría Pública (IFDP)"
+    },
+    {
+     "id": "cereso",
+     "t": "CEFERESO / CERESO (centro penitenciario)"
+    }
+   ],
+   "NS_INST": [
+    {
+     "id": "ifdp",
+     "t": "Instituto Federal de Defensoría Pública (IFDP)"
+    },
+    {
+     "id": "cereso",
+     "t": "CEFERESO / CERESO (centro penitenciario)"
+    },
+    {
+     "id": "otra",
+     "t": "Otra autoridad competente"
+    }
+   ],
+   "NS_DEP": [
+    {
+     "id": "si",
+     "t": "Sí confirma dependientes económicos"
+    },
+    {
+     "id": "no",
+     "t": "No confirma dependientes económicos"
+    },
+    {
+     "id": "sindato",
+     "t": "Sin dato en el nuevo estudio"
+    }
+   ],
+   "NS_SUST": [
+    {
+     "id": "si",
+     "t": "Sí, era principal o único sustento"
+    },
+    {
+     "id": "no",
+     "t": "No era principal ni único sustento"
+    },
+    {
+     "id": "sindato",
+     "t": "Sin dato en el nuevo estudio"
+    }
+   ],
+   "NS_INC": [
+    {
+     "id": "si",
+     "t": "Sí, subsanó las inconsistencias previas"
+    },
+    {
+     "id": "parcial",
+     "t": "Las subsanó solo parcialmente"
+    },
+    {
+     "id": "no",
+     "t": "No subsanó las inconsistencias previas"
+    },
+    {
+     "id": "na",
+     "t": "No se habían detectado inconsistencias previas"
+    }
+   ],
+   "PLURAL": [
+    {
+     "id": "unica",
+     "t": "Causa penal única (solo el delito analizado)",
+     "d": "No se identifican otras causas penales ni delitos en concurso."
+    },
+    {
+     "id": "otras",
+     "t": "Existen otras causas penales (fuero común o federal, por delito distinto) o concurso con delitos no comprendidos",
+     "d": "No constituye reincidencia respecto del delito por el que se solicita la Amnistía ni vuelve improcedente la solicitud sobre la causa analizada; sí delimita el alcance práctico de la resolución."
+    },
+    {
+     "id": "sinconst",
+     "t": "Sin constancia de causas paralelas (por verificar en OADPRS / PJF)",
+     "d": "Falta constancia para conocer si existen otras causas vigentes."
+    }
+   ],
+   "NOTA_PLURAL_OTRAS": "Tener otra causa penal en el fuero común o en el fuero federal por un delito distinto no constituye reincidencia respecto del delito por el que se solicita la Amnistía, por lo que no vuelve improcedente la solicitud sobre la causa analizada. Sí determina el alcance práctico de la resolución: la Amnistía únicamente surte efectos respecto de los delitos comprendidos en los supuestos previstos por la Ley de Amnistía y no se extiende a las demás causas penales (del fuero común o federal) ni a otros delitos en concurso no comprendidos; por ello, extingue la acción penal o la sanción únicamente respecto de la causa amnistiada y no implica necesariamente la libertad inmediata si persiste la privación de la libertad por la otra causa.",
+   "NOTA_PLURAL_SINCONST": "Mientras no se cuente con constancia del OADPRS o del Poder Judicial de la Federación sobre causas paralelas, queda por verificar si existen otras causas vigentes; esa falta de constancia delimita el alcance de los efectos, pero no incide por sí sola en la procedencia de la causa analizada.",
+   "NOTA_CAMBIO_SJ": "El cambio de situación jurídica (libertad anticipada obtenida o pena compurgada) no hace improcedente la solicitud de Amnistía, pues subsiste el interés jurídico para la eliminación de los antecedentes penales (Amparo en Revisión 637/2023, Registro digital 34038, SCJN, y tesis con Registro digital 330276 sobre la naturaleza jurídica y los efectos de la Amnistía)."
+  }
+ },
+ "evaluacion_orientativa": {
+  "descripcion": "Estados de la métrica orientativa y etiquetas de cumplimiento",
+  "conjuntos": {
+   "MET_INF": [
+    {
+     "id": "pendiente",
+     "t": "Aún no se reciben o no se han contrastado"
+    },
+    {
+     "id": "descarta",
+     "t": "Recibidos: no confirman las inconsistencias o los vínculos señalados"
+    },
+    {
+     "id": "confirma",
+     "t": "Recibidos: confirman las inconsistencias o los vínculos señalados"
+    }
+   ],
+   "MET_NUEVO": [
+    {
+     "id": "pendiente",
+     "t": "Aún no se practica"
+    },
+    {
+     "id": "favorable",
+     "t": "Practicado: identifica las variables del artículo 36 de la LGDS y resulta coherente con la vulnerabilidad alegada"
+    },
+    {
+     "id": "desfavorable",
+     "t": "Practicado: no respalda la vulnerabilidad alegada o confirma inconsistencias"
+    }
+   ],
+   "MET_AD": [
+    {
+     "id": "pendiente",
+     "t": "Aún no concluyen o no se han recibido"
+    },
+    {
+     "id": "verificados",
+     "t": "Concluidos: los elementos aportados resultaron comprobables y útiles para conocer la verdad de los hechos"
+    },
+    {
+     "id": "no",
+     "t": "Concluidos: los elementos aportados no resultaron comprobables o útiles"
+    }
+   ],
+   "MET_NOTA": "Nota metodológica: esta métrica es una ponderación analítica orientativa, construida con filtros normativos, suficiencia documental y consistencia probatoria del expediente, para apoyar el estudio del caso. Los porcentajes expresan el peso relativo de los elementos registrados en este recorrido y no constituyen una probabilidad estadística. No sustituye la valoración colegiada de la Comisión de Amnistía ni el control jurisdiccional, y se consulta únicamente al cierre de la Ficha integral, después de registrar y revisar las variables del expediente.",
+   "MET_ESTADOS": {
+    "objetiva": "Improcedencia objetiva / notoria",
+    "diferir": "Diferir / requerir constancias antes de determinar",
+    "procedente": "Tendencia favorable a Procedencia",
+    "improcedente": "Tendencia favorable a Improcedencia"
+   },
+   "EST": {
+    "ok": "[✓] Cumplido",
+    "no": "[✗] No cumplido / Exclusión",
+    "pend": "[ ] Pendiente",
+    "na": "No aplica"
+   }
+  }
+ }
+}

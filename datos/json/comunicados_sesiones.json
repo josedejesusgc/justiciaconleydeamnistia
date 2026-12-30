@@ -1,0 +1,162 @@
+[
+  {
+    "no": 1,
+    "id_sesion": "S01",
+    "sesion": "Primera Sesión Ordinaria",
+    "fecha": "2020-06-23",
+    "difusion_oficial": "Comunicado oficial SEGOB (con difusión en X)",
+    "url_comunicado": "https://www.gob.mx/segob/prensa/palabras-de-la-secretaria-de-gobernacion-olga-sanchez-cordero-en-la-instalacion-y-primera-sesion-de-la-comision-de-amnistia?idiom=es",
+    "urls_publicaciones_x": "https://x.com/M_OlgaSCordero/status/1275579852494602240 | https://x.com/SEGOB_mx/status/1275586896954097667 | https://x.com/A_Encinas_R/status/1275610836741087232",
+    "textos_publicaciones_x": "Instalación de la Comisión de Amnistía. | Instalación y primera sesión de la Comisión de Amnistía, presidida por Olga Sánchez Cordero. | Instalación y primera sesión de la Comisión de Amnistía."
+  },
+  {
+    "no": 2,
+    "id_sesion": "S02",
+    "sesion": "Segunda Sesión Ordinaria",
+    "fecha": "2020-12-21",
+    "difusion_oficial": "Comunicado oficial SEGOB (con difusión en X)",
+    "url_comunicado": "https://www.gob.mx/segob/prensa/proceso-de-amnistia-beneficio-totalmente-gratuito-secretaria-olga-sanchez-cordero?idiom=es",
+    "urls_publicaciones_x": "https://x.com/SEGOB_mx/status/1341198709871292417",
+    "textos_publicaciones_x": "Segunda Sesión de la Comisión de Amnistía encabezada por Olga Sánchez Cordero."
+  },
+  {
+    "no": 3,
+    "id_sesion": "S03",
+    "sesion": "Tercera Sesión Ordinaria",
+    "fecha": "2021-03-29",
+    "difusion_oficial": "Comunicado oficial SEGOB (con difusión en X)",
+    "url_comunicado": "https://www.gob.mx/segob/prensa/en-sesion-de-comision-de-amnistia-presidida-por-la-titular-de-gobernacion-se-informa-sobre-procedencia-de-38-solicitudes-en-la-materia?idiom=es",
+    "urls_publicaciones_x": "https://x.com/SEGOB_mx/status/1376702255282405379",
+    "textos_publicaciones_x": "Tercera Sesión presidida por Olga Sánchez Cordero; se informa procedencia de 38 solicitudes."
+  },
+  {
+    "no": 4,
+    "id_sesion": "S05",
+    "sesion": "Quinta Sesión Ordinaria",
+    "fecha": "2021-12-17",
+    "difusion_oficial": "Comunicado oficial SEGOB (con difusión en X)",
+    "url_comunicado": "https://www.gob.mx/segob/prensa/se-celebra-quinta-sesion-ordinaria-de-la-comision-de-amnistia?idiom=es",
+    "urls_publicaciones_x": "https://x.com/A_Encinas_R/status/1471866138602528769 | https://x.com/SEGOB_mx/status/1471932496199794688 | https://x.com/A_Encinas_R/status/1471933422457159680",
+    "textos_publicaciones_x": "Quinta Sesión de la Comisión de Amnistía; se aprobaron 55 casos procedentes. | Boletín sobre la Quinta Sesión Ordinaria presidida por Alejandro Encinas. | Acumulado de 103 casos procedentes resueltos por la Comisión."
+  },
+  {
+    "no": 5,
+    "id_sesion": "S06",
+    "sesion": "Sexta Sesión Ordinaria",
+    "fecha": "2022-04-07",
+    "difusion_oficial": "Comunicado oficial SEGOB (con difusión en X)",
+    "url_comunicado": "https://www.gob.mx/segob/prensa/beneficiadas-64-personas-privadas-de-su-libertad-en-sexta-sesion-de-la-comision-de-amnistia",
+    "urls_publicaciones_x": "https://x.com/A_Encinas_R/status/1512076921907019788 | https://x.com/A_Encinas_R/status/1512236031562633219 | https://x.com/SEGOB_mx/status/1512236227868733479",
+    "textos_publicaciones_x": "Sexta Sesión de la Comisión de Amnistía. | Beneficiadas 64 personas privadas de su libertad en la Sexta Sesión. | Comunicado sobre la Sexta Sesión Ordinaria presidida por Alejandro Encinas."
+  },
+  {
+    "no": 6,
+    "id_sesion": "S07",
+    "sesion": "Séptima Sesión Ordinaria",
+    "fecha": "2022-08-30",
+    "difusion_oficial": "Comunicado oficial SEGOB (con difusión en X)",
+    "url_comunicado": "https://www.gob.mx/segob/prensa/a-la-fecha-209-personas-beneficiadas-por-la-comision-de-amnistia?idiom=es",
+    "urls_publicaciones_x": "https://x.com/A_Encinas_R/status/1564612518235975695 | https://x.com/SEGOB_mx/status/1564664528360570881 | https://x.com/SEGOB_mx/status/1564675347827793921",
+    "textos_publicaciones_x": "Séptima Sesión de la Comisión de Amnistía con representantes de SSPC, Bienestar, INPI e INMUJERES. | Beneficio a 42 personas en la Séptima Sesión; acumulado de 209 personas beneficiadas. | Comunicado: a la fecha, 209 personas beneficiadas por la Comisión de Amnistía."
+  },
+  {
+    "no": 7,
+    "id_sesion": "S08",
+    "sesion": "Octava Sesión Ordinaria",
+    "fecha": "2022-10-24",
+    "difusion_oficial": "Comunicado oficial SEGOB (con difusión en X)",
+    "url_comunicado": "https://www.gob.mx/segob/prensa/250-personas-beneficiadas-por-la-comision-de-amnistia",
+    "urls_publicaciones_x": "https://x.com/A_Encinas_R/status/1584543216950353921 | https://x.com/SEGOB_mx/status/1584634881317142528 | https://x.com/A_Encinas_R/status/1584647086972104705",
+    "textos_publicaciones_x": "Octava Sesión de la Comisión de Amnistía. | Beneficio a 41 personas en la Octava Sesión; acumulado de 250 personas beneficiadas. | Comunicado: 250 personas beneficiadas por la Comisión de Amnistía."
+  },
+  {
+    "no": 8,
+    "id_sesion": "S09",
+    "sesion": "Novena Sesión Ordinaria",
+    "fecha": "2022-12-16",
+    "difusion_oficial": "Comunicado oficial SEGOB (con difusión en X)",
+    "url_comunicado": "https://www.gob.mx/segob/prensa/a-la-fecha-292-personas-beneficiadas-por-la-comision-de-amnistia",
+    "urls_publicaciones_x": "https://x.com/A_Encinas_R/status/1603766986554630145 | https://x.com/SEGOB_mx/status/1603778020619288577 | https://x.com/SEGOB_mx/status/1603812656602763265",
+    "textos_publicaciones_x": "Novena Sesión de la Comisión de Amnistía; acuerdo de difusión de resultados. | Beneficio a 42 personas en la Novena Sesión; acumulado de 292 beneficiadas. | Comunicado: a la fecha, 292 personas beneficiadas por la Comisión de Amnistía."
+  },
+  {
+    "no": 9,
+    "id_sesion": "S10",
+    "sesion": "Décima Sesión Ordinaria",
+    "fecha": "2023-04-13",
+    "difusion_oficial": "Comunicado oficial SEGOB (con difusión en X)",
+    "url_comunicado": "https://www.gob.mx/segob/prensa/suman-332-personas-beneficiadas-por-la-comision-de-amnistia?state=published",
+    "urls_publicaciones_x": "https://x.com/A_Encinas_R/status/1646521748576436226 | https://x.com/A_Encinas_R/status/1646601710188769280 | https://x.com/SEGOB_mx/status/1646603035949563904",
+    "textos_publicaciones_x": "Décima Sesión de la Comisión de Amnistía. | Comunicado: suman 332 personas beneficiadas por la Comisión de Amnistía. | Comunicado oficial: suman 332 personas beneficiadas por la Comisión de Amnistía."
+  },
+  {
+    "no": 10,
+    "id_sesion": "S11",
+    "sesion": "Primera Sesión Extraordinaria",
+    "fecha": "2023-07-24",
+    "difusion_oficial": "Comunicado oficial SEGOB (con difusión en X)",
+    "url_comunicado": "https://www.gob.mx/segob/prensa/procedentes-por-la-comision-de-amnistia-44-nuevos-casos-a-la-fecha-suman-376?state=published",
+    "urls_publicaciones_x": "https://x.com/A_Encinas_R/status/1683595391416299520 | https://x.com/SEGOB_mx/status/1683623354828484608",
+    "textos_publicaciones_x": "Primera Sesión Extraordinaria; suman 376 asuntos procedentes aprobados. | Primera Sesión Extraordinaria encabezada por Alejandro Encinas; 44 nuevos casos procedentes (376 acumulados)."
+  },
+  {
+    "no": 11,
+    "id_sesion": "S12",
+    "sesion": "Décima Primera Sesión Ordinaria",
+    "fecha": "2023-11-16",
+    "difusion_oficial": "Comunicado oficial SEGOB (con difusión en X)",
+    "url_comunicado": "https://www.gob.mx/segob/prensa/a-la-fecha-413-personas-beneficiadas-por-la-comision-de-amnistia",
+    "urls_publicaciones_x": "https://x.com/SEGOB_mx/status/1725648161275072846",
+    "textos_publicaciones_x": "Décima Primera Sesión Ordinaria presidida por Arturo Medina; 413 personas beneficiadas."
+  },
+  {
+    "no": 12,
+    "id_sesion": "S13",
+    "sesion": "Segunda Sesión Extraordinaria",
+    "fecha": "2024-01-25",
+    "difusion_oficial": "X",
+    "url_comunicado": "https://x.com/arturomedinap/status/1750644816222793941",
+    "urls_publicaciones_x": "https://x.com/arturomedinap/status/1750644816222793941",
+    "textos_publicaciones_x": "Segunda Sesión Extraordinaria encabezada por Arturo Medina por instrucciones de Luisa María Alcalde."
+  },
+  {
+    "no": 13,
+    "id_sesion": "S14",
+    "sesion": "Décima Segunda Sesión Ordinaria",
+    "fecha": "2024-07-17",
+    "difusion_oficial": "Informe de Secretaría (SDHPM) (con difusión en X)",
+    "url_comunicado": "https://derechoshumanos.segob.gob.mx/es/SDHPM/JULIO_2024",
+    "urls_publicaciones_x": "https://x.com/arturomedinap/status/1813659584239652966",
+    "textos_publicaciones_x": "Décima Segunda Sesión Ordinaria encabezada por Arturo Medina; se aprobaron 34 amnistías."
+  },
+  {
+    "no": 14,
+    "id_sesion": "S15",
+    "sesion": "Décima Tercera Sesión Ordinaria",
+    "fecha": "2025-04-28",
+    "difusion_oficial": "X",
+    "url_comunicado": "https://x.com/arturomedinap/status/1917054121850347893",
+    "urls_publicaciones_x": "https://x.com/arturomedinap/status/1917054121850347893",
+    "textos_publicaciones_x": "Décima Tercera Sesión Ordinaria encabezada por Arturo Medina por instrucciones de Rosa Icela Rodríguez."
+  },
+  {
+    "no": 15,
+    "id_sesion": "S17",
+    "sesion": "Décima Cuarta Sesión Ordinaria",
+    "fecha": "2026-05-14",
+    "difusion_oficial": "X",
+    "url_comunicado": "",
+    "urls_publicaciones_x": "https://x.com/arturomedinap/status/2055036239624151485",
+    "textos_publicaciones_x": "Décima Cuarta Sesión Ordinaria de la Comisión de Amnistía."
+  },
+  {
+    "no": 16,
+    "id_sesion": "S18",
+    "sesion": "Décima Quinta Sesión Ordinaria",
+    "fecha": "2026-12-16",
+    "difusion_oficial": "X",
+    "url_comunicado": "https://x.com/rosaicela_/status/2133311727362101314",
+    "urls_publicaciones_x": "https://x.com/rosaicela_/status/2133311727362101314 | https://x.com/arturomedinap/status/2133353847716511807",
+    "textos_publicaciones_x": "Décima Quinta Sesión Ordinaria encabezada por Rosa Icela Rodríguez. | Décima Quinta Sesión Ordinaria con participación de SEGOB, Secretaría de las Mujeres, SSPC, Bienestar e INPI."
+  }
+]
