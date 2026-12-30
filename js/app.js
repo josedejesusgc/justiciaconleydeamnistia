@@ -1599,7 +1599,7 @@ function actualizarGraficasCal() {
   }
 }
 
-/* ======================= 3. SILALERM ======================= */
+/* ======================= 3. Amnistía Estatal ======================= */
 const FS = { cve: "", est: "con_ley", mod: "", q: "" };
 const MODELO_LABEL = {
   ampliada: "Ampliada",
@@ -1907,7 +1907,7 @@ function seleccionarEstadoSil(cve) {
   renderDialogoSil(cve);
   syncMapaSil();
 }
-function initSilalerm() {
+function initAmnistiaEstatal() {
   const S = DB.sil;
   const c = (v, col = "estatus_legislativo") => S.filter((r) => r[col] === v).length;
   const silKpis = [
@@ -2127,7 +2127,7 @@ async function main() {
       cargarCSV("datos/dgsila/solicitudes_pnt.csv"), cargar("blog_posts.json"),
     ]);
     Object.assign(DB, { sesiones, estatus, cal, calEnt, sil, geo, marco, informes, pnt, blog });
-    renderSeguimiento(); initCalificaciones(); initSilalerm(); initBlog(); initPlegado();
+    renderSeguimiento(); initCalificaciones(); initAmnistiaEstatal(); initBlog(); initPlegado();
     activarTab((location.hash.slice(1) && location.hash.slice(1) !== "contenido") ? location.hash.slice(1) : tabDesdeRuta(), false);
     document.body.dataset.ready = "1";
   } catch (e) {
@@ -2650,7 +2650,7 @@ function renderPnt() {
 })();
 
 
-/* === PULIDO VISUAL: progreso de lectura y scroll-reveal === */
+/* === Pulido visual: progreso de lectura y scroll-reveal === */
 (function () {
   const barra = document.getElementById("barra-lectura");
   let rafId = 0;
@@ -3024,7 +3024,7 @@ function renderPnt() {
   revisar();
 })();
 
-/* ---------------- GEN-45: micro-animaciones de los íconos de los cajones principales ---------------- */
+/* ---------------- micro-animaciones de los íconos de los cajones principales ---------------- */
 (() => {
   const SEL = "#que-es-la-ley-de-amnistia details.ped > summary > .ped-ico-anim, #amnistia-federal > details.fed-sec > summary > .ped-ico-anim, #resultados details.ped > summary > .ped-ico-anim, #acerca-del-sitio details.ped > summary > .ped-ico-anim";
   const iconos = Array.from(document.querySelectorAll(SEL));

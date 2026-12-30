@@ -1,8 +1,8 @@
 # Solicitudes de transparencia y recursos de revisión
 
-Documentos de las solicitudes de acceso a la información (PNT) y de los recursos de revisión ante el INAI relacionados con la Ley de Amnistía, obtenidos mediante transparencia y alojados directamente en este repositorio de GitHub.
+Documentos de las solicitudes de acceso a la información (PNT) y de los recursos de revisión ante el INAI relacionados con la Ley de Amnistía.
 
-La sistematización (folio, fechas, qué se solicitó, respuesta o resolución y enlaces a cada archivo) está en `datos/dgsila/solicitudes_pnt.csv` y se muestra en el apartado **Seguimiento → Solicitudes de transparencia** del sitio.
+La sistematización (folio, fechas, qué se solicitó, respuesta o resolución y enlaces a cada archivo) está en `datos/dgsila/solicitudes_pnt.csv` y se muestra en el apartado de Amnistía Federal.
 
 | Prefijo | Contenido |
 |---|---|
@@ -14,4 +14,4 @@ La sistematización (folio, fechas, qué se solicitó, respuesta o resolución y
 | `RRA_<expediente>_resumen_ciudadano.pdf` | Resumen ciudadano de la resolución |
 | `RRA_<expediente>_*cumplimiento*` | Cumplimientos y acuerdos de cumplimiento, incumplimiento o ampliación |
 
-Nota: `scripts/construir_bases.py` regenera `datos/dgsila/solicitudes_pnt.csv` desde los insumos iniciales (solo 2 folios). Si se vuelve a ejecutar, hay que reconstruir esta sistematización.
+El expediente completo se descarga en `expediente_transparencia_pnt_inai.zip`.
