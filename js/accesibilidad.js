@@ -86,71 +86,289 @@
     document.querySelectorAll('[style*="font-size"]').forEach(escalarLinea);
   }
 
-  let contenedor, boton, panel, lectura, estado;
+  let contenedor, boton, panel, lectura, estado, notaVoz, detenerBtn, detenerFlotante, leerDesde;
   let leyendo = false;
   let turnoLectura = 0;
   let ultimoTexto = null;
+  let rangoGuardado = null;
+  let enunciados = [];
   const voz = Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance);
 
-  function detenerLectura() {
-    turnoLectura++;
-    if (voz && leyendo) window.speechSynthesis.cancel();
+  if (voz) {
+    const cargarVoces = () => { try { window.speechSynthesis.getVoices(); } catch (e) {} };
+    cargarVoces();
+    if (window.speechSynthesis.addEventListener) {
+      window.speechSynthesis.addEventListener("voiceschanged", () => {
+        cargarVoces();
+        const es = elegirVoz();
+        enunciados.forEach(u => { if (!u.voice && es) u.voice = es; });
+      });
+    }
+  }
+
+  function elegirVoz() {
+    try {
+      const voces = window.speechSynthesis.getVoices() || [];
+      return voces.find(v => /^es[-_]MX$/i.test(v.lang)) || voces.find(v => /^es/i.test(v.lang)) || null;
+    } catch (e) { return null; }
+  }
+
+  function mensaje(texto, visible) {
+    if (!estado) return;
+    estado.className = visible ? "acc-mensaje" : "acc-sr";
+    estado.textContent = texto;
+  }
+
+  function actualizarVoz() {
+    if (!lectura) return;
+    lectura.hidden = !voz || leyendo;
+    lectura.textContent = ultimoTexto ? "Leer texto seleccionado" : "Leer esta página";
+    detenerBtn.hidden = !leyendo;
+    detenerFlotante.hidden = !leyendo || !panel || !panel.hidden;
+    leerDesde.hidden = !voz || leyendo || !ultimoTexto;
+    if (!voz) {
+      notaVoz.textContent = "La lectura en voz alta no está disponible en este navegador. Prueba con otro navegador, como Safari o Chrome actualizado.";
+    } else if (leyendo) {
+      notaVoz.textContent = "Lectura en curso.";
+    } else if (ultimoTexto) {
+      const corto = ultimoTexto.length > 90 ? ultimoTexto.slice(0, 90).trim() + "…" : ultimoTexto;
+      notaVoz.textContent = "Texto seleccionado: “" + corto + "”";
+    } else {
+      notaVoz.textContent = "Lee el apartado actual desde donde estás, o el texto que selecciones.";
+    }
+  }
+
+  function finalizarLectura() {
     leyendo = false;
-    if (lectura) lectura.textContent = "Leer esta página";
+    enunciados = [];
+    actualizarVoz();
+  }
+
+  function detenerLectura() {
+    const estaba = leyendo;
+    turnoLectura++;
+    finalizarLectura();
+    if (voz && estaba) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  }
+
+  function capturarSeleccion() {
+    const activo = document.activeElement;
+    if (activo && contenedor && !contenedor.contains(activo) &&
+        (activo.tagName === "TEXTAREA" || (activo.tagName === "INPUT" && /^(text|search|url|tel)$/i.test(activo.type)))) {
+      try {
+        const t = activo.value.substring(activo.selectionStart, activo.selectionEnd).trim();
+        if (t) {
+          ultimoTexto = t;
+          rangoGuardado = null;
+          actualizarVoz();
+          return;
+        }
+      } catch (e) {}
+    }
+    const s = window.getSelection();
+    if (!s || s.isCollapsed || !s.rangeCount) return;
+    const r = s.getRangeAt(0);
+    const nodo = r.commonAncestorContainer;
+    if (nodo && (!contenedor || !contenedor.contains(nodo))) {
+      const t = s.toString().replace(/\s+/g, " ").trim();
+      if (t && (t !== ultimoTexto || !rangoGuardado || t !== rangoGuardado.toString().replace(/\s+/g, " ").trim())) {
+        ultimoTexto = t;
+        rangoGuardado = r.cloneRange();
+        actualizarVoz();
+      } else if (t) {
+        rangoGuardado = r.cloneRange();
+      }
+    }
+  }
+
+  function borrarSeleccion() {
+    ultimoTexto = null;
+    rangoGuardado = null;
+    actualizarVoz();
+  }
+
+  function restaurarSeleccion() {
+    if (!rangoGuardado || !rangoGuardado.startContainer.isConnected) return;
+    try {
+      const s = window.getSelection();
+      if (s && (s.isCollapsed || !s.rangeCount)) {
+        s.removeAllRanges();
+        s.addRange(rangoGuardado.cloneRange());
+      }
+    } catch (e) {}
+  }
+
+  function extraerContenido() {
+    const activo = document.querySelector("main .panel:not([hidden])") || document.querySelector("main");
+    if (!activo) return "";
+    const barra = document.querySelector(".topbar");
+    const abajo = window.scrollY > 5;
+    const limite = abajo && barra ? Math.max(0, barra.getBoundingClientRect().bottom) : 0;
+    const omitir = new Set(["script", "style", "noscript", "template", "svg", "canvas", "img", "video", "audio", "iframe", "button", "input", "select", "textarea", "option", "dialog"]);
+    const bloques = [];
+    let actual = null;
+
+    const separar = () => { actual = null; };
+    const agregar = (texto, inferior) => {
+      if (!actual) {
+        actual = { texto: "", inferior: -Infinity };
+        bloques.push(actual);
+      }
+      actual.texto += texto;
+      actual.inferior = Math.max(actual.inferior, inferior);
+    };
+
+    const recorrer = el => {
+      const tag = el.tagName.toLowerCase();
+      if (omitir.has(tag) || el.hidden || el.hasAttribute("inert") || el.getAttribute("aria-hidden") === "true") return;
+      if (el.matches(".plegar-bar,.sr-only,.visually-hidden,.solo-lectores,#accesibilidad")) return;
+      const cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden" || cs.visibility === "collapse" || cs.contentVisibility === "hidden") return;
+      const bloque = cs.display !== "inline" && cs.display !== "contents";
+      if (bloque || tag === "br") separar();
+
+      if (tag === "td" && el.hasAttribute("data-label")) {
+        const antes = getComputedStyle(el, "::before");
+        if (antes.display !== "none" && antes.content !== "none" && antes.content !== "normal" && antes.content !== "") {
+          agregar(el.getAttribute("data-label") + ": ", el.getBoundingClientRect().bottom);
+        }
+      }
+
+      let hijos = el.childNodes;
+      if (tag === "details" && !el.open) {
+        const resumen = Array.from(el.children).find(h => h.tagName === "SUMMARY");
+        hijos = resumen ? [resumen] : [];
+      }
+      for (const hijo of Array.from(hijos)) {
+        if (hijo.nodeType === 1) {
+          recorrer(hijo);
+        } else if (hijo.nodeType === 3) {
+          const t = hijo.nodeValue || "";
+          if (!t.trim()) {
+            if (actual) actual.texto += " ";
+            continue;
+          }
+          const rango = document.createRange();
+          rango.selectNodeContents(hijo);
+          const rects = Array.from(rango.getClientRects()).filter(r => r.width > 0 || r.height > 0);
+          if (!rects.length) continue;
+          let inferior = -Infinity;
+          rects.forEach(r => { inferior = Math.max(inferior, r.bottom); });
+          agregar(t, inferior);
+        }
+      }
+      if (bloque) separar();
+    };
+
+    recorrer(activo);
+    let inicio = abajo ? bloques.findIndex(b => b.inferior > limite + 4) : 0;
+    if (inicio < 0) return "";
+    return bloques.slice(inicio).map(b => {
+      const t = b.texto.replace(/\s+/g, " ").trim();
+      return t && !/[.!?:;…]$/.test(t) ? t + "." : t;
+    }).filter(Boolean).join("\n");
   }
 
   function dividir(texto) {
     const partes = [];
-    let resto = texto.replace(/\s+/g, " ").trim();
-    while (resto.length > 220) {
-      let corte = resto.lastIndexOf(". ", 220);
-      if (corte < 60) corte = resto.lastIndexOf(" ", 220);
-      else corte += 1;
-      if (corte < 1) corte = 220;
-      partes.push(resto.slice(0, corte).trim());
-      resto = resto.slice(corte).trim();
-    }
-    if (resto) partes.push(resto);
+    const oraciones = texto.replace(/[ \t\r]+/g, " ").replace(/([.!?…;:])\s+/g, "$1\n").split("\n");
+    oraciones.forEach(oracion => {
+      let resto = oracion.trim();
+      while (resto.length > 150) {
+        let corte = -1;
+        for (const m of resto.slice(0, 151).matchAll(/[,]\s/g)) {
+          if (m.index >= 50) corte = m.index + 1;
+        }
+        if (corte < 1) corte = resto.lastIndexOf(" ", 150);
+        if (corte < 1) corte = 150;
+        partes.push(resto.slice(0, corte).trim());
+        resto = resto.slice(corte).trim();
+      }
+      if (resto && /[\p{L}\p{N}]/u.test(resto)) partes.push(resto);
+    });
     return partes;
   }
 
-  function leer() {
-    if (!voz) return;
+  function leer(forzarPagina) {
+    if (!voz) {
+      mensaje("La lectura en voz alta no está disponible en este navegador.", true);
+      return;
+    }
     if (leyendo) { detenerLectura(); return; }
-    const seleccion = window.getSelection();
+    capturarSeleccion();
     let texto = "";
-    if (seleccion && !seleccion.isCollapsed && seleccion.anchorNode && !contenedor.contains(seleccion.anchorNode)) {
-      texto = seleccion.toString();
-    } else if (ultimoTexto) {
-      texto = ultimoTexto;
-    } else {
-      const activo = document.querySelector("main .panel:not([hidden])") || document.querySelector("main");
-      texto = activo ? activo.innerText : "";
+    try {
+      texto = !forzarPagina && ultimoTexto ? ultimoTexto : extraerContenido();
+    } catch (e) {
+      mensaje("No fue posible obtener el texto de esta sección.", true);
+      return;
     }
     const partes = dividir(texto);
     if (!partes.length) {
-      estado.textContent = "No hay texto disponible para leer.";
+      mensaje("No hay texto visible para leer desde esta posición.", true);
       return;
     }
-    window.speechSynthesis.cancel();
+
+    const synth = window.speechSynthesis;
     const turno = ++turnoLectura;
-    const voces = window.speechSynthesis.getVoices();
-    const vozEs = voces.find(v => /^es[-_]MX$/i.test(v.lang)) || voces.find(v => /^es/i.test(v.lang));
+    const vozEs = elegirVoz();
     leyendo = true;
-    lectura.textContent = "Detener lectura";
-    estado.textContent = "";
-    let i = 0;
-    const siguiente = () => {
+    mensaje("", false);
+    actualizarVoz();
+
+    const fallo = err => {
       if (turno !== turnoLectura) return;
-      if (i >= partes.length) { detenerLectura(); return; }
-      const u = new SpeechSynthesisUtterance(partes[i++]);
-      u.lang = "es-MX";
-      if (vozEs) u.voice = vozEs;
-      u.onend = siguiente;
-      u.onerror = () => { if (turno === turnoLectura) detenerLectura(); };
-      window.speechSynthesis.speak(u);
+      turnoLectura++;
+      finalizarLectura();
+      try { synth.cancel(); } catch (e) {}
+      mensaje("No se pudo iniciar o completar la lectura en voz alta. Vuelve a intentarlo y comprueba que el sonido del dispositivo esté activado.", true);
     };
-    siguiente();
+
+    try {
+      if (synth.speaking || synth.pending) synth.cancel();
+      enunciados = partes.map((parte, i) => {
+        const u = new SpeechSynthesisUtterance(parte);
+        u.lang = "es-MX";
+        u.volume = 1;
+        u.rate = 1;
+        if (vozEs) u.voice = vozEs;
+        u.onend = () => {
+          if (turno !== turnoLectura) return;
+          if (i === partes.length - 1) {
+            finalizarLectura();
+            mensaje("Lectura finalizada.", false);
+            enfocarTrasLectura();
+          }
+        };
+        u.onerror = e => {
+          if (turno !== turnoLectura) return;
+          fallo(e);
+        };
+        return u;
+      });
+      enunciados.forEach(u => synth.speak(u));
+      if (synth.paused) synth.resume();
+      if (!panel.hidden) detenerBtn.focus({ preventScroll: true });
+      restaurarSeleccion();
+      requestAnimationFrame(restaurarSeleccion);
+    } catch (e) {
+      fallo(e);
+    }
+  }
+
+  function enfocarTrasLectura() {
+    if (panel && !panel.hidden && (document.activeElement === detenerBtn || document.activeElement === document.body)) {
+      lectura.focus({ preventScroll: true });
+    }
+  }
+
+  function detenerDesdeControl() {
+    detenerLectura();
+    mensaje("Lectura detenida.", false);
+    if (panel && !panel.hidden) lectura.focus({ preventScroll: true });
+    else if (boton) boton.focus({ preventScroll: true });
   }
 
   let anteriorEstatico = document.documentElement.classList.contains("acc-estatico");
@@ -213,6 +431,7 @@
     fondo = Math.round(fondo);
     contenedor.style.bottom = fondo + "px";
     contenedor.style.right = izquierda ? "auto" : "";
+    contenedor.classList.toggle("acc-izquierda", izquierda);
     contenedor.style.left = izquierda ? margen + "px" : "";
     panel.style.left = izquierda ? "0" : "";
     panel.style.right = izquierda ? "auto" : "";
@@ -224,9 +443,11 @@
     panel.hidden = !abrir;
     boton.setAttribute("aria-expanded", String(abrir));
     boton.setAttribute("aria-label", abrir ? "Cerrar opciones de accesibilidad" : "Abrir opciones de accesibilidad");
+    actualizarVoz();
     if (abrir) {
       posicionar();
       panel.querySelector("#acc-cerrar").focus({ preventScroll: true });
+      restaurarSeleccion();
     }
   }
 
@@ -251,27 +472,35 @@
       '<div class="acc-opciones" role="group" aria-label="Opciones de visualización">' +
       opciones.map(([k, nombre]) => '<button type="button" class="acc-opcion" data-acc="' + k + '" aria-pressed="false">' + nombre + '</button>').join("") +
       '</div>' +
-      '<div id="acc-voz" hidden><button type="button" class="acc-lectura" aria-describedby="acc-voz-nota">Leer esta página</button>' +
-      '<p class="acc-nota" id="acc-voz-nota">Lee el apartado visible o el texto que hayas seleccionado.</p></div>' +
+      '<div id="acc-voz"><button type="button" class="acc-lectura" aria-describedby="acc-voz-nota">Leer esta página</button>' +
+      '<button type="button" class="acc-detener" hidden>■ Detener lectura</button>' +
+      '<p class="acc-nota" id="acc-voz-nota">Lee el apartado actual desde donde estás, o el texto que selecciones.</p>' +
+      '<button type="button" class="acc-desde" hidden>Leer desde aquí e ignorar la selección</button></div>' +
       '<button type="button" class="acc-restablecer">Restablecer</button>' +
       '<div class="acc-sr" role="status" aria-live="polite"></div></div></div>' +
       '<button type="button" id="acc-boton" aria-label="Abrir opciones de accesibilidad" title="Accesibilidad" aria-expanded="false" aria-controls="acc-panel">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M5 8.5c4.5 1.4 9.5 1.4 14 0M12 9.5v5m0 0-3.5 6M12 14.5l3.5 6"/></svg></button>';
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M5 8.5c4.5 1.4 9.5 1.4 14 0M12 9.5v5m0 0-3.5 6M12 14.5l3.5 6"/></svg></button>' +
+      '<button type="button" class="acc-detener-flotante" hidden>■ Detener lectura</button>';
     document.body.appendChild(contenedor);
     boton = contenedor.querySelector("#acc-boton");
     panel = contenedor.querySelector("#acc-panel");
     lectura = contenedor.querySelector(".acc-lectura");
     estado = contenedor.querySelector('[role="status"]');
-    if (voz) contenedor.querySelector("#acc-voz").hidden = false;
+    notaVoz = contenedor.querySelector("#acc-voz-nota");
+    detenerBtn = contenedor.querySelector(".acc-detener");
+    detenerFlotante = contenedor.querySelector(".acc-detener-flotante");
+    leerDesde = contenedor.querySelector(".acc-desde");
 
-    document.addEventListener("selectionchange", () => {
-      const s = window.getSelection();
-      if (!s || s.isCollapsed) return;
-      const nodo = s.anchorNode;
-      if (nodo && !contenedor.contains(nodo)) ultimoTexto = s.toString().trim() || null;
+    document.addEventListener("selectionchange", capturarSeleccion);
+    document.addEventListener("touchend", () => capturarSeleccion(), { passive: true, capture: true });
+    contenedor.addEventListener("mousedown", e => {
+      if (e.target instanceof Element && e.target.closest("button")) {
+        capturarSeleccion();
+        if (ultimoTexto) e.preventDefault();
+      }
     });
-
     boton.addEventListener("click", () => {
+      capturarSeleccion();
       if (panel.hidden) abrir(true);
       else cerrar(true);
     });
@@ -291,15 +520,20 @@
       prefs[k] = !prefs[k];
       cambiar();
     }));
-    lectura.addEventListener("pointerdown", e => {
-      if (window.getSelection && !window.getSelection().isCollapsed) e.preventDefault();
+    lectura.addEventListener("click", () => leer(false));
+    leerDesde.addEventListener("click", () => {
+      borrarSeleccion();
+      const seleccion = window.getSelection();
+      if (seleccion) seleccion.removeAllRanges();
+      leer(true);
     });
-    lectura.addEventListener("click", leer);
+    detenerBtn.addEventListener("click", detenerDesdeControl);
+    detenerFlotante.addEventListener("click", detenerDesdeControl);
     contenedor.querySelector(".acc-restablecer").addEventListener("click", () => {
       detenerLectura();
       prefs = inicial();
       cambiar();
-      estado.textContent = "Preferencias de accesibilidad restablecidas.";
+      mensaje("Preferencias de accesibilidad restablecidas.", false);
     });
 
     document.addEventListener("keydown", e => {
@@ -314,8 +548,28 @@
 
     document.addEventListener("pointerdown", e => {
       const objetivo = e.target;
+      capturarSeleccion();
+      if (!(objetivo instanceof Node)) return;
       if (!panel.hidden && !contenedor.contains(objetivo)) cerrar(false);
-      if (objetivo instanceof Element && !contenedor.contains(objetivo)) ultimoTexto = null;
+    }, true);
+    document.addEventListener("touchstart", e => {
+      capturarSeleccion();
+    }, { passive: true, capture: true });
+    document.addEventListener("click", e => {
+      const objetivo = e.target;
+      if (objetivo instanceof Node && !contenedor.contains(objetivo)) {
+        setTimeout(() => {
+          const seleccion = window.getSelection();
+          const activo = document.activeElement;
+          const campo = activo && (activo.tagName === "TEXTAREA" || activo.tagName === "INPUT");
+          if ((!seleccion || seleccion.isCollapsed) && !campo) borrarSeleccion();
+          else capturarSeleccion();
+        }, 0);
+      }
+      if (objetivo instanceof Node && contenedor.contains(objetivo) && ultimoTexto) {
+        restaurarSeleccion();
+        requestAnimationFrame(restaurarSeleccion);
+      }
     });
     contenedor.addEventListener("focusout", e => {
       if (!panel.hidden && e.relatedTarget && !contenedor.contains(e.relatedTarget)) cerrar(false);
@@ -349,7 +603,7 @@
       if (ruta !== rutaAnterior) {
         rutaAnterior = ruta;
         detenerLectura();
-        ultimoTexto = null;
+        borrarSeleccion();
       }
       programar();
     };
@@ -358,7 +612,7 @@
     document.addEventListener("click", e => {
       if (e.target instanceof Element && e.target.closest(".tab")) {
         detenerLectura();
-        ultimoTexto = null;
+        borrarSeleccion();
         programar();
       }
     });
@@ -375,6 +629,7 @@
       } catch (err) {}
       aplicar();
     });
+    actualizarVoz();
     aplicar();
   }
 

@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z181";
+const DATA_VER = "20261230z183";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -1620,7 +1620,7 @@ function actualizarGraficasCal() {
   }
 }
 
-/* ======================= 3. Amnistía Estatal ======================= */
+/* ======================= 3. SILALERM ======================= */
 const FS = { cve: "", est: "con_ley", mod: "", q: "" };
 const MODELO_LABEL = {
   ampliada: "Ampliada",
@@ -1928,7 +1928,7 @@ function seleccionarEstadoSil(cve) {
   renderDialogoSil(cve);
   syncMapaSil();
 }
-function initAmnistiaEstatal() {
+function initSilalerm() {
   const S = DB.sil;
   const c = (v, col = "estatus_legislativo") => S.filter((r) => r[col] === v).length;
   const silKpis = [
@@ -2148,7 +2148,7 @@ async function main() {
       cargarCSV("datos/dgsila/solicitudes_pnt.csv"), cargar("blog_posts.json"),
     ]);
     Object.assign(DB, { sesiones, estatus, cal, calEnt, sil, geo, marco, informes, pnt, blog });
-    renderSeguimiento(); initCalificaciones(); initAmnistiaEstatal(); initBlog(); initPlegado();
+    renderSeguimiento(); initCalificaciones(); initSilalerm(); initBlog(); initPlegado();
     activarTab((location.hash.slice(1) && location.hash.slice(1) !== "contenido") ? location.hash.slice(1) : tabDesdeRuta(), false);
     document.body.dataset.ready = "1";
   } catch (e) {
@@ -2440,7 +2440,7 @@ function renderPnt() {
   }
 
   function puedeAnimar() {
-    return !reducir && !document.hidden && !desplazando && !document.documentElement.classList.contains("acc-estatico");
+    return !reducir && !document.hidden && !desplazando;
   }
 
   function programar() {
@@ -2471,13 +2471,6 @@ function renderPnt() {
   window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.activo = true; }, { passive: true });
   window.addEventListener("mouseleave", () => { mouse.activo = false; });
   window.addEventListener("scroll", pausarPorDesplazamiento, { passive: true });
-  document.addEventListener("accesibilidad:animaciones", () => {
-    if (document.documentElement.classList.contains("acc-estatico")) {
-      if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    } else {
-      programar();
-    }
-  });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
@@ -2678,7 +2671,7 @@ function renderPnt() {
 })();
 
 
-/* === Pulido visual: progreso de lectura y scroll-reveal === */
+/* === PULIDO VISUAL: progreso de lectura y scroll-reveal === */
 (function () {
   const barra = document.getElementById("barra-lectura");
   let rafId = 0;
@@ -3052,7 +3045,7 @@ function renderPnt() {
   revisar();
 })();
 
-/* ---------------- micro-animaciones de los íconos de los cajones principales ---------------- */
+/* ---------------- GEN-45: micro-animaciones de los íconos de los cajones principales ---------------- */
 (() => {
   const SEL = "#que-es-la-ley-de-amnistia details.ped > summary > .ped-ico-anim, #amnistia-federal > details.fed-sec > summary > .ped-ico-anim, #resultados details.ped > summary > .ped-ico-anim, #acerca-del-sitio details.ped > summary > .ped-ico-anim";
   const iconos = Array.from(document.querySelectorAll(SEL));

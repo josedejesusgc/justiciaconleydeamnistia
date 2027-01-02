@@ -1,15 +1,15 @@
 /* 3.3 Explorador interactivo de Operatividad de la Ley de Amnistía.
- Datos tomados exclusivamente del manual pedagógico (3.1, bloques A–D y C.1–C.9)
- y de los diagramas de flujo y macroprocesos (3.2). */
+   Datos tomados exclusivamente del manual pedagógico (3.1, bloques A–D y C.1–C.9)
+   y de los diagramas de flujo y macroprocesos (3.2). */
 (function () {
   "use strict";
 
   var raiz = document.getElementById("fed-operatividad-explorador");
   if (!raiz) return;
 
-  
-  /* Criterios verificados en el sitio */
-  
+  /* ------------------------------------------------------------------ */
+  /* Criterios verificados en el sitio                                   */
+  /* ------------------------------------------------------------------ */
   var CRIT = {
     c330276: { id: "330276", tipo: "Tesis aislada · Segunda Sala · 5a. Época", clave: "Registro digital 330276", rubro: "AMNISTIA, NATURALEZA JURIDICA Y EFECTOS DE LA", uso: "Ilustra los efectos plenos de la Amnistía: si la persona está privada de la libertad, debe recobrar su inmediata libertad, y el órgano jurisdiccional debe ordenar que se apliquen todos sus efectos, entre ellos la eliminación de los antecedentes penales." },
     c313614: { id: "313614", tipo: "Tesis aislada · Primera Sala · 5a. Época", clave: "Registro digital 313614", rubro: "AMNISTIA", uso: "La Amnistía sólo produce efectos respecto de los hechos pasados; invocarla para hechos posteriores a la entrada en vigor de la Ley resulta notoriamente improcedente y desnaturalizaría la figura y sus efectos." },
@@ -156,9 +156,9 @@
     "Ejecución por la autoridad penitenciaria (art. 129, párrafo 1, LNEP)."
   ];
 
-  
-  /* Utilidades */
-  
+  /* ------------------------------------------------------------------ */
+  /* Utilidades                                                          */
+  /* ------------------------------------------------------------------ */
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function lista(arr, cls) { return '<ul class="' + (cls || "ox-lista") + '">' + arr.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; }
   function critHTML(keys) {
@@ -2323,7 +2323,7 @@
 
 
   /* ------------------------------------------------------------------ */
-  /* Contraste del nuevo estudio socioeconómico, resultados por  */
+  /* GEN-37 · Contraste del nuevo estudio socioeconómico, resultados por  */
   /* informe complementario y variables de cierre procesal                */
   /* ------------------------------------------------------------------ */
   function nsInicial() { return { instancia: "", ambito: "", ingreso: "", carencias: [], territorial: [], dep: "", sustento: "", inconsistencias: "" }; }

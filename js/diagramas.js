@@ -78,7 +78,7 @@
     }, { passive: false });
 
     /* En visores angostos (móvil) se inicia ampliado para que el diagrama sea legible,
- con barras desplazadoras; “Ajustar” lo devuelve al ancho del visor (100 %). */
+       con barras desplazadoras; “Ajustar” lo devuelve al ancho del visor (100 %). */
     function zoomLegible() {
       var w = lienzo.clientWidth;
       if (!w || w >= 640) return 100;

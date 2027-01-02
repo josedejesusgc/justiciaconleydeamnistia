@@ -25,7 +25,7 @@ h3{font-size:1.2rem}
 .topbar{background:linear-gradient(120deg,#3d0058 0%,var(--p1) 45%,var(--p2) 100%);color:#fff}
 .topbar-in{display:flex;align-items:center;gap:24px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
 .brand img{height:64px;width:auto;display:block}
-
+.brand-sub{margin:0;color:#efe3f7;font-size:.95rem;letter-spacing:.01em}
 .tabs{background:rgba(0,0,0,.18);position:sticky;top:0;z-index:20;backdrop-filter:blur(4px)}
 .tabs-in{display:flex;gap:4px;overflow-x:auto}
 .tab{appearance:none;border:0;background:transparent;color:#f0e4f8;font:600 .95rem var(--sans);padding:13px 16px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
@@ -34,8 +34,10 @@ h3{font-size:1.2rem}
 .tab-n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.2);font-size:.75rem;margin-right:6px}
 
 /* hero */
-
+.hero{padding:34px 0 10px}
 .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;color:var(--p2);font-weight:700;margin:0 0 8px}
+.lead{font-size:1.08rem;max-width:900px;color:#3c3247}
+.byline{font-size:.92rem;color:var(--muted)}
 
 .panel{padding-bottom:40px}
 .section-head{margin:26px 0 16px;border-left:4px solid var(--p2);padding-left:14px}
@@ -65,6 +67,7 @@ table.data td.obs{min-width:260px;max-width:420px;color:#4a4254}
 table.data td.wide{min-width:220px}
 .table-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .count-pill{background:var(--p-soft);color:var(--p1);font-weight:600;border-radius:999px;padding:4px 12px;font-size:.86rem}
+tr.flag td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
 
 .badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px;letter-spacing:.02em}
 .badge.warn{background:#fdf1dc;color:#8a5a10}
@@ -105,7 +108,11 @@ table.data td.wide{min-width:220px}
 .mapa text.lbl{font:600 10px var(--sans);fill:#2a0d3d;pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:2.5px}
 .state-dialog{background:#fff;border:1px solid #dcc9ea;border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);min-height:180px}
 .state-dialog h4{font-size:1.3rem;margin-bottom:2px}
-
+.state-dialog .big{font-family:var(--serif);font-size:2.2rem;font-weight:700;color:var(--p1)}
+.dlg-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.dlg-cell{background:var(--bg);border-radius:8px;padding:8px 10px}
+.dlg-cell .n{font-weight:700;font-size:1.25rem;color:#2a0d3d}
+.dlg-cell .t{font-size:.78rem;color:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.8rem;color:var(--muted);margin-top:8px}
 .legend .sw{display:inline-block;width:16px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.08)}
 .legend-title{font-weight:600;color:#3c3247}
@@ -131,7 +138,7 @@ table.data td.wide{min-width:220px}
 .chart-box.sm{height:320px}
 
 /* blog & downloads */
-
+.blog-list{display:grid;gap:18px}
 .post{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 28px;box-shadow:var(--shadow)}
 .post .meta{font-size:.85rem;color:var(--muted);margin-bottom:8px}
 .post h3{font-size:1.6rem}
@@ -188,7 +195,8 @@ table.data td.wide{min-width:220px}
 .modal-cerrar{position:absolute;top:.6rem;right:.8rem;border:none;background:transparent;font-size:1.8rem;line-height:1;cursor:pointer;color:var(--muted)}
 .modal-cerrar:hover{color:var(--p1)}
 body.modal-abierto{overflow:hidden}
-
+.anexos-lista{list-style:none;margin:.25rem 0 0;padding:0;font-size:.82rem}
+.anexos-lista li{margin:.1rem 0}
 @media (max-width:860px){.cal-cat-bar{grid-template-columns:1fr}.cal-conceptos{grid-template-columns:1fr}}
 
 /* Contraste de desagregación */
@@ -220,7 +228,7 @@ body.modal-abierto{overflow:hidden}
 @media (max-width:860px){.etapas{grid-template-columns:1fr}.etapa-flecha{transform:rotate(90deg);justify-self:center}}
 table.data.matriz thead th{white-space:normal}.matriz th:first-child{width:16%}.matriz th:not(:first-child){width:28%}
 
-/* colores de botones de categoría */
+/* GEN-14: colores de botones de categoría */
 .cal-cat-btn.sin_materia{background:#f3f4f6;border-color:#9ca3af;color:#374151}
 .cal-cat-btn.sin_materia:hover{background:#e5e7eb}
 .cal-cat-btn.sin_materia.active{background:#4b5563;border-color:#4b5563;color:#fff;box-shadow:0 4px 14px rgba(75,85,99,.3)}
@@ -245,7 +253,7 @@ details.plegable>summary::-webkit-details-marker,details.post-plegable>summary::
 details.plegable>summary::after,details.post-plegable>summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--p-soft);color:var(--p1);display:grid;place-items:center;font-weight:700;font-size:1.1rem}
 details.plegable[open]>summary::after,details.post-plegable[open]>summary::after{content:"–"}
 details.plegable>summary h3,details.post-plegable>summary h3{margin:0}
-
+details.plegable>summary.solo-plegado{font-family:var(--serif);font-size:1.2rem;font-weight:700;color:#2a0d3d;margin-bottom:.6rem}
 details.plegable>summary:focus-visible,details.ped>summary:focus-visible,.celda-f:focus-visible,tr.fila-f:focus-visible,.chip-filtro:focus-visible{outline:3px solid var(--p3);outline-offset:2px}
 details.plegable[open]>summary{margin-bottom:.5rem}
 
@@ -270,7 +278,7 @@ details.plegable[open]>summary{margin-bottom:.5rem}
 .acot-body ul{margin:.3em 0 .5em;padding-left:1.2em}
 
 /* ===== Apartado pedagógico y Acerca del sitio ===== */
-
+.fuente-nota{color:var(--muted);background:#fff;border:1px dashed #d6c2e6;border-radius:10px;padding:8px 12px}
 .ped-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
 details.ped{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;margin:14px 0}
 .ped-grid details.ped{margin:0}
@@ -331,12 +339,13 @@ details.hito-d p{margin:.5em 0 .2em;font-size:.93rem}
 .acerca-hero .eyebrow{color:#e3c9f5}
 .acerca-hero p{margin:.3em 0}
 .acerca-dato{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;font-size:.9rem}
-
+.acerca-dato-n{font-family:var(--serif);font-size:1.35rem;font-weight:700}
 .ejes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 details.certamen>summary{border-left-color:#c9a227}
 @media (max-width:760px){.acerca-hero{grid-template-columns:1fr}.ped-t{font-size:1.1rem}.ped-body{padding:14px 16px 16px}}
 .ped-ico{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--p-soft);color:var(--p1);flex:none}
 @media (min-width:761px){.tabs-in{flex-wrap:wrap;overflow-x:visible}.tab{padding:12px 13px;font-size:.92rem}}
+
 
 /* Solicitudes de transparencia y recursos de revisión */
 .pnt-controles{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:6px 0 12px}
@@ -506,10 +515,10 @@ main table th, main table td{text-align:left}
 main table td.num, main table th.num, main .num{text-align:right}
 
 /* =====================================================================
- Mejoras visuales: sombras de cristal violeta, acentos en indicadores,
- auditoría agrupada, encabezado y cabeceras fijas, transición de
- pestañas y botón “Subir”.
- ===================================================================== */
+   Mejoras visuales: sombras de cristal violeta, acentos en indicadores,
+   auditoría agrupada, encabezado y cabeceras fijas, transición de
+   pestañas y botón “Subir”.
+   ===================================================================== */
 
 /* 1. Sombras en capas con tinte violeta y brillo interior (se conserva el cristal translúcido) */
 :root{
@@ -561,18 +570,18 @@ details.ped:hover,.audit-item:hover{box-shadow:var(--sombra-cristal-alta)}
   transition:box-shadow .2s ease;
 }
 .tabs{position:static;background:linear-gradient(90deg,rgba(30,0,60,.46),rgba(48,0,92,.40))}
-.topbar .topbar-in,
-.topbar .brand img,
-.topbar .tab{transition:none}
-
+.topbar .topbar-in,.topbar .brand img,.topbar .brand-sub,.topbar .tab{transition:none}
+.topbar.compacta .topbar-in{padding-top:6px;padding-bottom:6px}
+.topbar.compacta .brand img{height:42px}
+.topbar.compacta .tab{padding-top:8px;padding-bottom:8px}
 @media (max-width:760px){
   .topbar .topbar-in{padding-top:8px;padding-bottom:8px;gap:10px}
   .topbar .brand img{height:42px}
-  
+  .topbar .brand-sub{display:none}
   .topbar .tab{padding:9px 12px}
-  
-  
-  
+  .topbar.compacta .brand img{height:34px}
+  .topbar.compacta .topbar-in{padding-top:5px;padding-bottom:5px}
+  .topbar.compacta .tab{padding-top:7px;padding-bottom:7px}
 }
 
 /* 4b. Cabeceras fijas dentro de las tablas desplazables y rayado lila sutil */
@@ -611,7 +620,7 @@ table.data tbody tr:hover{background-color:rgba(118,46,179,.08)}
 .btn-subir.visible{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .2s ease,transform .2s ease,background .18s ease}
 .btn-subir:hover{background:rgba(91,10,153,.90)}
 .btn-subir:focus-visible{outline:3px solid var(--p3);outline-offset:2px}
-
+.btn-subir-ico{font-size:1.05rem;line-height:1}
 @media (max-width:600px){.btn-subir{right:12px;bottom:12px;padding:9px 12px}}
 
 @media (prefers-reduced-motion:reduce){
@@ -629,9 +638,9 @@ table.data tbody tr:hover{background-color:rgba(118,46,179,.08)}
 }
 
 /* =====================================================================
- Pie compacto con contacto e iconos oficiales, y adaptación responsiva
- (escritorio, tableta y móvil).
- ===================================================================== */
+   Pie compacto con contacto e iconos oficiales, y adaptación responsiva
+   (escritorio, tableta y móvil).
+   ===================================================================== */
 .footer{margin-top:24px;padding:16px 0 15px}
 .footer-in{max-width:1080px;align-items:center;gap:10px 28px}
 .footer-brand{display:flex;align-items:center;gap:14px;min-width:0}
@@ -664,7 +673,7 @@ dialog.dialogo-cristal,dialog.dialogo-cristal *{overflow-wrap:break-word}
   /* Pestañas: barra horizontal deslizable de píldoras */
   .tabs-in{gap:6px;padding-top:6px;padding-bottom:6px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .tabs-in::-webkit-scrollbar{display:none}
-  .topbar .tab{padding:7px 12px;border:1px solid rgba(255,255,255,.20);border-bottom-width:1px;border-radius:999px;font-size:.84rem;scroll-snap-align:start}
+  .topbar .tab,.topbar.compacta .tab{padding:7px 12px;border:1px solid rgba(255,255,255,.20);border-bottom-width:1px;border-radius:999px;font-size:.84rem;scroll-snap-align:start}
   .topbar .tab[aria-selected="true"]{background:#fff;color:var(--morado-profundo,#470085);border-color:#fff}
   .tab-n{width:18px;height:18px;font-size:.7rem;margin-right:5px}
   .topbar .tab[aria-selected="true"] .tab-n{background:rgba(71,0,133,.14);color:var(--morado-profundo,#470085)}
@@ -704,10 +713,11 @@ dialog.dialogo-cristal,dialog.dialogo-cristal *{overflow-wrap:break-word}
   .kpi .v{font-size:1.55rem}
 }
 
+
 /* Tablas pequeñas sin contenedor desplazable (p. ej. narcóticos): se desplazan dentro de sí mismas */
 .mini-tabla{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .mini-tabla > thead, .mini-tabla > tbody, .mini-tabla > tfoot{width:100%}
-
+.ritmo-anual td:first-child{white-space:nowrap}
 #dialogo-comision h4{margin:1rem 0 .4rem;color:var(--p1)}
 
 /* Pestañas en tableta: una sola fila deslizable, sin ocupar tres renglones */
@@ -736,7 +746,8 @@ dialog.dialogo-cristal,dialog.dialogo-cristal *{overflow-wrap:break-word}
   .autor-card{flex-direction:column;align-items:center;text-align:center;gap:14px;padding:18px 16px}
 }
 
-/* === Pulido visual (5 efectos) === */
+
+/* === PULIDO VISUAL 2026-12-24 (5 efectos) === */
 
 /* 1. Barra ultrafina de progreso de lectura */
 #barra-lectura{
@@ -843,6 +854,7 @@ dialog.dialogo-cristal[open]::backdrop{
   dialog.dialogo-cristal[open],dialog.dialogo-cristal[open]::backdrop{animation:none!important}
 }
 
+
 /* === KPIs filtro interactivo Amnistía Local === */
 button.kpi.kpi-filtro{
   appearance:none;-webkit-appearance:none;
@@ -857,12 +869,40 @@ button.kpi.kpi-filtro.activo{
   box-shadow:0 0 0 2px rgba(123,44,191,.28),0 10px 26px rgba(71,0,133,.16);
   background:rgba(247,240,253,.92);
 }
-
+.sil-dlg-lista{
+  list-style:none;margin:12px 0 16px;padding:0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;
+}
+.sil-dlg-lista li{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:rgba(247,240,253,.65);border:1px solid rgba(123,44,191,.22);
+  border-radius:10px;padding:8px 11px;font-size:.92rem;
+}
+.sil-dlg-ent{
+  background:none;border:none;padding:0;margin:0;font:inherit;font-weight:600;
+  color:var(--p1);cursor:pointer;text-align:left;
+}
+.sil-dlg-ent:hover{text-decoration:underline;color:var(--p2)}
+.sil-dlg-doc{font-size:.78rem;white-space:nowrap}
 .dlg-acciones{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:8px}
+
 
 /* === Resaltado de estatus en mapa Amnistía Local === */
 #mapa-sil path.sil-dim{opacity:.22;transition:opacity .2s ease}
 #mapa-sil path.sil-hl{opacity:1;stroke:#2a0d3d;stroke-width:1.4px;filter:drop-shadow(0 1px 4px rgba(85,0,122,.35));transition:opacity .2s ease}
+.sil-panel-lista{
+  list-style:none;margin:10px 0 12px;padding:0;
+  display:flex;flex-wrap:wrap;gap:6px;
+}
+.sil-panel-ent{
+  background:rgba(247,240,253,.82);border:1px solid rgba(123,44,191,.28);
+  border-radius:999px;padding:4px 10px;font:inherit;font-size:.84rem;font-weight:600;
+  color:var(--p1);cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+.sil-panel-ent:hover{
+  background:var(--p1);border-color:var(--p1);color:#fff;transform:translateY(-1px);
+}
+
 
 /* === Gráfica de sesiones desplazable e interactiva === */
 .chart-nav-bar{
@@ -956,8 +996,11 @@ button.kpi.kpi-filtro.activo{
   .chart-hint-ico{animation:none!important}
 }
 
-/* === Licencia CC BY 4.0 en pie de página y explicación de datos abiertos === */
+.mapa-nota{margin:8px 0 0;font-size:.76rem;line-height:1.45;text-align:left}
 
+
+/* === Licencia CC BY 4.0 en pie de página y explicación de datos abiertos === */
+.datos-abiertos-explica{margin:10px 0 18px}
 .footer-licencia{
   margin-top:16px;padding-top:14px;
   border-top:1px solid rgba(255,255,255,.16);
@@ -976,6 +1019,7 @@ button.kpi.kpi-filtro.activo{
 }
 .cc-ico{display:inline-block;flex-shrink:0}
 .cc-badge:hover{background:rgba(255,255,255,.26)}
+
 
 /* === Píldora compacta de atribución cartográfica (estilo Mapbox) === */
 .map-attr-bar{
@@ -1006,8 +1050,13 @@ button.kpi.kpi-filtro.activo{
   box-shadow:0 0 0 3px rgba(123,44,191,.24);
 }
 
-/* === Subtítulo y controles de zoom de los mapas (estilo Mapbox) === */
 
+/* === Subtítulo y controles de zoom de los mapas (estilo Mapbox) === */
+.mapa-subtitulo{
+  margin:-4px 0 8px;
+  font-size:.92rem;font-weight:700;letter-spacing:.01em;
+  color:var(--p2);
+}
 .map-canvas-box{
   position:relative;
   border-radius:12px;
@@ -1041,6 +1090,7 @@ button.kpi.kpi-filtro.activo{
   .map-zoom-ctrl{top:6px;left:6px}
   .map-zoom-btn{width:28px;height:27px;font-size:1rem}
 }
+
 
 /* === Línea del tiempo por constituciones y épocas === */
 .lt-leyenda{
@@ -1127,6 +1177,7 @@ button.kpi.kpi-filtro.activo{
   filter:brightness(1.08);
 }
 
+
 /* === ACABADO EDITORIAL: sombras en doble capa, relieve y contraste táctil === */
 
 /* 1. Bisel de cristal superior y sombra en doble capa en tarjetas, mapas y paneles */
@@ -1191,13 +1242,13 @@ table.data tbody tr:hover,table.mini-tabla.filtrable tbody tr:hover{
     0 0 0 6px rgba(123,44,191,.50),
     0 16px 32px rgba(42,16,68,.26);
 }
-.certamen-constancia img{
+.certamen-constancia img,.constancia-previa img{
   border-radius:10px;
   border:1px solid rgba(123,44,191,.22);
   box-shadow:0 12px 30px rgba(42,16,68,.16),0 2px 8px rgba(42,16,68,.08);
   transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease;
 }
-.certamen-constancia a:hover img{
+.certamen-constancia a:hover img,.constancia-previa:hover img{
   transform:translateY(-2px) scale(1.015);
   box-shadow:0 18px 38px rgba(42,16,68,.22),0 4px 12px rgba(71,0,133,.12);
 }
@@ -1220,13 +1271,7 @@ table.data tbody tr:hover,table.mini-tabla.filtrable tbody tr:hover{
 }
 
 @media (prefers-reduced-motion:reduce){
-  .autor-foto,
-.certamen-constancia img,
-.cal-cat-btn,
-.chip-filtro,
-.btn,
-.btn-sec,
-.btn-plegar{
+  .autor-foto,.certamen-constancia img,.constancia-previa img,.cal-cat-btn,.chip-filtro,.btn,.btn-sec,.btn-plegar{
     transition:none!important;transform:none!important;
   }
 }
@@ -1248,7 +1293,17 @@ details.audit-grupo-plegable[open]>summary.audit-grupo-t::after{transform:rotate
 details.audit-grupo-plegable>summary.audit-grupo-t:hover{background:rgba(124,95,211,.08)}
 
 /* Acotaciones y burbuja de atribución integradas dentro del marco de ambos mapas */
-
+.map-overlays{
+  position:absolute;
+  left:10px;right:10px;bottom:10px;
+  z-index:5;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:10px;
+  pointer-events:none;
+}
+.map-overlays>*{pointer-events:auto}
 .legend.map-legend-in{
   margin:0;
   padding:6px 10px;
@@ -1269,7 +1324,16 @@ details.audit-grupo-plegable>summary.audit-grupo-t:hover{background:rgba(124,95,
   flex-shrink:0;
 }
 @media (max-width:680px){
-  
+  .map-overlays{
+    position:static;
+    flex-direction:column;
+    align-items:stretch;
+    gap:8px;
+    padding:8px 10px 10px;
+    background:rgba(248,245,252,.86);
+    border-top:1px solid rgba(123,44,191,.12);
+    pointer-events:auto;
+  }
   .legend.map-legend-in{
     max-width:100%;
     background:transparent;
@@ -1369,7 +1433,7 @@ details.audit-grupo-plegable>summary.audit-grupo-t:hover{background:rgba(124,95,
   .hito-complemento img{max-height:260px}
 }
 
-/* ===== ilustraciones transparentes, animación de trazo y acuarela, recuadros de contexto y ejemplos internacionales ===== */
+/* ===== GEN-16: ilustraciones transparentes, animación de trazo y acuarela, recuadros de contexto y ejemplos internacionales ===== */
 
 /* Ilustraciones flotando con transparencia real sobre la tarjeta cristalina */
 .hito-figura img,
@@ -1433,6 +1497,15 @@ details.ilus-anima .hito-complemento img{
 }
 details.hito-d .hito-contexto p{margin:.15em 0;font-size:.92rem;line-height:1.55}
 .hito-contexto p + p{margin-top:.45em!important;padding-top:.4em;border-top:1px dashed rgba(123,44,191,.16)}
+.hito-etq{
+  font-family:var(--sans);
+  font-weight:700;
+  font-size:.74rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--hc-txt,var(--p1));
+  margin-right:.25em;
+}
 
 /* Ejemplos internacionales: una tarjeta por fila para que la ilustración luzca junto al texto */
 .intl-grid{grid-template-columns:1fr;gap:12px}
@@ -1452,15 +1525,16 @@ details.ped-sub.intl .hito-texto p{margin:.2em 0 .2em}
 }
 
 /* ===== Salto editorial: Newsreader + Inter ===== */
-h1,
-h2,
-h3,
+h1,h2,h3,
 .section-head h2,
 .ped-t,
 .hito-t,
 .intl-pais,
 .cita,
-.kpi .v{
+.kpi .v,
+.state-dialog .big,
+.acerca-dato-n,
+details.plegable>summary.solo-plegado{
   font-family:var(--serif);
   letter-spacing:-.015em;
 }
@@ -1536,7 +1610,7 @@ table,.kpi .v,.mini-tabla,time{font-variant-numeric:tabular-nums}
   .hito-diptico .hito-complemento img{max-height:260px}
 }
 
-/* ===== contenedores más cristalinos para que la constelación se perciba detrás de los cielos transparentes ===== */
+/* ===== GEN-17: contenedores más cristalinos para que la constelación se perciba detrás de los cielos transparentes ===== */
 details.ped:has(.linea-tiempo),
 details.ped:has(.intl-grid){
   background:rgba(255,255,255,.52);
@@ -1824,7 +1898,13 @@ a.sil-src-item:hover{border-color:var(--p2);background:rgba(250,245,255,.88)}
   font-size:1.5rem;
   margin:2px 0 0;
 }
-
+.sil-analisis-prosa p{
+  text-align:justify;
+  font-size:.94rem;
+  line-height:1.65;
+  color:#2e2438;
+  margin:0 0 10px;
+}
 .sil-analisis-kpis{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -1983,6 +2063,7 @@ a.sil-src-item:hover{border-color:var(--p2);background:rgba(250,245,255,.88)}
   .sil-hallazgos-grid{grid-template-columns:1fr}
 }
 
+
 /* ===== Comisión de Amnistía: aviso de filtro y ficha editorial de sesión ===== */
 .chart-filtro-nota{
   display:flex;align-items:flex-start;gap:8px;
@@ -1996,6 +2077,7 @@ a.sil-src-item:hover{border-color:var(--p2);background:rgba(250,245,255,.88)}
 .chart-filtro-nota strong{color:var(--p1)}
 .chart-filtro-ico{color:var(--p2);font-size:.9rem;line-height:1.3;flex-shrink:0}
 .chart-filtro-sw{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin:0 4px 0 1px;vertical-align:-1px}
+.chart-fuente-nota{margin:6px 0 0;text-align:justify}
 
 dialog.dialogo-sesion-ed{
   max-width:640px;
@@ -2073,6 +2155,7 @@ dialog.dialogo-sesion-ed h3{
     overflow-y:auto;
     -webkit-overflow-scrolling:touch;
   }
+  dialog.dialogo-sesion-ed .dialogo-cerrar,
   dialog.dialogo-sesion-ed .modal-cerrar{top:.45rem;right:.55rem;font-size:1.45rem}
   .ses-ed-head{padding:0 1.8rem 8px 0}
   .ses-ed-eyebrow{font-size:.64rem;margin-bottom:3px}
@@ -2099,8 +2182,9 @@ dialog.dialogo-sesion-ed h3{
 }
 @media (max-width:560px){
   .chart-filtro-nota{padding-right:64px}
-  
+  .chart-fuente-nota{text-align:left}
 }
+
 
 /* ===== Optimización de rendimiento y compatibilidad (Chrome, Edge y Safari) ===== */
 html{
@@ -2124,21 +2208,8 @@ body{overflow-x:clip}
 /* El fondo animado ya no se re-desenfoca en cada fotograma: se conserva el cristal translúcido sin backdrop-filter. */
 .tabs,
 .topbar,
-.card,
-.kpi,
-details.ped,
-.note,
-.cal-explica,
-.contraste,
-.acerca-hero,
-.dl,
-.post,
-details.hito-d,
-.audit-item,
-.efecto,
-.etapa,
-details.ped-sub,
-.acotacion,
+.card,.kpi,details.ped,.note,.cal-explica,.contraste,.acerca-hero,.dl,.post,
+details.hito-d,.audit-item,.efecto,.etapa,details.ped-sub,.acotacion,
 .footer,
 dialog.dialogo-cristal,
 dialog.dialogo-cristal::backdrop,
@@ -2152,6 +2223,7 @@ details.ped:has(.intl-grid),
 .linea-tiempo .hito details.hito-d,
 details.ped-sub.intl,
 .sil-editorial,
+.sil-ed-panel,
 .sil-analisis-card,
 #amnistia-estatal > details.card,
 .map-canvas-box,
@@ -2234,15 +2306,15 @@ img,svg{max-width:100%}
 .cal-sentidos{margin-top:.9rem}
 .cal-sentidos .cal-concepto p+p{margin-top:.55rem}
 .cal-sentidos .cal-concepto p{text-align:justify;line-height:1.6}
-
+.cal-sentido-alias{font-weight:500;font-size:.86em;color:var(--muted)}
 .ejercicio-desag{margin:1.6rem 0 1.2rem;padding:1.1rem 1.1rem .3rem;border:1px solid rgba(123,44,191,.22);border-radius:16px;background:rgba(255,255,255,.34)}
-
+.ejercicio-desag>.ejercicio-head{margin-top:0}
 .ejercicio-intro p{text-align:justify;margin:0}
 .ejercicio-desag .cal-categorias{margin:1rem 0}
 #hallazgos-calificaciones.audit-grupo{margin-top:.6rem}
 @media (max-width:760px){.ejercicio-desag{padding:.7rem .55rem .2rem;border-radius:12px}}
 
-/* ===== fichas editoriales del ejercicio de 152 Calificaciones con escudos ===== */
+/* ===== GEN-22: fichas editoriales del ejercicio de 152 Calificaciones con escudos ===== */
 #dialogo-cal.cal-editorial{
   display:flex;
   flex-direction:column;
@@ -2303,7 +2375,7 @@ img,svg{max-width:100%}
   .cal-ed-metricas{gap:7px}
 }
 
-/* ===== auditoría y hallazgos con el lenguaje editorial de Amnistía Local ===== */
+/* ===== GEN-22: auditoría y hallazgos con el lenguaje editorial de Amnistía Local ===== */
 .audit > p.muted{text-align:justify}
 .audit .audit-grupos{gap:12px}
 .audit details.audit-grupo-plegable{
@@ -2393,6 +2465,7 @@ img,svg{max-width:100%}
 .descargas-acerca{margin-top:2rem;padding-top:.4rem;border-top:1px solid rgba(123,44,191,.16)}
 .descargas-acerca .section-head{scroll-margin-top:96px}
 
+
 /* Comisión de Amnistía (Federal): cinco secciones contraídas (mismo acordeón editorial que ¿Qué es la Amnistía? y Acerca del sitio) */
 #amnistia-federal > details.fed-sec{margin:14px 0;scroll-margin-top:96px}
 #amnistia-federal > .plegar-bar{margin:4px 0 2px}
@@ -2407,7 +2480,7 @@ img,svg{max-width:100%}
 #fed-documentos .subtabs{margin-top:0}
 #datos-abiertos{scroll-margin-top:96px}
 #datos-abiertos > .ped-body > p{text-align:justify}
-
+details.datos-abiertos .datos-abiertos-explica{margin-top:14px}
 @media (max-width:760px){
   #amnistia-federal > details.fed-sec > summary{padding:14px 46px 14px 14px;gap:10px}
   #amnistia-federal > details.fed-sec > .ped-body{padding:12px 12px 14px}
@@ -2463,6 +2536,40 @@ img,svg{max-width:100%}
 .man-cierre{margin-top:12px;padding:12px 16px;border-left:4px solid var(--p3);background:rgba(241,232,248,.7);border-radius:0 10px 10px 0}
 
 /* Diagrama de flujo del macroproceso */
+.mf{margin:14px 0 0;padding:0}
+.mf-titulo{font-family:var(--serif);font-size:1.3rem;color:#2a0d3d;text-align:center;margin:0 0 12px}
+.mf-carril{border:1px solid rgba(123,44,191,.2);border-radius:14px;background:rgba(255,255,255,.5);overflow:hidden}
+.mf-actor{background:linear-gradient(120deg,rgba(61,0,88,.92),rgba(123,44,191,.88));color:#fff;font-family:var(--serif);font-size:1.08rem;padding:9px 16px;letter-spacing:.01em}
+.mf-pasos{padding:14px 16px 16px;display:flex;flex-direction:column;align-items:center}
+.mf-nodo{display:flex;gap:12px;align-items:flex-start;width:min(100%,640px);background:rgba(255,255,255,.78);border:1px solid rgba(123,44,191,.25);border-radius:12px;padding:10px 14px;box-shadow:0 1px 0 rgba(85,0,122,.05)}
+.mf-k{flex:none;display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:999px;background:var(--p1);color:#fff;font-weight:700;font-size:.88rem}
+.mf-txt{font-size:.94rem;line-height:1.45;min-width:0}
+.mf-txt strong{display:block;font-family:var(--serif);font-size:1.06rem;color:#2a0d3d;font-weight:600}
+.mf-inicio{border-radius:999px;padding-left:16px}
+.mf-fin{border-color:var(--p1);border-width:2px}
+.mf-flecha{width:2px;height:26px;background:var(--p2);position:relative;margin:0 auto}
+.mf-flecha::after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--p2);border-bottom:0}
+.mf-flecha-carril{height:40px;display:flex;justify-content:center}
+.mf-flecha-carril span{position:absolute;left:14px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.78rem;font-weight:600;color:var(--p1);background:rgba(241,232,248,.9);border-radius:999px;padding:1px 9px}
+.mf-decision{display:flex;align-items:center;gap:12px;width:min(100%,640px);justify-content:center;background:rgba(241,232,248,.75);border:1.5px dashed var(--p2);border-radius:12px;padding:10px 14px;font-weight:600;color:#2a0d3d;text-align:center}
+.mf-rombo{flex:none;width:16px;height:16px;background:var(--p2);transform:rotate(45deg);border-radius:2px}
+.mf-ramas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin-top:12px;position:relative}
+.mf-rama{border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.72);border:1px solid rgba(123,44,191,.18);min-width:0}
+.mf-rama p{margin:6px 0 0;font-size:.9rem}
+.mf-si{border-top:3px solid #2e7d4f}
+.mf-no{border-top:3px solid #9b3a5a}
+.mf-etiq{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:1px 10px;color:#fff}
+.mf-si .mf-etiq{background:#2e7d4f}
+.mf-no .mf-etiq{background:#9b3a5a}
+.mf-fuentes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mf-fuentes span{font-size:.78rem;background:rgba(123,44,191,.1);color:var(--p1);border-radius:999px;padding:2px 9px;font-weight:600}
+.mf-pie{font-size:.84rem;color:#4a3a55;margin:12px 0 0;text-align:center!important}
+
+.md-lista{list-style:none;counter-reset:md;padding:0;margin:10px 0 0}
+.md-lista li{counter-increment:md;position:relative;margin:0 0 10px;padding:10px 14px 10px 50px;background:rgba(255,255,255,.62);border:1px solid rgba(123,44,191,.16);border-radius:10px;font-size:.93rem}
+.md-lista li::before{content:counter(md);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--p1);color:#fff;font-weight:700;font-size:.84rem}
+.md-lista li strong{color:#2a0d3d}
+.md-actor{display:block;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--p2);text-align:left!important}
 
 @media (max-width:900px){
   .man-grid, .man-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2470,26 +2577,25 @@ img,svg{max-width:100%}
 @media (max-width:640px){
   #fed-operatividad details.det-sub > summary{padding:12px;font-size:1.06rem}
   #fed-operatividad .det-sub-body{padding:2px 10px 14px}
-  .man-grid,
-.man-grid-3,
-.man-supuestos{grid-template-columns:minmax(0,1fr)}
+  .man-grid, .man-grid-3, .man-supuestos, .mf-ramas{grid-template-columns:minmax(0,1fr)}
   .man-fase > h4{font-size:1.14rem}
-  
-  
-  
-  
-  
-  
-  
-  
+  .mf-pasos{padding:12px 10px 14px}
+  .mf-actor{font-size:1rem;padding:8px 12px}
+  .mf-decision{justify-content:flex-start;text-align:left}
+  .mf-flecha-carril{height:auto;min-height:34px;width:100%;background:none;flex-direction:column;align-items:center;padding:0}
+  .mf-flecha-carril span{position:static;transform:none;left:auto;margin:0 0 4px;max-width:100%;white-space:normal;line-height:1.25;border-radius:8px;text-align:center}
+  .mf-flecha-carril::before{content:"";display:block;width:2px;height:18px;background:var(--p2)}
+  .mf-flecha-carril::after{bottom:0}
+  .mf-nodo{gap:10px;padding:9px 11px}
   .man-tabla{font-size:.8rem}
   .man-tabla th, .man-tabla td{padding:6px 4px}
   .man-tabla caption{font-size:.92rem;padding:8px 8px 4px}
   .man-tabla{table-layout:fixed}
   .man-tabla th:first-child, .man-tabla td:first-child{width:40%}
   .man-tabla td, .man-tabla th{overflow-wrap:break-word}
-  
+  .mf-inicio{border-radius:14px}
 }
+
 
 /* Manual: tabla de dosis con competencia federal y criterios de valoración */
 .man-tabla-dosis{min-width:720px}
@@ -2546,7 +2652,7 @@ img,svg{max-width:100%}
   .man-tabla-hint{display:none!important}
 }
 
-/* ===== Manual pedagógico agrupado en bloques editoriales e indicadores del art. 36 LGDS ===== */
+/* ===== GEN-24 · Manual pedagógico agrupado en bloques editoriales e indicadores del art. 36 LGDS ===== */
 #fed-manual .man-indice{margin:4px 0 16px;padding:12px 14px 10px;border:1px solid rgba(123,44,191,.18);border-radius:12px;background:rgba(255,255,255,.78)}
 #fed-manual .man-indice-tit{margin:0 0 8px!important;font-family:var(--serif);font-size:1.02rem!important;font-weight:600;color:#2a0d3d;text-align:left!important}
 #fed-manual .man-indice-tit span{font-family:var(--sans);font-size:.78rem;font-weight:500;color:#6a5a75}
@@ -2634,7 +2740,8 @@ img,svg{max-width:100%}
 .lgds-card p{hyphens:auto;-webkit-hyphens:auto}
 .lgds-card p:not(.man-etq){text-align:left!important}
 
-/* Criterios jurisprudenciales ampliados, precisión de la fracción IV e integración del expediente */
+
+/* GEN-25 · Criterios jurisprudenciales ampliados, precisión de la fracción IV e integración del expediente */
 .man-tesis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .man-tesis{display:flex;flex-direction:column;min-width:0;padding:11px 13px 12px;border:1px solid rgba(123,44,191,.16);border-top:3px solid var(--p2);border-radius:10px;background:rgba(255,255,255,.86)}
 .man-tesis-ancho{grid-column:1/-1}
@@ -2669,8 +2776,23 @@ img,svg{max-width:100%}
 .man-pasos .man-info-lista li::before{content:none}
 
 /* Macroprocesos nuevos: Calificaciones de Amnistía y reinserción social */
+.mf-meta{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:7px}
+.mf-meta span{font-size:.78rem;line-height:1.35;background:rgba(123,44,191,.09);color:#3d1a52;border-radius:8px;padding:2px 9px;text-align:left}
+.mf-meta b{color:var(--p1)}
+.mf-nota-dec{width:min(100%,640px);margin:8px 0 0;font-size:.88rem;color:#3d1a52;text-align:center}
+.mf-nota-dec .mf-meta{justify-content:center}
+.mf-ramas.mf-ramas-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mf-prev{border-top:3px solid #a06a00}
+.mf-prev .mf-etiq{background:#a06a00}
+.mf-lado{display:block;margin-top:7px;font-size:.82rem;color:var(--p1);border-left:3px solid var(--p2);padding-left:8px}
+@media (max-width:760px){
+  .mf-ramas.mf-ramas-3{grid-template-columns:minmax(0,1fr)}
+  .mf-nota-dec{text-align:left}
+  .mf-nota-dec .mf-meta{justify-content:flex-start}
+}
 
 .man-tesis .man-tesis-enlace{margin-top:8px!important;text-align:left!important}
+
 
 /* 3.3 Explorador interactivo de operatividad */
 #fed-operatividad-explorador .ox-intro{margin:4px 0 12px}
@@ -2678,7 +2800,14 @@ img,svg{max-width:100%}
 #fed-operatividad-explorador .ox-aviso{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;padding:12px 14px;border:1px solid rgba(183,121,31,.35);border-left:4px solid var(--warn);border-radius:10px;background:linear-gradient(90deg,#fff8ec,#fffdf8)}
 #fed-operatividad-explorador .ox-aviso p{margin:0;font-size:.9rem;color:#4a3510}
 #fed-operatividad-explorador .ox-aviso-ico{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--warn);color:#fff;font-family:var(--serif);font-style:italic;font-weight:700;font-size:.9rem}
-
+#fed-operatividad-explorador .ox-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:5px;border:1px solid rgba(123,44,191,.2);border-radius:12px;background:rgba(241,232,248,.7);margin:0 0 16px}
+#fed-operatividad-explorador .ox-tabs [role="tab"]{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;cursor:pointer;font:600 .93rem var(--sans);color:var(--p1);padding:10px 12px;border:1px solid transparent;border-radius:9px;background:transparent;transition:background .15s ease,box-shadow .15s ease}
+#fed-operatividad-explorador .ox-tabs [role="tab"] small{font-weight:500;color:#5a4a66}
+#fed-operatividad-explorador .ox-tabs [role="tab"]:hover{background:rgba(255,255,255,.7)}
+#fed-operatividad-explorador .ox-tabs [role="tab"][aria-selected="true"]{background:#fff;border-color:rgba(123,44,191,.35);box-shadow:0 2px 8px rgba(40,10,60,.08);color:#2a0d3d}
+#fed-operatividad-explorador .ox-tabs [role="tab"]:focus-visible{outline:3px solid var(--p3);outline-offset:2px}
+#fed-operatividad-explorador .ox-tab-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(123,44,191,.14);color:var(--p1);font-size:.76rem}
+#fed-operatividad-explorador .ox-tabs [role="tab"][aria-selected="true"] .ox-tab-n{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff}
 #fed-operatividad-explorador .ox-panel[hidden]{display:none}
 
 /* progreso */
@@ -2733,7 +2862,7 @@ img,svg{max-width:100%}
 #fed-operatividad-explorador .ox-campo span{font-size:.8rem;font-weight:600;color:#3d1a52}
 #fed-operatividad-explorador .ox-campo select,#fed-operatividad-explorador .ox-campo input{width:100%;max-width:100%;font:inherit;font-size:.9rem;padding:8px 10px;border:1px solid rgba(123,44,191,.3);border-radius:8px;background:#fff;color:var(--ink)}
 #fed-operatividad-explorador .ox-campo select:focus-visible,#fed-operatividad-explorador .ox-campo input:focus-visible{outline:3px solid var(--p3);outline-offset:1px}
-
+#fed-operatividad-explorador .ox-check-mpf{margin-top:10px}
 #fed-operatividad-explorador .ox-dosis-res{margin-top:10px;display:grid;gap:6px}
 #fed-operatividad-explorador .ox-res{margin:0!important;padding:7px 10px;border-radius:8px;background:rgba(123,44,191,.06);font-size:.87rem!important}
 #fed-operatividad-explorador .ox-res-ok{background:rgba(31,122,77,.09);border-left:3px solid var(--ok)}
@@ -2826,7 +2955,7 @@ img,svg{max-width:100%}
   #fed-operatividad-explorador .ox-prog-item{flex-direction:column;align-items:flex-start;gap:3px}
 }
 @media (max-width:760px){
-  
+  #fed-operatividad-explorador .ox-tabs{grid-template-columns:minmax(0,1fr)}
   #fed-operatividad-explorador .ox-paso{padding:11px 10px}
   #fed-operatividad-explorador .ox-checks,#fed-operatividad-explorador .ox-crits,#fed-operatividad-explorador .ox-det-grid{grid-template-columns:minmax(0,1fr)}
   #fed-operatividad-explorador .ox-prog-item em{font-size:.68rem}
@@ -2850,6 +2979,7 @@ img,svg{max-width:100%}
   body.ox-imprimiendo #ox-ficha .ox-ficha-acc{display:none!important}
   body.ox-imprimiendo details{display:block}
 }
+
 
 /* 3.3 · guías de determinación (calculadora LGDS, catálogo Fracción IV, cotejo documental) */
 #fed-operatividad-explorador .ox-lgds,#fed-operatividad-explorador .ox-guia{margin-top:12px;padding:12px;border:1px solid rgba(123,44,191,.2);border-radius:10px;background:#fdfbff}
@@ -2961,6 +3091,7 @@ img,svg{max-width:100%}
   body.ox-imprimiendo #ox-ficha .ox-chk-tabla td:nth-child(2){white-space:normal}
 }
 
+
 /* 3.3 · Desagregación: hogar, ingreso, sub-variables, riesgo y autoadscripción */
 #fed-operatividad-explorador .ox-ind-list{align-items:start}
 #fed-operatividad-explorador .ox-ind-item{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -3016,7 +3147,7 @@ img,svg{max-width:100%}
 #fed-operatividad-explorador .ox-coh-pend{background:rgba(123,44,191,.12);color:#4a1d72}
 #fed-operatividad-explorador .ox-coher{margin-top:6px}
 #fed-operatividad-explorador .ox-coher-warn{background:#fff6e6;border-left:3px solid var(--warn)}
-
+#fed-operatividad-explorador .ox-coher-info{background:rgba(123,44,191,.08);border-left:3px solid var(--p2)}
 #fed-operatividad-explorador .ox-edu-res,#fed-operatividad-explorador .ox-edu-deps{margin:6px 10px}
 #fed-operatividad-explorador .ox-edu-deps-lista{margin:4px 0}
 #fed-operatividad-explorador .ox-deps{margin-top:10px}
@@ -3286,12 +3417,13 @@ img,svg{max-width:100%}
 
 .acerca-dato-cita p{margin:0;font-size:.82rem;line-height:1.48;text-align:justify;hyphens:auto}
 
+
 /* =====================================================================
- Escala tipográfica editorial unificada (escritorio y móvil)
- Familias: Inter (cuerpo/UI), Newsreader (títulos y cifras editoriales),
- monoespaciada del sistema (código). Sólo se ajustan font-family,
- font-size y line-height del texto; logotipos, imágenes e íconos intactos.
- ===================================================================== */
+   GEN-40 · Escala tipográfica editorial unificada (escritorio y móvil)
+   Familias: Inter (cuerpo/UI), Newsreader (títulos y cifras editoriales),
+   monoespaciada del sistema (código). Sólo se ajustan font-family,
+   font-size y line-height del texto; logotipos, imágenes e íconos intactos.
+   ===================================================================== */
 :root{
   --font-sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-serif:'Newsreader', Georgia, 'Times New Roman', serif;
@@ -3319,9 +3451,11 @@ code,kbd,samp,pre{font-family:var(--font-mono)}
 h1{font-size:1.7rem}
 h2,.section-head h2{font-size:var(--fs-h2);line-height:1.25}
 .section-head p{font-size:var(--fs-body);line-height:var(--lh-body)}
+.lead{font-size:1rem}
 
 /* Nivel 2 · acordeones principales */
 .ped-t{font-size:var(--fs-ped);line-height:1.3}
+details.plegable>summary.solo-plegado{font-size:var(--fs-ped)}
 
 /* Nivel 3 · subtítulos, tarjetas y bloques */
 h3{font-size:var(--fs-h3);line-height:1.28}
@@ -3329,7 +3463,7 @@ h3{font-size:var(--fs-h3);line-height:1.28}
 .man-bl-t{font-size:1.08rem}
 .man-fase>h4{font-size:var(--fs-h3)}
 #fed-operatividad details.det-sub>summary,.det-sub-t{font-size:1.08rem}
-
+.mf-titulo{font-size:1.15rem;line-height:1.3}
 .man-crit-tit{font-size:1.08rem;line-height:1.3}
 .map-box-title{font-size:1.15rem;line-height:1.25}
 .sil-dossier-title-wrap h4{font-size:1.15rem;line-height:1.25}
@@ -3352,7 +3486,7 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
 .man-sub-t{font-size:var(--fs-sub)}
 .man-card h5,.man-sup h5,.man-crit-card h6,#fed-manual .man-tesis h6,.lgds-card h6{font-size:var(--fs-sub)}
 .intl-pais{font-size:var(--fs-sub)}
-
+.mf-actor{font-size:var(--fs-sub)}
 .hito-t{font-size:var(--fs-sub)}
 #fed-operatividad-explorador .ox-ficha-bl h5{font-size:var(--fs-sub)}
 
@@ -3363,10 +3497,12 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
 
 /* Cifras */
 .kpi .v{font-size:var(--fs-cifra)}
-
+.state-dialog .big{font-size:1.75rem}
 .ses-ed-cifra .n{font-size:1.55rem}
 .sil-akpi-v{font-size:1.5rem}
 .cal-ed-metrica .n{font-size:1.4rem}
+.acerca-dato-n{font-size:1.2rem}
+.dlg-cell .n{font-size:1.15rem}
 
 /* Móvil: escala un poco más compacta para apreciar más contenido */
 @media (max-width:760px){
@@ -3390,33 +3526,22 @@ details.ped-sub>summary{font-size:var(--fs-sub);line-height:1.35}
   dialog p,dialog li,
   .footer p,.footer li,.footer dd{font-size:var(--fs-body);line-height:var(--lh-body)}
   /* Notas, metadatos y textos auxiliares: se conservan menores que el cuerpo */
-  main p.small,
-main li.small,
-main .small,
-main small,
-main .muted.small,
-main .eyebrow,
-main .chart-filtro-nota,
-main .chart-hint,
-main .man-etq,
-main .footer-licencia p{font-size:.78rem;line-height:1.45}
+  main p.small,main li.small,main .small,main small,main .muted.small,
+  main .eyebrow,main .mapa-nota,main .chart-filtro-nota,main .chart-hint,
+  main .man-etq,main .footer-licencia p{font-size:.78rem;line-height:1.45}
   .cita,blockquote.cita,.ped-destacado,.ped-destacado p{font-size:var(--fs-cita)}
   table.data,table.comparativa,.mini-tabla,.man-tabla,.man-tabla-dosis,
   #fed-operatividad-explorador table{font-size:.78rem}
   table.data td,table.data th,table.comparativa td,table.comparativa th,.mini-tabla td,.mini-tabla th,.man-tabla td,.man-tabla th{line-height:1.4}
-  .legend,
-.legend.map-legend-in,
-.tooltip{font-size:.74rem}
+  .legend,.legend.map-legend-in,.tooltip,.mapa-subtitulo{font-size:.74rem}
   .kpi .l{font-size:.76rem}
   .kpi .d{font-size:.74rem}
-  
+  .brand-sub{font-size:.84rem}
   .tab,.subtab{font-size:.82rem}
-  .sil-prose,
-.ses-ed-prose,
-.sil-hallazgo p{font-size:.82rem;line-height:1.5}
+  .sil-prose,.ses-ed-prose,.sil-analisis-prosa p,.sil-hallazgo p{font-size:.82rem;line-height:1.5}
   .ses-ed-cifra .n{font-size:1.25rem}
   .sil-akpi-v{font-size:1.3rem}
-  
+  .state-dialog .big{font-size:1.5rem}
   .map-box-title{font-size:1.05rem}
   .footer-nombre{font-size:.86rem}
   .footer-rol{font-size:.78rem}
@@ -3435,22 +3560,22 @@ main .footer-licencia p{font-size:.78rem;line-height:1.45}
   .acerca-hero h3{font-size:1.12rem}
 }
 
-/* Ajustes de cierre de la escala: subtítulos que seguían por encima de su nivel
- y texto corrido en móvil que conservaba tamaños de escritorio por especificidad. */
+/* GEN-40 · Ajustes de cierre de la escala: subtítulos que seguían por encima de su nivel
+   y texto corrido en móvil que conservaba tamaños de escritorio por especificidad. */
 .man-bl-t{font-size:var(--fs-ped)}
 #fed-operatividad details.det-sub>summary,.det-sub-t{font-size:var(--fs-ped)}
 @media (max-width:760px){
-  
+  .mf-titulo{font-size:1.06rem}
   .man-crit-tit{font-size:1rem}
   #fed-operatividad-explorador .ox-ficha-cab h4,#fed-operatividad-explorador .ox-det-cab h4{font-size:1rem}
   .sil-hallazgo h4{font-size:.95rem}
   .reflexion-hist h4{font-size:.95rem}
   #fed-operatividad-explorador .ox-det-bl h6{font-size:.94rem}
-  
+  .mf-txt strong{font-size:.95rem}
   .sil-tbl-ent,.sil-ed-row-name{font-size:.9rem}
   details.audit-grupo-plegable>summary.audit-grupo-t,summary.audit-grupo-t{font-size:.92rem}
   details.ped-sub>summary{font-size:.94rem}
-  
+  #fed-operatividad-explorador .ox-tabs [role="tab"]{font-size:.86rem}
   /* Texto corrido: un solo tamaño de cuerpo, aunque reglas de componente fijen otro */
   body p:not(.small):not(.eyebrow):not(.footer-licencia p):not(.lgds-cita),
   body li:not(.small),
@@ -3474,9 +3599,9 @@ main .footer-licencia p{font-size:.78rem;line-height:1.45}
   body table td.small,body table td.obs{font-size:.76rem}
 }
 
-/* Pie de página: el bloque de licencia se alinea con los márgenes de .footer-in
- (mismo ancho máximo), de modo que no sobresalga respecto al logotipo ni al crédito.
- El logotipo conserva su tamaño. */
+/* GEN-40 · Pie de página: el bloque de licencia se alinea con los márgenes de .footer-in
+   (mismo ancho máximo), de modo que no sobresalga respecto al logotipo ni al crédito.
+   El logotipo conserva su tamaño. */
 .footer-licencia{max-width:1080px}
 @media (max-width:760px){
   .footer-brand p{max-width:30em;margin-left:auto;margin-right:auto}
@@ -3774,7 +3899,7 @@ main .footer-licencia p{font-size:.78rem;line-height:1.45}
 #fed-macroproceso .dv-tabla thead th{font-size:.78rem;letter-spacing:.02em;white-space:normal}
 #fed-macroproceso .dv-tabla .dv-num{background:rgba(85,0,122,.05);color:#2a0d3d;font-weight:700;text-align:left;white-space:normal}
 #fed-macroproceso .dv-tabla td{text-align:left}
-
+#fed-macroproceso .dv-fuente{margin:6px 0 0;font-size:.8rem;color:#4a3a55;font-style:italic;text-align:right!important}
 @media (max-width:640px){
   #fed-macroproceso .dv-titulo{font-size:1.05rem}
   #fed-macroproceso .dv-rango{width:96px}
@@ -3845,10 +3970,37 @@ main .footer-licencia p{font-size:.78rem;line-height:1.45}
 #fed-operatividad-explorador>summary .det-sub-t{
   color:#3c0d66;
 }
-
+#fed-operatividad-explorador #ox-tab-flujo{
+  position:relative;
+  overflow:hidden;
+  border:1.5px solid rgba(123,44,191,.34);
+  background:linear-gradient(105deg,#f8f0ff 0%,#ffffff 60%,#fdf7ea 100%);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;
+}
+#fed-operatividad-explorador #ox-tab-flujo::after{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:45%;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.78),rgba(201,162,74,.28),transparent);
+  transform:translateX(-140%) skewX(-22deg);
+  animation:ox-destello 4.6s ease-in-out infinite;
+}
+#fed-operatividad-explorador #ox-tab-flujo:hover{
+  transform:translateY(-1px);
+  border-color:var(--p2);
+  box-shadow:0 4px 12px rgba(74,14,120,.14);
+}
+#fed-operatividad-explorador #ox-tab-flujo[aria-selected="true"]{
+  border-color:var(--p2);
+  background:linear-gradient(105deg,#ffffff 0%,#f9f2ff 68%,#fef9ee 100%);
+  box-shadow:0 4px 14px rgba(123,44,191,.18),inset 0 -2px 0 #c9a24a;
+}
 @media (prefers-reduced-motion:reduce){
   #fed-operatividad-explorador:not([open]),
-#fed-operatividad-explorador>summary::before{
+  #fed-operatividad-explorador>summary::before,
+  #fed-operatividad-explorador #ox-tab-flujo::after{
     animation:none;
   }
 }
@@ -3873,7 +4025,7 @@ main .footer-licencia p{font-size:.78rem;line-height:1.45}
   letter-spacing:.005em;
 }
 
-/* ===== ¿Qué es la Amnistía? — realce editorial de los rubros 1 a 5 ===== */
+/* ===== GEN-43: ¿Qué es la Amnistía? — realce editorial de los rubros 1 a 5 ===== */
 #que-es-la-ley-de-amnistia > details.ped,
 #que-es-la-ley-de-amnistia > .ped-grid > details.ped{
   border-top:0;
@@ -4354,7 +4506,7 @@ html.qa-arte-js #que-es-la-ley-de-amnistia .qa-concepto-arte.qa-arte-visible::af
   #que-es-la-ley-de-amnistia table.comparativa td{padding:9px 10px}
 }
 
-/* ===== homologación editorial de Amnistía Federal y Acerca del sitio con ¿Qué es la Amnistía? ===== */
+/* ===== GEN-44: homologación editorial de Amnistía Federal y Acerca del sitio con ¿Qué es la Amnistía? ===== */
 
 /* Cajones principales: filete superior morado-dorado, borde crema-lila y sombra editorial */
 #amnistia-federal > details.fed-sec,
@@ -4527,6 +4679,8 @@ html.qa-arte-js #que-es-la-ley-de-amnistia .qa-concepto-arte.qa-arte-visible::af
   border-color:rgba(123,44,191,.14);
 }
 #amnistia-federal .chart-filtro-nota,
+#amnistia-federal .mapa-nota,
+#amnistia-federal .dv-fuente,
 #amnistia-federal .man-tabla-nota{line-height:1.55}
 
 /* Pestañas de documentos */
@@ -4817,13 +4971,16 @@ html.qa-arte-js #que-es-la-ley-de-amnistia .qa-concepto-arte.qa-arte-visible::af
   background:rgba(255,255,255,.72);
 }
 /* Tablas vinculadas con el mapa de Calificaciones: translúcidas para dejar ver el fondo de partículas */
+#amnistia-federal #fed-desagregar .table-wrap,
 #amnistia-federal #fed-desagregar .table-scroll,
+#amnistia-federal #fed-desagregar .mini-tabla-wrap,
 #amnistia-federal #fed-desagregar table,
 #amnistia-federal #fed-desagregar table tbody,
 #amnistia-federal #fed-desagregar table tr,
 #amnistia-federal #fed-desagregar table td{
   background:transparent;
 }
+#amnistia-federal #fed-desagregar .table-wrap,
 #amnistia-federal #fed-desagregar .table-scroll{
   background:rgba(255,255,255,.24);
   border-radius:10px;
@@ -4875,10 +5032,11 @@ html.qa-arte-js #que-es-la-ley-de-amnistia .qa-concepto-arte.qa-arte-visible::af
   box-shadow:0 0 0 2px rgba(85,0,122,.22);
 }
 
-/* ===== micro-animaciones vectoriales de los íconos de los cajones principales =====
- Estado base = estado final (nítido y estático). Solo cuando JS arma el ícono
- (html.ped-ico-js + .ped-ico-arm) se adopta la pose inicial; al entrar en pantalla
- se añade .ped-ico-play y la animación corre una sola vez (forwards). */
+
+/* ===== GEN-45: micro-animaciones vectoriales de los íconos de los cajones principales =====
+   Estado base = estado final (nítido y estático). Solo cuando JS arma el ícono
+   (html.ped-ico-js + .ped-ico-arm) se adopta la pose inicial; al entrar en pantalla
+   se añade .ped-ico-play y la animación corre una sola vez (forwards). */
 .ped-ico-anim svg.ped-svg{display:block;overflow:visible}
 .ped-ico-anim svg.ped-svg .trazo{stroke-dasharray:1;stroke-dashoffset:0}
 .ped-ico-anim svg.ped-svg g,
@@ -5019,7 +5177,8 @@ html.ped-ico-js .ped-ico-play .lb-d3{animation-delay:calc(var(--ico-delay,0ms) +
   html.ped-ico-js .ped-ico-anim .trazo{stroke-dashoffset:0!important}
 }
 
-/* ===== micro-animaciones vectoriales de los íconos de los cajones principales de Acerca del sitio ===== */
+
+/* ===== GEN-45b: micro-animaciones vectoriales de los íconos de los cajones principales de Acerca del sitio ===== */
 .ped-ico-anim svg.ped-svg .ob-centro,
 .ped-ico-anim svg.ped-svg .ob-flecha,
 .ped-ico-anim svg.ped-svg .pb-pto,
@@ -5088,7 +5247,8 @@ html.ped-ico-js .ped-ico-play .da-flujo{animation:g45-flujo .6s ease-out calc(va
 @keyframes g45-capa{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 @keyframes g45-flujo{0%{opacity:0;transform:translateY(-2px)}60%{opacity:1}100%{opacity:1;transform:translateY(0)}}
 
-/* ===== destello suave que recorre el filete superior morado-dorado de los cajones principales ===== */
+
+/* ===== GEN-45c: destello suave que recorre el filete superior morado-dorado de los cajones principales ===== */
 #que-es-la-ley-de-amnistia > details.ped::after,
 #que-es-la-ley-de-amnistia > .ped-grid > details.ped::after,
 #amnistia-federal > details.fed-sec::after,
@@ -5145,11 +5305,11 @@ html.ped-ico-js .ped-ico-play .da-flujo{animation:g45-flujo .6s ease-out calc(va
 }
 
 /* =====================================================================
- Homologación integral de fuentes y tamaños (escritorio y móvil)
- Escala única por nivel jerárquico en los 4 apartados. Sólo tamaños,
- interlineados y espaciados de cajones, filtros y tablas; colores, fondos,
- transparencias, animaciones, sombreados :hover/[open] y logotipos intactos.
- ===================================================================== */
+   GEN-46 · Homologación integral de fuentes y tamaños (escritorio y móvil)
+   Escala única por nivel jerárquico en los 4 apartados. Sólo tamaños,
+   interlineados y espaciados de cajones, filtros y tablas; colores, fondos,
+   transparencias, animaciones, sombreados :hover/[open] y logotipos intactos.
+   ===================================================================== */
 :root{
   --fs-subcajon:1.06rem;   /* 17px · títulos de subcajones de primer nivel */
   --fs-tabla:.875rem;      /* 14px · celdas y encabezados de tablas */
@@ -5204,7 +5364,8 @@ main dd,
 #fed-manual .man-tesis .man-tesis-meta,
 #fed-manual .lgds-card p,
 #amnistia-estatal .sil-hallazgo p,
-#amnistia-estatal .sil-prose{
+#amnistia-estatal .sil-prose,
+#amnistia-estatal .sil-analisis-prosa p{
   font-size:var(--fs-body);
   line-height:var(--lh-body);
 }
@@ -5219,7 +5380,8 @@ blockquote.cita,.lgds-cita{font-size:var(--fs-cita);line-height:1.6}
 .chip.chip-filtro,
 .chart-filtro-pill,
 .btn,
-.ox-btn{
+.ox-btn,
+#fed-operatividad-explorador .ox-tabs [role="tab"]{
   font-size:var(--fs-ctrl);
   line-height:1.3;
   min-height:38px;
@@ -5296,23 +5458,18 @@ main table .sil-tbl-ent{font-size:.96rem}
 
   /* Texto corrido: tamaño único, venciendo reglas de componente */
   body main p:not(.small):not(.eyebrow):not(.qa-kicker):not(.man-etq):not(.lgds-grupo-t):not(.qa-fuente):not(.ped-destacado):not(.lgds-cita):not(.cita),
-body main li:not(.small),
-body main dd,
-#que-es-la-ley-de-amnistia .efecto span,
-#que-es-la-ley-de-amnistia .qa-eje p,
-#amnistia-estatal .sil-hallazgo p,
-#amnistia-estatal .sil-prose{
+  body main li:not(.small),
+  body main dd,
+  #que-es-la-ley-de-amnistia .efecto span,
+  #que-es-la-ley-de-amnistia .qa-eje p,
+  #amnistia-estatal .sil-hallazgo p,
+  #amnistia-estatal .sil-prose,
+  #amnistia-estatal .sil-analisis-prosa p{
     font-size:var(--fs-body)!important;
     line-height:var(--lh-body)!important;
   }
-  main p.small,
-main li.small,
-main .small,
-main small,
-main .muted.small,
-main .chart-filtro-nota,
-main .chart-hint,
-main .man-etq{font-size:.8rem;line-height:1.45}
+  main p.small,main li.small,main .small,main small,main .muted.small,
+  main .mapa-nota,main .chart-filtro-nota,main .chart-hint,main .man-etq{font-size:.8rem;line-height:1.45}
   body blockquote.cita,body .lgds-cita{font-size:var(--fs-cita)!important}
   #que-es-la-ley-de-amnistia .ped-destacado{font-size:1.04rem!important}
   #que-es-la-ley-de-amnistia .qa-concepto h4{font-size:1.22rem}
@@ -5327,11 +5484,8 @@ main .man-etq{font-size:.8rem;line-height:1.45}
   details.ped-sub{max-width:100%}
 
   /* Filtros: ergonomía táctil y salto de línea limpio */
-  .btn-plegar,
-.chip.chip-filtro,
-.chart-filtro-pill,
-.btn,
-.ox-btn{min-height:40px}
+  .btn-plegar,.chip.chip-filtro,.chart-filtro-pill,.btn,.ox-btn,
+  #fed-operatividad-explorador .ox-tabs [role="tab"]{min-height:40px}
   .chip.chip-filtro{padding:7px 14px}
   .controls .ctrl input,.controls .ctrl select,
   .sil-ed-field input,.sil-ed-field select,
@@ -5368,7 +5522,7 @@ main .man-etq{font-size:.8rem;line-height:1.45}
   #que-es-la-ley-de-amnistia details.qa-efectos,#que-es-la-ley-de-amnistia details.qa-jt{padding-left:12px;padding-right:12px}
 }
 
-/* Cierre: reglas de componente con identificador o !important que seguían fuera de la escala */
+/* GEN-46 · Cierre: reglas de componente con identificador o !important que seguían fuera de la escala */
 #fed-calificaciones details.cal-concepto-plegable > summary.cal-concepto-sum h4{font-size:var(--fs-h4);line-height:1.3}
 #que-es-la-ley-de-amnistia table.comparativa thead th{font-size:var(--fs-tabla)}
 #fed-macroproceso .dv-tabla th,#fed-macroproceso .dv-tabla td,
@@ -5394,11 +5548,11 @@ main p.qa-kicker{font-size:.72rem!important;line-height:1.3!important}
   .lgds-card p.man-etq{font-size:.72rem!important}
 }
 
-/* Restituye citas, fuentes y ayudas que no son cuerpo de texto */
+/* GEN-46 · Restituye citas, fuentes y ayudas que no son cuerpo de texto */
 main p.lgds-cita,main .lgds-cita{font-size:var(--fs-cita)!important;line-height:1.6!important}
 main p.lgds-fuente{font-size:.84rem!important;line-height:1.5!important}
 main p.dv-ayuda,#fed-macroproceso p.dv-ayuda{font-size:.8rem!important;line-height:1.5!important}
-
+main p.dv-fuente{font-size:.8rem!important}
 main table td.small,main table td.obs,main table td.obs.small{font-size:.84rem}
 @media (max-width:768px){
   body main p.lgds-cita,body main blockquote.cita{font-size:var(--fs-cita)!important}
@@ -5406,7 +5560,7 @@ main table td.small,main table td.obs,main table td.obs.small{font-size:.84rem}
   body main p.dv-ayuda{font-size:.8rem!important}
 }
 
-/* Móvil: etiquetas, fuentes y kicker conservan su tamaño menor que el cuerpo */
+/* GEN-46 · Móvil: etiquetas, fuentes y kicker conservan su tamaño menor que el cuerpo */
 @media (max-width:768px){
   body main p.man-etq,body main p.lgds-grupo-t{font-size:.78rem!important;line-height:1.45!important}
   body main p.qa-kicker{font-size:.72rem!important;line-height:1.3!important}
@@ -5415,7 +5569,7 @@ main table td.small,main table td.obs,main table td.obs.small{font-size:.84rem}
 }
 main table.data td.small,main table.compact td.small{font-size:.84rem}
 
-/* Etiquetas del manual: tamaño de etiqueta (menor que el cuerpo) en escritorio y móvil */
+/* GEN-46 · Etiquetas del manual: tamaño de etiqueta (menor que el cuerpo) en escritorio y móvil */
 body main p.man-etq:not(.small):not(.eyebrow),
 body main details.ped-sub p.man-etq,
 body main .lgds-card p.man-etq{font-size:.76rem!important;line-height:1.45!important}
@@ -5426,7 +5580,7 @@ body main p.qa-kicker:not(.small):not(.eyebrow){font-size:.72rem!important;line-
   body main p.lgds-fuente:not(.small):not(.eyebrow){font-size:.8rem!important;line-height:1.5!important}
 }
 
-/* Móvil: vence la regla general de cuerpo (<=760px) para etiquetas, kicker y fuentes */
+/* GEN-46 · Móvil: vence la regla general de cuerpo (<=760px) para etiquetas, kicker y fuentes */
 @media (max-width:768px){
   body main p.man-etq:not(.small):not(.eyebrow):not(.lgds-cita),
   body main p.lgds-grupo-t:not(.small):not(.eyebrow):not(.lgds-cita){font-size:.76rem!important;line-height:1.45!important}
@@ -5435,7 +5589,7 @@ body main p.qa-kicker:not(.small):not(.eyebrow){font-size:.72rem!important;line-
   body main p.lgds-fuente:not(.small):not(.eyebrow):not(.lgds-cita){font-size:.8rem!important;line-height:1.5!important}
 }
 
-/* fuente LGDS en móvil */
+/* GEN-46 · fuente LGDS en móvil */
 @media (max-width:768px){body main p.lgds-fuente:not(.small):not(.eyebrow):not(.lgds-cita):not(.cita){font-size:.8rem!important;line-height:1.5!important}}
 
 @media (max-width:768px){body main p.lgds-fuente:not(.small):not(.eyebrow):not(.lgds-cita):not(.cita):not(.qa-kicker):not(.man-etq):not(.lgds-grupo-t):not(.qa-fuente):not(.ped-destacado){font-size:.8rem!important;line-height:1.5!important}}
@@ -5536,7 +5690,8 @@ body main p.qa-kicker:not(.small):not(.eyebrow){font-size:.72rem!important;line-
   .nieve-capa{display:none}
 }
 
-/* ===== fichas compactas de antecedentes en México y cajón Fuentes de consulta ===== */
+
+/* ===== GEN-51: fichas compactas de antecedentes en México y cajón Fuentes de consulta ===== */
 .hito-contexto.mx-ficha{margin:0}
 .mx-ficha p{font-size:.92rem;line-height:1.55}
 details.hito-d .hito-contexto.mx-ficha p + p{margin-top:0!important;padding-top:0;border-top:0}
@@ -5579,7 +5734,8 @@ header.topbar .tabs .tab[aria-selected="true"]{
     padding-top:6px;
     padding-bottom:6px;
   }
-  header.topbar .tabs .tab{
+  header.topbar .tabs .tab,
+  header.topbar.compacta .tabs .tab{
     padding:7px 12px;
     border:1px solid rgba(255,255,255,.20);
   }
@@ -5625,7 +5781,7 @@ header.topbar .tabs .tab::after{
 #fed-operatividad-explorador .ox-bl-badge.pend,#fed-operatividad-explorador .ox-met-pill.pend{background:rgba(180,115,12,.15);color:#7c4a03}
 #fed-operatividad-explorador .ox-bl-badge.suf,#fed-operatividad-explorador .ox-met-pill.suf{background:rgba(85,0,122,.12);color:#470085}
 
-/* === pie de los mapas (logo, acotaciones y crédito cartográfico) === */
+/* === GEN-54: pie de los mapas (logo, acotaciones y crédito cartográfico) === */
 .map-box-head{padding-bottom:12px}
 .map-box-title{line-height:1.1}
 .map-box-sub{margin-top:0;line-height:1.2}
@@ -5681,7 +5837,7 @@ details.sil-analisis-card>summary.sil-analisis-head #sil-descargar{margin-right:
 .com-accesos .com-acc{white-space:normal;margin:1px 0}
 .com-accesos .com-acc-k{font-weight:700;color:#4a3b5c;margin-right:2px}
 
-/* Segundo Transitorio, fuentes estatales y pie de gráficas federales */
+/* GEN-55: Segundo Transitorio, fuentes estatales y pie de gráficas federales */
 .sil-transitorio-btn{vertical-align:middle;margin-left:4px}
 #dialogo-segundo-transitorio blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid rgba(201,162,74,.85);line-height:1.6}
 #estatal-fuentes .sil-fuentes-body a{overflow-wrap:anywhere}
@@ -5724,10 +5880,10 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
   background:transparent;
 }
 
-/* cifras del mapa federal con rellenos uniformes */
+/* GEN-57: cifras del mapa federal con rellenos uniformes */
 #mapa-cal text.lbl.lbl-claro{fill:#fff;stroke:#2a0d3d;stroke-width:2.5px;font-weight:700}
 
-/* criterios para analizar iniciativas estatales */
+/* GEN-59: criterios para analizar iniciativas estatales */
 #amnistia-estatal .sil-hallazgos-grid .sil-hallazgo-amplo{grid-column:1 / -1}
 #amnistia-estatal .sil-criterios{margin:10px 0;padding-left:1.5em;display:flex;flex-direction:column;gap:8px;color:inherit}
 #amnistia-estatal .sil-criterios li{padding-left:3px}
@@ -5781,6 +5937,8 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
   #mapa-sil path.estado.mapa-luz,
   #mapa-cal path.estado.mapa-luz{animation:none}
 }
+
+
 
 /* 3. Resultados */
 #resultados .res-bloque{margin:14px 0;scroll-margin-top:90px}
@@ -5920,7 +6078,7 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
 #resultados .res-conclusiones>li>strong{color:#470085}
 @media(max-width:480px){#resultados .res-conclusiones>li{padding-left:35px}#resultados .res-conclusiones>li::before{width:26px;height:26px}}
 
-/* ===== homologación de Resultados con los demás apartados ===== */
+/* ===== GEN-68: homologación de Resultados con los demás apartados ===== */
 
 /* Cajones principales de Resultados: mismo filete, borde, sombra, relleno y encabezado que los demás apartados */
 #resultados > details.res-bloque{
