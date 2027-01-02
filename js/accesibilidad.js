@@ -109,6 +109,9 @@
   function elegirVoz() {
     try {
       const voces = window.speechSynthesis.getVoices() || [];
+      if (typeof idiomaActual !== "undefined" && idiomaActual === "en") {
+        return voces.find(v => /^en[-_]US$/i.test(v.lang)) || voces.find(v => /^en/i.test(v.lang)) || null;
+      }
       return voces.find(v => /^es[-_]MX$/i.test(v.lang)) || voces.find(v => /^es/i.test(v.lang)) || null;
     } catch (e) { return null; }
   }
@@ -330,7 +333,7 @@
       if (synth.speaking || synth.pending) synth.cancel();
       enunciados = partes.map((parte, i) => {
         const u = new SpeechSynthesisUtterance(parte);
-        u.lang = "es-MX";
+        u.lang = idiomaActual === "en" ? "en-US" : "es-MX";
         u.volume = 1;
         u.rate = 1;
         if (vozEs) u.voice = vozEs;
@@ -438,9 +441,338 @@
     panel.style.maxHeight = Math.max(100, Math.floor(window.innerHeight - fondo - alto - 10 - limite)) + "px";
   }
 
+  let ocultarGlobo = null;
+  /* ---------- Traducción automática ---------- */
+  const idiomas = [
+    ["es", "Español (original)"],
+    ["en", "Inglés"],
+    ["nhe", "Náhuatl (huasteco oriental)"],
+    ["yua", "Maya yucateco"]
+  ];
+  const valido = c => idiomas.some(([k]) => k === c);
+  let idiomaActual = "es";
+  let traductorCargado = false;
+  let vigilanciaTraduccion = 0;
+  let selectorIdioma, estadoTraduccion;
+
+  function proteger(el) {
+    el.setAttribute("translate", "no");
+    el.classList.add("notranslate");
+  }
+  function protegerMarca() {
+    document.querySelectorAll(".brand,.splash-logo,.footer-brand,.map-pie-logo,img[src*='assets/logo']").forEach(proteger);
+  }
+
+  function leerIdioma() {
+    const m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]*)/);
+    if (!m) return "es";
+    let v = m[1];
+    try { v = decodeURIComponent(v); } catch (e) {}
+    const c = v.split("/").pop();
+    return valido(c) ? c : "es";
+  }
+  function borrarCookieTraduccion() {
+    const host = location.hostname;
+    const dominios = [""];
+    if (host.includes(".") && !/^[\d.]+$/.test(host)) {
+      dominios.push(host, "." + host);
+      const partes = host.split(".");
+      if (partes.length > 2) dominios.push("." + partes.slice(-2).join("."));
+    }
+    const rutas = [...new Set(["/", location.pathname, window.SITIO_BASE || "/"])];
+    dominios.forEach(d => rutas.forEach(r => {
+      document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; path=" + r + (d ? "; domain=" + d : "");
+    }));
+  }
+  function guardarIdioma(c) {
+    try {
+      if (c === "es") localStorage.removeItem("justicia-amnistia-idioma");
+      else localStorage.setItem("justicia-amnistia-idioma", c);
+    } catch (e) {}
+    borrarCookieTraduccion();
+    if (c !== "es") {
+      document.cookie = "googtrans=/es/" + c + "; path=/; max-age=31536000; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+    }
+  }
+  function marcarIdioma() {
+    if (!selectorIdioma) return;
+    selectorIdioma.querySelectorAll("[data-idioma]").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-idioma") === idiomaActual));
+    });
+  }
+  function avisoTraduccion(t) {
+    if (!estadoTraduccion) return;
+    estadoTraduccion.textContent = t;
+    estadoTraduccion.hidden = !t;
+  }
+
+  function abrirProxy(c) {
+    clearTimeout(vigilanciaTraduccion);
+    let host = location.hostname;
+    let path = location.pathname;
+    if (host !== "josedejesusgc.github.io" && !host.endsWith(".translate.goog")) {
+      host = "josedejesusgc.github.io";
+      path = "/justiciaconleydeamnistia" + path;
+    } else if (host.endsWith(".translate.goog")) {
+      host = "josedejesusgc.github.io";
+    }
+    const destino = new URL("https://" + host.replace(/-/g, "--").replace(/\./g, "-") + ".translate.goog" + path);
+    destino.search = "?_x_tr_sl=es&_x_tr_tl=" + encodeURIComponent(c) + "&_x_tr_hl=es";
+    destino.hash = location.hash;
+    location.assign(destino.href);
+  }
+
+  function falloTraduccion() {
+    clearTimeout(vigilanciaTraduccion);
+    if (idiomaActual === "es") return;
+    if (html.classList.contains("translated-ltr") && html.lang === idiomaActual) {
+      avisoTraduccion("");
+      return;
+    }
+    const c = idiomaActual;
+    avisoTraduccion("No se pudo cargar el traductor en esta página. ");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "acc-desde";
+    b.textContent = "Abrir la página en Google Traductor";
+    b.addEventListener("click", () => abrirProxy(c));
+    estadoTraduccion.appendChild(b);
+  }
+
+  function aplicarTraduccionGoogle() {
+    const inicio = Date.now();
+    let disparado = false;
+    const revisar = () => {
+      if (idiomaActual === "es") return;
+      const combo = document.querySelector("#acc-google-traductor .goog-te-combo");
+      if (combo && combo.options.length) {
+        const existe = Array.from(combo.options).some(o => o.value === idiomaActual);
+        if (!existe) {
+          abrirProxy(idiomaActual);
+          return;
+        }
+        if (!disparado && !(combo.value === idiomaActual && html.classList.contains("translated-ltr"))) {
+          disparado = true;
+          if (combo.value !== idiomaActual || !html.classList.contains("translated-ltr")) {
+            // Google traduce automáticamente si la cookie ya estaba guardada.
+            if (combo.value !== idiomaActual) {
+              combo.value = idiomaActual;
+              combo.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+          }
+        }
+      }
+      if (html.classList.contains("translated-ltr") && html.lang === idiomaActual && document.querySelector("main font")) {
+        clearTimeout(vigilanciaTraduccion);
+        avisoTraduccion("");
+        return;
+      }
+      if (Date.now() - inicio > 20000) {
+        falloTraduccion();
+        return;
+      }
+      vigilanciaTraduccion = setTimeout(revisar, 250);
+    };
+    clearTimeout(vigilanciaTraduccion);
+    revisar();
+  }
+
+  function cargarTraductor() {
+    if (traductorCargado) return;
+    traductorCargado = true;
+    html.classList.add("acc-traduccion");
+    avisoTraduccion("Traduciendo la página…");
+    const motor = document.createElement("div");
+    motor.id = "acc-google-traductor";
+    motor.setAttribute("aria-hidden", "true");
+    document.body.appendChild(motor);
+    window.accIniciarTraductor = () => {
+      try {
+        new window.google.translate.TranslateElement({
+          pageLanguage: "es",
+          includedLanguages: "en,nhe,yua",
+          autoDisplay: false,
+          multilanguagePage: true
+        }, "acc-google-traductor");
+        aplicarTraduccionGoogle();
+      } catch (e) {
+        falloTraduccion();
+      }
+    };
+    const s = document.createElement("script");
+    s.src = "https://translate.google.com/translate_a/element.js?cb=accIniciarTraductor&hl=es";
+    s.async = true;
+    s.onerror = falloTraduccion;
+    document.head.appendChild(s);
+    vigilanciaTraduccion = setTimeout(falloTraduccion, 20000);
+  }
+
+  const esProxy = location.hostname.endsWith(".translate.goog");
+
+  function iniciarTraductor() {
+    protegerMarca();
+    selectorIdioma = contenedor.querySelector("#acc-idiomas");
+    estadoTraduccion = contenedor.querySelector("#acc-traduccion-estado");
+    idiomaActual = esProxy ? new URLSearchParams(location.search).get("_x_tr_tl") || "es" : leerIdioma();
+    if (!valido(idiomaActual)) idiomaActual = "es";
+
+    // La preferencia local respalda la cookie para conservar el idioma entre apartados.
+    if (!esProxy) {
+      let preferido = null;
+      try { preferido = localStorage.getItem("justicia-amnistia-idioma"); } catch (e) {}
+      if (idiomaActual === "es" && preferido && preferido !== "es" && valido(preferido)) {
+        idiomaActual = preferido;
+        guardarIdioma(preferido);
+      }
+    }
+    marcarIdioma();
+
+    selectorIdioma.addEventListener("click", e => {
+      const b = e.target instanceof Element ? e.target.closest("[data-idioma]") : null;
+      if (!b) return;
+      const c = b.getAttribute("data-idioma");
+      if (!valido(c)) return;
+
+      if (esProxy) {
+        if (c === idiomaActual) return;
+        if (c === "es") {
+          const host = location.hostname === "josedejesusgc-github-io.translate.goog" ? "josedejesusgc.github.io" : location.hostname;
+          const u = new URL("https://" + host + location.pathname);
+          new URLSearchParams(location.search).forEach((v, k) => {
+            if (!k.startsWith("_x_tr_")) u.searchParams.append(k, v);
+          });
+          u.hash = location.hash;
+          location.assign(u.href);
+        } else abrirProxy(c);
+        return;
+      }
+
+      if (c === idiomaActual && (c === "es" || html.classList.contains("translated-ltr"))) return;
+      detenerLectura();
+      borrarSeleccion();
+      const anterior = idiomaActual;
+      idiomaActual = c;
+      guardarIdioma(c);
+      marcarIdioma();
+
+      if (c === "es" || anterior !== "es" || traductorCargado) {
+        try { sessionStorage.setItem("justicia-amnistia-reabrir-traductor", "1"); } catch (err) {}
+        location.reload();
+        return;
+      }
+      cargarTraductor();
+    });
+
+    if (!esProxy && idiomaActual !== "es") cargarTraductor();
+
+    let reabrir = false;
+    try {
+      reabrir = sessionStorage.getItem("justicia-amnistia-reabrir-traductor") === "1";
+      sessionStorage.removeItem("justicia-amnistia-reabrir-traductor");
+    } catch (e) {}
+    if (reabrir) {
+      abrir(true);
+      const seccion = contenedor.querySelector("#acc-traductor");
+      if (seccion) panel.scrollTop = seccion.offsetTop - 48;
+    }
+
+    window.addEventListener("pageshow", e => {
+      if (!e.persisted || esProxy) return;
+      let actual = leerIdioma();
+      try { actual = localStorage.getItem("justicia-amnistia-idioma") || actual; } catch (err) {}
+      if (actual !== idiomaActual) location.reload();
+    });
+  }
+
+  /* ---------- Aviso temporal junto al botón de accesibilidad ---------- */
+  function iniciarGlobo() {
+    const globo = contenedor.querySelector("#acc-globo");
+    let espera = 0, salida = 0, inicio = 0;
+    const reducido = () => prefs.estatico || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    const ocultar = () => {
+      clearTimeout(espera);
+      clearTimeout(salida);
+      globo.hidden = true;
+      globo.classList.remove("acc-globo-sale");
+    };
+    const mostrar = () => {
+      ocultar();
+      if (!panel.hidden || leyendo) return;
+      posicionar();
+      globo.hidden = false;
+      espera = setTimeout(() => {
+        if (reducido()) { ocultar(); return; }
+        globo.classList.add("acc-globo-sale");
+        salida = setTimeout(ocultar, 550);
+      }, 5000);
+    };
+
+    globo.addEventListener("click", () => {
+      ocultar();
+      abrir(true);
+    });
+
+    let inicioPendiente = false;
+    const splash = document.getElementById("splash-intro");
+    const splashVisible = () => splash && splash.isConnected && !splash.classList.contains("splash-fuera") &&
+      getComputedStyle(splash).display !== "none" && getComputedStyle(splash).visibility !== "hidden";
+
+    if (splashVisible()) {
+      inicioPendiente = true;
+      const esperar = () => {
+        if (!inicioPendiente) return;
+        if (splashVisible()) { inicio = setTimeout(esperar, 100); return; }
+        inicioPendiente = false;
+        mostrar();
+      };
+      inicio = setTimeout(esperar, 100);
+    } else mostrar();
+
+    const repetir = () => {
+      if (inicioPendiente) return;
+      clearTimeout(inicio);
+      inicio = setTimeout(mostrar, 60);
+    };
+
+    const activa = () => {
+      const p = document.querySelector("main .panel:not([hidden])");
+      return p ? p.id : "";
+    };
+    let anterior = activa();
+    new MutationObserver(() => {
+      const actual = activa();
+      if (actual === anterior) return;
+      anterior = actual;
+      repetir();
+    }).observe(document.querySelector("main") || document.body, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+
+    document.addEventListener("click", e => {
+      if (!(e.target instanceof Element)) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const tab = e.target.closest("#tabs-in .tab");
+      if (tab) {
+        anterior = activa();
+        repetir();
+      }
+    });
+
+    const ajustarMovimiento = () => {
+      if (reducido() && globo.classList.contains("acc-globo-sale")) ocultar();
+    };
+    document.addEventListener("accesibilidad:animaciones", ajustarMovimiento);
+    if (window.matchMedia) {
+      const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (mq.addEventListener) mq.addEventListener("change", ajustarMovimiento);
+    }
+    ocultarGlobo = ocultar;
+    if (!panel.hidden) ocultar();
+  }
+
   function abrir(abrir) {
     if (!contenedor) return;
     panel.hidden = !abrir;
+    if (abrir && ocultarGlobo) ocultarGlobo();
     boton.setAttribute("aria-expanded", String(abrir));
     boton.setAttribute("aria-label", abrir ? "Cerrar opciones de accesibilidad" : "Abrir opciones de accesibilidad");
     actualizarVoz();
@@ -476,8 +808,14 @@
       '<button type="button" class="acc-detener" hidden>■ Detener lectura</button>' +
       '<p class="acc-nota" id="acc-voz-nota">Lee el apartado actual desde donde estás, o el texto que selecciones.</p>' +
       '<button type="button" class="acc-desde" hidden>Leer desde aquí e ignorar la selección</button></div>' +
+      '<div class="acc-traductor" id="acc-traductor"><span class="acc-etiqueta" id="acc-idioma-etiqueta">Idioma</span>' +
+      '<div class="acc-idiomas notranslate" id="acc-idiomas" role="group" aria-labelledby="acc-idioma-etiqueta" aria-describedby="acc-traduccion-nota" translate="no">' +
+      idiomas.map(([k, nombre]) => '<button type="button" class="acc-idioma notranslate" translate="no" data-idioma="' + k + '" aria-pressed="false">' + nombre + '</button>').join("") +
+      '</div><p class="acc-nota notranslate" translate="no" lang="es" id="acc-traduccion-nota">Traducción automática de Google. El texto oficial es el publicado en español.</p>' +
+      '<div class="acc-nota" id="acc-traduccion-estado" role="status" aria-live="polite" hidden></div></div>' +
       '<button type="button" class="acc-restablecer">Restablecer</button>' +
       '<div class="acc-sr" role="status" aria-live="polite"></div></div></div>' +
+      '<button type="button" id="acc-globo" class="acc-globo notranslate" translate="no" aria-controls="acc-panel" hidden>Accesibilidad</button>' +
       '<button type="button" id="acc-boton" aria-label="Abrir opciones de accesibilidad" title="Accesibilidad" aria-expanded="false" aria-controls="acc-panel">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M5 8.5c4.5 1.4 9.5 1.4 14 0M12 9.5v5m0 0-3.5 6M12 14.5l3.5 6"/></svg></button>' +
       '<button type="button" class="acc-detener-flotante" hidden>■ Detener lectura</button>';
@@ -485,7 +823,7 @@
     boton = contenedor.querySelector("#acc-boton");
     panel = contenedor.querySelector("#acc-panel");
     lectura = contenedor.querySelector(".acc-lectura");
-    estado = contenedor.querySelector('[role="status"]');
+    estado = contenedor.querySelector('.acc-sr[role="status"]');
     notaVoz = contenedor.querySelector("#acc-voz-nota");
     detenerBtn = contenedor.querySelector(".acc-detener");
     detenerFlotante = contenedor.querySelector(".acc-detener-flotante");
@@ -631,6 +969,8 @@
     });
     actualizarVoz();
     aplicar();
+    iniciarTraductor();
+    iniciarGlobo();
   }
 
   anteriorEstatico = false;
