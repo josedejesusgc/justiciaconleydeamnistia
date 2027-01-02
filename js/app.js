@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z189";
+const DATA_VER = "20261230z190";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -1105,7 +1105,7 @@ function escudoEntidadSrc(ref) {
 function htmlEscudoMiniCal(ref) {
   const src = escudoEntidadSrc(ref);
   if (!src) return '<span class="sil-escudo-mini cal-escudo-vacio" aria-hidden="true"></span>';
-  return '<img class="sil-escudo-mini" src="' + esc(src) + '" alt="" width="22" height="24" decoding="async">';
+  return '<img loading="lazy" class="sil-escudo-mini" src="' + esc(src) + '" alt="" width="22" height="24" decoding="async">';
 }
 function nombreOficialEntidad(cve) {
   return titulo(nombreEnt(cve));
@@ -1212,7 +1212,7 @@ function renderDialogoCal(cve) {
     '<div class="sil-ed-body cal-ed-body"><div class="sil-dossier">' +
       '<div class="sil-dossier-nav"><button type="button" class="sil-back-btn" data-quitar>← Volver al listado</button></div>' +
       '<header class="sil-dossier-head">' +
-        (src ? '<div class="sil-escudo-box"><img class="sil-escudo" src="' + esc(src) + '" alt="Escudo oficial de ' + esc(nom) + '" width="54" height="60" decoding="async"></div>' : "") +
+        (src ? '<div class="sil-escudo-box"><img loading="lazy" class="sil-escudo" src="' + esc(src) + '" alt="Escudo oficial de ' + esc(nom) + '" width="54" height="60" decoding="async"></div>' : "") +
         '<div class="sil-dossier-title-wrap">' +
           '<p class="sil-ed-kicker">Calificaciones · entidad ' + esc(cve) + '</p>' +
           '<h4>' + esc(nom) + '</h4>' +
@@ -1775,7 +1775,7 @@ function renderDialogoSil(cve) {
         const nom = titulo(r.entidad_federativa);
         const modPill = r.modelo_etiqueta ? '<span class="sil-mod-pill ' + esc(r.modelo_catalogo) + '">' + esc(r.modelo_etiqueta) + '</span>' : "";
         return '<li><button type="button" class="sil-ed-row" data-cve="' + esc(r.cve_ent) + '">' +
-          '<img class="sil-escudo-mini" src="' + esc(silEscudoSrc(r)) + '" alt="" width="22" height="24" >' +
+          '<img loading="lazy" class="sil-escudo-mini" src="' + esc(silEscudoSrc(r)) + '" alt="" width="22" height="24" >' +
           '<span class="sil-ed-row-name">' + esc(nom) + '</span>' +
           '<span class="sil-ed-row-meta">' + modPill + '<span class="tag ' + esc(r.estatus_legislativo) + '">' + EST_CORTO[r.estatus_legislativo] + '</span></span>' +
           '</button></li>';
@@ -1861,7 +1861,7 @@ function renderDialogoSil(cve) {
         '<button type="button" class="sil-back-btn" data-volver>← Volver al listado</button>' +
       '</div>' +
       '<header class="sil-dossier-head">' +
-        '<div class="sil-escudo-box"><img class="sil-escudo" src="' + esc(silEscudoSrc(r)) + '" alt="Escudo oficial de ' + esc(nom) + '" width="54" height="60"></div>' +
+        '<div class="sil-escudo-box"><img loading="lazy" class="sil-escudo" src="' + esc(silEscudoSrc(r)) + '" alt="Escudo oficial de ' + esc(nom) + '" width="54" height="60"></div>' +
         '<div class="sil-dossier-title-wrap">' +
           '<h4>' + esc(nom) + '</h4>' +
           '<div class="sil-dossier-badges">' +
@@ -1953,7 +1953,7 @@ function renderAnalisisSil() {
       const sit = r.seguimiento_iniciativa || "Sin ley de Amnistía local publicada al corte del Informe Anual 2026 (31 de agosto de 2026).";
       return '<tr>' +
         '<td><button type="button" class="sil-tbl-ent" data-cve="' + esc(r.cve_ent) + '">' +
-          '<img class="sil-escudo-mini" src="' + esc(silEscudoSrc(r)) + '" alt="" width="20" height="22" >' +
+          '<img loading="lazy" class="sil-escudo-mini" src="' + esc(silEscudoSrc(r)) + '" alt="" width="20" height="22" >' +
           '<span>' + esc(nom) + '</span>' +
         '</button></td>' +
         '<td>' + estHtml + '</td>' +
@@ -1978,7 +1978,7 @@ function renderAnalisisSil() {
       '</div>';
     return '<tr>' +
       '<td><button type="button" class="sil-tbl-ent" data-cve="' + esc(r.cve_ent) + '">' +
-        '<img class="sil-escudo-mini" src="' + esc(silEscudoSrc(r)) + '" alt="" width="20" height="22" >' +
+        '<img loading="lazy" class="sil-escudo-mini" src="' + esc(silEscudoSrc(r)) + '" alt="" width="20" height="22" >' +
         '<span>' + esc(nom) + '</span>' +
       '</button></td>' +
       '<td>' + estHtml + '</td>' +
