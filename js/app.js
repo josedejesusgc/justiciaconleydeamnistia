@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z201";
+const DATA_VER = "20261230z202";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -2128,7 +2128,7 @@ function initBlog() {
       ["datos/dgsila/comunicados_sesiones.csv", "Comunicados y difusión oficial de las sesiones (16)", "CSV"],
       ["datos/dgsila/segundo_transitorio.csv", "Artículo Segundo Transitorio de la Ley de Amnistía", "CSV"]]],
     ["Resultados", [
-      ["datos/resultados/resultados.csv", "Resultados: cifras principales, bloques temáticos, cotejo por sesión y Conclusiones (104 registros)", "CSV"]]],
+      ["datos/resultados/resultados.csv", "Resultados: cifras principales, bloques temáticos, cotejo por sesión y Conclusiones (105 registros)", "CSV"]]],
     ["¿Qué es la Amnistía? (marco conceptual, línea de tiempo y fuentes)", [
       ["datos/json/que_es_la_amnistia_catalogo.json", "Catálogo de contenidos y fuentes primarias de ¿Qué es la Amnistía? (marco conceptual, justicia transicional, línea de tiempo de antecedentes en México, exposición de motivos de 2020, ejemplos Interamericanos y 38 fuentes de consulta únicas por rubro)", "JSON"]]],
     ["Calificaciones (caso testigo)", [["datos/calificaciones/calificaciones_3a_sesion.csv", "Calificaciones, corte al 17 de junio de 2022, posterior a la 6.ª Sesión Ordinaria (152 personas)", "CSV"]]],
