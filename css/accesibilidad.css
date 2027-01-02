@@ -134,3 +134,4 @@ html.acc-estatico #accesibilidad .acc-globo{animation:none!important;transition:
  #accesibilidad .acc-globo,#accesibilidad .acc-globo.acc-globo-sale{animation:none!important;transition:none!important}
 }
 @media(max-width:760px){#accesibilidad .acc-globo{padding:6px 11px;font-size:12px}}
+html.acc-contraste #acerca-del-sitio .autor-grok img{filter:invert(1)!important}

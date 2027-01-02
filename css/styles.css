@@ -6273,8 +6273,8 @@ main table td .sil-tbl-links *{
 }
 
 /* ===== Contacto del autor en Acerca del sitio ===== */
-#acerca-del-sitio .autor-contacto{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:-6px 0 18px;padding:10px 16px;border:1px solid rgba(123,44,191,.18);border-radius:14px;background:linear-gradient(135deg,#4a0a80,#5c0d9e 55%,#470085);box-shadow:0 6px 18px rgba(40,10,60,.10)}
-#acerca-del-sitio .autor-contacto-t{margin:0;color:#f3e9fa;font-size:.86rem;font-weight:600;letter-spacing:.02em}
+#acerca-del-sitio .autor-contacto{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:-6px 0 18px;padding:10px 16px;border:1px solid rgba(123,44,191,.18);border-radius:14px;background:linear-gradient(135deg,rgba(74,10,128,.70),rgba(92,13,158,.70) 55%,rgba(71,0,133,.70));box-shadow:0 6px 18px rgba(40,10,60,.10)}
+#acerca-del-sitio .autor-contacto-t{margin:0;color:#fff;font-size:.86rem;font-weight:600;letter-spacing:.02em}
 #acerca-del-sitio .autor-contacto-links{justify-content:center;gap:8px}
 #acerca-del-sitio .autor-contacto .footer-link{width:36px;height:36px}
 #acerca-del-sitio .autor-contacto .footer-ico{width:18px;height:18px}
@@ -6312,3 +6312,8 @@ html.acc-estatico .section-head .corte-destacado{animation:none!important;backgr
 @media (prefers-reduced-motion:reduce){
   .section-head .corte-destacado,.section-head .corte-destacado.corte-animar{animation:none!important;background-size:100% .62em!important}
 }
+#acerca-del-sitio .autor-contacto .footer-link{background:rgba(43,0,79,.30);border-color:rgba(255,255,255,.40)}
+#acerca-del-sitio .autor-contacto .footer-link:hover,#acerca-del-sitio .autor-contacto .footer-link:focus-visible{background:rgba(43,0,79,.18);border-color:rgba(255,255,255,.70)}
+#acerca-del-sitio .autor-grok-grupo{display:inline-flex;align-items:center;gap:5px;margin-left:5px;vertical-align:-4px;letter-spacing:0;text-indent:0;line-height:1}
+#acerca-del-sitio .autor-grok{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin:0;padding:0}
+#acerca-del-sitio .autor-grok img{display:block;width:18px;height:18px;max-width:none;object-fit:contain;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
