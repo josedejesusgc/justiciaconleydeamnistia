@@ -163,9 +163,30 @@
     {
      "Criterio": "Efectos",
      "Amnistía": "Extingue el proceso penal en todas sus etapas, así como los antecedentes que puedan derivar a un grupo determinado de personas.",
-     "Indulto": "Extingue la pena privativa de la libertad, específicamente en la fase de ejecución, pero mantiene los antecedentes penales.",
+     "Indulto": "Extingue la pena privativa de la libertad, específicamente en la fase de ejecución, pero no borra la condena.",
      "Perdón": "Extingue la acción penal en ciertos delitos perseguibles por querella, pero no borra antecedentes penales.",
      "Reconocimiento de inocencia o anulación de la sentencia": "Anula la sentencia condenatoria y sus efectos. Se reconoce que no debió haber existido dicha condena."
+    },
+    {
+     "Criterio": "Antecedentes penales",
+     "Amnistía": "Conforme al artículo 92 del Código Penal Federal, la Amnistía extingue la acción penal y las sanciones impuestas “con todos sus efectos”, excepto la reparación del daño; el artículo 5 de la Ley de Amnistía deja subsistente la responsabilidad civil. Para efectos de la constancia de antecedentes penales, la información se cancela cuando se concede la Amnistía, sin la excepción de delitos graves prevista para el cumplimiento de la pena (artículo 27, fracción V, incisos G) y J), de la Ley Nacional de Ejecución Penal). Si la Calificación queda sin materia sin pronunciarse sobre la Amnistía, podría no haber una resolución judicial que la conceda y ese supuesto podría no actualizarse.",
+     "Indulto": "No borra la condena, porque sólo remite la sanción impuesta en sentencia irrevocable (artículo 94 del Código Penal Federal). Aun así, para efectos de la constancia, la información también se cancela cuando se concede el indulto o la conmutación (artículo 27, fracción V, inciso J), de la Ley Nacional de Ejecución Penal). La cancelación opera para la constancia; los registros se conservan para las autoridades.",
+     "Perdón": "El perdón extingue la acción penal en los delitos que se persiguen por querella y sólo puede otorgarse antes de que se dicte sentencia de segunda instancia (artículo 93 del Código Penal Federal). Si por esa extinción se decreta el sobreseimiento (artículo 327, fracción VI, del Código Nacional de Procedimientos Penales) y éste recae sobre la totalidad de los delitos de la causa, la información se cancela para efectos de la constancia (artículo 27, fracción V, inciso E), de la Ley Nacional de Ejecución Penal). El inciso K) de esa fracción comprende, además, cualquier otra resolución que implique la ausencia de responsabilidad penal.",
+     "Reconocimiento de inocencia o anulación de la sentencia": "Al declararse fundado el reconocimiento de inocencia, se anula la sentencia y la autoridad encargada de la ejecución penal debe hacer cesar todos sus efectos (artículo 489 del Código Nacional de Procedimientos Penales). Para efectos de la constancia, la información se cancela cuando se determina la inocencia de la persona imputada y cuando se emite cualquier otra resolución que implique la ausencia de responsabilidad penal (artículo 27, fracción V, incisos C) y K), de la Ley Nacional de Ejecución Penal)."
+    },
+    {
+     "Criterio": "Inhabilitación",
+     "Amnistía": "Puede extinguir la inhabilitación para ejercer una profesión o alguno de los derechos civiles o políticos, o para desempeñar determinado cargo o empleo.",
+     "Indulto": "No puede concederse respecto de esa inhabilitación, que sólo se extingue por la Amnistía o la rehabilitación (artículo 95 del Código Penal Federal).",
+     "Perdón": "No está previsto que la extinga.",
+     "Reconocimiento de inocencia o anulación de la sentencia": "Al anularse la condena, cesan las inhabilitaciones que de ella derivan."
+    },
+    {
+     "Criterio": "Reincidencia",
+     "Amnistía": "Al extinguirse las sanciones con todos sus efectos, la condena amnistiada no debe servir para considerar reincidente a la persona beneficiaria.",
+     "Indulto": "La condena subsiste. Hay reincidencia si la persona comete un nuevo delito sin que haya transcurrido, desde el cumplimiento de la condena o desde el indulto, un término igual al de la prescripción de la pena (artículo 20 del Código Penal Federal), salvo en delitos políticos o cuando se indultó a la persona por ser inocente (artículo 23).",
+     "Perdón": "No hay una regla expresa equivalente.",
+     "Reconocimiento de inocencia o anulación de la sentencia": "Al reconocerse que no existió el delito o la responsabilidad penal, no queda condena que pueda fundar la reincidencia."
     },
     {
      "Criterio": "Alcance",
@@ -179,7 +200,7 @@
   "figuras": [
    {
     "figura": "Indulto",
-    "descripcion": "Gracia por la cual se remite total o parcialmente una pena o se conmuta por otra más benigna. Es un “mecanismo de perdón, que no de olvido”: sólo puede concederse respecto de una sanción impuesta en sentencia irrevocable (artículo 94 del Código Penal Federal) y lo otorga el Ejecutivo Federal (artículo 89, fracción XIV, constitucional). En ningún caso extingue la obligación de reparar el daño (artículo 98 del Código Penal Federal)."
+    "descripcion": "Gracia por la cual se remite total o parcialmente una pena o se conmuta por otra más benigna. Es un “mecanismo de perdón, que no de olvido”: sólo puede concederse respecto de una sanción impuesta en sentencia irrevocable (artículo 94 del Código Penal Federal) y lo otorga el Ejecutivo Federal (artículo 89, fracción XIV, constitucional). En ningún caso extingue la obligación de reparar el daño (artículo 98 del Código Penal Federal). Tampoco puede concederse respecto de la inhabilitación para ejercer una profesión o alguno de los derechos civiles o políticos, o para desempeñar determinado cargo o empleo, pues esas sanciones sólo se extinguen por la Amnistía o la rehabilitación (artículo 95 del Código Penal Federal)."
    },
    {
     "figura": "Perdón de la persona ofendida",
