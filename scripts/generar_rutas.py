@@ -44,8 +44,7 @@ def generar(fuente, activo):
     titulo = TITULOS[RUTAS[activo]]
     if titulo != BASE_TITULO:
         for viejo in ("<title>" + BASE_TITULO + "</title>",
-                      '<meta property="og:title" content="' + BASE_TITULO + '">',
-                      '<meta name="twitter:title" content="' + BASE_TITULO + '">'):
+):
             assert s.count(viejo) == 1, viejo
             s = s.replace(viejo, viejo.replace(BASE_TITULO, titulo))
     return s

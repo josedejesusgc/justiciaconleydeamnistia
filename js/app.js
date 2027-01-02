@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z192";
+const DATA_VER = "20261230z193";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -3424,13 +3424,17 @@ function renderPnt() {
       const li = grupo.querySelector('[data-compartir="linkedin"]');
       if (x) x.href = "https://x.com/intent/post?text=" + encodeURIComponent(titulo) + "&url=" + encodeURIComponent(url);
       if (li) li.href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(url);
+      const fb = grupo.querySelector('[data-compartir="facebook"]');
+      const wa = grupo.querySelector('[data-compartir="whatsapp"]');
+      if (fb) fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+      if (wa) wa.href = "https://wa.me/?text=" + encodeURIComponent(titulo + " " + url);
     };
     actualizar();
     window.addEventListener("popstate", actualizar);
     document.addEventListener("click", (e) => {
       if (e.target.closest && e.target.closest(".tab")) setTimeout(actualizar, 0);
     });
-    grupo.querySelectorAll('[data-compartir="x"],[data-compartir="linkedin"]').forEach((a) => a.addEventListener("click", actualizar));
+    grupo.querySelectorAll('[data-compartir="x"],[data-compartir="linkedin"],[data-compartir="facebook"],[data-compartir="whatsapp"]').forEach((a) => a.addEventListener("click", actualizar));
 
     const copiar = grupo.querySelector('[data-compartir="copiar"]');
     if (copiar) copiar.addEventListener("click", async () => {
