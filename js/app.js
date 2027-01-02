@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z199";
+const DATA_VER = "20261230z200";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -2124,7 +2124,7 @@ function initBlog() {
       ["datos/dgsila/solicitudes_pnt.csv", "Solicitudes de información PNT", "CSV"],
       ["datos/dgsila/marco_normativo.csv", "Marco normativo", "CSV"],
       ["datos/dgsila/informes_colaboracion.csv", "Informes y colaboración", "CSV"],
-      ["datos/dgsila/hallazgos.csv", "Hallazgos de Amnistía Federal (36)", "CSV"],
+      ["datos/dgsila/hallazgos.csv", "Hallazgos de Amnistía Federal (37)", "CSV"],
       ["datos/dgsila/comunicados_sesiones.csv", "Comunicados y difusión oficial de las sesiones (16)", "CSV"],
       ["datos/dgsila/segundo_transitorio.csv", "Artículo Segundo Transitorio de la Ley de Amnistía", "CSV"]]],
     ["Resultados", [
