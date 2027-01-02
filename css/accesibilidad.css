@@ -79,3 +79,5 @@ html.acc-contraste body :is(td,th)[data-label]::before{color:#fff!important;back
 #accesibilidad .acc-nota{overflow-wrap:anywhere}
 html.acc-contraste #accesibilidad .acc-mensaje{background:#000!important;color:#fff!important;border-color:#fff!important}
 @media(max-width:760px){#accesibilidad .acc-detener-flotante{height:38px}}
+
+#accesibilidad .acc-nota,#accesibilidad .acc-mensaje{text-align:justify;text-align-last:left;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;}

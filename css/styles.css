@@ -6005,7 +6005,7 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
  #resultados #res-cotejo-judicial .res-table td:nth-child(6)::before{content:"Total"}
  #resultados #res-cotejo-judicial .res-table td:nth-child(5){grid-column:span 3}
  #resultados #res-cotejo-judicial .res-table td:nth-child(6){grid-column:span 3}
- #resultados .res-bloque p,#resultados .res-bloque li,dialogo-sesion,.ses-ed-prose{text-align:left}
+ #resultados .res-bloque p,#resultados .res-bloque li,dialogo-sesion,.ses-ed-prose{text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto}
 }
 @media (max-width:380px){
  .ses-ed-cifras{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -6203,3 +6203,71 @@ article.card.chart-card-pie{display:flex;flex-direction:column}
 /* Menú con enlaces reales: conserva el aspecto de los botones anteriores */
 :where(.tabs a.tab){display:block;text-decoration:none;text-align:center;line-height:normal}
 :where(.tabs a.tab:hover){text-decoration:none}
+
+/* ===== Prosa justificada en todo el sitio ===== */
+html body :where(main,dialog,.modal,.state-dialog,.ped-body,footer) :where(p,li,blockquote,dd):not(table *):not(:where(nav,button,.btn,.badge,.chip,.count-pill,.tag,.niv,label,legend,select,textarea,input,svg,.kpi,.sil-akpi,.legend,.ox-prog,.topbar,.tabs,.res-nav,.footer-credit,.splash) *):not(:where(nav,button,.btn,.badge,.chip,.count-pill,.tag,.niv,label,legend,select,textarea,input,svg,.kpi,.sil-akpi,.legend,.ox-prog,.topbar,.tabs,.res-nav,.footer-credit,.splash)):not(.eyebrow,.man-etq,.man-indice-tit,.man-info-t,.lgds-grupo-t,.man-tesis-rubro,.man-tesis-meta,.ox-sub,.ox-prog-lbl,.ox-corte-k,.ox-corte-t,.ox-ficha-kicker,.ox-lgds-gt,.ox-desag-t,.ox-dep-t,.ox-met-lbl,.ox-met-col-t,.ox-met-pend-t,.ox-auto-al-t,.ox-despeje-acc-t,.hito-t,.hito-fecha,.dv-titulo,.mf-pie,.footer-nombre,.man-tesis-enlace,.ox-crit-link),
+html body :where(main,dialog,.modal,.state-dialog) table td:not(:where(.num,.ox-chk-ok,.ox-chk-pend)):not(.cmp-matrix td):not(.res-table td):not(.cmp-annual td):not(#tabla-informes-cal td:nth-child(-n+2)):not(#tabla-cal td:first-child),
+html body .man-excl div > span,
+html body .man-bl-d,
+html body .man-sub-d,
+html body #fed-operatividad-explorador .ox-celda-t,
+html body #fed-operatividad-explorador .ox-check small,
+html body #fed-operatividad-explorador .ox-op-txt small,
+html body .ox-step-campo > small,
+html body main td :where(p,li,blockquote,dd,div.obs),
+html body main table tbody th > small,
+html body .mapa-nota,
+html body .footer .footer-licencia p,
+html body #tooltip,
+html body #accesibilidad .acc-nota,
+html body #accesibilidad .acc-mensaje,
+html body #dialogo-cal .cal-ed-lead,
+html body .chart-fuente-nota {
+  text-align:justify;text-align-last:left;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;
+}
+
+/* Explicaciones con reglas específicas anteriores */
+.lgds-card p:not(.man-etq),
+#fed-macroproceso .dv-ayuda,
+#fed-macroproceso .dv-fuente{
+  text-align:justify!important;text-align-last:left;text-justify:inter-word;-webkit-hyphens:auto!important;hyphens:auto!important;
+}
+@media(max-width:760px){
+  .chart-hint{display:block;text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto;border-radius:12px}
+  .chart-hint .chart-hint-ico{margin-right:5px}
+}
+
+/* Descripciones ya justificadas: separar palabras y alinear la última línea */
+#que-es-la-ley-de-amnistia .efecto span,
+#fed-manual .man-tesis p,
+#fed-operatividad-explorador .ox-leyenda>span:last-child,
+#fed-operatividad-explorador .ox-del small,
+#fed-operatividad-explorador .ox-preg small,
+#resultados .res-nota p,
+#resultados .res-bloque p,
+#resultados .res-bloque li,
+#resultados .res-cotejo-sesion p,
+#resultados .res-conclusiones li{
+  text-align:justify;text-align-last:left;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;
+}
+
+/* Conservar la alineación de etiquetas y grupos de enlaces dentro de tablas */
+main table td .niv,
+main table td .badge,
+main table td .tag,
+main table td .chip,
+main table td .count-pill,
+main table td .sil-mod-pill,
+main table td .cmp-tag,
+main table td .narc-nombre,
+main table td .sil-tbl-links,
+main table td .doc-links {
+  text-align:left;text-align-last:auto;-webkit-hyphens:manual;hyphens:manual;
+}
+main table td .niv *,
+main table td .badge *,
+main table td .sil-mod-pill *,
+main table td .doc-links *,
+main table td .sil-tbl-links *{
+  text-align:revert;text-align-last:auto;-webkit-hyphens:manual;hyphens:manual;
+}
