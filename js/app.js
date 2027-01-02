@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z197";
+const DATA_VER = "20261230z198";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -3436,6 +3436,25 @@ function renderPnt() {
       if (e.target.closest && e.target.closest(".tab")) setTimeout(actualizar, 0);
     });
     grupo.querySelectorAll('[data-compartir="x"],[data-compartir="linkedin"],[data-compartir="facebook"],[data-compartir="whatsapp"]').forEach((a) => a.addEventListener("click", actualizar));
+
+    const xBtn = grupo.querySelector('[data-compartir="x"]');
+    const esMovil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (xBtn && esMovil) xBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      actualizar();
+      const web = xBtn.href;
+      const msg = "Conoce el sitio Justicia con Ley de Amnistía: investigación y datos abiertos sobre cómo se ha aplicado la Ley de Amnistía en México. " + urlCompartir() + " vía @josedejesusgc";
+      let salio = false;
+      const alOcultar = () => { if (document.hidden) salio = true; };
+      document.addEventListener("visibilitychange", alOcultar);
+      window.addEventListener("pagehide", alOcultar);
+      window.location.href = "twitter://post?message=" + encodeURIComponent(msg);
+      setTimeout(() => {
+        document.removeEventListener("visibilitychange", alOcultar);
+        window.removeEventListener("pagehide", alOcultar);
+        if (!salio && !document.hidden) window.location.href = web;
+      }, 1500);
+    });
 
     const fbBtn = grupo.querySelector('[data-compartir="facebook"]');
     if (fbBtn) fbBtn.addEventListener("click", () => {
