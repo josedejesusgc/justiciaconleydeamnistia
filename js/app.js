@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z193";
+const DATA_VER = "20261230z194";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -3419,15 +3419,16 @@ function renderPnt() {
     };
     const actualizar = () => {
       const url = urlCompartir();
-      const titulo = "Justicia con Ley de Amnistía";
+      const titulo = "Conoce el sitio Justicia con Ley de Amnistía: investigación y datos abiertos sobre cómo se ha aplicado la Ley de Amnistía en México, con las determinaciones de la Comisión, las Calificaciones judiciales y las leyes locales.";
+      const enlace = (red) => url + "?ref=" + red;
       const x = grupo.querySelector('[data-compartir="x"]');
       const li = grupo.querySelector('[data-compartir="linkedin"]');
-      if (x) x.href = "https://x.com/intent/post?text=" + encodeURIComponent(titulo) + "&url=" + encodeURIComponent(url);
-      if (li) li.href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(url);
+      if (x) x.href = "https://x.com/intent/post?text=" + encodeURIComponent(titulo) + "&url=" + encodeURIComponent(enlace("x")) + "&via=josedejesusgc";
+      if (li) li.href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(enlace("linkedin"));
       const fb = grupo.querySelector('[data-compartir="facebook"]');
       const wa = grupo.querySelector('[data-compartir="whatsapp"]');
-      if (fb) fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
-      if (wa) wa.href = "https://wa.me/?text=" + encodeURIComponent(titulo + " " + url);
+      if (fb) fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(enlace("facebook"));
+      if (wa) wa.href = "https://wa.me/?text=" + encodeURIComponent(titulo + " " + enlace("whatsapp"));
     };
     actualizar();
     window.addEventListener("popstate", actualizar);
@@ -3467,7 +3468,7 @@ function renderPnt() {
       nativo.hidden = false;
       nativo.addEventListener("click", async () => {
         try {
-          await navigator.share({ title: "Justicia con Ley de Amnistía", url: urlCompartir() });
+          await navigator.share({ title: "Justicia con Ley de Amnistía", text: "Conoce el sitio Justicia con Ley de Amnistía: investigación y datos abiertos sobre cómo se ha aplicado la Ley de Amnistía en México.", url: urlCompartir() + "?ref=compartir" });
         } catch (_) {}
       });
     }
