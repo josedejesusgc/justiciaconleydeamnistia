@@ -6289,7 +6289,11 @@ main table td .sil-tbl-links *{
 .footer-share-estado:empty{display:none}
 .footer-share-estado.flotante{position:absolute;right:0;bottom:calc(100% + 6px);padding:4px 9px;border-radius:8px;background:#2a0d3d;border:1px solid rgba(255,255,255,.3);box-shadow:0 4px 12px rgba(20,0,40,.3);z-index:2}
 @media (max-width:760px){
-  .footer-share{justify-content:center}
+  .footer-share{justify-content:center;column-gap:clamp(4px,1.6vw,8px);row-gap:6px}
+  .footer-share-t{flex:0 0 100%;text-align:center;margin:0}
+  .footer-share .footer-share-btn{width:clamp(26px,8.6vw,36px);height:clamp(26px,8.6vw,36px);flex:0 1 auto}
+  .footer-share .footer-share-btn .footer-ico{width:clamp(13px,4.3vw,18px);height:clamp(13px,4.3vw,18px)}
+  .footer-share-estado:not(.flotante){flex:0 0 100%;text-align:center}
 }
 
 /* ===== Resaltado del corte de las cifras en los preámbulos ===== */
