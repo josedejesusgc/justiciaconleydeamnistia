@@ -6271,3 +6271,44 @@ main table td .doc-links *,
 main table td .sil-tbl-links *{
   text-align:revert;text-align-last:auto;-webkit-hyphens:manual;hyphens:manual;
 }
+
+/* ===== Contacto del autor en Acerca del sitio ===== */
+#acerca-del-sitio .autor-contacto{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:-6px 0 18px;padding:10px 16px;border:1px solid rgba(123,44,191,.18);border-radius:14px;background:linear-gradient(135deg,#4a0a80,#5c0d9e 55%,#470085);box-shadow:0 6px 18px rgba(40,10,60,.10)}
+#acerca-del-sitio .autor-contacto-t{margin:0;color:#f3e9fa;font-size:.86rem;font-weight:600;letter-spacing:.02em}
+#acerca-del-sitio .autor-contacto-links{justify-content:center;gap:8px}
+#acerca-del-sitio .autor-contacto .footer-link{width:36px;height:36px}
+#acerca-del-sitio .autor-contacto .footer-ico{width:18px;height:18px}
+#acerca-del-sitio .autor-contacto .footer-ico-outlook{width:19px;height:19px}
+
+/* ===== Botones para compartir en el pie ===== */
+.footer-share{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;position:relative}
+.footer-share-t{font-size:.76rem;font-weight:600;color:#f3e9fa;letter-spacing:.02em;margin-right:2px}
+.footer button.footer-link{font:inherit;cursor:pointer;appearance:none}
+.footer-share-btn[hidden]{display:none!important}
+.footer-share-estado{font-size:.74rem;color:#fff;white-space:nowrap}
+.footer-share-estado:empty{display:none}
+.footer-share-estado.flotante{position:absolute;right:0;bottom:calc(100% + 6px);padding:4px 9px;border-radius:8px;background:#2a0d3d;border:1px solid rgba(255,255,255,.3);box-shadow:0 4px 12px rgba(20,0,40,.3);z-index:2}
+@media (max-width:760px){
+  .footer-share{justify-content:center}
+}
+
+/* ===== Resaltado del corte de las cifras en los preámbulos ===== */
+.section-head .corte-destacado{
+  color:#3d0058;
+  font-weight:600;
+  padding:0 .12em;
+  border-radius:.2em;
+  background-image:linear-gradient(100deg,rgba(230,207,138,.0) 0%,rgba(230,207,138,.72) 12%,rgba(201,162,74,.55) 88%,rgba(201,162,74,0) 100%);
+  background-repeat:no-repeat;
+  background-position:0 88%;
+  background-size:100% .62em;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+.section-head .corte-destacado.corte-animar{background-size:0% .62em}
+.section-head .corte-destacado.corte-visible{animation:corte-barrido 1.3s cubic-bezier(.22,.8,.3,1) .25s forwards}
+@keyframes corte-barrido{from{background-size:0% .62em}to{background-size:100% .62em}}
+html.acc-estatico .section-head .corte-destacado{animation:none!important;background-size:100% .62em!important}
+@media (prefers-reduced-motion:reduce){
+  .section-head .corte-destacado,.section-head .corte-destacado.corte-animar{animation:none!important;background-size:100% .62em!important}
+}

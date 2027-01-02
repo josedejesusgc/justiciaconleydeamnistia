@@ -5,6 +5,16 @@ Uso: python3 scripts/generar_rutas.py          (genera las copias)
 import re, sys
 from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
+SITIO = "https://josedejesusgc.github.io/justiciaconleydeamnistia/"
+BASE_TITULO = "Justicia con Ley de Amnistía · Estados Unidos Mexicanos"
+# Título de cada apartado para la pestaña y las tarjetas al compartir (el texto visible no cambia).
+TITULOS = {
+    "antecedentes": BASE_TITULO,
+    "federal": "Amnistía Federal · " + BASE_TITULO,
+    "estatal": "Amnistía Estatal · " + BASE_TITULO,
+    "resultados": "Resultados · " + BASE_TITULO,
+    "acerca": "Acerca del sitio · " + BASE_TITULO,
+}
 RUTAS = {"que-es-la-ley-de-amnistia": "antecedentes", "amnistia-federal": "federal", "amnistia-estatal": "estatal",
          "resultados": "resultados", "acerca-del-sitio": "acerca"}
 
@@ -26,6 +36,18 @@ def generar(fuente, activo):
         id_ = re.search(r'data-tab="([^"]+)"', tag).group(1)
         return re.sub(r'aria-selected="(?:true|false)"', 'aria-selected="' + ("true" if id_ == activo else "false") + '"', tag)
     s = re.sub(r'<a class="tab"[^>]*>', tab, s)
+    url = SITIO + RUTAS[activo] + "/"
+    for viejo in ('<link rel="canonical" href="' + SITIO + '">',
+                  '<meta property="og:url" content="' + SITIO + '">'):
+        assert s.count(viejo) == 1, viejo
+        s = s.replace(viejo, viejo.replace(SITIO, url))
+    titulo = TITULOS[RUTAS[activo]]
+    if titulo != BASE_TITULO:
+        for viejo in ("<title>" + BASE_TITULO + "</title>",
+                      '<meta property="og:title" content="' + BASE_TITULO + '">',
+                      '<meta name="twitter:title" content="' + BASE_TITULO + '">'):
+            assert s.count(viejo) == 1, viejo
+            s = s.replace(viejo, viejo.replace(BASE_TITULO, titulo))
     return s
 
 def main():

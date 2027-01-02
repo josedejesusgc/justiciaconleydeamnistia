@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z188";
+const DATA_VER = "20261230z189";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -3395,4 +3395,94 @@ function renderPnt() {
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+})();
+
+/* ===== Compartir la página y resaltado del corte de las cifras ===== */
+(() => {
+  "use strict";
+  const SITIO = "https://josedejesusgc.github.io/justiciaconleydeamnistia/";
+  const RUTAS_COMPARTIR = ["antecedentes", "federal", "estatal", "resultados", "acerca"];
+  function urlCompartir() {
+    const partes = location.pathname.replace(/\/index\.html$/, "/").split("/").filter(Boolean);
+    const ultima = partes[partes.length - 1];
+    return SITIO + (RUTAS_COMPARTIR.includes(ultima) ? ultima + "/" : "");
+  }
+  const grupo = document.querySelector(".footer-share");
+  if (grupo) {
+    const estado = grupo.querySelector(".footer-share-estado");
+    let temporizador = 0;
+    const avisar = (texto) => {
+      if (!estado) return;
+      estado.textContent = texto;
+      clearTimeout(temporizador);
+      temporizador = setTimeout(() => { estado.textContent = ""; }, 2600);
+    };
+    const actualizar = () => {
+      const url = urlCompartir();
+      const titulo = "Justicia con Ley de Amnistía";
+      const x = grupo.querySelector('[data-compartir="x"]');
+      const li = grupo.querySelector('[data-compartir="linkedin"]');
+      if (x) x.href = "https://x.com/intent/post?text=" + encodeURIComponent(titulo) + "&url=" + encodeURIComponent(url);
+      if (li) li.href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(url);
+    };
+    actualizar();
+    window.addEventListener("popstate", actualizar);
+    document.addEventListener("click", (e) => {
+      if (e.target.closest && e.target.closest(".tab")) setTimeout(actualizar, 0);
+    });
+    grupo.querySelectorAll('[data-compartir="x"],[data-compartir="linkedin"]').forEach((a) => a.addEventListener("click", actualizar));
+
+    const copiar = grupo.querySelector('[data-compartir="copiar"]');
+    if (copiar) copiar.addEventListener("click", async () => {
+      const url = urlCompartir();
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(url);
+          ok = true;
+        }
+      } catch (_) {}
+      if (!ok) {
+        try {
+          const t = document.createElement("textarea");
+          t.value = url;
+          t.setAttribute("readonly", "");
+          t.style.position = "fixed";
+          t.style.opacity = "0";
+          document.body.appendChild(t);
+          t.select();
+          ok = document.execCommand("copy");
+          t.remove();
+        } catch (_) {}
+      }
+      avisar(ok ? "Enlace copiado" : "No se pudo copiar el enlace");
+    });
+
+    const nativo = grupo.querySelector('[data-compartir="nativo"]');
+    if (nativo && typeof navigator.share === "function") {
+      nativo.hidden = false;
+      nativo.addEventListener("click", async () => {
+        try {
+          await navigator.share({ title: "Justicia con Ley de Amnistía", url: urlCompartir() });
+        } catch (_) {}
+      });
+    }
+  }
+
+  const cortes = Array.from(document.querySelectorAll(".section-head .corte-destacado"));
+  if (cortes.length) {
+    const reducido = () => document.documentElement.classList.contains("acc-estatico") ||
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (!reducido() && "IntersectionObserver" in window) {
+      cortes.forEach((c) => c.classList.add("corte-animar"));
+      const io = new IntersectionObserver((entradas) => {
+        entradas.forEach((en) => {
+          if (!en.isIntersecting) return;
+          en.target.classList.add("corte-visible");
+          io.unobserve(en.target);
+        });
+      }, { threshold: 0.6 });
+      cortes.forEach((c) => io.observe(c));
+    }
+  }
 })();
