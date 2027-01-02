@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z183";
+const DATA_VER = "20261230z184";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -51,25 +51,84 @@ function descargarCSV(nombre, cols, filas) {
 }
 
 /* ---------------- Conteo progresivo en KPIs ---------------- */
-function animarConteo(raiz, duracion = 950) {
+const conteosActivos = new Set();
+function sinMovimientoConteo() {
+  return Boolean((window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || document.documentElement.classList.contains("acc-estatico"));
+}
+function finalizarConteo(el) {
+  const c = el && el._conteo;
+  if (!c) return;
+  if (el._rafConteo) cancelAnimationFrame(el._rafConteo);
+  if (c.nodo.nodeValue === c.ultimo) c.nodo.nodeValue = c.final;
+  el._rafConteo = 0;
+  el._conteo = null;
+  conteosActivos.delete(el);
+}
+function nodoCifraEvaluacion(el) {
+  for (const n of el.childNodes) {
+    if (n.nodeType !== Node.TEXT_NODE) continue;
+    const t = n.nodeValue.trim();
+    if (!t) continue;
+    if (/^\(?\d+(?:,\d{3})*(?:\.\d+)?(?:\s*%|\s*kg|\s*g)?\)?$/.test(t)) return n;
+    if (el.classList.contains("count-pill") && /^\d/.test(t) && /registros|personas|entidades/.test(t)) return n;
+  }
+  return null;
+}
+function iniciarConteo(el, nodo, final, duracion, formato, cero) {
+  if (sinMovimientoConteo() || cero || !nodo) {
+    if (nodo) nodo.nodeValue = final;
+    return;
+  }
+  const c = { nodo, final, ultimo: formato(0) };
+  const inicio = performance.now();
+  el._conteo = c;
+  conteosActivos.add(el);
+  nodo.nodeValue = c.ultimo;
+  const paso = (ahora) => {
+    if (el._conteo !== c) return;
+    const t = Math.min(1, Math.max(0, (ahora - inicio) / duracion));
+    if (t >= 1 || sinMovimientoConteo() || !el.isConnected || nodo.nodeValue !== c.ultimo) {
+      finalizarConteo(el);
+      return;
+    }
+    const ease = 1 - Math.pow(1 - t, 3);
+    c.ultimo = formato(ease);
+    nodo.nodeValue = c.ultimo;
+    el._rafConteo = requestAnimationFrame(paso);
+  };
+  el._rafConteo = requestAnimationFrame(paso);
+}
+function animarConteo(raiz, duracion = 950, textoFormateado = false) {
   if (!raiz) return;
-  const reducir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (textoFormateado) {
+    const el = raiz;
+    finalizarConteo(el);
+    const nodo = nodoCifraEvaluacion(el);
+    if (!nodo) return;
+    const original = nodo.nodeValue;
+    const partes = original.split(/(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)/);
+    const valores = partes.filter((_, i) => i % 2 === 1).map((v) => Number(v.replace(/,/g, "")));
+    const formato = (ease) => partes.map((v, i) => {
+      if (i % 2 === 0) return v;
+      const decimales = v.includes(".") ? v.split(".")[1].length : 0;
+      return (Number(v.replace(/,/g, "")) * ease).toLocaleString("es-MX", {
+        useGrouping: v.includes(","), minimumFractionDigits: decimales, maximumFractionDigits: decimales
+      });
+    }).join("");
+    iniciarConteo(el, nodo, original, duracion, formato, valores.every((v) => v === 0));
+    return;
+  }
   raiz.querySelectorAll(".kpi .v[data-meta], .sil-akpi-v[data-meta]").forEach((el) => {
+    if (el.closest("#fed-desagregar") && "IntersectionObserver" in window) return;
+    finalizarConteo(el);
     const meta = Number(el.dataset.meta);
     const suf = el.dataset.sufijo || "";
     if (!isFinite(meta)) return;
     if (el._rafConteo) cancelAnimationFrame(el._rafConteo);
-    if (reducir || meta === 0) { el.textContent = fmt(meta) + suf; return; }
-    const inicio = performance.now();
-    el.textContent = "0" + suf;
-    const paso = (ahora) => {
-      const t = Math.min(1, (ahora - inicio) / duracion);
-      const ease = 1 - Math.pow(1 - t, 3);
-      el.textContent = fmt(Math.round(meta * ease)) + suf;
-      if (t < 1) el._rafConteo = requestAnimationFrame(paso);
-      else { el.textContent = fmt(meta) + suf; el._rafConteo = 0; }
-    };
-    el._rafConteo = requestAnimationFrame(paso);
+    el._rafConteo = 0;
+    const final = el.closest("#fed-determinaciones-comision") ? el.textContent : fmt(meta) + suf;
+    el.textContent = final;
+    iniciarConteo(el, el.firstChild, final, duracion, (ease) => fmt(Math.round(meta * ease)) + suf, meta === 0);
   });
 }
 
@@ -82,7 +141,7 @@ function prepararConteoCalificaciones() {
   const r = bloque.getBoundingClientRect();
   const visible = r.top < window.innerHeight && r.bottom > 0;
   if (!visible && "IntersectionObserver" in window) {
-    bloque.querySelectorAll(".kpi .v[data-meta]").forEach((el) => { if (el._rafConteo) cancelAnimationFrame(el._rafConteo); el._rafConteo = 0; el.textContent = "0"; });
+    bloque.querySelectorAll(".kpi .v[data-meta]").forEach((el) => { finalizarConteo(el); if (el._rafConteo) cancelAnimationFrame(el._rafConteo); el._rafConteo = 0; el.textContent = sinMovimientoConteo() ? fmt(Number(el.dataset.meta)) + (el.dataset.sufijo || "") : "0"; });
   }
 }
 
@@ -738,6 +797,28 @@ function renderSeguimiento() {
         ctx.restore();
       }
     };
+    /* Las barras crecen desde la base cada vez que se abre el cajón, sin modificar los datos. */
+    const crecimientoSesiones = {
+      id: "crecimientoSesiones",
+      beforeDatasetsDraw(chart) {
+        const p = chart.$crecimiento;
+        if (p === undefined || p >= 1 || !chart.scales.y) return;
+        const ctx = chart.ctx;
+        const base = chart.scales.y.getPixelForValue(0);
+        ctx.save();
+        ctx.translate(0, base);
+        ctx.scale(1, Math.max(0.001, p));
+        ctx.translate(0, -base);
+        chart.$creciendo = true;
+      },
+      afterDatasetsDraw(chart) {
+        if (chart.$creciendo) {
+          chart.ctx.restore();
+          chart.$creciendo = false;
+        }
+      }
+    };
+
     const chartSes = new Chart($("#chart-sesiones"), {
       type: "bar",
       data: { labels: sesionesGrafica.map(etiquetaSesion),
@@ -793,7 +874,7 @@ function renderSeguimiento() {
           }
         }
       },
-      plugins: [periodosAnuales, marcaInstalacion, marcaRepetidas],
+      plugins: [crecimientoSesiones, periodosAnuales, marcaInstalacion, marcaRepetidas],
     });
     window.__chartSesiones = chartSes;
     (() => {
@@ -2088,6 +2169,163 @@ function initBlog() {
   $("#lista-descargas").innerHTML = grupos.map(([t, items]) => '<details class="dl-group plegable"><summary><h3>' + t + "</h3></summary><ul>" + items.map(([u, n, f]) => '<li><a href="' + u + '" ' + (f === "GitHub" ? 'target="_blank" rel="noopener"' : "download") + ">" + n + '</a><span class="fmt">' + f + "</span></li>").join("") + "</ul></details>").join("");
 }
 
+/* Animaciones de Amnistía Federal al abrir Determinaciones y al mostrar Evaluación */
+(() => {
+  const detFederal = document.getElementById("fed-determinaciones-comision");
+  const evaluacion = document.getElementById("fed-desagregar");
+  let federalAbierto = Boolean(detFederal && detFederal.open);
+  let rafBarras = 0;
+  let obsBarras = null;
+
+  function terminarBarras() {
+    if (rafBarras) cancelAnimationFrame(rafBarras);
+    rafBarras = 0;
+    if (obsBarras) { obsBarras.disconnect(); obsBarras = null; }
+    const ch = window.__chartSesiones;
+    if (ch && ch.$crecimiento !== undefined && ch.$crecimiento !== 1) {
+      ch.$crecimiento = 1;
+      ch.draw();
+    }
+  }
+  function iniciarBarras() {
+    const ch = window.__chartSesiones;
+    if (!ch || !detFederal.open) return;
+    if (sinMovimientoConteo()) { terminarBarras(); return; }
+    ch.resize();
+    ch.update("none");
+    const inicio = performance.now();
+    ch.$crecimiento = 0;
+    ch.draw();
+    const paso = (ahora) => {
+      const t = Math.min(1, Math.max(0, (ahora - inicio) / 950));
+      if (t >= 1 || !detFederal.open || sinMovimientoConteo()) {
+        rafBarras = 0;
+        terminarBarras();
+        return;
+      }
+      ch.$crecimiento = 1 - Math.pow(1 - t, 3);
+      ch.draw();
+      rafBarras = requestAnimationFrame(paso);
+    };
+    rafBarras = requestAnimationFrame(paso);
+  }
+
+  let obsEval = null;
+  const observados = new Set();
+  const visibles = new WeakSet();
+  const selectorEval = ".kpi .v, td.num, .cal-cat-n, .cal-ed-total, .count-pill, span.tag";
+
+  function visibleEnPagina(el) {
+    if (!el.isConnected || !el.getClientRects().length) return false;
+    const panel = el.closest(".panel");
+    if (panel && panel.hidden) return false;
+    for (let d = el.closest("details"); d; d = d.parentElement ? d.parentElement.closest("details") : null) {
+      if (!d.open) {
+        const resumen = d.querySelector(":scope > summary");
+        if (!resumen || !resumen.contains(el)) return false;
+      }
+    }
+    return true;
+  }
+  function registrarEvaluacion() {
+    if (!evaluacion || !("IntersectionObserver" in window)) return;
+    if (!obsEval) {
+      obsEval = new IntersectionObserver((entradas) => {
+        entradas.forEach((en) => {
+          const el = en.target;
+          if (!el.isConnected) {
+            obsEval.unobserve(el); observados.delete(el); finalizarConteo(el); return;
+          }
+          const visible = en.isIntersecting && visibleEnPagina(el);
+          if (visible && !visibles.has(el)) {
+            visibles.add(el);
+            animarConteo(el, 950, true);
+          } else if (!visible && visibles.has(el)) {
+            visibles.delete(el);
+            finalizarConteo(el);
+          }
+        });
+      }, { threshold: 0 });
+    }
+    observados.forEach((el) => {
+      if (!el.isConnected) {
+        obsEval.unobserve(el); observados.delete(el); finalizarConteo(el);
+      }
+    });
+    evaluacion.querySelectorAll(selectorEval).forEach((el) => {
+      if (observados.has(el) || el.closest("svg, dialog, [role='tooltip'], .mapa-tooltip")) return;
+      if (!nodoCifraEvaluacion(el)) return;
+      observados.add(el);
+      obsEval.observe(el);
+    });
+  }
+
+  document.addEventListener("toggle", (e) => {
+    const d = e.target;
+    if (!(d instanceof HTMLDetailsElement)) return;
+    if (d === detFederal) {
+      if (d.open === federalAbierto) return;
+      federalAbierto = d.open;
+      terminarBarras();
+      if (!d.open) {
+        d.querySelectorAll(".kpi .v").forEach(finalizarConteo);
+        return;
+      }
+      animarConteo(document.getElementById("kpis-federal"), 950);
+      const ch = window.__chartSesiones;
+      if (ch && !sinMovimientoConteo()) {
+        if ("IntersectionObserver" in window) {
+          ch.$crecimiento = 0;
+          ch.draw();
+          obsBarras = new IntersectionObserver((entradas) => {
+            if (entradas.some((en) => en.isIntersecting) && d.open) {
+              obsBarras.disconnect(); obsBarras = null;
+              iniciarBarras();
+            }
+          }, { threshold: 0.1 });
+          obsBarras.observe(ch.canvas);
+        } else iniciarBarras();
+      }
+    }
+    if (evaluacion && (d === evaluacion || evaluacion.contains(d))) {
+      if (!d.open) {
+        observados.forEach((el) => {
+          if (d.contains(el)) {
+            visibles.delete(el);
+            finalizarConteo(el);
+          }
+        });
+      }
+      registrarEvaluacion();
+    }
+  }, true);
+
+  let pendienteEval = 0;
+  if (evaluacion && "MutationObserver" in window) {
+    new MutationObserver((cambios) => {
+      if (!cambios.some((c) => c.type === "childList" || c.type === "characterData")) return;
+      if (pendienteEval) return;
+      pendienteEval = window.setTimeout(() => {
+        pendienteEval = 0;
+        registrarEvaluacion();
+      }, 60);
+    }).observe(evaluacion, { childList: true, subtree: true, characterData: true });
+  }
+
+  const detenerPorAccesibilidad = () => {
+    if (!sinMovimientoConteo()) return;
+    Array.from(conteosActivos).forEach(finalizarConteo);
+    terminarBarras();
+  };
+  document.addEventListener("accesibilidad:animaciones", detenerPorAccesibilidad);
+  if (window.matchMedia) {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.addEventListener) mq.addEventListener("change", detenerPorAccesibilidad);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", registrarEvaluacion, { once: true });
+  else registrarEvaluacion();
+})();
+
 /* Secciones contraídas: al abrir un <details> se recalculan gráficas (Chart.js) y se muestran los contadores */
 function refrescarAlAbrir(det) {
   if (!det || !det.open) return;
@@ -2968,12 +3206,36 @@ function renderPnt() {
 
   const reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let rafId = 0;
+  let resumenManual = null;
+  let tiempoResumenManual = 0;
+  document.addEventListener("click", (e) => {
+    const resumen = e.target.closest && e.target.closest("#ox-panel-flujo summary");
+    if (resumen) {
+      resumenManual = resumen.parentElement;
+      tiempoResumenManual = performance.now();
+    }
+  }, true);
+  ["input", "change", "click"].forEach((tipo) => {
+    document.addEventListener(tipo, (e) => {
+      const t = e.target;
+      if (!(t instanceof Element) || !t.closest("#ox-panel-flujo")) return;
+      const campo = t.closest("input, select, textarea") || (tipo === "click" && t.closest("label"));
+      if (!campo) return;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    }, true);
+  });
 
   document.addEventListener("toggle", (e) => {
     if (!listo) return;
     const det = e.target;
     if (!det || det.tagName !== "DETAILS" || !det.open) return;
-    if (!det.closest("main") || det.closest("#ox-ficha")) return;
+    if (!det.isConnected || !det.closest("main") || det.closest("#ox-ficha")) return;
+    /* Llenar el recorrido guiado no debe mover la página. */
+    if (det.closest("#ox-panel-flujo")) {
+      const manual = det === resumenManual && performance.now() - tiempoResumenManual < 1000;
+      if (!manual) return;
+      resumenManual = null;
+    }
 
     /* Si el <details> está dentro de un diálogo modal, desplazar sólo dentro del diálogo */
     const dlg = det.closest("dialog");
@@ -2990,7 +3252,7 @@ function renderPnt() {
     rafId = requestAnimationFrame(() => {
       rafId = requestAnimationFrame(() => {
         rafId = 0;
-        if (!det.open) return;
+        if (!det.open || !det.isConnected) return;
         const barra = document.querySelector(".topbar");
         const altoBarra = barra ? barra.getBoundingClientRect().height : 0;
         const margen = 10;
