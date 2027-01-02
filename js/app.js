@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z186";
+const DATA_VER = "20261230z187";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -292,9 +292,19 @@ document.addEventListener("click", (e) => {
 $$(".brand").forEach((b) => b.addEventListener("click", (e) => {
   if (!clicInterno(e)) return;
   e.preventDefault();
-  activarTab("que-es-la-ley-de-amnistia", false);
-  escribirRuta(BASE_SITIO + location.search, true);
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const raiz = new URL(BASE_SITIO, location.origin);
+  raiz.search = "";
+  raiz.hash = "";
+  try {
+    sessionStorage.setItem("justicia-amnistia-reinicio", "1");
+    sessionStorage.removeItem("justicia-amnistia-reabrir-traductor");
+  } catch (_) {}
+  if (location.pathname === raiz.pathname && !location.search) {
+    if (location.hash) history.replaceState(null, "", raiz.pathname);
+    location.reload();
+  } else {
+    location.assign(raiz.href);
+  }
 }));
 $$(".subtab").forEach((b) => b.addEventListener("click", () => {
   $$(".subtab").forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-selected", x === b); });
@@ -2389,6 +2399,24 @@ async function main() {
     renderSeguimiento(); initCalificaciones(); initSilalerm(); initBlog(); initPlegado();
     activarTab((location.hash.slice(1) && location.hash.slice(1) !== "contenido") ? location.hash.slice(1) : tabDesdeRuta(), false);
     document.body.dataset.ready = "1";
+    let reinicio = false;
+    try {
+      reinicio = sessionStorage.getItem("justicia-amnistia-reinicio") === "1";
+      sessionStorage.removeItem("justicia-amnistia-reinicio");
+    } catch (_) {}
+    if (reinicio && location.pathname === BASE_SITIO && !location.hash) {
+      const anterior = history.scrollRestoration;
+      history.scrollRestoration = "manual";
+      const arriba = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      arriba();
+      requestAnimationFrame(arriba);
+      const terminar = () => {
+        arriba();
+        history.scrollRestoration = anterior;
+      };
+      if (document.readyState === "complete") setTimeout(terminar, 100);
+      else window.addEventListener("load", () => setTimeout(terminar, 100), { once: true });
+    }
   } catch (e) {
     console.error(e);
     $("#contenido").insertAdjacentHTML("afterbegin", '<div class="note"><strong>Error al cargar los datos:</strong> ' + esc(e.message) + "</div>");
