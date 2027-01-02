@@ -100,10 +100,27 @@
     if (window.speechSynthesis.addEventListener) {
       window.speechSynthesis.addEventListener("voiceschanged", () => {
         cargarVoces();
-        const es = elegirVoz();
-        enunciados.forEach(u => { if (!u.voice && es) u.voice = es; });
+        // No cambiar una locución que ya se envió a iOS; los fragmentos siguientes eligen su voz.
       });
     }
+  }
+
+  function esVozReal(v) {
+    try {
+      if (!v || typeof v !== "object") return false;
+      if (typeof window.SpeechSynthesisVoice === "function") return v instanceof window.SpeechSynthesisVoice;
+      return Array.from(window.speechSynthesis.getVoices() || []).includes(v);
+    } catch (e) { return false; }
+  }
+  function cancelarSiHabla() {
+    try {
+      const synth = window.speechSynthesis;
+      if (synth && synth.speaking) {
+        synth.cancel();
+        return true;
+      }
+    } catch (e) {}
+    return false;
   }
 
   function elegirVoz() {
@@ -122,15 +139,20 @@
     estado.textContent = texto;
   }
 
+  const mensajeSinVoz = "La lectura en voz alta no está disponible en este navegador. Abre esta página en Safari o Chrome para escucharla.";
+  const notaSonido = "Si no escuchas nada, sube el volumen y, en iPhone, desactiva el modo silencio.";
+
   function actualizarVoz() {
     if (!lectura) return;
     lectura.hidden = !voz || leyendo;
     lectura.textContent = ultimoTexto ? "Leer texto seleccionado" : "Leer esta página";
+    const sonido = contenedor && contenedor.querySelector("#acc-sonido-nota");
+    if (sonido) sonido.hidden = !voz;
     detenerBtn.hidden = !leyendo;
     detenerFlotante.hidden = !leyendo || !panel || !panel.hidden;
     leerDesde.hidden = !voz || leyendo || !ultimoTexto;
     if (!voz) {
-      notaVoz.textContent = "La lectura en voz alta no está disponible en este navegador. Prueba con otro navegador, como Safari o Chrome actualizado.";
+      notaVoz.textContent = mensajeSinVoz;
     } else if (leyendo) {
       notaVoz.textContent = "Lectura en curso.";
     } else if (ultimoTexto) {
@@ -152,7 +174,11 @@
     turnoLectura++;
     finalizarLectura();
     if (voz && estaba) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+      // Al detener, también retirar el único fragmento si iOS aún no había comenzado a leerlo.
+      try {
+        const synth = window.speechSynthesis;
+        if (synth.speaking || synth.pending) synth.cancel();
+      } catch (e) {}
     }
   }
 
@@ -296,7 +322,7 @@
 
   function leer(forzarPagina) {
     if (!voz) {
-      mensaje("La lectura en voz alta no está disponible en este navegador.", true);
+      mensaje(mensajeSinVoz, true);
       return;
     }
     if (leyendo) { detenerLectura(); return; }
@@ -316,43 +342,71 @@
 
     const synth = window.speechSynthesis;
     const turno = ++turnoLectura;
-    const vozEs = elegirVoz();
+    let indice = -1;
     leyendo = true;
-    mensaje("", false);
-    actualizarVoz();
 
     const fallo = err => {
       if (turno !== turnoLectura) return;
       turnoLectura++;
       finalizarLectura();
-      try { synth.cancel(); } catch (e) {}
-      mensaje("No se pudo iniciar o completar la lectura en voz alta. Vuelve a intentarlo y comprueba que el sonido del dispositivo esté activado.", true);
+      cancelarSiHabla();
+      mensaje("No se pudo iniciar o completar la lectura en voz alta. " + notaSonido, true);
     };
 
-    try {
-      if (synth.speaking || synth.pending) synth.cancel();
-      enunciados = partes.map((parte, i) => {
-        const u = new SpeechSynthesisUtterance(parte);
+    // iOS recibe un solo fragmento a la vez; el siguiente empieza cuando termina el anterior.
+    const siguiente = () => {
+      if (turno !== turnoLectura || !leyendo) return;
+      indice++;
+      const actual = indice;
+      try {
+        const u = new SpeechSynthesisUtterance(partes[actual]);
         u.lang = idiomaActual === "en" ? "en-US" : "es-MX";
         u.volume = 1;
         u.rate = 1;
-        if (vozEs) u.voice = vozEs;
+        u.pitch = 1;
+        const v = elegirVoz();
+        if (esVozReal(v)) {
+          try { u.voice = v; } catch (e) {}
+        }
+        let terminado = false;
         u.onend = () => {
-          if (turno !== turnoLectura) return;
-          if (i === partes.length - 1) {
+          if (turno !== turnoLectura || terminado) return;
+          terminado = true;
+          if (actual === partes.length - 1) {
             finalizarLectura();
             mensaje("Lectura finalizada.", false);
             enfocarTrasLectura();
+          } else {
+            siguiente();
           }
         };
         u.onerror = e => {
-          if (turno !== turnoLectura) return;
+          if (turno !== turnoLectura || terminado) return;
+          terminado = true;
           fallo(e);
         };
-        return u;
-      });
-      enunciados.forEach(u => synth.speak(u));
-      if (synth.paused) synth.resume();
+        // Mantener la referencia evita que WebKit descarte la locución durante la lectura.
+        enunciados = [u];
+        synth.speak(u);
+      } catch (e) {
+        fallo(e);
+      }
+    };
+
+    try {
+      // No cancelar si no hay lectura activa: cancelar justo antes de hablar puede silenciar iOS.
+      const cancelo = cancelarSiHabla();
+      if (cancelo || synth.paused) {
+        try { synth.resume(); } catch (e) {}
+      }
+      // Primera locución síncrona dentro del clic o toque del usuario.
+      siguiente();
+      if (turno !== turnoLectura) return;
+      if (synth.paused) {
+        try { synth.resume(); } catch (e) {}
+      }
+      mensaje("", false);
+      actualizarVoz();
       if (!panel.hidden) detenerBtn.focus({ preventScroll: true });
       restaurarSeleccion();
       requestAnimationFrame(restaurarSeleccion);
@@ -804,9 +858,10 @@
       '<div class="acc-opciones" role="group" aria-label="Opciones de visualización">' +
       opciones.map(([k, nombre]) => '<button type="button" class="acc-opcion" data-acc="' + k + '" aria-pressed="false">' + nombre + '</button>').join("") +
       '</div>' +
-      '<div id="acc-voz"><button type="button" class="acc-lectura" aria-describedby="acc-voz-nota">Leer esta página</button>' +
+      '<div id="acc-voz"><button type="button" class="acc-lectura notranslate" translate="no" aria-describedby="acc-voz-nota acc-sonido-nota">Leer esta página</button>' +
       '<button type="button" class="acc-detener" hidden>■ Detener lectura</button>' +
-      '<p class="acc-nota" id="acc-voz-nota">Lee el apartado actual desde donde estás, o el texto que selecciones.</p>' +
+      '<p class="acc-nota notranslate" translate="no" id="acc-voz-nota">Lee el apartado actual desde donde estás, o el texto que selecciones.</p>' +
+      '<p class="acc-nota" id="acc-sonido-nota">' + notaSonido + '</p>' +
       '<button type="button" class="acc-desde" hidden>Leer desde aquí e ignorar la selección</button></div>' +
       '<div class="acc-traductor" id="acc-traductor"><span class="acc-etiqueta" id="acc-idioma-etiqueta">Idioma</span>' +
       '<div class="acc-idiomas notranslate" id="acc-idiomas" role="group" aria-labelledby="acc-idioma-etiqueta" aria-describedby="acc-traduccion-nota" translate="no">' +
