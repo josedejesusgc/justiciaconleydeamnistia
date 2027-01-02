@@ -36,8 +36,8 @@
      "texto": "Quien está privada de la libertad, procesada o sentenciada, debe recobrarla de inmediato."
     },
     {
-     "efecto": "Sin antecedentes penales",
-     "texto": "Se eliminan los antecedentes penales, por lo que la persona no será considerada reincidente."
+     "efecto": "Se eliminan efectos jurídicos para antecedentes penales",
+     "texto": "Se eliminan los efectos jurídicos de la condena para no considerarlos en los antecedentes penales (artículo 27, fracción V, inciso J), de la Ley Nacional de Ejecución Penal)."
     },
     {
      "efecto": "Desistimiento",
