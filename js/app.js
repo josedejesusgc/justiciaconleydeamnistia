@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z196";
+const DATA_VER = "20261230z197";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -3436,6 +3436,27 @@ function renderPnt() {
       if (e.target.closest && e.target.closest(".tab")) setTimeout(actualizar, 0);
     });
     grupo.querySelectorAll('[data-compartir="x"],[data-compartir="linkedin"],[data-compartir="facebook"],[data-compartir="whatsapp"]').forEach((a) => a.addEventListener("click", actualizar));
+
+    const fbBtn = grupo.querySelector('[data-compartir="facebook"]');
+    if (fbBtn) fbBtn.addEventListener("click", () => {
+      const texto = "Conoce el sitio Justicia con Ley de Amnistía: investigación y datos abiertos sobre cómo se ha aplicado la Ley de Amnistía en México.";
+      let ok = false;
+      try {
+        const t = document.createElement("textarea");
+        t.value = texto;
+        t.setAttribute("readonly", "");
+        t.style.position = "fixed";
+        t.style.opacity = "0";
+        document.body.appendChild(t);
+        t.select();
+        ok = document.execCommand("copy");
+        t.remove();
+      } catch (_) {}
+      if (!ok && navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto).then(() => avisar("Texto copiado: pégalo en tu publicación de Facebook"), () => {});
+      }
+      if (ok) avisar("Texto copiado: pégalo en tu publicación de Facebook");
+    });
 
     const copiar = grupo.querySelector('[data-compartir="copiar"]');
     if (copiar) copiar.addEventListener("click", async () => {
