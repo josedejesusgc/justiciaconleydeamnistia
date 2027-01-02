@@ -16,7 +16,7 @@ const EST_CORTO = { con_ley: "Con ley", con_iniciativa: "Con iniciativa", sin_pr
 const COL_SIL = { con_ley: "#55007a", con_iniciativa: "#e0b93c", sin_proyecto: "#cfcfd6", iniciativa_desechada: "#c4453c" };
 const RAMPA = ["#efe6f6", "#d9c2ea", "#bd97db", "#9d4edd", "#7b2cbf", "#55007a"];
 
-const DATA_VER = "20261230z198";
+const DATA_VER = "20261230z199";
 const DB = {};
 async function cargar(nombre) {
   const r = await fetch("datos/json/" + nombre + "?v=" + DATA_VER);
@@ -3531,3 +3531,25 @@ function renderPnt() {
     }
   }
 })();
+
+/* ===== Atribución al copiar fragmentos del sitio ===== */
+(function () {
+  "use strict";
+  document.addEventListener("copy", (e) => {
+    const act = document.activeElement;
+    if (act && (act.tagName === "TEXTAREA" || act.tagName === "INPUT" || act.isContentEditable)) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed) return;
+    const texto = sel.toString();
+    if (!texto.trim() || !e.clipboardData) return;
+    const url = location.origin + location.pathname;
+    const pie = "Obtenido de Justicia con Ley de Amnistía: " + url;
+    const cont = document.createElement("div");
+    for (let i = 0; i < sel.rangeCount; i++) cont.appendChild(sel.getRangeAt(i).cloneContents());
+    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    e.clipboardData.setData("text/plain", texto + "\n\n" + pie);
+    e.clipboardData.setData("text/html", cont.innerHTML + '<p>Obtenido de Justicia con Ley de Amnistía: <a href="' + esc(url) + '">' + esc(url) + "</a></p>");
+    e.preventDefault();
+  });
+})();
+
